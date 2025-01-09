@@ -68,7 +68,9 @@ jobs:
           NIMBUS_APP_ID: ${{ vars.AMPLIFY_APP_ID }}
           STRATUS_APP_ID: ${{ vars.STRATUS_APP_ID }}
         run: npm ci
-
+      - name: Set LOG_LEVEL to DEBUG in DEV
+        if: ${{inputs.environment == 'dev'}}
+        run: echo "LOG_LEVEL=DEBUG" >> $GITHUB_ENV
       - name: Deploy Amplify Backend Resources
         env:
           COGNITO_CUSTOM_DOMAIN: ${{vars.COGNITO_CUSTOM_DOMAIN}}

@@ -4,11 +4,20 @@ import axios from 'axios';
 import * as b64 from 'base64-js';
 import * as querystring from 'querystring';
 import { extractBrazeUser } from '../../../events/functions/braze-email-events/handler';
-import { BrazeExportUserRequest, brazeExportUsers } from '../../utils/braze';
+import {
+  BrazeExportUserRequest,
+  brazeExportUsers,
+  BrazeTrackRequest
+} from '../../utils/braze';
 
 type BrazeConnectionInfo = {
   baseUrl: string;
   apiKey: string;
+};
+
+type BrazeUserInfo = {
+  externalId: string;
+  brazeId: string;
 };
 
 const ENCRYPTION_CLIENT = encryptionSdk.buildClient(
@@ -42,9 +51,13 @@ export async function handler(event: any): Promise<void> {
 
       case 'CustomEmailSender_ForgotPassword':
       case 'CustomEmailSender_ResendCode':
-      case 'CustomEmailSender_UpdateUserAttribute':
         LOGGER.info('Handling OTP trigger');
         await handleOtpEvent(event);
+        break;
+
+      case 'CustomEmailSender_UpdateUserAttribute':
+        LOGGER.info('Handling UpdateUserAttribute trigger');
+        await handleUpdateUserAttributes(event);
         break;
 
       default:
@@ -64,49 +77,40 @@ async function handleOtpEvent(event: any): Promise<void> {
   LOGGER.debug('Braze connection info', { brazeConnectionInfo });
 
   const email = event.request.userAttributes.email;
-  LOGGER.info('Looking up Braze user', { email });
+  LOGGER.info('Looking up Braze user by email', { email });
 
   const brazeExportRequest: BrazeExportUserRequest = {
     email_address: email,
     fields_to_export: ['external_id', 'braze_id', 'email']
   };
 
-  const exportResponse = await brazeExportUsers(
+  const brazeUser = await getBrazeUser(
     brazeExportRequest,
-    LOGGER,
     brazeConnectionInfo.apiKey
   );
+  LOGGER.debug('Braze user', { brazeUser });
+  await sendOtpCode(brazeUser, brazeConnectionInfo, event);
+}
 
-  const brazeUser = extractBrazeUser(exportResponse.data);
-  if (!brazeUser?.braze_id && !brazeUser?.external_id) {
-    // TODO: In this case we cannot send an email so we need to create the user in Braze first?
-    // Lambdas need to fail loud to tell the service the invocation failed and get cloudwatch
-    // updated correctly
-    throw new Error(`User '${email}' does not exist in Braze`)
-  }
+async function handleUpdateUserAttributes(event: any) {
+  const brazeConnectionInfo = await getBrazeConnectionInformation();
 
-  const plainTextCode = event.request.code
-    ? await decryptCode(event.request.code)
-    : undefined;
-
-  const body = {
-    campaign_id: BRAZE_CAMPAIGN_ID,
-    recipients: [
-      {
-        external_user_id: brazeUser.external_id,
-        trigger_properties: {
-          otp: plainTextCode
-        }
-      }
-    ]
+  const userUuid = event['request']['userAttributes']['custom:uuid'];
+  LOGGER.info('Looking up Braze user by uuid', { userUuid });
+  const brazeExportUserRequest: BrazeExportUserRequest = {
+    external_ids: [userUuid],
+    fields_to_export: ['external_id', 'braze_id', 'email']
   };
 
-  await sendBrazeRequest(
-    brazeConnectionInfo.baseUrl + '/campaigns/trigger/send',
-    'POST',
-    body,
+  const newEmail = event.request.userAttributes.email;
+
+  const brazeUserInfo = await getBrazeUser(
+    brazeExportUserRequest,
     brazeConnectionInfo.apiKey
   );
+  LOGGER.debug('Braze user', { brazeUserInfo });
+  await updateBrazeUserEmail(brazeUserInfo, newEmail, brazeConnectionInfo);
+  await sendOtpCode(brazeUserInfo, brazeConnectionInfo, event);
 }
 
 /**
@@ -182,4 +186,99 @@ async function sendBrazeRequest(
     LOGGER.error('Braze API request failed', { error });
     throw new Error('Failed to communicate with Braze API');
   }
+}
+
+/**
+ * Get the Braze user.
+ * @param brazeUserRequest - The Braze user request.
+ *
+ */
+async function getBrazeUser(
+  brazeUserRequest: BrazeExportUserRequest,
+  brazeApiKey: string
+): Promise<BrazeUserInfo> {
+  const exportResponse = await brazeExportUsers(
+    brazeUserRequest,
+    LOGGER,
+    brazeApiKey
+  );
+  const brazeUser = extractBrazeUser(exportResponse.data);
+  if (!brazeUser?.braze_id && !brazeUser?.external_id) {
+    // TODO: In this case we cannot send an email so we need to create the user in Braze first?
+    // Lambdas need to fail loud to tell the service the invocation failed and get cloudwatch
+    // updated correctly
+    throw new Error(`User does not exist in Braze`);
+  }
+  return {
+    externalId: brazeUser?.external_id as any,
+    brazeId: brazeUser?.braze_id as any
+  };
+}
+
+/**
+ * Update the Braze user email.
+ * @param brazeUserInfo - The Braze user info.
+ * @param newEmail - The new email.
+ * @param brazeConnectionInfo - The Braze connection info.
+ *
+ */
+async function updateBrazeUserEmail(
+  brazeUserInfo: BrazeUserInfo,
+  newEmail: string,
+  brazeConnectionInfo: BrazeConnectionInfo
+) {
+  LOGGER.info('Updating Braze user email');
+  const trackRequest: BrazeTrackRequest = {
+    attributes: [
+      {
+        external_id: brazeUserInfo.externalId,
+        _update_existing_only: true,
+        email: newEmail
+      }
+    ]
+  };
+  await sendBrazeRequest(
+    brazeConnectionInfo.baseUrl + '/users/track',
+    'POST',
+    trackRequest,
+    brazeConnectionInfo.apiKey
+  );
+}
+
+/**
+ * Send the OTP code to the user.
+ * @param brazeUserInfo - The Braze user info.
+ * @param brazeConnectionInfo - The Braze connection info.
+ * @param event - The event.
+ *
+ */
+async function sendOtpCode(
+  brazeUserInfo: BrazeUserInfo,
+  brazeConnectionInfo: BrazeConnectionInfo,
+  event: any
+) {
+  LOGGER.info('Sending OTP code');
+  LOGGER.debug('Decrypting OTP code');
+  const plainTextCode = event.request.code
+    ? await decryptCode(event.request.code)
+    : undefined;
+
+  const body = {
+    campaign_id: BRAZE_CAMPAIGN_ID,
+    recipients: [
+      {
+        external_user_id: brazeUserInfo.externalId,
+        trigger_properties: {
+          otp: plainTextCode
+        }
+      }
+    ]
+  };
+
+  await sendBrazeRequest(
+    brazeConnectionInfo.baseUrl + '/campaigns/trigger/send',
+    'POST',
+    body,
+    brazeConnectionInfo.apiKey
+  );
 }
