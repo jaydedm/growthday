@@ -19,7 +19,7 @@ import {
 } from './virtuoso-message-list-components';
 import { RenderHTML } from '@/libs/editor/html';
 
-export const formatLongDisplayName = (author: Author) => {
+export const formatLongDisplayName = (author: Author | null | undefined) => {
   let maxLength = 32;
 
   if (author?.badges?.chpc) maxLength -= 3;
@@ -27,7 +27,7 @@ export const formatLongDisplayName = (author: Author) => {
   if (author?.badges?.chpc && author?.badges?.ultra) maxLength -= 5;
   if (author?.badges?.growthday) maxLength -= 3;
 
-  let displayName = author?.displayName;
+  let displayName = author?.displayName ?? '';
   return displayName.length > maxLength
     ? displayName.slice(0, maxLength - 3) + '...'
     : displayName;
