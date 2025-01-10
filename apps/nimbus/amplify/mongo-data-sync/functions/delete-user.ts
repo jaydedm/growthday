@@ -50,7 +50,6 @@ export const handler: Handler<unknown, unknown> = async (
       deleteDashboardStreaks(cognitoUserId),
       deleteEntityLikes(cognitoUserId),
       deleteJournals(cognitoUserId),
-      deleteLeaderboardDashboardStreaks(cognitoUserId),
       deleteNotes(cognitoUserId),
       deleteRecentlyPlayeds(cognitoUserId),
       deleteUserExternalIdentifiers(cognitoUserId),
@@ -539,90 +538,6 @@ async function deleteJournals(owner: string): Promise<boolean> {
     );
 
     logger.info('Deleted journals', { owner, count: journals.length });
-    return true;
-  } catch (error) {
-    logger.error('Error from AppSync:', { error });
-    throw new Error('Error from AppSync');
-  }
-}
-
-const listLeaderboardDashboardStreaksQuery = /* GraphQL */ `
-  query ListLeaderboardDashboardStreaks($owner: String!) {
-    listLeaderboardDashboardStreaks(filter: { owner: { eq: $owner } }) {
-      items {
-        id
-      }
-      nextToken
-    }
-  }
-`;
-
-const listLeaderboardDashboardStreaksNextQuery = /* GraphQL */ `
-  query ListLeaderboardDashboardStreaks(
-    $owner: String!
-    $nextToken: String = ""
-  ) {
-    listLeaderboardDashboardStreaks(
-      filter: { owner: { eq: $owner } }
-      nextToken: $nextToken
-    ) {
-      items {
-        id
-      }
-      nextToken
-    }
-  }
-`;
-
-const deleteLeaderboardDashboardStreakMutation = /* GraphQL */ `
-  mutation DeleteLeaderboardDashboardStreak(
-    $input: DeleteLeaderboardDashboardStreakInput!
-  ) {
-    deleteLeaderboardDashboardStreak(input: $input) {
-      id
-      owner
-    }
-  }
-`;
-
-async function deleteLeaderboardDashboardStreaks(
-  owner: string
-): Promise<boolean> {
-  try {
-    // Loop to get all leaderboard dashboard streaks
-    let nextToken: string | null = null;
-    let leaderboardDashboardStreaks: any[] = [];
-
-    do {
-      const result = (await appsyncClient.graphql({
-        query: nextToken
-          ? listLeaderboardDashboardStreaksNextQuery
-          : listLeaderboardDashboardStreaksQuery,
-        variables: { owner, nextToken }
-      })) as GraphQLResult<any>;
-
-      logger.debug('List Leaderboard Dashboard Streaks', { owner, result });
-
-      leaderboardDashboardStreaks = leaderboardDashboardStreaks.concat(
-        result?.data?.listLeaderboardDashboardStreaks?.items || []
-      );
-      nextToken = result?.data?.listLeaderboardDashboardStreaks?.nextToken;
-    } while (nextToken);
-
-    // iterate over each leaderboard dashboard streak and delete it
-    await Promise.all(
-      leaderboardDashboardStreaks.map((leaderboardDashboardStreak: any) =>
-        appsyncClient.graphql({
-          query: deleteLeaderboardDashboardStreakMutation,
-          variables: { input: { id: leaderboardDashboardStreak.id } }
-        })
-      )
-    );
-
-    logger.info('Deleted leaderboard dashboard streaks', {
-      owner,
-      count: leaderboardDashboardStreaks.length
-    });
     return true;
   } catch (error) {
     logger.error('Error from AppSync:', { error });
