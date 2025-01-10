@@ -659,8 +659,9 @@ const listNotesByOwnerNextQuery = /* GraphQL */ `
 const deleteNoteMutation = /* GraphQL */ `
   mutation DeleteNote($input: DeleteNoteInput!) {
     deleteNote(input: $input) {
-      id
       owner
+      entityId
+      parentId
     }
   }
 `;
