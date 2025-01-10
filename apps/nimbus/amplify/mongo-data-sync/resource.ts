@@ -187,6 +187,7 @@ export class MongoDataSyncStack extends NestedStack {
       'CreateBatches',
       './functions/create-batches.ts',
       {
+        BATCH_START: '0',
         BATCH_SIZE: '1000000',
         LIMIT: '1000000',
         DATABASE_NAME: 'GrowthDay'

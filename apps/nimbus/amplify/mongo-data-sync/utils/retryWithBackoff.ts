@@ -1,6 +1,6 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 
-const MAX_RETRIES = 3;
+const MAX_RETRIES = 5;
 const BACKOFF_FACTOR = 1000; // milliseconds
 
 export async function retryWithBackoff<T>(

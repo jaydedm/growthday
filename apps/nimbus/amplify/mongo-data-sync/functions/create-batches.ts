@@ -19,6 +19,7 @@ interface Batch {
 
 // Environment Variables
 const DATABASE_NAME = process.env.DATABASE_NAME!;
+const BATCH_START = parseInt(process.env.BATCH_START || '0', 10);
 const BATCH_SIZE = parseInt(process.env.BATCH_SIZE || '1000', 10);
 const limit = parseInt(process.env.LIMIT || '10', 10);
 
@@ -90,8 +91,8 @@ const createBatches = (
   const batches: Batch[] = [];
   const max = limit ? Math.min(limit, totalDocs) : totalDocs;
   batches.push({
-    batch_start: 0,
-    batch_end: Math.min(batchSize, max)
+    batch_start: BATCH_START,
+    batch_end: BATCH_START + Math.min(batchSize, max)
   });
   return batches;
 };
