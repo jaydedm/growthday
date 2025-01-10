@@ -357,7 +357,7 @@ export class MongoDataSyncStack extends NestedStack {
       itemReader: new stepfunctions.S3CsvItemReader({
         bucket: this.s3Bucket,
         //key: stepfunctions.JsonPath.stringAt('$.fileName'),
-        key: 'user-data-batch-0.csv' // TODO: Might need to find a way to load multiple files in parallel in PROD?
+        key: 'user-data-batch.csv' // TODO: Might need to find a way to load multiple files in parallel in PROD?
         //maxItems: 5 // TODO: change this for better paralliziation later.
       })
     }).itemProcessor(createElrondUserTask, {
@@ -373,7 +373,7 @@ export class MongoDataSyncStack extends NestedStack {
         'batch_start.$': '$$.Map.Item.Value.batch_start',
         'batch_end.$': '$$.Map.Item.Value.batch_end',
         'file_name.$':
-          "States.Format('user-data-batch-{}.csv', $$.Map.Item.Value.batch_start)"
+          "States.Format('user-data-batch.csv', $$.Map.Item.Value.batch_start)"
       }
     }).itemProcessor(generateCSVFromMongoTask.next(migrateUserMap));
 
