@@ -42,4 +42,12 @@ describe('formatPhoneNumber', () => {
   it('should Invalid input should return undefined', () => {
     expect(formatPhoneNumber('(1__) ___-____')).toBe('+11');
   });
+
+  it('should not allow 0 as the only digit', () => {
+    expect(formatPhoneNumber('0')).toBeUndefined();
+  });
+
+  it('should not allow negative numbers', () => {
+    expect(formatPhoneNumber('-2')).toBeUndefined();
+  });
 });

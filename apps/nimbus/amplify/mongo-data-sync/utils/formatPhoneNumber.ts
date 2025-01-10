@@ -27,7 +27,7 @@ export function formatPhoneNumber(
   // Remove all non-numeric characters except for '+'
   let cleanedPhoneNumber = phoneNumber.replace(/[^+\d]/g, '');
 
-  if (cleanedPhoneNumber.length === 0) {
+  if (cleanedPhoneNumber.length <= 3) {
     return undefined;
   }
 
