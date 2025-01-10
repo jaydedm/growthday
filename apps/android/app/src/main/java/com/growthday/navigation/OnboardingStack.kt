@@ -79,7 +79,7 @@ fun OnboardingStack(
             }
             composable(Screen.TrialStarted.route) {
                 TrialStartedScreen {
-                    navController.navigate(Screen.Notifications.route)
+                    navController.navigate(Screen.OnboardingNotifications.route)
                 }
             }
             composable(Screen.OnboardingNotifications.route) {
