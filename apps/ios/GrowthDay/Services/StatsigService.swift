@@ -1,8 +1,12 @@
 import Foundation
 import Statsig
+import OSLog
 
 struct StatsigService {
-    static func configure() {
+    static let logger = Logger(subsystem: "StatsigService", category: "Config")
+    
+    static func configure(_ onComplete: (() -> Void)?) {
+        logger.info("StatsigService Configuration started")
         var statsigEnvironment: StatsigEnvironment = StatsigEnvironment(tier: "production")
         let appEnvironment = AppEnvironment.load()
         
@@ -13,7 +17,11 @@ struct StatsigService {
         Statsig.start(
             sdkKey: "client-9Tj6EDqhLWjuPFONp8dhn50BntHXElQe3pc5yOVrWPM",
             options: StatsigOptions(environment: statsigEnvironment)
-        )
+        ) { error in
+           guard error == nil else { return }
+            logger.info("StatsigService Configuration complete")
+            onComplete?()
+        }
     }
     
     static func identify(_ user: User) {

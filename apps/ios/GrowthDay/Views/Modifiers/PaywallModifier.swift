@@ -11,7 +11,11 @@ struct PaywallModifier: ViewModifier {
     
     func body(content: Content) -> some View {
         content
-            .onAppear(perform: { getOfferings(for: placement) })
+            .onAppear(perform: {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: {
+                    getOfferings(for: placement)
+                })
+            })
             .onChange(of: isPresenting) { getOfferings(for: placement) }
             .sheet(item: $offering, onDismiss: { isPresenting = false }) { currentOffering in
                 PaywallView(offering: currentOffering, fonts: CustomPaywallFontProvider(fontName: "Inter"))
@@ -23,7 +27,7 @@ struct PaywallModifier: ViewModifier {
         guard isPresenting else { return }
         
         Task {
-            if await !RevenueCatService.hasValidEntitlement(entitlements) {
+            if await !RevenueCatService.hasValidEntitlement(entitlements, cachePolicy: fetchPolicy) {
                 offering = await RevenueCatService.currentOffering(for: placement)
             }
         }

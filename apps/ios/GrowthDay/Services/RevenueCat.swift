@@ -34,11 +34,13 @@ class RevenueCatService {
     }
     
     static func configure() {
+        logger.info("RevenueCatService configuration started")
         let APIKey = StatsigService.store(for: .revenueCatApiKey, defaultValue: "")
         
         Purchases.logLevel = .error
         isConfigured = !APIKey.isEmpty
         Purchases.configure(withAPIKey: APIKey)
+        logger.info("RevenueCatService configuration complete")
     }
     
     static func hasValidEntitlement(_ entitlements: [Entitlement], cachePolicy: CacheFetchPolicy = .notStaleCachedOrFetched) async -> Bool {

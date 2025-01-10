@@ -5,6 +5,7 @@ import OSLog
 
 struct Analytics {
     static func configure() {
+        logger.info("Analytics Configuration Begin")
         let dataPlaneUrl = StatsigService.store(for: .rudderstackUrl, defaultValue: "")
         let writeKey = StatsigService.store(for: .rudderstackKey, defaultValue: "")
         
@@ -12,7 +13,7 @@ struct Analytics {
             .withDataPlaneUrl(dataPlaneUrl)
         
         RSClient.getInstance(writeKey, config: builder.build())
-
+        logger.info("Analytics Configuration Finish")
     }
     
     static let logger = Logger(subsystem: "Analytics", category: "Observability")

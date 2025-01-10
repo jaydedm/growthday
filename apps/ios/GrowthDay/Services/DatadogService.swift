@@ -2,9 +2,13 @@ import DatadogCore
 import DatadogRUM
 import DatadogCrashReporting
 import Statsig
+import OSLog
 
 struct DatadogService {
+    static let logger = Logger(subsystem: "DataDog", category: "Observability")
+    
     static func configure() {
+        logger.info("DataDogService configuration started")
         let appId = StatsigService.store(for: .datadogApplicationId, defaultValue: "")
         let clientToken = StatsigService.store(for: .datadogClientToken, defaultValue: "")
         let appEnvironment = AppEnvironment.load()
@@ -26,6 +30,8 @@ struct DatadogService {
                 urlSessionTracking: RUM.Configuration.URLSessionTracking()
             )
         )
+        
+        logger.info("DataDogService configuration complete")
     }
     
     static func identify(_ user: User) {

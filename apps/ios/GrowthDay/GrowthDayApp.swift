@@ -9,14 +9,15 @@ struct GrowthDayApp: App {
     let authSession: AuthSessionModel
 
     init() {
-        StatsigService.configure()
-        RevenueCatService.configure()
-        
-        Task {
-            DatadogService.configure()
-            Analytics.configure()
-            BrazeService.configure()
-            BranchService.configure()
+        StatsigService.configure() {
+            RevenueCatService.configure()
+            
+            Task {
+                DatadogService.configure()
+                Analytics.configure()
+                BrazeService.configure()
+                BranchService.configure()
+            }            
         }
         
         try? AmplifyConfiguration.configure()
