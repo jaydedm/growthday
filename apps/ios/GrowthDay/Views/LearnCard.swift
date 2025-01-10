@@ -63,11 +63,11 @@ struct LearnCard: View {
     }
     
     private func shouldShowOneTimePurchasePaywall() async -> Bool {
-        if let entitlements = item.requiredEntitlements?.compactMap({ Entitlement(rawValue: $0 ?? "") }) {
-            return await RevenueCatService.hasOneTimeOffer(entitlements)
-        }
+        guard let entitlements = item.requiredEntitlements?.compactMap({ Entitlement(rawValue: $0 ?? "") }) else { return false }
+        let hasValidEntitlement = await RevenueCatService.hasValidEntitlement(entitlements)
+        let hasOneTimeOffer = await RevenueCatService.hasOneTimeOffer(entitlements)
         
-        return false        
+        return !hasValidEntitlement && hasOneTimeOffer
     }
     
     private func showPaywall() async {
