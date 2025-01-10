@@ -8,6 +8,7 @@ import {
   CardContent,
   Stack,
 } from '@mui/material';
+import { useRouter } from '@/hooks/use-router';
 
 import { EntityCardImage } from '@/app/[lang]/(shell)/components/entity/entity-card-image';
 export type CommunityFeedItem = Schema['CommunityItem']['type'];
@@ -21,12 +22,19 @@ interface FeatureVideoPostProps {
 
 export const FeatureVideoPost: React.FC<FeatureVideoPostProps> = ({
   item, href, imagePriority, isMobileView }) => {
+  const router = useRouter();
+
+  const handleClick = () => {
+    if (href) {
+      router.push(href);
+    }
+  }
 
   return (
     <>
       {
         item.entityInfo && (
-          <CardActionArea href={href ?? ''}>
+          <CardActionArea component="div" onClick={handleClick}>
             <Box p={2} border={1} borderRadius={2} borderColor="grey.300">
               <Stack spacing={0} direction="row">
                 {/* entityInfo model does not contain all the propertys of the entity type */}

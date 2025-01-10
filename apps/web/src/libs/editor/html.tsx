@@ -1,6 +1,7 @@
 'use client';
 
 import Box, { BoxProps } from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
 import parse, {
   DOMNode,
   domToReact,
@@ -32,6 +33,12 @@ const options: HTMLReactParserOptions = {
             {domToReact(children as DOMNode[], options)}
           </Button>
         );
+      case 'p':
+        return (
+          <Typography component="div" {...attribs}>
+            {domToReact(children as DOMNode[], options)}
+          </Typography>
+        )
       default:
         return;
     }
