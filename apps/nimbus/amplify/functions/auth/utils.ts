@@ -331,7 +331,7 @@ export async function upsertUserProfile(
       };
     } else {
       // Create new profile
-      logger.info('Creating new user profile', { userId });
+      logger.info('Creating new user profile', { userId, input });
 
       const createMutation = {
         query: createUserProfileQuery,
