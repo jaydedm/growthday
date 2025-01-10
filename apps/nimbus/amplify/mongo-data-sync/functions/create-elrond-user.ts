@@ -99,8 +99,11 @@ export const handler: Handler<any, any> = async (
     //isTeamUser
   } = event;
 
-  const backgroundImage: string = event['profile.backgroundImageKey'];
+  let backgroundImage: string = event['profile.backgroundImageKey'];
   logger.info('background Image', { backgroundImage });
+  if (backgroundImage) {
+    backgroundImage = backgroundImage.trim();
+  }
   // Check for users that we want to throw out during migration because they are test accounts
   // or invalid users.  In these cases we log, but return successful so that they do not block
   // the migraion.
@@ -256,24 +259,37 @@ export const handler: Handler<any, any> = async (
   const createdDate = new Date(Number(createTimestamp)).toISOString();
   logger.info('created date ', { createdDate });
 
+  let normalizedProfileImageKey = undefined;
+  if (profileImageKey?.trim().length > 0) {
+    normalizedProfileImageKey = profileImageKey.trim();
+  }
+
+  let normalizedBackgroundImage = undefined;
+  if (backgroundImage?.trim().length > 0) {
+    normalizedBackgroundImage = backgroundImage.trim();
+  }
+
+  logger.info('Profile Images', {
+    normalizedProfileImageKey,
+    normalizedBackgroundImage
+  });
+
   // Create the initial UserProfile for the user in 3.0
   const profilePromise = upsertUserProfile(
     cognitoUserId,
     {
       badges,
       displayName: name,
-      ...(profileImageKey &&
-        profileImageKey?.trim().length > 0 && {
-          profileImage: {
-            url: `${CDN_URL}/${profileImageKey}`
-          }
-        }),
-      ...(backgroundImage &&
-        backgroundImage?.trim().length > 0 && {
-          cover: {
-            url: `${CDN_URL}/${backgroundImage}`
-          }
-        })
+      ...(normalizedProfileImageKey && {
+        profileImage: {
+          url: `${CDN_URL}/${normalizedProfileImageKey}`
+        }
+      }),
+      ...(normalizedBackgroundImage && {
+        cover: {
+          url: `${CDN_URL}/${normalizedBackgroundImage}`
+        }
+      })
     },
     appsyncClient,
     logger,
