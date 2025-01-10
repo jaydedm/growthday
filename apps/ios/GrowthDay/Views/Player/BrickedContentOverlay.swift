@@ -36,7 +36,7 @@ struct BrickedContentOverlay: View {
                     .typography(.heading5)
                     .foregroundStyle(.textPrimary)
                     .padding(.bottom, 12)
-                Button("Upgrade to Mastery") {
+                Button("Upgrade Your Plan") {
                     getOfferings()
                 }
                 .buttonStyle(.primarySmall)

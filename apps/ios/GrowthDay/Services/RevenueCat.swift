@@ -120,6 +120,7 @@ enum OfferPlacement: String {
     case featuredVideo = "featured-video"
     case eventRSVP = "event-rsvp"
     case learnCard = "learn-card"
+    case searchCard = "search-card"
 }
 
 enum Entitlement: String, CaseIterable {

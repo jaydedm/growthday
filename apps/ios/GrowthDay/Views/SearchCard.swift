@@ -1,6 +1,8 @@
 import SwiftUI
 import AVKit
 import Kingfisher
+import RevenueCat
+import RevenueCatUI
 
 struct SearchCard: View {
     var item: any Searchable
@@ -8,28 +10,21 @@ struct SearchCard: View {
     @Environment(MediaPlayerModel.self) private var player
     @State var isShowingUltraUpsell: Bool = false
     @State var isShowingPaywall: Bool = false
+    @State private var currentOffering: RevenueCat.Offering?
 
-    func handlePress(item: Searchable) async {
+    func handlePress() async {
         dismissKeyboard()
         let context = SearchContext(player: player)
         
-        let requiredEntitlements = item.requiredEntitlements?
-            .compactMap { $0 }
-            .compactMap { Entitlement(rawValue: $0) } ?? []
-        
-        if requiredEntitlements.isEmpty {
+        if await shouldShowOneTimePurchasePaywall() {
+            let contentId = item.rootEntityId != nil ? item.rootEntityId! : item.id
+            await RevenueCatService.setAttributes(["content_id": contentId])
+            await showPaywall()
+        } else if await shouldShowUltraPaywall() {
+            isShowingUltraUpsell = true
+        } else {
             await item.action(context: context)
             onTap?()
-        } else {
-            // Validate entitlements
-            let canAccess = await RevenueCatService.hasValidEntitlement(requiredEntitlements)
-            
-            if !canAccess && requiredEntitlements.contains(.ultra) {
-                isShowingUltraUpsell = true
-            } else {
-                await item.action(context: context)
-                onTap?()
-            }
         }
     }
 
@@ -44,10 +39,14 @@ struct SearchCard: View {
                             .foregroundColor(.textPrimary)
                     }
                 } else {
-                    Button(action: { Task { await handlePress(item: item) } }) {
+                    Button(action: { Task { await handlePress() } }) {
                         cardContent(url: url, title: item.title)
                     }
                     .buttonStyle(PlainButtonStyle())
+                    .sheet(item: $currentOffering) { currentOffering in
+                        PaywallView(offering: currentOffering)
+                            .track("Paywall")
+                    }
                     .sheet(isPresented: $isShowingUltraUpsell) {
                         UltraUpsellView()
                     }
@@ -71,5 +70,31 @@ struct SearchCard: View {
         
         Text(title)
             .typography(.heading6)
+    }
+    
+    private func shouldShowUltraPaywall() async -> Bool {
+        var hasValidEntitlement = false
+        var itemRequiresUltraEntitlement = false
+        
+        if let entitlements = item.requiredEntitlements?.compactMap({ Entitlement(rawValue: $0 ?? "") }) {
+            hasValidEntitlement = await RevenueCatService.hasValidEntitlement(entitlements)
+            itemRequiresUltraEntitlement = entitlements.contains(.ultra)
+        }
+        
+        return !hasValidEntitlement && itemRequiresUltraEntitlement
+    }
+    
+    private func shouldShowOneTimePurchasePaywall() async -> Bool {
+        if let entitlements = item.requiredEntitlements?.compactMap({ Entitlement(rawValue: $0 ?? "") }) {
+            return await RevenueCatService.hasOneTimeOffer(entitlements)
+        }
+        
+        return false
+    }
+    
+    private func showPaywall() async {
+        if let offering = await RevenueCatService.currentOffering(for: .searchCard) {
+            currentOffering = offering
+        }
     }
 }
