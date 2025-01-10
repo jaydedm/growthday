@@ -282,12 +282,12 @@ export const handler: Handler<any, any> = async (
       displayName: name,
       ...(normalizedProfileImageKey && {
         profileImage: {
-          url: `${CDN_URL}/${normalizedProfileImageKey}`
+          url: `${CDN_URL}/${encodeURIComponent(normalizedProfileImageKey)}`
         }
       }),
       ...(normalizedBackgroundImage && {
         cover: {
-          url: `${CDN_URL}/${normalizedBackgroundImage}`
+          url: `${CDN_URL}/${encodeURIComponent(normalizedBackgroundImage)}`
         }
       })
     },
