@@ -3,6 +3,7 @@ import { getSSMParameter } from '../utils/ssm-utils';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { UserProfile } from '../types/types-cognito';
+import { PartnerUserProfile } from '../types/types-partner';
 
 interface RcParams {
   host: string;
@@ -27,6 +28,10 @@ export async function updateCustomerAttributes(
 
   if (userProfile.fullName) {
     attributes.set('$displayName', { value: userProfile.fullName });
+  } else if (userProfile.givenName && userProfile.familyName) {
+    attributes.set('$displayName', {
+      value: `${userProfile.givenName} ${userProfile.familyName}`
+    });
   }
   if (userProfile.email) {
     attributes.set('$email', { value: userProfile.email });

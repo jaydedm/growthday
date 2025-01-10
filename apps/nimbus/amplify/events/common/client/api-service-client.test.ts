@@ -30,7 +30,7 @@ describe('postBusinessPartner', () => {
       {
         headers: {
           'Content-Type': 'application/json',
-          Authorization: 'Bearer api-service-key'
+          'X-Api-Key': 'api-service-key'
         }
       }
     );

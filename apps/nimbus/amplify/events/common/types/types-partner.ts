@@ -15,10 +15,12 @@ export interface RudderPartnerEvent
 
 export interface PartnerUserProfile {
   email: string;
-  firstName: string;
-  lastName: string;
+  firstName?: string | undefined;
+  lastName?: string | undefined;
   phoneNumber?: string | undefined;
   userId?: string | undefined;
+  // Flag indicating whether to call RevenueCat attributes update
+  updateAttributesInRc?: boolean | undefined;
 }
 
 export interface PartnerEvent {

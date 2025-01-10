@@ -174,12 +174,15 @@ export async function processSync(event: PartnerSyncEvent): Promise<void> {
 
   // Update RC customer attributes
   const userProfile = event.userProfile;
-  await updateCustomerAttributes({
-    uuid: event.userUuid,
-    fullName: `${userProfile.firstName} ${userProfile.lastName}`,
-    email: userProfile.email,
-    phoneNumber: userProfile.phoneNumber
-  });
+  if (userProfile.updateAttributesInRc) {
+    await updateCustomerAttributes({
+      uuid: event.userUuid,
+      givenName: userProfile.firstName,
+      familyName: userProfile.lastName,
+      email: userProfile.email,
+      phoneNumber: userProfile.phoneNumber
+    });
+  }
 
   await createSubscriptionForSync(event, product, bodiProduct);
 
@@ -192,7 +195,7 @@ export async function processSync(event: PartnerSyncEvent): Promise<void> {
       createCustomEvent(
         event.userUuid,
         userProfile.email,
-        toBrazeEvent(event.type),
+        toBrazeEvent(event),
         product,
         bodiProduct,
         timestamp
@@ -201,7 +204,7 @@ export async function processSync(event: PartnerSyncEvent): Promise<void> {
     purchases: [
       createPurchaseEvent(
         event.userUuid,
-        toBrazeEvent(event.type),
+        toBrazeEvent(event),
         product,
         bodiProduct,
         timestamp
@@ -299,7 +302,7 @@ async function createSubscriptionForSync(
     owner: userId,
     currency: bodiProduct.currency,
     price: bodiProduct.price,
-    productId: product.productId,
+    productId: product.id,
     store: product.store,
     userSubscriptionId: userSub.id,
     transactionDate: transactionDate.toISOString()
@@ -333,9 +336,11 @@ async function toSubscriptionAndProduct(subscriptionId: string): Promise<{
   };
 }
 
-function toBrazeEvent(eventType: PartnerEventType): BrazeEventName {
-  return eventType === PartnerEventType.SYNC_PURCHASE
-    ? BrazeEventName.INITIAL_PURCHASE
+function toBrazeEvent(event: PartnerSyncEvent): BrazeEventName {
+  return event.type === PartnerEventType.SYNC_PURCHASE
+    ? event.subscriptionRenewed
+      ? BrazeEventName.RENEWAL
+      : BrazeEventName.INITIAL_PURCHASE
     : BrazeEventName.RENEWAL;
 }
 

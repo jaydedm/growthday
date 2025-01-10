@@ -70,7 +70,7 @@ export async function postBusinessPartner(event: PartnerEvent) {
     const response = await axios.post(url, payload, {
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`
+        'X-Api-Key': apiKey
       }
     });
 
@@ -78,10 +78,9 @@ export async function postBusinessPartner(event: PartnerEvent) {
     return response;
   } catch (error: any) {
     logger.error(
-      `Error updating partner user: ${event.userUuid} subscriptionId: ${event.subscriptionId}`,
+      `Error calling API service for user: ${event.userUuid} subscriptionId: ${event.subscriptionId}`,
       { error }
     );
-    throw error;
   }
 }
 

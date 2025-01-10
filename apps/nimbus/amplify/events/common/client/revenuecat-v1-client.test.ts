@@ -19,7 +19,8 @@ const profile = {
   email: 'customer@growthday.com',
   uuid: USER_UUID,
   fullName: 'Customer Name',
-  phoneNumber: '+123'
+  phoneNumber: '+123',
+  updateCustomerAttributes: true
 };
 
 beforeEach(() => {
