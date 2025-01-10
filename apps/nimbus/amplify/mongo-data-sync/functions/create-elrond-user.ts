@@ -265,7 +265,9 @@ export const handler: Handler<any, any> = async (
       ...(profileImageKey && {
         profileImage: {
           url: `${CDN_URL}/${profileImageKey}`
-        },
+        }
+      }),
+      ...(backgroundImage && {
         cover: {
           url: `${CDN_URL}/${backgroundImage}`
         }
