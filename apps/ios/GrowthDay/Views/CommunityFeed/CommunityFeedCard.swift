@@ -20,9 +20,21 @@ struct CommunityFeedCard: View {
             })
             .padding(.horizontal)
             
-            CommunityFeedComment(item: item, lineLimit: 4)
+            VStack(alignment: .leading) {
+                CommunityFeedComment(item: item, lineLimit: 4)
+                    .padding(.horizontal)
+                    .padding(.bottom, 2)
+                
+                NavigationLink(destination:  CommunityFeedItemDetail(item: $item)
+                    .environment(player)
+                    .environment(viewModel)
+                ){
+                    Text("See More")
+                        .typography(.caption)
+                        .foregroundStyle(.blue)
+                }
                 .padding(.horizontal)
-            
+            }
             VStack {
                 Divider()
                     .padding(.bottom, 4)
