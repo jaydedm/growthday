@@ -372,8 +372,8 @@ export class MongoDataSyncStack extends NestedStack {
       parameters: {
         'batch_start.$': '$$.Map.Item.Value.batch_start',
         'batch_end.$': '$$.Map.Item.Value.batch_end',
-        'file_name.$':
-          "States.Format('user-data-batch.csv', $$.Map.Item.Value.batch_start)"
+        'file_name.$': "States.Format('user-data-batch.csv')"
+        //"States.Format('user-data-batch={}.csv', $$.Map.Item.Value.batch_start)"
       }
     }).itemProcessor(generateCSVFromMongoTask.next(migrateUserMap));
 
