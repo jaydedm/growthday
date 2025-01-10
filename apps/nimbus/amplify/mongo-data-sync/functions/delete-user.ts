@@ -348,11 +348,11 @@ const listDashboardStreakByOwnerAndLastActiveDateNextQuery = /* GraphQL */ `
 `;
 
 const deleteDashboardStreakMutation = /* GraphQL */ `
-  mutation DeleteDashboardStreak($input: DeleteDashboardStreakInput
-deleteDashboardStreak(input: $input) {
-    id
-    owner
-  }
+  mutation DeleteDashboardStreak($input: DeleteDashboardStreakInput) {
+    deleteDashboardStreak(input: $input) {
+      id
+      owner
+    }
   }
 `;
 
