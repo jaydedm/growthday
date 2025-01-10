@@ -7,8 +7,7 @@ export default function EntityCommentSkeleton() {
       sx={{
         display: 'flex',
         alignItems: 'flex-start',
-        borderRadius: 2,
-        p: 1.5
+        borderRadius: 2
       }}
     >
       <Skeleton variant="circular" width={40} height={40} sx={{ mr: 1.5 }} />

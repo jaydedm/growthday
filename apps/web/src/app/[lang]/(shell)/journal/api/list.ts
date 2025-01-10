@@ -55,7 +55,8 @@ export function useListJournals(
 
 export function useListJournalsByParentId(
   filterInput: Omit<ListJournalsFilterInput, 'parentId'> &
-    Required<Pick<ListJournalsFilterInput, 'parentId'>>
+    Required<Pick<ListJournalsFilterInput, 'parentId'>>,
+  enabled?: boolean
 ) {
   const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
@@ -92,6 +93,6 @@ export function useListJournalsByParentId(
       compact(infiniteData.pages.flatMap((page) => page.data)),
 
     getNextPageParam: (lastPage) => lastPage.pageParam,
-    enabled: Boolean(owner && filterInput.parentId)
+    enabled: Boolean(owner && filterInput.parentId) && enabled
   });
 }

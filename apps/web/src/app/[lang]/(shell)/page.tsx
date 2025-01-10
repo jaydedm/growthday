@@ -4,7 +4,6 @@ import {
   getDashboardProgressQuery
 } from '@/api/dashboard/get-dashboard';
 import { getDashboardStreakQuery } from '@/api/dashboard/get-streak';
-import { getEntityQuery } from '@/api/entities/get-entity';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
@@ -16,14 +15,18 @@ import Typography from '@mui/material/Typography';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
-import sortBy from 'lodash-es/sortBy';
 import dynamic from 'next/dynamic';
+import { Suspense } from 'react';
 import { DashboardCards } from './components/dashboard/dashboard-cards';
+import { DashboardCardsSkeleton } from './components/dashboard/dashboard-cards-skeleton';
 import { DashboardTabs } from './components/dashboard/dashboard-tabs';
 import { DashboardStreak } from './components/dashboard/streak/dashboard-streak';
 import { DashboardStreakCard } from './components/dashboard/streak/dashboard-streak-card';
 import { createWeekDates } from './components/dashboard/utils/week-dates';
-import { getChecklistQuery, listDailyRecurringChecklistItemsQuery } from '@/api/checklists/queries';
+import {
+  getChecklistQuery,
+  listDailyRecurringChecklistItemsQuery
+} from '@/api/checklists/queries';
 
 const DashboardDatepicker = dynamic(
   () =>
@@ -64,31 +67,13 @@ export default async function Dashboard({
     queryClient.prefetchQuery(
       getDashboardStreakQuery(graphqlClient, user.id, startOfWeek)
     );
-    queryClient.prefetchQuery(
-      getChecklistQuery(graphqlClient, user.id, date)
-    );
+    queryClient.prefetchQuery(getChecklistQuery(graphqlClient, user.id, date));
     queryClient.prefetchQuery(
       listDailyRecurringChecklistItemsQuery(graphqlClient, user.id)
     );
   }
 
-  const dashboardCard = await queryClient.fetchQuery(
-    getDashboardCardQuery(graphqlClient, date)
-  );
-
-  if (dashboardCard) {
-    dashboardCard?.children?.forEach((card) => {
-      if (card.entityId) {
-        queryClient.prefetchQuery(
-          getEntityQuery(graphqlClient, { id: card.entityId })
-        );
-      }
-    });
-  }
-
-  const cards = sortBy(dashboardCard?.children, 'order').filter(
-    (card) => card.type
-  );
+  queryClient.prefetchQuery(getDashboardCardQuery(graphqlClient, date));
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
@@ -114,7 +99,9 @@ export default async function Dashboard({
             {isDevToolsEnabled && <DashboardDatepicker date={date} />}
             <DashboardStreak weekDates={weekDates} date={date} />
           </Stack>
-          <DashboardCards cards={cards} date={date} />
+          <Suspense fallback={<DashboardCardsSkeleton />}>
+            <DashboardCards date={date} />
+          </Suspense>
         </Stack>
         <DashboardStreakCard month={month} />
       </PageLayout>

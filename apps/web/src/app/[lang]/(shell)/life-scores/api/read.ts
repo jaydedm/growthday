@@ -94,7 +94,7 @@ export const getLifescoreByParentIdQueryKey = <
 
 export function useGetLifescoreByParentId<
   T extends LifescoreType = LifescoreType
->(lifescoreType: T, parentId: string) {
+>(lifescoreType: T, parentId: string, enabled?: boolean) {
   const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const userId = authStore.get.user()?.sub;
@@ -124,6 +124,7 @@ export function useGetLifescoreByParentId<
         (data?.[0] as T extends 'daily' ? DailyLifescore : MonthlyLifescore) ||
         null
       );
-    }
+    },
+    enabled
   });
 }

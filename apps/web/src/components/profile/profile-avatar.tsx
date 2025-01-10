@@ -2,6 +2,7 @@ import { Nullable } from '@/types';
 import { i18n } from '@lingui/core';
 import { Box } from '@mui/material';
 import Avatar from '@mui/material/Avatar';
+import { SxProps, Theme } from '@mui/material/styles';
 import Image from 'next/image';
 import React from 'react';
 
@@ -13,6 +14,7 @@ interface ProfileAvatarProps {
   } | null;
   displayName?: Nullable<string>;
   size?: number;
+  sx?: SxProps<Theme>;
 }
 
 export const getRandomColor = (title: string) => {
@@ -35,7 +37,8 @@ export const getInitials = (name: string) => {
 const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   profileImage,
   displayName = '',
-  size = 40
+  size = 40,
+  sx
 }) => {
   const hasProfileImage = !!profileImage?.url;
   const initials = getInitials(displayName ?? '');
@@ -44,18 +47,21 @@ const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   return (
     <Box display="flex" alignItems="center">
       <Avatar
-        sx={{
-          position: 'relative',
-          overflow: 'hidden',
-          mr: 0.5,
-          ml: 0.5,
-          bgcolor: hasProfileImage ? 'transparent' : backgroundColor,
-          color: hasProfileImage ? 'inherit' : '#ffffff',
-          width: { size },
-          height: { size },
-          borderRadius: '50%',
-          display: { xs: 'none', md: 'flex' }
-        }}
+        sx={[
+          {
+            position: 'relative',
+            overflow: 'hidden',
+            mr: 0.5,
+            ml: 0.5,
+            bgcolor: hasProfileImage ? 'transparent' : backgroundColor,
+            color: hasProfileImage ? 'inherit' : '#ffffff',
+            width: { size },
+            height: { size },
+            borderRadius: '50%',
+            display: { xs: 'none', md: 'flex' }
+          },
+          ...(Array.isArray(sx) ? sx : [sx])
+        ]}
         alt={
           displayName ??
           i18n.t({

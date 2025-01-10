@@ -1,10 +1,8 @@
 'use client';
 
 import { EntityType } from '@/__generated__/API';
-import {
-  getEntityQuery,
-  getParentEntityQuery
-} from '@/api/entities/get-entity';
+import { getEntityQuery } from '@/api/entities/get-entity';
+import { EntityCardSkeleton } from '@/app/[lang]/(shell)/components/dashboard/dashboard-cards-skeleton';
 import { EntityPlayback } from '@/app/[lang]/(shell)/learn/components/playback/entity-playback';
 import { isMediaComplete } from '@/app/[lang]/(shell)/learn/utils/is-media-complete';
 import { ReadMore } from '@/components/read-more';
@@ -12,15 +10,17 @@ import useStableCallback from '@/hooks/use-stable-callback';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { RenderHTML } from '@/libs/editor/html';
 import { CardHeader } from '@mui/material';
-import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { MediaEvent, MediaTimeUpdateEventDetail } from '@vidstack/react';
 import { useCallback, useRef } from 'react';
-import { DashboardLoading } from './card-loading';
+import { useIntersectionObserver } from 'usehooks-ts';
 import { DashboardEntityWrapper } from './entity-wrapper';
 import { DashboardCardProps } from './types';
-import { dashboardCardItemCompleted, sendBrazeDashboardTaskStartedEvent } from '../utils/send-braze-dashboard-events';
+import {
+  dashboardCardItemCompleted,
+  sendBrazeDashboardTaskStartedEvent
+} from '../utils/send-braze-dashboard-events';
 
 // Media play time needed to be played by the user to mark the
 // task as completed
@@ -37,31 +37,36 @@ export function EntityCard({
   const lastMediaCompleteRef = useRef(isComplete);
   const queryClient = useQueryClient();
 
-  const { data: entity, isLoading: isEntityLoading } = useQuery(
-    getEntityQuery(graphqlClient, {
-      id: entityId
-    })
-  );
+  const { ref, isIntersecting } = useIntersectionObserver({
+    initialIsIntersecting: false,
+    freezeOnceVisible: true
+  });
 
-  const { data: parentEntity, isLoading: isParentLoading } = useQuery(
-    getParentEntityQuery(graphqlClient, {
-      id: entity?.rootEntityId ?? ''
-    })
-  );
+  const { data: entity, isLoading } = useQuery({
+    ...getEntityQuery(graphqlClient, { id: entityId }),
+    enabled: isIntersecting
+  });
 
-  const isLoading = isEntityLoading || isParentLoading;
-
-  const checkForDashboardTaskStarted = useCallback((detail: MediaTimeUpdateEventDetail) => {
-    if (detail.currentTime <= 0.05 && entity?.id && entity?.entityType) {
-      const isCompleted = dashboardCardItemCompleted(queryClient, 'ENTITY', entity.id);
-      if (!isCompleted) {
-        sendBrazeDashboardTaskStartedEvent(queryClient, 'ENTITY', entity.entityType as EntityType, entity.id);
+  const checkForDashboardTaskStarted = useCallback(
+    (detail: MediaTimeUpdateEventDetail) => {
+      if (detail.currentTime <= 0.05 && entity?.id && entity?.entityType) {
+        const isCompleted = dashboardCardItemCompleted(
+          queryClient,
+          'ENTITY',
+          entity.id
+        );
+        if (!isCompleted) {
+          sendBrazeDashboardTaskStartedEvent(
+            queryClient,
+            'ENTITY',
+            entity.entityType as EntityType,
+            entity.id
+          );
+        }
       }
-    }
-  }, [
-    entity,
-    queryClient,
-  ]);
+    },
+    [entity, queryClient]
+  );
 
   const onTimeUpdate = useCallback(
     (
@@ -104,36 +109,33 @@ export function EntityCard({
   }, [entity?.entityType]);
 
   return (
-    <>
-      {isLoading ? (
-        <DashboardLoading card={card} />
+    <div id={deepLinkId()} ref={ref}>
+      {!isIntersecting || isLoading ? (
+        <EntityCardSkeleton />
       ) : (
         entity && (
           <DashboardEntityWrapper entity={entity}>
-            <Box id={deepLinkId()}>
-              <EntityPlayback
-                entity={entity}
-                parentEntity={parentEntity}
-                onTimeUpdate={onTimeUpdate as any}
+            <EntityPlayback
+              entity={entity}
+              onTimeUpdate={onTimeUpdate as any}
+            />
+            {entity.entityType !== EntityType.DAILYFIRE && (
+              <CardHeader
+                title={
+                  <Typography variant="h6" fontWeight={600}>
+                    {entity.title}
+                  </Typography>
+                }
+                subheader={
+                  <ReadMore lines={2}>
+                    <RenderHTML>{entity.description}</RenderHTML>
+                  </ReadMore>
+                }
               />
-              {entity.entityType !== EntityType.DAILYFIRE && (
-                <CardHeader
-                  title={
-                    <Typography variant="h6" fontWeight={600}>
-                      {entity.title}
-                    </Typography>
-                  }
-                  subheader={
-                    <ReadMore lines={2}>
-                      <RenderHTML>{entity.description}</RenderHTML>
-                    </ReadMore>
-                  }
-                />
-              )}
-            </Box>
+            )}
           </DashboardEntityWrapper>
         )
       )}
-    </>
+    </div>
   );
 }

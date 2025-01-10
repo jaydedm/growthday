@@ -1,9 +1,12 @@
 'use client';
 
+import sortBy from 'lodash-es/sortBy';
 import { useEffect } from 'react';
 import { DashboardCardItemType } from '@/__generated__/API';
-import { getDashboardProgressQuery } from '@/api/dashboard/get-dashboard';
-import { DashboardCardItem } from '@/api/dashboard/types';
+import {
+  getDashboardCardQuery,
+  getDashboardProgressQuery
+} from '@/api/dashboard/get-dashboard';
 import { ComponentType, useCallback, useMemo } from 'react';
 import { DashboardTimelineItem } from './dashboard-timeline-item';
 import Timeline from '@mui/lab/Timeline';
@@ -16,7 +19,7 @@ import { useCreateDashboardProgress } from '@/api/dashboard/create-progress';
 import { useUpdateDashboardProgress } from '@/api/dashboard/update-progress';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { keyBy } from 'lodash-es';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useQueryClient } from '@tanstack/react-query';
 import { sendBrazeDashboardCompleteEvents } from './utils/send-braze-dashboard-events';
@@ -35,16 +38,24 @@ const cardComponentMap: Record<
 
 export type DashboardCardsProps = {
   date: string;
-  cards?: DashboardCardItem[];
 };
 
-export function DashboardCards({ date, cards }: DashboardCardsProps) {
+export function DashboardCards({ date }: DashboardCardsProps) {
   const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
   const user = authStore.useTracked.user();
   const userId = user?.id || '';
   const isDevUser = isUserDev(user);
+
+  const { data: dashboardCard } = useSuspenseQuery(
+    getDashboardCardQuery(graphqlClient, date)
+  );
+
+  const cards = useMemo(
+    () => sortBy(dashboardCard?.children, 'order').filter((card) => card.type),
+    [dashboardCard]
+  );
 
   const { data: progress } = useQuery(
     getDashboardProgressQuery(graphqlClient, userId, date)

@@ -1,23 +1,35 @@
 'use client';
 
+import { LifescoreCardSkeleton } from '@/app/[lang]/(shell)/components/dashboard/dashboard-cards-skeleton';
 import { useListJournalsByParentId } from '@/app/[lang]/(shell)/journal/api/list';
 import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
+import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
-import { MutableRefObject, useCallback, useEffect, useRef, useState } from 'react';
+import {
+  MutableRefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState
+} from 'react';
 import { SwiperClass, SwiperRef } from 'swiper/react';
 import { Trans } from '@lingui/macro';
 import { Box, CardContent, CardHeader, Typography } from '@mui/material';
 import { DashboardCardItem } from '@/api/dashboard/types';
 import { useGetLifescoreByParentId } from '@/app/[lang]/(shell)/life-scores/api/read';
 import { LifescoreType } from '@/app/[lang]/(shell)/life-scores/assessments/constants/labels';
-import { Loading } from '@/components/loading';
-import { Carousel, CarouselNavigation, NavigationState } from '@/components/carousel';
+import {
+  Carousel,
+  CarouselNavigation,
+  NavigationState
+} from '@/components/carousel';
 import { CommentParentType } from '@/__generated__/API';
 import { lifescoresStore } from '@/stores/lifescore-store';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useLifescoreState } from '@/app/[lang]/(shell)/life-scores/assessments/hooks/use-lifescore-state';
 import { AssessmentTopScoreSectionContainer } from '@/app/[lang]/(shell)/life-scores/assessments/components/daily-assessment-top-section-container';
 import { LifescoreHistoryCard } from '@/app/[lang]/(shell)/life-scores/components/lifescore-history-card';
+import { useIntersectionObserver } from 'usehooks-ts';
 import { DashboardCardWrapper } from './card-wrapper';
 import { DashboardCardProps } from './types';
 import {
@@ -122,6 +134,10 @@ export function LifescoreCard({
   onComplete,
   isComplete
 }: DashboardCardProps) {
+  const { ref, isIntersecting } = useIntersectionObserver({
+    initialIsIntersecting: false,
+    freezeOnceVisible: true
+  });
   const parentId = `dashboard#${card.date}#${card.id}`;
   const onStableComplete = useStableCallback(onComplete);
   const lifescoreType: LifescoreType =
@@ -129,13 +145,19 @@ export function LifescoreCard({
 
   const { data: lifescore, isLoading } = useGetLifescoreByParentId(
     lifescoreType,
-    parentId
+    parentId,
+    isIntersecting
   );
-  const journalParentId = lifescore ? `dashboard#${card.date}#${lifescore.id}` : '';
+  const journalParentId = lifescore
+    ? `dashboard#${card.date}#${lifescore.id}`
+    : '';
 
-  const { data: journalList } = useListJournalsByParentId({
-    parentId: journalParentId
-  });
+  const { data: journalList } = useListJournalsByParentId(
+    {
+      parentId: journalParentId
+    },
+    isIntersecting
+  );
 
   const journal = journalList?.[0];
 
@@ -161,65 +183,71 @@ export function LifescoreCard({
   }, [journal, lifescore, isComplete, onStableComplete]);
 
   return (
-    <DashboardCardWrapper
-      parentId={parentId}
-      parentType={CommentParentType.ENTITY}
-      commentsTitle={<CardHeader title={title} />}
-    >
-      <Box id="evening-reflection">
-        <CardHeader
-          className="lifescore-card-header"
-          title={title}
-          subheader={
-            <Trans id="dashboard.lifescoreSubheader">
-              Score your day & capture gratitude
-            </Trans>
-          }
-          action={
-            <Stack
-              direction='row'
-              position="relative">
-              <div className={`swiper-pagination swiper-pagination-${card.id}`} />
-              <CarouselNavigation
-                navState={navigationState}
-                enabled={!(isLoading || lifescore || parentId)}
-                carouselId={card.id} />
-            </Stack>
-          }
-          sx={{ borderBottom: '1px solid', borderBottomColor: 'divider' }}
-        />
-        <CardContent>
-          {isLoading ? (
-            <Box py={8} position="relative">
-              <Loading />
-            </Box>
-          ) : lifescore && journalParentId ? (
-            <Stack direction="column" spacing={3}>
-              <LifescoreHistoryCard lifescoreType={lifescoreType} />
-              <JournalInlineEditor
-                parentId={journalParentId}
-                customPrompt={card.customPrompt}
-                customPromptImage={card.image}
-                disableContentContainerStyles
-                {...(journal
-                  ? {
-                      hideDate: false,
-                      hideJournalPrompts: false,
-                      hideJournalCustomPrompt: true
-                    }
-                  : {})}
+    <div id="evening-reflection" ref={ref}>
+      {!isIntersecting ? (
+        <LifescoreCardSkeleton />
+      ) : (
+        <DashboardCardWrapper
+          parentId={parentId}
+          parentType={CommentParentType.ENTITY}
+          commentsTitle={<CardHeader title={title} />}
+        >
+          <CardHeader
+            className="lifescore-card-header"
+            title={title}
+            subheader={
+              <Trans id="dashboard.lifescoreSubheader">
+                Score your day & capture gratitude
+              </Trans>
+            }
+            action={
+              <Stack direction="row" position="relative">
+                <div
+                  className={`swiper-pagination swiper-pagination-${card.id}`}
+                />
+                <CarouselNavigation
+                  navState={navigationState}
+                  enabled={!(isLoading || lifescore || parentId)}
+                  carouselId={card.id}
+                />
+              </Stack>
+            }
+            sx={{ borderBottom: '1px solid', borderBottomColor: 'divider' }}
+          />
+          <CardContent>
+            {isLoading ? (
+              <Skeleton
+                sx={{ height: '10rem', width: '100%', opacity: 0.5 }}
+                variant="rounded"
               />
-            </Stack>
-          ) : (
-            <LifescoreCreateCard
-              lifescoreType={lifescoreType}
-              parentId={parentId}
-              card={card}
-              onNavStateChanged={onNavStateChanged}
-            />
-          )}
-        </CardContent>
-      </Box>
-    </DashboardCardWrapper>
+            ) : lifescore && journalParentId ? (
+              <Stack direction="column" spacing={3}>
+                <LifescoreHistoryCard lifescoreType={lifescoreType} />
+                <JournalInlineEditor
+                  parentId={journalParentId}
+                  customPrompt={card.customPrompt}
+                  customPromptImage={card.image}
+                  disableContentContainerStyles
+                  {...(journal
+                    ? {
+                        hideDate: false,
+                        hideJournalPrompts: false,
+                        hideJournalCustomPrompt: true
+                      }
+                    : {})}
+                />
+              </Stack>
+            ) : (
+              <LifescoreCreateCard
+                lifescoreType={lifescoreType}
+                parentId={parentId}
+                card={card}
+                onNavStateChanged={onNavStateChanged}
+              />
+            )}
+          </CardContent>
+        </DashboardCardWrapper>
+      )}
+    </div>
   );
 }

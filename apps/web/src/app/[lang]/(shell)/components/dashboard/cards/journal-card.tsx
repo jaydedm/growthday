@@ -1,11 +1,13 @@
 'use client';
 
+import { JournalCardSkeleton } from '@/app/[lang]/(shell)/components/dashboard/dashboard-cards-skeleton';
 import { useListJournalsByParentId } from '@/app/[lang]/(shell)/journal/api/list';
 import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { Box, CardContent, CardHeader, Typography } from '@mui/material';
+import { CardContent, CardHeader, Typography } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import { useEffect } from 'react';
+import { useIntersectionObserver } from 'usehooks-ts';
 import { DashboardCardProps } from './types';
 import { JournalPrivacy } from '@/app/[lang]/(shell)/journal/components/journal-privacy';
 import { CommentParentType } from '@/__generated__/API';
@@ -28,7 +30,15 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
       </Trans>
     </Typography>
   );
-  const { data: list } = useListJournalsByParentId({ parentId });
+
+  const { ref, isIntersecting } = useIntersectionObserver({
+    initialIsIntersecting: false,
+    freezeOnceVisible: true
+  });
+  const { data: list, isLoading } = useListJournalsByParentId(
+    { parentId },
+    isIntersecting
+  );
 
   const { isEntitled, showUpsell } = useUpsellOffering({
     requiredEntitlements: [
@@ -48,40 +58,44 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
   }, [list, onStableComplete]);
 
   return (
-    <DashboardCardWrapper
-      parentId={parentId}
-      parentType={CommentParentType.JOURNAL}
-      commentsTitle={<CardHeader title={title} />}
-    >
-      <Box id="morning-mindset">
-        <CardHeader
-          sx={{ paddingBottom: 0 }}
-          title={title}
-          action={<JournalPrivacy />}
-        />
-        <CardContent
-          onClick={() => {
-            if (!isEntitled) {
-              showUpsell();
-            } else {
-              const isComplete = dashboardCardItemCompleted(
-                queryClient,
-                'JOURNAL'
-              );
-              if (!isComplete) {
-                sendBrazeDashboardTaskStartedEvent(queryClient, 'JOURNAL');
-              }
-            }
-          }}
+    <div id="morning-mindset" ref={ref}>
+      {!isIntersecting || isLoading ? (
+        <JournalCardSkeleton />
+      ) : (
+        <DashboardCardWrapper
+          parentId={parentId}
+          parentType={CommentParentType.JOURNAL}
+          commentsTitle={<CardHeader title={title} />}
         >
-          <JournalInlineEditor
-            parentId={parentId}
-            customPrompt={card.customPrompt}
-            customPromptImage={card.image}
-            readOnly={!isEntitled}
+          <CardHeader
+            sx={{ paddingBottom: 0 }}
+            title={title}
+            action={<JournalPrivacy />}
           />
-        </CardContent>
-      </Box>
-    </DashboardCardWrapper>
+          <CardContent
+            onClick={() => {
+              if (!isEntitled) {
+                showUpsell();
+              } else {
+                const isComplete = dashboardCardItemCompleted(
+                  queryClient,
+                  'JOURNAL'
+                );
+                if (!isComplete) {
+                  sendBrazeDashboardTaskStartedEvent(queryClient, 'JOURNAL');
+                }
+              }
+            }}
+          >
+            <JournalInlineEditor
+              parentId={parentId}
+              customPrompt={card.customPrompt}
+              customPromptImage={card.image}
+              readOnly={!isEntitled}
+            />
+          </CardContent>
+        </DashboardCardWrapper>
+      )}
+    </div>
   );
 }

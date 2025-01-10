@@ -78,7 +78,9 @@ export function EntityComment({
       currentUserProfile?.publicProfileId === comment?.author?.publicProfileId,
     [userProfileId, currentUserProfile, comment?.author?.publicProfileId]
   );
-  const isAdminOrModerator = isUserAdminOrContentModerator(authStore.useTracked.user())
+  const isAdminOrModerator = isUserAdminOrContentModerator(
+    authStore.useTracked.user()
+  );
   const isLoggedIn = !!userProfileId;
 
   const [editMode, setEditMode] = useState(false);
@@ -144,7 +146,8 @@ export function EntityComment({
       sx={{
         padding: '0 4px',
         borderRadius: '10px',
-        display: 'flex'
+        display: 'flex',
+        gap: 1
       }}
     >
       <StyledAvatarContainer isSecondary={editMode}>
@@ -152,6 +155,7 @@ export function EntityComment({
           displayName={comment.author?.displayName}
           profileImage={comment.author?.profileImage}
           size={36}
+          sx={{ mx: 0 }}
         />
       </StyledAvatarContainer>
       <Box sx={{ width: '100%' }}>
