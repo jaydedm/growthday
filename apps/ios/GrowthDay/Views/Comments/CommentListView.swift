@@ -23,7 +23,8 @@ struct CommentListView: View {
     var defaultScrollAnchor: UnitPoint = .top
 
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    
+    @Environment(AuthSessionModel.self) private var authSession
+
     @State private var isUserAtBottom = true
     @State private var isLoadingOlderComments = false
     
@@ -97,7 +98,10 @@ struct CommentListView: View {
         }
         .task {
             if let selfPublicProfileId = userProfileViewModel.userProfile?.publicProfileId {
-                await commentModel.getCommentList(parentId: parentId, selfPublicProfileId: selfPublicProfileId, threadId: threadId ?? parentId, parentType: parentType, commentType: commentType)
+                let isModerator = authSession.user?.isInGroup(.admin) == true ||
+                authSession.user?.isInGroup(.content) == true
+                
+                await commentModel.getCommentList(parentId: parentId, selfPublicProfileId: selfPublicProfileId, threadId: threadId ?? parentId, parentType: parentType, commentType: commentType, isModerator: isModerator)
                 commentModel.subscribeToCommentCreateEvents()
                 commentModel.subscribeToCommentUpdateEvents()
                 commentModel.subscribeToCommentDeleteEvents()

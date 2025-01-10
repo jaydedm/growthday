@@ -16,6 +16,7 @@ import Amplify
     var isImageProcessing: Bool = false
     var createdCommentIds : Set<String> = []
     var isLoading: Bool = true
+    var isModerator: Bool = false
 
     deinit {
         onCreateSubscription?.cancel()
@@ -35,13 +36,14 @@ import Amplify
     private var currentTask: Task<Void, Never>?
     var isCommentSelectedForReply: Bool = false
 
-    func getCommentList(parentId: String, selfPublicProfileId: String, threadId: String, parentType: CommentParentType, commentType: CommentType) async {
+    func getCommentList(parentId: String, selfPublicProfileId: String, threadId: String, parentType: CommentParentType, commentType: CommentType, isModerator: Bool) async {
         guard selfPublicProfileId != nil else { return }
 
         self.parentId = parentId
         self.threadId = threadId
         self.parentType = parentType
         self.commentType = commentType
+        self.isModerator = isModerator
 
         self.selfPublicProfileId  = selfPublicProfileId
         await loadMoreComments()
