@@ -99,7 +99,7 @@ export const handler: Handler<any, any> = async (
     //isTeamUser
   } = event;
 
-  const backgroundImage = event['profile.backgroundImageKey'];
+  const backgroundImage: string = event['profile.backgroundImageKey'];
   logger.info('background Image', { backgroundImage });
   // Check for users that we want to throw out during migration because they are test accounts
   // or invalid users.  In these cases we log, but return successful so that they do not block
@@ -262,16 +262,18 @@ export const handler: Handler<any, any> = async (
     {
       badges,
       displayName: name,
-      ...(profileImageKey && {
-        profileImage: {
-          url: `${CDN_URL}/${profileImageKey}`
-        }
-      }),
-      ...(backgroundImage && {
-        cover: {
-          url: `${CDN_URL}/${backgroundImage}`
-        }
-      })
+      ...(profileImageKey &&
+        profileImageKey?.trim().length > 0 && {
+          profileImage: {
+            url: `${CDN_URL}/${profileImageKey}`
+          }
+        }),
+      ...(backgroundImage &&
+        backgroundImage?.trim().length > 0 && {
+          cover: {
+            url: `${CDN_URL}/${backgroundImage}`
+          }
+        })
     },
     appsyncClient,
     logger,
