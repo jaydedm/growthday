@@ -7,7 +7,8 @@ import { LifeScoreEventsConstruct } from '../../events/life-score-events-constru
 
 export const lifeScoreHandler = defineFunction({
   name: 'lifeScoreHandler',
-  entry: './handler.ts'
+  entry: './handler.ts',
+  environment: { LOG_LEVEL: 'INFO' }
 });
 
 export const configureLifeScoreHandler = (

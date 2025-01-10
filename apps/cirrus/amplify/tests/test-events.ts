@@ -1,5 +1,5 @@
 import { SQSEvent } from 'aws-lambda';
-import { RudderStackEvent } from '../functions/types';
+import { RudderAwsEventBridgeEvent, RudderEventType } from '../functions/types';
 
 export const SQS_EVENT: SQSEvent = {
   Records: [
@@ -22,9 +22,11 @@ export const SQS_EVENT: SQSEvent = {
   ]
 };
 
-export const RUDDER_STACK_EVENT: RudderStackEvent<any> = {
+export const RUDDER_STACK_EVENT: RudderAwsEventBridgeEvent<any> = {
   'detail-type': 'front-end-event',
   detail: {
+    channel: 'channel-name',
+    context: {},
     event: '',
     messageId: '',
     originalTimestamp: '',
@@ -32,7 +34,7 @@ export const RUDDER_STACK_EVENT: RudderStackEvent<any> = {
     receivedAt: '',
     sentAt: '',
     timestamp: '',
-    type: '',
+    type: RudderEventType.TRACK,
     userId: ''
   },
   source: 'rudderstack',

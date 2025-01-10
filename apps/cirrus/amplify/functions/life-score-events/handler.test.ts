@@ -9,7 +9,7 @@ import {
 import { RUDDER_STACK_EVENT, SQS_EVENT } from '../../tests/test-events';
 import { deepCopy, jsonFromFile } from '../../tests/test-utils';
 import { LifeScoreEvent, LifeScoreType } from './types';
-import { RudderStackDetail } from '../types';
+import { RudderEvent } from '../types';
 
 const USER_ID = 'a4a85458-1071-70cc-3973-9ec837a7f4ac';
 
@@ -98,7 +98,7 @@ function mockSqsEvent(
 ): SQSEvent {
   const sqsEvent = deepCopy(SQS_EVENT);
   const rudderStackEvent = deepCopy(RUDDER_STACK_EVENT);
-  const detail = jsonFromFile<RudderStackDetail<LifeScoreEvent>>(
+  const detail = jsonFromFile<RudderEvent<LifeScoreEvent>>(
     'life-score-event.json'
   );
 

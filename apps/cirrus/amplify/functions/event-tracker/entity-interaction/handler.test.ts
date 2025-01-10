@@ -1,4 +1,4 @@
-import { SQSEvent } from 'aws-lambda';
+import { Context, SQSEvent } from 'aws-lambda';
 import 'aws-sdk-client-mock-jest';
 import {
   PersonalizeEventsClient,
@@ -7,9 +7,13 @@ import {
 import { mockClient } from 'aws-sdk-client-mock';
 import * as lambda from './handler';
 import { faker } from '@faker-js/faker';
-import { RudderStackEvent } from '../types';
-import { Context } from 'aws-lambda';
+import {
+  RudderAwsEventBridgeEvent,
+  RudderEventName,
+  RudderEventType
+} from '../../types';
 import { createRudderStackEvent } from '../../../tests/fixtures/rudderstack-fixture';
+import { FrontEndEvent } from '../types';
 
 const USER_ID = 'user-id';
 
@@ -31,8 +35,23 @@ describe('handle()', () => {
   });
 
   test.each([
+    // MOBILE 'Video Playback Started' event
+    {
+      channel: 'mobile',
+      eventName: 'Video Playback Started',
+      props: {
+        element_id: 'lesson-id',
+        entity_type: 'course_lesson'
+      },
+      type: 'track',
+      expectedEntityType: 'COURSE_LESSON',
+      expectedEventType: 'watch',
+      expectedItemId: 'lesson-id'
+    },
+    // WEB CLICK event for lesson
     {
       channel: 'web',
+      eventName: 'click',
       props: {
         path: '/learn/courses/course-id/lesson-id'
       },
@@ -41,8 +60,10 @@ describe('handle()', () => {
       expectedEventType: 'click',
       expectedItemId: 'lesson-id'
     },
+    // WEB CLICK event for course
     {
       channel: 'web',
+      eventName: 'click',
       props: {
         path: '/learn/courses/course-id'
       },
@@ -51,8 +72,10 @@ describe('handle()', () => {
       expectedEventType: 'click',
       expectedItemId: 'course-id'
     },
+    // WEB CLICK event for course
     {
       channel: 'web',
+      eventName: 'click',
       props: {
         path: '/learn/replays/replay-id'
       },
@@ -61,24 +84,47 @@ describe('handle()', () => {
       expectedEventType: 'click',
       expectedItemId: 'replay-id'
     },
+    // MOBILE CLICK event, component type 'CARD' and `parent_id`
     {
       channel: 'mobile',
+      eventName: 'click',
       props: {
         element_id: 'course-id',
         entity_type: 'course',
-        parent_id: 'search-results'
+        name: 'Course name',
+        parent_id: 'search-results',
+        type: 'CARD'
       },
       type: 'track',
       expectedEntityType: 'COURSE',
       expectedEventType: 'watch',
       expectedItemId: 'course-id'
     },
+    // MOBILE CLICK event, component type 'CARD' and `parent_id`
     {
       channel: 'mobile',
+      eventName: 'click',
       props: {
         element_id: 'lesson-id',
         entity_type: 'course_lesson',
-        parent_id: 'search-results'
+        name: 'Lesson name',
+        parent_id: 'search-results',
+        type: 'CARD'
+      },
+      type: 'track',
+      expectedEntityType: 'COURSE_LESSON',
+      expectedEventType: 'watch',
+      expectedItemId: 'lesson-id'
+    },
+    // MOBILE CLICK event, component type 'CARD' no `parent_id`
+    {
+      channel: 'mobile',
+      eventName: 'click',
+      props: {
+        element_id: 'lesson-id',
+        entity_type: 'course_lesson',
+        name: 'Lesson name',
+        type: 'CARD'
       },
       type: 'track',
       expectedEntityType: 'COURSE_LESSON',
@@ -90,12 +136,18 @@ describe('handle()', () => {
     async ({
       channel,
       props,
+      eventName,
       type,
       expectedEntityType,
       expectedEventType,
       expectedItemId
     }) => {
-      const event = createRudderStackEvent(channel, props, type);
+      const event = createRudderStackEvent(
+        channel,
+        props,
+        eventName as RudderEventName,
+        type as RudderEventType
+      );
 
       // Call lambda
       await lambda.handler(createSQSEvent(event), mockContext, callback);
@@ -160,11 +212,24 @@ describe('handle()', () => {
         parent_id: 'untracked-component'
       },
       type: 'track'
+    },
+    {
+      channel: 'mobile',
+      props: {
+        element_id: 'course-id',
+        parent_id: 'untracked-component'
+      },
+      type: 'track'
     }
   ])(
     'should skip event for $channel $type $props',
     async ({ channel, props, type }) => {
-      const event = createRudderStackEvent(channel, props, type);
+      const event = createRudderStackEvent(
+        channel,
+        props,
+        RudderEventName.CLICK,
+        type as RudderEventType
+      );
 
       // Call lambda
       await lambda.handler(createSQSEvent(event), mockContext, callback);
@@ -175,7 +240,7 @@ describe('handle()', () => {
   );
 });
 
-function createSQSEvent(event: RudderStackEvent) {
+function createSQSEvent(event: RudderAwsEventBridgeEvent<FrontEndEvent>) {
   const sqsEvent: SQSEvent = {
     Records: [
       {

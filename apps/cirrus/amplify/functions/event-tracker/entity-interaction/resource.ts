@@ -7,7 +7,8 @@ import { EventsConstruct } from '../../../events/events-construct';
 
 export const eventTrackerEntityInteractions = defineFunction({
   name: 'event-tracker-entity-interactions',
-  entry: './handler.ts'
+  entry: './handler.ts',
+  environment: { LOG_LEVEL: 'INFO' }
 });
 
 export function configureEventTrackerEntityInteractions(

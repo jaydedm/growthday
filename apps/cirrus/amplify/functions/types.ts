@@ -57,22 +57,44 @@ export type User<T> = {
   properties: T;
 };
 
+/**
+ * As defined for RudderStack API call spec
+ * @see {@link https://www.rudderstack.com/docs/event-spec/standard-events/#supported-api-calls}
+ */
+export enum RudderEventType {
+  PAGE = 'page',
+  TRACK = 'track'
+}
+
+/**
+ * A subset of our events.
+ * Note: To avoid casing issues, compare in lowercase.
+ */
+export enum RudderEventName {
+  CLICK = 'click',
+  ELEMENT_VISIBLE = 'element visible',
+  LIFESCORE_COMPLETED = 'lifescore_completed',
+  VIDEO_PLAYBACK_STARTED = 'video playback started'
+}
+
 /** RudderStack generic event envelope */
-export interface RudderStackEvent<T> {
+export interface RudderAwsEventBridgeEvent<T> {
   'detail-type': string;
-  detail: RudderStackDetail<T>;
+  detail: RudderEvent<T>;
   source: string;
   time: string;
 }
 
-export interface RudderStackDetail<T> {
-  event: string;
+export interface RudderEvent<T> {
+  channel: string;
+  context: any;
+  event: RudderEventName | string;
   messageId: string;
   originalTimestamp: string;
   properties: T;
   receivedAt: string;
   sentAt: string;
   timestamp: string;
-  type: string;
+  type: RudderEventType;
   userId: string;
 }

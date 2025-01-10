@@ -1,4 +1,5 @@
-import { EntityInteractionEvent, RudderStackEvent } from '../types';
+import { EntityInteractionEvent, FrontEndEvent } from '../types';
+import { RudderEvent } from '../../types';
 import { Logger } from '@aws-lambda-powertools/logger';
 import {
   PersonalizeEventsClient,
@@ -71,9 +72,9 @@ export async function putEventToDataset(
   }
 }
 
-export function toEntityInteractionEvent(event: RudderStackEvent) {
+export function toEntityInteractionEvent(event: RudderEvent<FrontEndEvent>) {
   let interactionEvent: EntityInteractionEvent | null;
-  const channel = event.detail?.channel;
+  const channel = event.channel;
 
   switch (channel) {
     case Channel.WEB:
@@ -91,9 +92,9 @@ export function toEntityInteractionEvent(event: RudderStackEvent) {
 }
 
 function toWebEntityInteractionEvent(
-  event: RudderStackEvent
+  event: RudderEvent<FrontEndEvent>
 ): EntityInteractionEvent | null {
-  const props = event.detail.properties;
+  const props = event.properties;
 
   if (!props) {
     logger.info(`Skipping, properties is empty`);
@@ -142,58 +143,58 @@ function toWebEntityInteractionEvent(
   }
 
   if (!entityType) {
-    logger.info(`Skipping, unknown entity type ${entityType}`);
+    logger.warn(`Skipping, unknown entity type ${entityType}`);
     return null;
   }
 
   if (!itemId) {
-    logger.info(`Skipping, item ID is empty ${itemId}`);
+    logger.warn(`Skipping, item ID is empty ${itemId}`);
     return null;
   }
 
   return {
-    channel: event.detail.channel,
+    channel: event.channel,
     itemId,
     entityType,
     eventType: EventType.CLICK,
     eventSource: props.parent_id,
-    messageId: event.detail.messageId,
+    messageId: event.messageId,
     // Will be added later in `detail.context.planLevel`
     planLevel: undefined,
-    sessionId: `${event.detail?.context?.sessionId}`,
-    userId: event.detail.userId,
-    timestamp: new Date(event.detail.timestamp)
+    sessionId: `${event.context?.sessionId}`,
+    userId: event.userId,
+    timestamp: new Date(event.timestamp)
   };
 }
 
 function toMobileEntityInteractionEvent(
-  event: RudderStackEvent
+  event: RudderEvent<FrontEndEvent>
 ): EntityInteractionEvent | null {
-  const props = event.detail.properties;
+  const props = event.properties;
 
   if (!props) {
-    logger.info('Skipping, properties is empty');
+    logger.warn('Skipping, properties is empty');
     return null;
   }
 
   if (!props.element_id) {
-    logger.info('Skipping, element_id is empty');
+    logger.warn('Skipping, element_id is empty');
     return null;
   }
 
   return {
-    channel: event.detail.channel,
+    channel: event.channel,
     entityType: toEntityType(props.entity_type),
     eventSource: props.parent_id,
     eventType: EventType.WATCH,
     itemId: props.element_id,
-    messageId: event.detail.messageId,
+    messageId: event.messageId,
     // Will be added later in `detail.context.planLevel`
 
     planLevel: undefined,
-    sessionId: `${event.detail.context.sessionId}`,
-    userId: event.detail.userId,
-    timestamp: new Date(event.detail.timestamp)
+    sessionId: `${event.context.sessionId}`,
+    userId: event.userId,
+    timestamp: new Date(event.timestamp)
   };
 }
 

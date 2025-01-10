@@ -1,22 +1,23 @@
 import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import {
   PersonalizeEventsClient,
   PutUsersCommand
 } from '@aws-sdk/client-personalize-events';
 import { PutUsersCommandInput } from '@aws-sdk/client-personalize-events/dist-types/commands/PutUsersCommand';
-import { RudderStackEvent, User } from '../types';
+import { RudderAwsEventBridgeEvent, RudderEventName, User } from '../types';
 
 import type { SQSEvent } from 'aws-lambda';
 import { chunks } from '../../utils/common';
 import { LIMIT_DATASET_PUT_ITEMS } from '../../constants';
 import { LifeScoreEvent, LifeScoreProps, LifeScoreType } from './types';
 
+const { AWS_REGION = 'us-east-1', DATASET_ARN = '', LOG_LEVEL } = process.env;
+
 const logger = new Logger({
-  logLevel: 'INFO',
+  logLevel: LOG_LEVEL as LogLevel,
   serviceName: 'LifeScoreHandler'
 });
-
-const { AWS_REGION = 'us-east-1', DATASET_ARN = '' } = process.env;
 
 const personalizeEvents = new PersonalizeEventsClient({
   region: AWS_REGION
@@ -31,10 +32,10 @@ const personalizeEvents = new PersonalizeEventsClient({
  */
 export const handler = async (sqsEvent: SQSEvent): Promise<any> => {
   logger.info(`Received ${sqsEvent.Records.length} records`);
-  logger.debug('SQS event', JSON.stringify(sqsEvent, null, 2));
+  logger.info('SQS event', JSON.stringify(sqsEvent, null, 2));
 
   try {
-    const rudderStackEvents: RudderStackEvent<LifeScoreEvent>[] =
+    const rudderStackEvents: RudderAwsEventBridgeEvent<LifeScoreEvent>[] =
       sqsEvent.Records.map((it) => JSON.parse(it.body)).filter(isDailyEvent);
 
     const recordChunks = [
@@ -68,7 +69,7 @@ export const handler = async (sqsEvent: SQSEvent): Promise<any> => {
 };
 
 function isDailyEvent(
-  event: RudderStackEvent<LifeScoreEvent> | undefined | null
+  event: RudderAwsEventBridgeEvent<LifeScoreEvent> | undefined | null
 ): boolean {
   if (!event) {
     return false;
@@ -76,7 +77,7 @@ function isDailyEvent(
 
   // Event bus rule should forward the `lifescore_completed` events only
   const eventName = event.detail.event;
-  if (eventName !== 'lifescore_completed') {
+  if (eventName !== RudderEventName.LIFESCORE_COMPLETED) {
     logger.warn(`Skipping event ${eventName}, fix event bus rule!`);
     return false;
   }
@@ -92,7 +93,7 @@ function isDailyEvent(
 }
 
 function toUser(
-  event: RudderStackEvent<LifeScoreEvent>
+  event: RudderAwsEventBridgeEvent<LifeScoreEvent>
 ): User<LifeScoreProps> | null {
   const props = event.detail.properties;
   const scoreMap = props.score_map;
@@ -135,10 +136,9 @@ async function putUserToDataset(
 
     const response = await personalizeEvents.send(new PutUsersCommand(params));
 
-    logger.info(
-      `Successfully imported ${users.length} users`,
-      JSON.stringify(users.map((it) => it.userId))
-    );
+    logger.info(`Successfully imported ${users.length} users`, {
+      users: JSON.stringify(users.map((it) => it.userId))
+    });
 
     return response;
   } catch (error: any) {

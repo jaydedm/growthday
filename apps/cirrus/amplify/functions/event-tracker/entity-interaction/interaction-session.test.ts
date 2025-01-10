@@ -11,6 +11,7 @@ import {
 import { mockClient } from 'aws-sdk-client-mock';
 import dayjs from 'dayjs';
 import { createRudderStackEvent } from '../../../tests/fixtures/rudderstack-fixture';
+import { RudderEventName, RudderEventType } from '../../types';
 
 const SESSION_ID = 'test-session-id';
 const TEST_RESPONSE = {
@@ -68,7 +69,8 @@ describe('putInteractionEventToDynamo', () => {
         element_id: 'element-01',
         interactionSessionId: 'session-id'
       },
-      'element-visible'
+      RudderEventName.CLICK,
+      RudderEventType.TRACK
     );
 
     await putInteractionEventToDynamo(event.detail);

@@ -1,4 +1,4 @@
-import { RudderStackEventDetail } from '../types';
+import { RudderEvent } from '../../types';
 import { Logger } from '@aws-lambda-powertools/logger';
 import {
   AttributeValue,
@@ -7,6 +7,7 @@ import {
   QueryCommand
 } from '@aws-sdk/client-dynamodb';
 import dayjs from 'dayjs';
+import { FrontEndEvent } from '../types';
 
 /**
  * TTL in hours for event interactions in Dynamo.
@@ -60,7 +61,7 @@ export async function getElementIdsForSession(
  * in the DynamoDB table.
  */
 export async function putInteractionEventToDynamo(
-  event: RudderStackEventDetail
+  event: RudderEvent<FrontEndEvent>
 ): Promise<any> {
   try {
     const item = toDynamoItem(event);
@@ -91,7 +92,7 @@ export async function putInteractionEventToDynamo(
 }
 
 function toDynamoItem(
-  event: RudderStackEventDetail
+  event: RudderEvent<FrontEndEvent>
 ): Record<string, AttributeValue> | null {
   const props = event.properties;
 
