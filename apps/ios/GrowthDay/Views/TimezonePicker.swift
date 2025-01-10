@@ -14,6 +14,7 @@ struct TimezonePicker: View {
                     .foregroundStyle(.neutral800)
                 
                 TextField("Search", text: $searchText)
+                    .disableAutocorrection(true)
                     .focused($fieldIsFocused)
                     .keyboardType(.default)
                     .submitLabel(.done)
@@ -37,30 +38,35 @@ struct TimezonePicker: View {
             .padding()
             
             // Timezone List
-            List {
-                ForEach(filteredTimezones(), id: \.key) { key, value in
-                    HStack {
-                        Text("(\(value.offset)) \(value.name) (\(value.code))")
-                            .typography(.body)
-                        Spacer()
-                        if selectedTimezone == key {
-                            Image(systemName: "checkmark")
-                                .foregroundColor(.accentColor)
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    ForEach(filteredTimezones(), id: \.key) { key, value in
+                        Button(action: {
+                            selectedTimezone = key
+                        }) {
+                            HStack {
+                                Text("(\(value.offset)) \(value.name) (\(value.code))")
+                                    .typography(.body)
+                                    .foregroundColor(.primary)
+                                Spacer()
+                                if selectedTimezone == key {
+                                    Image(systemName: "checkmark")
+                                        .foregroundColor(.accentColor)
+                                }
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(selectedTimezone == key ? Color.neutral100 : Color.clear)
                         }
+                        .buttonStyle(PlainButtonStyle())
+                        
+                        Divider()
                     }
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        selectedTimezone = key
-                    }
-                    .foregroundColor(.primary)
-                    .listRowBackground(selectedTimezone == key ? .neutral100 : Color.clear)
                 }
             }
-            .listStyle(.plain)
         }
     }
     
-    // Function to filter timezones based on search text
     private func filteredTimezones() -> [(key: String, value: (offset: String, name: String, code: String))] {
         let filtered = TimezoneList.filter { key, value in
             searchText.isEmpty ||
