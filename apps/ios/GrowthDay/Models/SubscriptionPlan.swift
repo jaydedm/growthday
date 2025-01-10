@@ -14,7 +14,7 @@ class SubscriptionPlan {
         await refreshSubscription()
         await refreshStatus()
         await refreshPlanDetails()
-        syncSubscriptionAttributes()
+        await syncSubscriptionAttributes()
     }
     
     func isExternallyManaged() -> Bool {
@@ -91,14 +91,14 @@ class SubscriptionPlan {
         return false
     }
     
-    private func syncSubscriptionAttributes() {
+    private func syncSubscriptionAttributes() async {
         switch status {
         case .active:
-            RevenueCatService.setAttributes(["active_sub_plan": name])
+            await RevenueCatService.setAttributes(["active_sub_plan": name])
         case .cancelled:
-            RevenueCatService.setAttributes(["sub_status": status.rawValue])
+            await RevenueCatService.setAttributes(["sub_status": status.rawValue])
         case .expired:
-            RevenueCatService.setAttributes(["sub_status": status.rawValue])
+            await RevenueCatService.setAttributes(["sub_status": status.rawValue])
         default:
             return
         }

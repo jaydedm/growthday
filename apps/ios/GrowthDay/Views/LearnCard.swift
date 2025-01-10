@@ -1,24 +1,15 @@
 import SwiftUI
 import AVKit
 import Kingfisher
+import RevenueCatUI
+import RevenueCat
 
 struct LearnCard: View {
     var item: any Searchable
     var index: Int?
     var parentId: String?
     @Environment(MediaPlayerModel.self) private var player
-
-    func handlePress() async {
-        await item.action(context: SearchContext(player: player))
-        Analytics.track(event: Click(
-            id: item.id,
-            type: .card,
-            index: index,
-            parentId: parentId,
-            interactionSessionId: item.recommendationId,
-            name: item.title
-        ))
-    }
+    @State private var currentOffering: RevenueCat.Offering?
 
     var body: some View {
         if let url = item.imageUrl {
@@ -31,6 +22,10 @@ struct LearnCard: View {
                         }
                         .aspectRatio(contentMode: .fill)
                         .clipShape(RoundedRectangle(cornerRadius: 8))
+                }
+                .sheet(item: $currentOffering) { currentOffering in
+                    PaywallView(offering: currentOffering)
+                        .track("Paywall")
                 }
             }
             .onFirstAppear {
@@ -45,6 +40,39 @@ struct LearnCard: View {
                     )
                 )
             }
+        }
+    }
+    
+    private func handlePress() async {
+        await RevenueCatService.setAttributes(["content_id": item.id])
+        
+        if await shouldShowOneTimePurchasePaywall() {
+            await showPaywall()
+        } else {
+            await item.action(context: SearchContext(player: player))
+        }
+        
+        Analytics.track(event: Click(
+            id: item.id,
+            type: .card,
+            index: index,
+            parentId: parentId,
+            interactionSessionId: item.recommendationId,
+            name: item.title
+        ))
+    }
+    
+    private func shouldShowOneTimePurchasePaywall() async -> Bool {
+        if let entitlements = item.requiredEntitlements?.compactMap({ Entitlement(rawValue: $0 ?? "") }) {
+            return await RevenueCatService.hasOneTimeOffer(entitlements)
+        }
+        
+        return false        
+    }
+    
+    private func showPaywall() async {
+        if let offering = await RevenueCatService.currentOffering(for: .learnCard) {
+            currentOffering = offering
         }
     }
 }

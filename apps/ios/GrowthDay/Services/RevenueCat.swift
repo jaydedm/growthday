@@ -58,6 +58,18 @@ class RevenueCatService {
         return false
     }
     
+    static func hasOneTimeOffer(_ entitlements: [Entitlement]) async -> Bool {
+        guard entitlements != [] else { return false }
+        
+        let oneTimeOffers = entitlements.first(where: { Entitlement.oneTimeOffers.contains($0) })
+        
+        if oneTimeOffers != nil {
+            return true
+        }
+        
+        return false
+    }
+    
     static func currentOffering(for placement: OfferPlacement = .onboarding) async -> RevenueCat.Offering? {
         do {
             let offerings = try await Purchases.shared.offerings()
@@ -83,16 +95,15 @@ class RevenueCatService {
         return nil
     }
   
-    static func setAttributes(_ attributes: [String:String]) {
-      Task {
+    static func setAttributes(_ attributes: [String:String]) async {
         Purchases.shared.attribution.setAttributes(attributes)
-        let _ = try? await Purchases.shared.syncAttributesAndOfferingsIfNeeded()        
-      }
+        let _ = try? await Purchases.shared.syncAttributesAndOfferingsIfNeeded()
+        logger.info("Setting attributes complete: \(attributes)")
     }
     
     static func product(by id: String) async -> StoreProduct? {
         await Purchases.shared.products([id]).first
-            }
+    }
 }
 
 enum OfferPlacement: String {
@@ -106,6 +117,7 @@ enum OfferPlacement: String {
     case brendonAI = "brendon-ai"
     case featuredVideo = "featured-video"
     case eventRSVP = "event-rsvp"
+    case learnCard = "learn-card"
 }
 
 enum Entitlement: String, CaseIterable {
@@ -136,6 +148,8 @@ enum Entitlement: String, CaseIterable {
     case relationshipEvent = "02_RELATIONSHIP_EVENT"
     case persuasionMasterClass = "02_PERSUASION_MASTERCLASS"
     case highPerformanceSystem = "02_HIGH_PERFORMANCE_SYSTEM"
+    case nySuccessAccelerator = "02_NY_SUCCESS_ACCELERATOR"
+    case performanceEdge = "02_PERFORMANCE_EDGE"
     case none
     
     static var baseSubscription: [Entitlement] {
@@ -148,5 +162,9 @@ enum Entitlement: String, CaseIterable {
     
     static var mediaPlayback: [Entitlement] {
         [.pro, .mastery]
+    }
+    
+    static var oneTimeOffers: [Entitlement] {
+        [.nySuccessAccelerator, .selfDisciplineMasteryCollection, .performanceEdge]
     }
 }

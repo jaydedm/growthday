@@ -172,7 +172,7 @@ struct IntentCollectionScreen: View {
         }
         
         let intentDictionary: [String: String] = Dictionary(uniqueKeysWithValues: selectedIntents.map { ("intent_\($0.lowercased())", "true") })
-        RevenueCatService.setAttributes(intentDictionary)
+        await RevenueCatService.setAttributes(intentDictionary)
             
         onComplete()
     }
