@@ -24,6 +24,7 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.enums.Entitlement
+import com.growthday.enums.OfferPlacement
 import com.growthday.enums.PlayerMode
 import com.growthday.models.Challenge
 import com.growthday.models.PaywallProviderViewModel
@@ -31,6 +32,9 @@ import com.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.services.RevenueCatService
 import com.growthday.services.api.queries.getEntity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 
 private const val TAG = "EntityExtensions"
@@ -40,143 +44,42 @@ suspend fun Entity.act(
     context: ActionContext,
     fetchAdditionalFields: Boolean = true,
 ) {
-    if (
-        requiredEntitlements != null &&
-        requiredEntitlements.contains("06_ULTRA") &&
-        !RevenueCatService.hasValidEntitlement(
-            listOf(
-                Entitlement.ULTRA
+    fun proceed() {
+        CoroutineScope(Dispatchers.Main).launch {
+            prepareContent(
+                context = context,
+                fetchAdditionalFields = fetchAdditionalFields
             )
-        )
-    ) {
-        context.paywallProvider.showUltraPaywall()
-        return
+        }
     }
 
-    context.playerModel?.stop()
-    MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
-    MediaPlayerUIState.isVisible.postValue(true)
-
-    when (entityType) {
-        EntityType.REPLAY -> {
-            try {
-                context.playerModel?.recordRecentlyPlayed(this)
-                getMediaItems()
-            } catch (e: Exception) {
-                Log.e(TAG, "Error preparing MediaItems for Replay: ${e.message}")
-                context.playerModel?.setError()
-                emptyList()
-            }
-        }
-
-        EntityType.FEATURED_VIDEO -> {
-            try {
-                context.playerModel?.recordRecentlyPlayed(this)
-                getMediaItems()
-            } catch (e: Exception) {
-                Log.e(TAG, "Error preparing MediaItems for Featured Video: ${e.message}")
-                context.playerModel?.setError()
-                emptyList()
-            }
-        }
-
-        EntityType.COURSE_LESSON -> {
-            try {
-                var course: Entity? = null
-
-                if (fetchAdditionalFields) {
-                    getEntity(id, withChildren = true)?.let {
-                        course = it
+    requiredEntitlements?.let {
+        if (
+            requiredEntitlements.contains("06_ULTRA") &&
+            !RevenueCatService.hasValidEntitlement(
+                listOf(
+                    Entitlement.ULTRA
+                )
+            )
+        ) {
+            // Handle ultra paywall
+            context.paywallProvider.showUltraPaywall()
+        } else if (requiredEntitlements.any { it in Entitlement.oneTimeOffers() }) {
+            // Handle 1TP Paywalls
+            context.paywallProvider.showPaywallForLockedContent(
+                entitlements = requiredEntitlements.mapNotNull { rawValue ->
+                    rawValue?.let { Entitlement.fromValue(it) }
+                },
+                placement = OfferPlacement.LEARN_CARD,
+                validEntitlementsClickHandler = { proceed() },
+                onComplete = { didPurchase ->
+                    if (didPurchase) {
+                        proceed()
                     }
                 }
-
-                course?.let { course ->
-                    val recentlyPlayed = context.playerModel?.recordRecentlyPlayed(
-                        this,
-                        course
-                    )
-                    course.getChildList().let { childList ->
-                        val completedLessonIds = recentlyPlayed?.children
-                            ?.filter { it.playbackPercentage >= RecentlyPlayedRepository.COMPLETION_THRESHOLD }
-                            ?.map { it.entityId }
-                            .orEmpty()
-
-                        val mediaItems = childList.flatMap { childEntity ->
-                            childEntity.getMediaItems()
-                        }
-
-                        val startIndex =
-                            mediaItems.indexOfFirst { it.mediaId == id }.coerceAtLeast(0)
-
-                        if (completedLessonIds.size == mediaItems.size) {
-                            mediaItems.subList(startIndex, mediaItems.size)
-                        } else {
-                            mediaItems.subList(startIndex, mediaItems.size)
-                                .filter { it.mediaId !in completedLessonIds || it.mediaId == id }
-                        }
-                    }
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Error preparing MediaItems for Course Lesson: ${e.message}")
-                context.playerModel?.setError()
-                emptyList()
-            }
-        }
-
-        EntityType.COURSE -> {
-            try {
-                var fullCourse: Entity? = this
-
-                if (fetchAdditionalFields) {
-                    getEntity(id, withChildren = true)?.let {
-                        fullCourse = it
-                    }
-                }
-
-                fullCourse?.let { course ->
-                    course.getChildList().sortedBy { it.order }.let { childList ->
-
-                        val recentlyPlayed = context.playerModel?.recordRecentlyPlayed(course)
-
-                        // Create a map of entityId to RecentlyPlayedChild for quick lookup
-                        val recentlyPlayedMap =
-                            recentlyPlayed?.children?.associateBy { it.entityId }
-
-                        // Build list of completed lesson ids
-                        val completedLessonIds = recentlyPlayed?.children
-                            ?.filter { it.playbackPercentage >= RecentlyPlayedRepository.COMPLETION_THRESHOLD }
-                            ?.map { it.entityId }
-                            .orEmpty()
-
-                        val lessonMediaItems = childList.flatMap { childEntity ->
-                            childEntity.getMediaItems()
-                        }
-
-                        if (childList.size == completedLessonIds.size) {
-                            // Don't filter out completed lessons, otherwise no mediaItems will be loaded into the player
-                            lessonMediaItems.sortedByDescending { recentlyPlayedMap?.get(it.mediaId)?.lastPlayedAt }
-                        } else {
-                            // Filter out completed media items, sort remaining lessons by lastPlayedAt
-                            lessonMediaItems
-                                .filter { it.mediaId !in completedLessonIds }
-                                .sortedByDescending { recentlyPlayedMap?.get(it.mediaId)?.lastPlayedAt }
-                        }
-                    }
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Error preparing MediaItems for Course: ${e.message}")
-                context.playerModel?.setError()
-                emptyList()
-            }
-        }
-
-        else -> emptyList()
-    }?.apply {
-        if (isNotEmpty()) {
-            context.playerModel?.initialize()
-            context.playerModel?.add(this)
+            )
         } else {
-            context.playerModel?.setError()
+            proceed()
         }
     }
 }
@@ -402,6 +305,138 @@ suspend fun Entity.getChildList(): List<Entity> {
 
         is LoadedModelList -> childList.items.sortedBy { it.order }
         else -> emptyList()
+    }
+}
+
+private suspend fun Entity.prepareContent(
+    context: ActionContext,
+    fetchAdditionalFields: Boolean = true,
+) {
+    context.playerModel?.stop()
+    MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
+    MediaPlayerUIState.isVisible.postValue(true)
+
+    when (entityType) {
+        EntityType.REPLAY -> {
+            try {
+                context.playerModel?.recordRecentlyPlayed(this)
+                getMediaItems()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error preparing MediaItems for Replay: ${e.message}")
+                context.playerModel?.setError()
+                emptyList()
+            }
+        }
+
+        EntityType.FEATURED_VIDEO -> {
+            try {
+                context.playerModel?.recordRecentlyPlayed(this)
+                getMediaItems()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error preparing MediaItems for Featured Video: ${e.message}")
+                context.playerModel?.setError()
+                emptyList()
+            }
+        }
+
+        EntityType.COURSE_LESSON -> {
+            try {
+                var course: Entity? = null
+
+                if (fetchAdditionalFields) {
+                    getEntity(id, withChildren = true)?.let {
+                        course = it
+                    }
+                }
+
+                course?.let { course ->
+                    val recentlyPlayed = context.playerModel?.recordRecentlyPlayed(
+                        this,
+                        course
+                    )
+                    course.getChildList().let { childList ->
+                        val completedLessonIds = recentlyPlayed?.children
+                            ?.filter { it.playbackPercentage >= RecentlyPlayedRepository.COMPLETION_THRESHOLD }
+                            ?.map { it.entityId }
+                            .orEmpty()
+
+                        val mediaItems = childList.flatMap { childEntity ->
+                            childEntity.getMediaItems()
+                        }
+
+                        val startIndex =
+                            mediaItems.indexOfFirst { it.mediaId == id }.coerceAtLeast(0)
+
+                        if (completedLessonIds.size == mediaItems.size) {
+                            mediaItems.subList(startIndex, mediaItems.size)
+                        } else {
+                            mediaItems.subList(startIndex, mediaItems.size)
+                                .filter { it.mediaId !in completedLessonIds || it.mediaId == id }
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Error preparing MediaItems for Course Lesson: ${e.message}")
+                context.playerModel?.setError()
+                emptyList()
+            }
+        }
+
+        EntityType.COURSE -> {
+            try {
+                var fullCourse: Entity? = this
+
+                if (fetchAdditionalFields) {
+                    getEntity(id, withChildren = true)?.let {
+                        fullCourse = it
+                    }
+                }
+
+                fullCourse?.let { course ->
+                    course.getChildList().sortedBy { it.order }.let { childList ->
+
+                        val recentlyPlayed = context.playerModel?.recordRecentlyPlayed(course)
+
+                        // Create a map of entityId to RecentlyPlayedChild for quick lookup
+                        val recentlyPlayedMap =
+                            recentlyPlayed?.children?.associateBy { it.entityId }
+
+                        // Build list of completed lesson ids
+                        val completedLessonIds = recentlyPlayed?.children
+                            ?.filter { it.playbackPercentage >= RecentlyPlayedRepository.COMPLETION_THRESHOLD }
+                            ?.map { it.entityId }
+                            .orEmpty()
+
+                        val lessonMediaItems = childList.flatMap { childEntity ->
+                            childEntity.getMediaItems()
+                        }
+
+                        if (childList.size == completedLessonIds.size) {
+                            // Don't filter out completed lessons, otherwise no mediaItems will be loaded into the player
+                            lessonMediaItems.sortedByDescending { recentlyPlayedMap?.get(it.mediaId)?.lastPlayedAt }
+                        } else {
+                            // Filter out completed media items, sort remaining lessons by lastPlayedAt
+                            lessonMediaItems
+                                .filter { it.mediaId !in completedLessonIds }
+                                .sortedByDescending { recentlyPlayedMap?.get(it.mediaId)?.lastPlayedAt }
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Error preparing MediaItems for Course: ${e.message}")
+                context.playerModel?.setError()
+                emptyList()
+            }
+        }
+
+        else -> emptyList()
+    }?.apply {
+        if (isNotEmpty()) {
+            context.playerModel?.initialize()
+            context.playerModel?.add(this)
+        } else {
+            context.playerModel?.setError()
+        }
     }
 }
 

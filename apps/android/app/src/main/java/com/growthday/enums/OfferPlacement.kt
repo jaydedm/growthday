@@ -10,4 +10,5 @@ enum class OfferPlacement(val value: String) {
     NONE("default"),
     MASTERY("01_MASTERY"),
     MEDIA_PLAYER("media-player"),
+    LEARN_CARD("learn-card")
 }

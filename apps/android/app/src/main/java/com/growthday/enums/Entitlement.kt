@@ -28,6 +28,8 @@ enum class Entitlement(val value: String) {
     ADVANCED_HUMAN_BEHAVIOR_CHANGE_MASTERCLASS(value = "02_ADVANCED_HUMAN_BEHAVIOR_CHANGE_MASTERCLASS"),
     RELATIONSHIP_EVENT(value = "02_RELATIONSHIP_EVENT"),
     PERSUASION_MASTERCLASS(value = "02_PERSUASION_MASTERCLASS"),
+    NY_SUCCESS_ACCELERATOR(value = "02_NY_SUCCESS_ACCELERATOR"),
+    PERFORMANCE_EDGE(value = "02_PERFORMANCE_EDGE"),
     NONE("default");
 
     companion object {
@@ -39,6 +41,14 @@ enum class Entitlement(val value: String) {
         
         fun fromValue(value: String): Entitlement? {
             return Entitlement.entries.find { it.value == value }
+        }
+
+        fun oneTimeOffers(): List<String> {
+            return listOf(
+                NY_SUCCESS_ACCELERATOR.value,
+                SELF_DISCIPLINE_MASTERY_COLLECTION.value,
+                PERFORMANCE_EDGE.value
+            )
         }
     }
 }
