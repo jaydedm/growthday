@@ -13,6 +13,15 @@ import { Queue } from 'aws-cdk-lib/aws-sqs';
  * A Construct that integrates BODi events routed from API Gateway via
  * RudderStack with RevenueCat, Braze and legacy API service in 2.0
  * by using AWS EventBridge and SQS.
+ *
+ * In 2.0 partners (BODi) integrated via API Gateway, where the pipeline was:
+ * API Gateway -> API service
+ *
+ * In 3.0 we had to preserve integration point, and therefore we changed
+ * the API Gateway setup:
+ * API Gateway -> RudderStack -> AWS EventBus -> SQS -> `bodiEventHandler` lambda
+ *
+ * Temporarily, the events are forwarded back to 2.0.
  */
 export class PartnerEventsConstruct extends Construct {
   readonly eventsBus: EventBus;

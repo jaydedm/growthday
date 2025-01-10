@@ -30,7 +30,6 @@ import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { BodiProduct, bodiProductsMap } from './product-prices';
 import { calcSubscriptionExpiryOnRenewal } from './utils';
 import { fetchUserProfileFromCognitoById } from '../../common/client/cognito-client';
-import { MembershipStatus } from '../../common/types/types-revenue-cat';
 
 const logger = new Logger({
   serviceName: 'BodiEventService',
@@ -110,7 +109,7 @@ export async function processRenewal(event: PartnerEvent): Promise<void> {
   );
 
   await renewSubscription(
-    userSubscription.id,
+    userSubscription,
     event,
     expiryDate,
     product,
@@ -217,14 +216,14 @@ export async function processSync(event: PartnerSyncEvent): Promise<void> {
  * Updates `UserSubscription` and adds a new associated `UserTransaction`.
  */
 async function renewSubscription(
-  userSubId: string,
+  userSub: NimbusUserSubscription,
   event: PartnerEvent,
   expiryDate: Date,
   product: NimbusProduct,
   bodiProduct: BodiProduct
 ): Promise<void> {
-  const userSub = await updateUserSubscription({
-    id: userSubId,
+  await updateUserSubscription({
+    id: userSub.id,
     subscriptionId: event.subscriptionId,
     renewalDate: event.subscriptionStart
       ? toDate(event.subscriptionStart).toISOString()
@@ -245,7 +244,7 @@ async function renewSubscription(
     owner: userSub.owner,
     currency: bodiProduct.currency,
     price: bodiProduct.price,
-    productId: product.productId,
+    productId: product.id,
     store: product.store,
     userSubscriptionId: userSub.id,
     transactionDate: transactionDate.toISOString()
