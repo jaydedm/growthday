@@ -13,6 +13,11 @@ import com.growthday.services.api.queries.getEntity
 private val TAG = "RecentlyPlayedExtensions"
 
 suspend fun RecentlyPlayed.act(context: ActionContext) {
+    RevenueCatService.setAttributes(
+        mapOf(
+            "content_id" to entityId
+        )
+    )
     when (entityType) {
         EntityType.COURSE -> {
 

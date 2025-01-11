@@ -38,16 +38,16 @@ enum class Entitlement(val value: String) {
 
         val anyChpc: List<Entitlement>
             get() = listOf(CHPC_CHARGE, CHPC_LEADERSHIP, CHPC_DECLARATION, CHPC_NEW, CHPC_ACTIVE)
-        
+
         fun fromValue(value: String): Entitlement? {
             return Entitlement.entries.find { it.value == value }
         }
 
-        fun oneTimeOffers(): List<String> {
+        fun oneTimeOffers(): List<Entitlement> {
             return listOf(
-                NY_SUCCESS_ACCELERATOR.value,
-                SELF_DISCIPLINE_MASTERY_COLLECTION.value,
-                PERFORMANCE_EDGE.value
+                NY_SUCCESS_ACCELERATOR,
+                SELF_DISCIPLINE_MASTERY_COLLECTION,
+                PERFORMANCE_EDGE,
             )
         }
     }

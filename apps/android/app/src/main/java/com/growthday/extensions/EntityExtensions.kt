@@ -24,7 +24,6 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.enums.Entitlement
-import com.growthday.enums.OfferPlacement
 import com.growthday.enums.PlayerMode
 import com.growthday.models.Challenge
 import com.growthday.models.PaywallProviderViewModel
@@ -53,7 +52,14 @@ suspend fun Entity.act(
         }
     }
 
+    RevenueCatService.setAttributes(
+        mapOf(
+            "content_id" to id
+        )
+    )
+
     requiredEntitlements?.let {
+        // Handle ultra paywall
         if (
             requiredEntitlements.contains("06_ULTRA") &&
             !RevenueCatService.hasValidEntitlement(
@@ -62,22 +68,7 @@ suspend fun Entity.act(
                 )
             )
         ) {
-            // Handle ultra paywall
             context.paywallProvider.showUltraPaywall()
-        } else if (requiredEntitlements.any { it in Entitlement.oneTimeOffers() }) {
-            // Handle 1TP Paywalls
-            context.paywallProvider.showPaywallForLockedContent(
-                entitlements = requiredEntitlements.mapNotNull { rawValue ->
-                    rawValue?.let { Entitlement.fromValue(it) }
-                },
-                placement = OfferPlacement.LEARN_CARD,
-                validEntitlementsClickHandler = { proceed() },
-                onComplete = { didPurchase ->
-                    if (didPurchase) {
-                        proceed()
-                    }
-                }
-            )
         } else {
             proceed()
         }

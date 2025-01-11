@@ -84,7 +84,7 @@ object GrowthDayAPI {
     ) {
         Log.e(TAG, "Request failed", e)
         DataDogService.logException(
-            message = "$TAG- Request failed",
+            message = "$TAG - Request failed",
             throwable = e,
             attributes = mapOf(
                 "request" to request.toString(),

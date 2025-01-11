@@ -132,6 +132,10 @@ private fun UpgradeButton() {
         placement = OfferPlacement.ULTRA
     }
 
+    if (requiredEntitlements.value.any { it in Entitlement.oneTimeOffers() }) {
+        labelResId = R.string.get_access
+    }
+
     LaunchedEffect(currentMediaItem) {
         currentMediaItem?.let {
             paywallProvider.getRequiredEntitlementsFor(currentMediaItem.mediaId)

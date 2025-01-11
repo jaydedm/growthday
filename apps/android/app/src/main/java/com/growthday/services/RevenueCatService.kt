@@ -1,7 +1,6 @@
 package com.growthday.services
 
 import android.content.Context
-import android.util.Log
 import com.growthday.enums.Entitlement
 import com.growthday.enums.OfferPlacement
 import com.revenuecat.purchases.CacheFetchPolicy
@@ -31,12 +30,9 @@ class RevenueCatService {
                 val customerInfo = Purchases.sharedInstance.awaitCustomerInfo()
                 return checkEntitlements(customerInfo, entitlements)
             } catch (e: UninitializedPropertyAccessException) {
-                Log.e(
-                    "RevenueCatService",
-                    "Purchases not initialized, attempting to configure: $e"
-                )
+                recordError(e)
             } catch (e: Exception) {
-                print("Error checking entitlements: $e")
+                recordError(e)
             }
             return false
         }
@@ -46,13 +42,10 @@ class RevenueCatService {
                 val customerInfo = Purchases.sharedInstance.awaitCustomerInfo()
                 customerInfo.entitlements.active.keys.mapNotNull { Entitlement.fromValue(it) }
             } catch (e: UninitializedPropertyAccessException) {
-                Log.e(
-                    "RevenueCatService",
-                    "Purchases not initialized, attempting to configure: $e"
-                )
+                recordError(e)
                 return emptyList()
             } catch (e: Exception) {
-                print("Error checking entitlements: $e")
+                recordError(e)
                 return emptyList()
             }
         }
@@ -63,7 +56,7 @@ class RevenueCatService {
                 val config = PurchasesConfiguration.Builder(context, apiKey).build()
                 Purchases.configure(config)
             } catch (e: Exception) {
-                Log.e("RevenueCatService", "Error configuring RevenueCat", e)
+                recordError(e)
             }
         }
 
@@ -72,24 +65,19 @@ class RevenueCatService {
             try {
                 Purchases.sharedInstance.logOut()
             } catch (e: UninitializedPropertyAccessException) {
-                Log.e(
-                    "RevenueCatService",
-                    "Purchases not initialized, attempting to configure: $e"
-                )
+                recordError(e)
             }
         }
 
         fun setAttributes(attributes: Map<String, String>) {
+
             try {
                 Purchases.sharedInstance.setAttributes(attributes)
                 Purchases.sharedInstance.syncAttributesAndOfferingsIfNeededWith({
                     print("Error syncing customer attributes: $it")
                 }) {}
             } catch (e: UninitializedPropertyAccessException) {
-                Log.e(
-                    "RevenueCatService",
-                    "Purchases not initialized, attempting to configure: $e"
-                )
+                recordError(e)
             }
         }
 
@@ -114,10 +102,7 @@ class RevenueCatService {
                 }
                 setAttributes(attributes)
             } catch (e: UninitializedPropertyAccessException) {
-                Log.e(
-                    "RevenueCatService",
-                    "Purchases not initialized, attempting to configure: $e"
-                )
+                recordError(e)
             }
         }
 
@@ -125,7 +110,7 @@ class RevenueCatService {
             try {
                 return Purchases.sharedInstance.awaitGetProducts(listOf(id)).first()
             } catch (e: PurchasesException) {
-                print("Purchases Exception: $e")
+                recordError(e)
             }
 
             return null
@@ -136,12 +121,9 @@ class RevenueCatService {
                 val offering = Purchases.sharedInstance.awaitOfferings()
                 return offering.getCurrentOfferingForPlacement(placementId = placement.value)
             } catch (e: UninitializedPropertyAccessException) {
-                Log.e(
-                    "RevenueCatService",
-                    "Purchases not initialized, attempting to configure: $e"
-                )
+                recordError(e)
             } catch (e: Exception) {
-                print("Error fetching the current offering: $e")
+                recordError(e)
             }
 
             return null
@@ -164,7 +146,7 @@ class RevenueCatService {
                     val customerInfo = Purchases.sharedInstance.awaitCustomerInfo()
                     trySend(checkEntitlements(customerInfo, entitlements))
                 } catch (e: Exception) {
-                    Log.e("RevenueCatService", "Error checking initial entitlements: $e")
+                    recordError(e)
                     trySend(false)
                 }
 
@@ -188,6 +170,13 @@ class RevenueCatService {
             val requiredEntitlements = entitlements.map { it.value }.toSet()
             val activeEntitlements = customerInfo.entitlements.active.keys
             return activeEntitlements.intersect(requiredEntitlements).isNotEmpty()
+        }
+
+        private fun recordError(e: Exception) {
+            DataDogService.logException(
+                message = "RevenueCatService",
+                throwable = e
+            )
         }
     }
 }

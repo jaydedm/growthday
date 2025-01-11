@@ -634,4 +634,5 @@
   <string name="resources">Resources</string>
   <string name="downloading_file">Downloading file…</string>
   <string name="failed_to_download_file">Failed to download file</string>
+  <string name="get_access">Get Access</string>
 </resources>
