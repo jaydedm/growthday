@@ -52,6 +52,7 @@ export type UserSubscription = Schema['UserSubscription']['type'];
 export type UserSubscriptionStatus =
   Schema['UserSubscription']['type']['status'];
 export type UserTransaction = Schema['UserTransaction']['type'];
+export type UserTransactionType = Schema['UserTransaction']['type']['type'];
 
 export type CreateUserSubscriptionInput =
   Schema['UserSubscription']['createType'];
@@ -212,34 +213,45 @@ export async function fetchUserSubscription(
 export async function createUserSubscription(
   input: CreateUserSubscriptionInput
 ): Promise<NimbusUserSubscription> {
-  return await createOrUpdateInternal(
-    input,
-    Operation.CREATE,
-    'UserSubscription',
-    createUserSubscriptionMutation
-  );
+  const response: { createUserSubscription: NimbusUserSubscription } =
+    await createOrUpdateInternal(
+      input,
+      Operation.CREATE,
+      'UserSubscription',
+      createUserSubscriptionMutation
+    );
+
+  return response.createUserSubscription;
 }
 
 export async function createUserTransaction(
   input: CreateUserTransactionInput
 ): Promise<UserTransaction> {
-  return await createOrUpdateInternal(
+  const response: {
+    createUserTransaction: UserTransaction;
+  } = await createOrUpdateInternal(
     input,
     Operation.CREATE,
     'UserTransaction',
     createUserTransactionMutation
   );
+
+  return response.createUserTransaction;
 }
 
 export async function updateUserSubscription(
   input: UpdateUserSubscriptionInput
 ): Promise<UserSubscription> {
-  return await createOrUpdateInternal(
+  const response: {
+    updateUserSubscription: UserSubscription;
+  } = await createOrUpdateInternal(
     input,
     Operation.UPDATE,
     'UserSubscription',
     updateUserSubscriptionMutation
   );
+
+  return response.updateUserSubscription;
 }
 
 interface HasOwner {
@@ -274,7 +286,11 @@ export async function createOrUpdateInternal<T extends HasOwner, R>(
       throw response.errors;
     }
 
-    logger.info(`${entityName} added`, { owner: input.owner });
+    logger.info(
+      `AppSync done ${operation} ${entityName} for user ID ${input.owner}`,
+      { data: JSON.stringify(response.data, null, 2) }
+    );
+
     return response.data;
   } catch (error) {
     logger.error(`Error while creating ${entityName}`, { error });

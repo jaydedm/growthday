@@ -4,6 +4,7 @@
 export interface RudderAwsEventBridgeEvent<CONTEXT, EVENT_TYPE, PROPS> {
   'detail-type': string;
   detail: RudderEvent<CONTEXT, EVENT_TYPE, PROPS>;
+  eventBusName: string;
   source: string;
   time: string;
 }

@@ -163,8 +163,9 @@ export const createUserSubscriptionMutation = /* GraphQL */ `
 export const createUserTransactionMutation = /* GraphQL */ `
   mutation createUserTransaction(
     $owner: String!
+    $type: UserTransactionType
     $productId: ID!
-    $currency: String!
+    $currency: String
     $price: Int
     $store: String!
     $userSubscriptionId: ID
@@ -173,6 +174,7 @@ export const createUserTransactionMutation = /* GraphQL */ `
     createUserTransaction(
       input: {
         owner: $owner
+        type: $type
         productId: $productId
         currency: $currency
         price: $price
@@ -182,6 +184,8 @@ export const createUserTransactionMutation = /* GraphQL */ `
       }
     ) {
       id
+      owner
+      type
       product {
         priceId
         productId

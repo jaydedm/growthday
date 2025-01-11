@@ -17,7 +17,8 @@ import {
   NimbusProduct,
   NimbusUserSubscription,
   updateUserSubscription,
-  UserSubscriptionStatus
+  UserSubscriptionStatus,
+  UserTransactionType
 } from '../../common/client/nimbus-client';
 import { postBrazeUserTrack } from '../../common/client/braze-client';
 import {
@@ -54,13 +55,7 @@ export async function processCancel(event: PartnerEvent): Promise<void> {
   const { userSubscription, product, bodiProduct } =
     await toSubscriptionAndProduct(event.subscriptionId);
 
-  // Update `UserSubscription` with `CANCELLED` status
-  // We do not update `expiryDate`, because we can't revoke promotion immediately in RC
-  await updateUserSubscription({
-    id: userSubscription.id,
-    subscriptionId: event.subscriptionId,
-    status: 'CANCELLED' as UserSubscriptionStatus
-  });
+  await cancelSubscription(userSubscription, event, product);
 
   const userProfile = await fetchUserProfileFromCognitoById(
     userSubscription.owner
@@ -185,7 +180,7 @@ export async function processSync(event: PartnerSyncEvent): Promise<void> {
 
   await createSubscriptionForSync(event, product, bodiProduct);
 
-  const timestamp = new Date();
+  const timestamp = toTransactionDate(event);
 
   // Send events to Braze
   await postBrazeUserTrack({
@@ -213,7 +208,35 @@ export async function processSync(event: PartnerSyncEvent): Promise<void> {
 }
 
 /**
- * Updates `UserSubscription` and adds a new associated `UserTransaction`.
+ * Updates `UserSubscription` and adds a new associated `UserTransaction` for `CANCEL`.
+ */
+async function cancelSubscription(
+  userSub: NimbusUserSubscription,
+  event: PartnerEvent,
+  product: NimbusProduct
+): Promise<void> {
+  // Update `UserSubscription` with `CANCELLED` status
+  // We do not update `expiryDate`, because we can't revoke promotion immediately in RC
+  await updateUserSubscription({
+    id: userSub.id,
+    subscriptionId: event.subscriptionId,
+    status: 'CANCELLED' as UserSubscriptionStatus
+  });
+
+  const transactionDate = new Date();
+
+  await createUserTransaction({
+    owner: userSub.owner,
+    type: 'CANCELLATION',
+    productId: product.id,
+    store: product.store,
+    userSubscriptionId: userSub.id,
+    transactionDate: transactionDate.toISOString()
+  });
+}
+
+/**
+ * Updates `UserSubscription` and adds a new associated `UserTransaction` for `RENEWAL`.
  */
 async function renewSubscription(
   userSub: NimbusUserSubscription,
@@ -242,6 +265,7 @@ async function renewSubscription(
 
   await createUserTransaction({
     owner: userSub.owner,
+    type: 'RENEWAL',
     currency: bodiProduct.currency,
     price: bodiProduct.price,
     productId: product.id,
@@ -293,18 +317,15 @@ async function createSubscriptionForSync(
     });
   }
 
-  const transactionDate = event.subscriptionRenewed
-    ? toDate(event.subscriptionRenewed)
-    : toDate(event.subscriptionStart);
-
   await createUserTransaction({
     owner: userId,
+    type: toUserTransactionType(event),
     currency: bodiProduct.currency,
     price: bodiProduct.price,
     productId: product.id,
     store: product.store,
     userSubscriptionId: userSub.id,
-    transactionDate: transactionDate.toISOString()
+    transactionDate: toTransactionDate(event).toISOString()
   });
 }
 
@@ -343,6 +364,14 @@ function toBrazeEvent(event: PartnerSyncEvent): BrazeEventName {
     : BrazeEventName.RENEWAL;
 }
 
+function toUserTransactionType(event: PartnerSyncEvent): UserTransactionType {
+  return event.type === PartnerEventType.SYNC_PURCHASE
+    ? event.subscriptionRenewed
+      ? 'RENEWAL'
+      : 'INITIAL_PURCHASE'
+    : 'RENEWAL';
+}
+
 function toBodiProduct(product: NimbusProduct): BodiProduct {
   const bodiProduct = bodiProductsMap.get(product.productId);
 
@@ -353,6 +382,12 @@ function toBodiProduct(product: NimbusProduct): BodiProduct {
   }
 
   return bodiProduct;
+}
+
+function toTransactionDate(event: PartnerSyncEvent): Date {
+  return event.subscriptionRenewed
+    ? toDate(event.subscriptionRenewed)
+    : toDate(event.subscriptionStart);
 }
 
 /** All timestamps from BODi API input are in seconds, not millis */

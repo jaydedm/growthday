@@ -39,6 +39,8 @@ export const userSubscriptionSchema = {
     .model({
       id: a.id(),
       owner: a.string(),
+      // a subset of RevenueCat event types (might be extended)
+      type: a.enum(['CANCELLATION', 'INITIAL_PURCHASE', 'RENEWAL']),
       // references internal `Product.id`, not column `productId`
       productId: a.id().required(),
       product: a.belongsTo('Product', 'productId'),
