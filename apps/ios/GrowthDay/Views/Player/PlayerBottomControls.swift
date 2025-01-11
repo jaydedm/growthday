@@ -89,9 +89,12 @@ struct PlayerBottomControls: View {
                     }
                 }
                 .padding(.horizontal, 16)
+                .padding(.bottom, player.currentItem?.entityType == .event ? 12: 0)
                 .typography(.caption)
 
-                PlayerSlider()
+                if player.currentItem?.entityType != .event{
+                    PlayerSlider()
+                }
 
                 if player.currentItem?.entityType == .dailyfire, let description = player.currentItem?.description {
                     VStack {
