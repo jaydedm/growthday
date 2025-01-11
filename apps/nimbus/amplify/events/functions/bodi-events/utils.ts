@@ -31,8 +31,8 @@ export function calcSubscriptionExpiryOnRenewal(
     billingInterval === BillingInterval.MONTH &&
     isLastDayOfMonth(dateTime) &&
     (subscriptionRenewed !== null
-      ? isLastDayOfMonth(dayjs(subscriptionRenewed))
-      : isLastDayOfMonth(dayjs(subscriptionStart)));
+      ? isLastDayOfMonth(dayjs.utc(subscriptionRenewed))
+      : isLastDayOfMonth(dayjs.utc(subscriptionStart)));
 
   dateTime =
     billingInterval === BillingInterval.MONTH
