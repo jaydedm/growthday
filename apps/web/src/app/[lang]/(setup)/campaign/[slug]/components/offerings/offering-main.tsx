@@ -1,8 +1,9 @@
 import { Product } from '@/api/payments/types';
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { OfferingMedia } from '@/entitlements/components/offerings/offering-media';
+import useStableCallback from '@/hooks/use-stable-callback';
 import { RenderHTML } from '@/libs/editor/html';
-import { AnalyticsProps, Nullable } from '@/types';
+import { AnalyticsProps } from '@/types';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { Collapse } from '@mui/material';
 import Box from '@mui/material/Box';
@@ -14,9 +15,10 @@ import { CampaignForm, CampaignFormInput } from '../campaign-form';
 import { StyledRadio } from '../../../../../../../components/styled-radio';
 
 export type OfferingMainProps = AnalyticsProps & {
-  email?: string;
+  userEmail?: string;
   offering: Offering;
   isOptedIn?: boolean;
+  isSignedIn?: boolean;
   isFree: boolean;
   children?: ReactNode;
   formId: string;
@@ -25,18 +27,18 @@ export type OfferingMainProps = AnalyticsProps & {
     offeringId: string,
     product: Product
   ) => void;
-  setIsOptedIn?: (email: string) => void;
+  handleOptIn?: () => void;
 };
 
 export function OfferingMain({
-  email,
+  userEmail,
   offering,
   isOptedIn,
   isFree,
   children,
   formId,
   afterSubmit,
-  setIsOptedIn,
+  handleOptIn,
   analyticsParentId,
   analyticsContext
 }: OfferingMainProps) {
@@ -105,19 +107,66 @@ export function OfferingMain({
     }
   };
 
-  const handleOptIn = async (data: CampaignFormInput) => {
-    if (!isOptedIn) {
-      analytics.track('Email Opt-In', {
+  const trackFlowStartEvent = useStableCallback((inputEmail?: string) => {
+    if (inputEmail) {
+      analytics.track(
+        'Campaign Flow Start',
+        {
+          element_id: 'campaign-flow',
+          type: 'FLOW',
+          parent_id: analyticsParentId,
+          context: {
+            ...analyticsContext,
+            email: inputEmail
+          }
+        },
+        analyticsContext?.campaign_data
+      );
+    }
+  });
+
+  useEffect(() => {
+    trackFlowStartEvent(userEmail);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [trackFlowStartEvent]);
+
+  const trackOptInEvent = useStableCallback((email: string) => {
+    analytics.track(
+      'Email Opt-In',
+      {
         element_id: 'email-open-in-button',
         type: 'FORM',
         parent_id: analyticsParentId,
         context: {
           ...analyticsContext,
-          email: data.email
+          email
         }
-      });
-      setIsOptedIn?.(data.email);
+      },
+      analyticsContext?.campaign_data
+    );
+  });
+
+  const handleSubmit = async (data: CampaignFormInput) => {
+    // For logged in users, flow start is tracked at page load
+    // For non-logged in users, for free campaigns, one step process, track flow start
+    // For non-logged in users, for paid campaigns, two step process, track flow start if not opted in
+    if (!userEmail && (isFree || !isOptedIn)) {
+      trackFlowStartEvent(data.email);
     }
+
+    // If not opted in, track opt in
+    // If free campaign, one step process, track opt in
+    // If logged in, one step process, track opt in
+    if (!isOptedIn || isFree || userEmail) {
+      trackOptInEvent(data.email);
+    }
+
+    if (!isOptedIn) {
+      handleOptIn?.();
+      return false;
+    }
+
+    return true;
   };
 
   const ctaButton = (
@@ -144,9 +193,9 @@ export function OfferingMain({
       <CampaignForm
         analyticsParentId={analyticsParentId}
         analyticsContext={analyticsContext}
-        email={email}
+        email={userEmail}
         skipPaymentMethod={!isOptedIn || isFree}
-        onSubmit={!isOptedIn ? handleOptIn : undefined}
+        onSubmit={handleSubmit}
         afterSubmit={(stripePaymentMethodId) =>
           afterSubmit?.(stripePaymentMethodId, offering.id, selectedProduct)
         }

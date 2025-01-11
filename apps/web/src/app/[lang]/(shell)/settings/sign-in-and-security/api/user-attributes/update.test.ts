@@ -1,3 +1,4 @@
+import type { RudderAnalytics } from '@rudderstack/analytics-js';
 import { renderHook, act } from '@testing-library/react';
 import { useUpdateUserAttributes } from './update';
 import { useSession } from 'next-auth/react';
@@ -8,6 +9,9 @@ import {
   setBrazeUserAttributesFromSession
 } from '@/libs/braze/set-user-attributes';
 import { useRouter } from '@/hooks/use-router';
+
+const analytics = { identify: jest.fn() } as unknown as RudderAnalytics;
+global.window.analytics = analytics;
 
 jest.mock('@/hooks/use-router', () => ({
   useRouter: jest.fn()

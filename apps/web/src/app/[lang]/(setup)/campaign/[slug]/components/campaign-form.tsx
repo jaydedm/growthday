@@ -43,7 +43,9 @@ export type CampaignFormInput = {
 
 export type CampaignFormProps = AnalyticsProps & {
   formId: string;
-  onSubmit?: (data: CampaignFormInput) => void;
+  onSubmit?: (
+    data: CampaignFormInput
+  ) => void | boolean | Promise<boolean | void>;
   afterSubmit?: (stripePaymentMethodId: string) => void | Promise<void>;
   skipPaymentMethod?: boolean;
   email?: string;
@@ -92,10 +94,9 @@ export function CampaignForm({
   }, [form, user?.email]);
 
   const handleSubmit = async (data: CampaignFormInput) => {
-    if (onSubmit) {
-      onSubmit(data);
-      return;
-    }
+    const shouldContinue = await onSubmit?.(data);
+
+    if (shouldContinue === false) return;
 
     // Step 1: Set campaign loading to true
     campaignStore.set.loading(true);

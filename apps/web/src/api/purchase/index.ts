@@ -142,24 +142,28 @@ export function usePurchaseProducts({
 
         // Prepare offer purchase state if offers exist
         if (offeringWithProducts.length) {
-          analytics.track('Purchase Start', {
-            element_id: 'purchase-flow',
-            type: 'FORM',
-            parent_id: analyticsParentId,
-            context: {
-              ...analyticsContext,
-              products: offeringWithProducts.map((item) => ({
-                offering_id: item.offeringId,
-                product_id: item.product?.id ?? '',
-                product_name: item.product?.name ?? '',
-                product_description: item.product?.description ?? '',
-                product_namespace: item.product?.productNamespace ?? '',
-                price_id: item.product?.priceId ?? '',
-                billing_interval: item.product?.billingInterval,
-                is_membership: isMembershipProduct(item.product)
-              }))
-            }
-          });
+          analytics.track(
+            'Purchase Start',
+            {
+              element_id: 'purchase-flow',
+              type: 'FORM',
+              parent_id: analyticsParentId,
+              context: {
+                ...analyticsContext,
+                products: offeringWithProducts.map((item) => ({
+                  offering_id: item.offeringId,
+                  product_id: item.product?.id ?? '',
+                  product_name: item.product?.name ?? '',
+                  product_description: item.product?.description ?? '',
+                  product_namespace: item.product?.productNamespace ?? '',
+                  price_id: item.product?.priceId ?? '',
+                  billing_interval: item.product?.billingInterval,
+                  is_membership: isMembershipProduct(item.product)
+                }))
+              }
+            },
+            analyticsContext?.campaign_data
+          );
           const input = offeringWithProducts.reduce<ProcessPurchaseInput>(
             (prev, curr) => ({
               ...prev,
@@ -196,13 +200,45 @@ export function usePurchaseProducts({
           });
 
           // Track successful purchase
-          analytics.track('Purchase Success', {
+          analytics.track(
+            'Purchase Success',
+            {
+              element_id: 'purchase-flow',
+              type: 'FORM',
+              parent_id: analyticsParentId,
+              context: {
+                ...analyticsContext,
+                products: offeringWithProducts.map((item) => ({
+                  offering_id: item.offeringId,
+                  product_id: item.product?.id ?? '',
+                  product_name: item.product?.name ?? '',
+                  product_description: item.product?.description ?? '',
+                  price_id: item.product?.priceId ?? '',
+                  billing_interval: item.product?.billingInterval,
+                  is_membership: isMembershipProduct(item.product)
+                }))
+              }
+            },
+            analyticsContext?.campaign_data
+          );
+
+          const requiredEntitlements = offeringWithProducts.flatMap(
+            ({ product }) =>
+              coerceArray(product.entitlements).map((ent) => ent.identifier)
+          );
+          postPurchaseInvalidations(requiredEntitlements);
+        }
+      } catch (error) {
+        analytics.track(
+          'Purchase Error',
+          {
             element_id: 'purchase-flow',
             type: 'FORM',
             parent_id: analyticsParentId,
             context: {
               ...analyticsContext,
-              products: offeringWithProducts.map((item) => ({
+              error: error instanceof Error ? error.message : 'Unknown error',
+              products: offeringProducts.map((item) => ({
                 offering_id: item.offeringId,
                 product_id: item.product?.id ?? '',
                 product_name: item.product?.name ?? '',
@@ -212,33 +248,9 @@ export function usePurchaseProducts({
                 is_membership: isMembershipProduct(item.product)
               }))
             }
-          });
-
-          const requiredEntitlements = offeringWithProducts.flatMap(
-            ({ product }) =>
-              coerceArray(product.entitlements).map((ent) => ent.identifier)
-          );
-          postPurchaseInvalidations(requiredEntitlements);
-        }
-      } catch (error) {
-        analytics.track('Purchase Error', {
-          element_id: 'purchase-flow',
-          type: 'FORM',
-          parent_id: analyticsParentId,
-          context: {
-            ...analyticsContext,
-            error: error instanceof Error ? error.message : 'Unknown error',
-            products: offeringProducts.map((item) => ({
-              offering_id: item.offeringId,
-              product_id: item.product?.id ?? '',
-              product_name: item.product?.name ?? '',
-              product_description: item.product?.description ?? '',
-              price_id: item.product?.priceId ?? '',
-              billing_interval: item.product?.billingInterval,
-              is_membership: isMembershipProduct(item.product)
-            }))
-          }
-        });
+          },
+          analyticsContext?.campaign_data
+        );
         console.error(error);
         const message = getPurchaseErrorMessage({
           error,

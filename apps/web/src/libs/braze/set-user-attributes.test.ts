@@ -88,7 +88,7 @@ describe('Braze User Attributes', () => {
 
   describe('setBrazeUserAttributesFromSession', () => {
     it('should update email if it differs from session user', () => {
-      const sessionUser: Partial<User> = { email: 'old@example.com' };
+      const sessionUser = { email: 'old@example.com' } as User;
       setBrazeUserAttributesFromSession(
         { email: 'new@example.com' },
         sessionUser
@@ -98,7 +98,7 @@ describe('Braze User Attributes', () => {
     });
 
     it('should not update email if it is the same as session user', () => {
-      const sessionUser: Partial<User> = { email: 'test@example.com' };
+      const sessionUser = { email: 'test@example.com' } as User;
       setBrazeUserAttributesFromSession(
         { email: 'test@example.com' },
         sessionUser
@@ -108,10 +108,10 @@ describe('Braze User Attributes', () => {
     });
 
     it('should update first and last name if they differ from session user', () => {
-      const sessionUser: Partial<User> = {
+      const sessionUser = {
         given_name: 'OldFirst',
         family_name: 'OldLast'
-      };
+      } as User;
       setBrazeUserAttributesFromSession(
         { given_name: 'NewFirst', family_name: 'NewLast' },
         sessionUser
@@ -122,10 +122,10 @@ describe('Braze User Attributes', () => {
     });
 
     it('should not update first and last name if they are the same as session user', () => {
-      const sessionUser: Partial<User> = {
+      const sessionUser = {
         given_name: 'John',
         family_name: 'Doe'
-      };
+      } as User;
       setBrazeUserAttributesFromSession(
         { given_name: 'John', family_name: 'Doe' },
         sessionUser
@@ -136,7 +136,7 @@ describe('Braze User Attributes', () => {
     });
 
     it('should update phone number if it differs from session user', () => {
-      const sessionUser: Partial<User> = { phone_number: '1234567890' };
+      const sessionUser = { phone_number: '1234567890' } as User;
       setBrazeUserAttributesFromSession(
         { phone_number: '0987654321' },
         sessionUser
@@ -146,7 +146,7 @@ describe('Braze User Attributes', () => {
     });
 
     it('should not update phone number if it is the same as session user', () => {
-      const sessionUser: Partial<User> = { phone_number: '1234567890' };
+      const sessionUser = { phone_number: '1234567890' } as User;
       setBrazeUserAttributesFromSession(
         { phone_number: '1234567890' },
         sessionUser
@@ -155,23 +155,13 @@ describe('Braze User Attributes', () => {
       expect(mockBrazeUser.setPhoneNumber).not.toHaveBeenCalled();
     });
 
-    it('should not set any attributes if session user is undefined', () => {
-      setBrazeUserAttributesFromSession({ email: 'test@example.com' }, null);
-
-      expect(mockBrazeUser.setEmail).not.toHaveBeenCalled();
-      expect(mockBrazeUser.setFirstName).not.toHaveBeenCalled();
-      expect(mockBrazeUser.setLastName).not.toHaveBeenCalled();
-      expect(mockBrazeUser.setPhoneNumber).not.toHaveBeenCalled();
-    });
-
     it('should not throw if braze is undefined', () => {
       delete window.braze;
 
       expect(() =>
-        setBrazeUserAttributesFromSession(
-          { email: 'test@example.com' },
-          { email: 'old@example.com' }
-        )
+        setBrazeUserAttributesFromSession({ email: 'test@example.com' }, {
+          email: 'old@example.com'
+        } as User)
       ).not.toThrow();
     });
 
@@ -179,10 +169,9 @@ describe('Braze User Attributes', () => {
       window.braze!.getUser = jest.fn(() => undefined);
 
       expect(() =>
-        setBrazeUserAttributesFromSession(
-          { email: 'test@example.com' },
-          { email: 'old@example.com' }
-        )
+        setBrazeUserAttributesFromSession({ email: 'test@example.com' }, {
+          email: 'old@example.com'
+        } as User)
       ).not.toThrow();
     });
   });

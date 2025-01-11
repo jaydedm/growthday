@@ -1,3 +1,4 @@
+import { analyticsIdentify } from '@/libs/rudderstack';
 import { RedirectProvider } from '@/providers/redirect-provider';
 import { AuthStoreProvider, useAuthStore } from '@/stores/auth-store-provider';
 import { setRedirectCookie } from '@/utils/redirect';
@@ -43,7 +44,10 @@ function AuthProviderListener() {
       case 'authenticated':
         if (session) {
           authStore.set.session(session);
-          analytics.identify(session.user.id, { email: session.user.email });
+          const user = session.user;
+          if (user) {
+            analyticsIdentify(user);
+          }
         }
         break;
       case 'unauthenticated':

@@ -25,10 +25,13 @@ export function useCompleteProfile() {
     },
     async onSuccess(data) {
       if (data) {
-        setBrazeUserAttributesFromSession(
-          data as Partial<User>,
-          existingSession?.user
-        );
+        const existingUser = existingSession?.user;
+        if (existingUser) {
+          setBrazeUserAttributesFromSession(
+            data as Partial<User>,
+            existingUser
+          );
+        }
         await updateSession({
           ...data,
           'custom:profile_completed': 'true'

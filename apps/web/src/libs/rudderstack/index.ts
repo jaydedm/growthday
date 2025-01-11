@@ -1,6 +1,7 @@
 'use client';
 
 import { useAnalyticsPageView } from '@/hooks/use-analytics-page-view';
+import { User } from '@/types';
 import type { RudderAnalytics } from '@rudderstack/analytics-js';
 
 declare global {
@@ -22,6 +23,14 @@ const RUDDERSTACK_DATA_PLANE_URL =
 const isRudderStackEnabled = Boolean(
   RUDDERSTACK_WRITE_KEY && RUDDERSTACK_DATA_PLANE_URL
 );
+
+export function analyticsIdentify(user: User) {
+  analytics.identify(user.id, {
+    email: user.email,
+    last_name: user.family_name,
+    first_name: user.given_name
+  });
+}
 
 export function InitializeRudderstack() {
   useAnalyticsPageView();

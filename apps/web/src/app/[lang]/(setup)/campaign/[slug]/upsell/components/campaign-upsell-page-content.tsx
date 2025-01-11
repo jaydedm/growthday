@@ -11,6 +11,7 @@ import { useStreamGetEntitlements } from '@/entitlements/api/get';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { coerceArray } from '@/utils/coerce-array';
+import { safeJsonParse } from '@/utils/safe-json';
 import dynamic from 'next/dynamic';
 import { usePurchaseProducts } from '@/api/purchase';
 import { PurchaseOfferingProduct } from '@/api/purchase/types';
@@ -90,7 +91,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
             product_namespace: item.product.productNamespace,
             is_membership: isMembershipProduct(item.product)
           })) ?? [],
-      campaign_data: marketingData
+      campaign_data: safeJsonParse(marketingData)
     };
   }, [
     userEmail,
@@ -198,25 +199,29 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         }
       }
 
-      analytics.track('Upsell Flow Complete', {
-        element_id: 'upsell-flow',
-        type: 'FLOW',
-        parent_id: analyticsParentId,
-        context: {
-          ...analyticsContext,
-          selected_products:
-            selectedOfferingProductsRef.current
-              ?.filter((item) => item.product)
-              ?.map((item) => ({
-                offering_id: item.offeringId,
-                price_id: item.product.priceId,
-                name: item.product.name,
-                description: item.product.description,
-                product_namespace: item.product.productNamespace,
-                is_membership: isMembershipProduct(item.product)
-              })) ?? []
-        }
-      });
+      analytics.track(
+        'Upsell Flow Complete',
+        {
+          element_id: 'upsell-flow',
+          type: 'FLOW',
+          parent_id: analyticsParentId,
+          context: {
+            ...analyticsContext,
+            selected_products:
+              selectedOfferingProductsRef.current
+                ?.filter((item) => item.product)
+                ?.map((item) => ({
+                  offering_id: item.offeringId,
+                  price_id: item.product.priceId,
+                  name: item.product.name,
+                  description: item.product.description,
+                  product_namespace: item.product.productNamespace,
+                  is_membership: isMembershipProduct(item.product)
+                })) ?? []
+          }
+        },
+        analyticsContext?.campaign_data
+      );
 
       const redirectUrl = campaignRedirectUrl(
         authStore.get.user(),

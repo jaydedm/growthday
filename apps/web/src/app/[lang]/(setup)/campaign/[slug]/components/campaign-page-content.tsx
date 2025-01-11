@@ -1,6 +1,7 @@
 'use client';
 
-import useStableCallback from '@/hooks/use-stable-callback';
+import { trackSignup } from '@/libs/firstpromoter';
+import { safeJsonParse } from '@/utils/safe-json';
 import { OfferingMain } from './offerings/offering-main';
 import { OfferingOrderBump } from './offerings/offering-order-bump';
 import { useAuthStore } from '@/stores/auth-store-provider';
@@ -69,7 +70,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
             is_membership: isMembershipProduct(item.product)
           })) ?? [],
       order_bump_id: orderBump?.id,
-      campaign_data: marketingData
+      campaign_data: safeJsonParse(marketingData)
     }),
     [
       userEmail,
@@ -104,37 +105,23 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   // Lazy load upsells for speeding up upsells on next page
   useGetOfferingStack(slug);
 
-  const trackFlowStartEvent = useStableCallback((email?: string) => {
-    if (userEmail) {
-      analytics.track('Campaign Flow Start', {
+  const handleFinish = () => {
+    analytics.track(
+      'Campaign Flow Complete',
+      {
         element_id: 'campaign-flow',
         type: 'FLOW',
         parent_id: analyticsParentId,
         context: {
           ...analyticsContext,
-          ...(email ? { email } : {})
+          has_upsell: !!campaign?.offeringStack.upsell,
+          has_order_bump: !!orderBump,
+          order_bump_selected: isOrderBumpSelected,
+          next_step: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME'
         }
-      });
-    }
-  });
-
-  useEffect(() => {
-    trackFlowStartEvent();
-  }, [trackFlowStartEvent, userEmail]);
-
-  const handleFinish = () => {
-    analytics.track('Campaign Flow Complete', {
-      element_id: 'campaign-flow',
-      type: 'FLOW',
-      parent_id: analyticsParentId,
-      context: {
-        ...analyticsContext,
-        has_upsell: !!campaign?.offeringStack.upsell,
-        has_order_bump: !!orderBump,
-        order_bump_selected: isOrderBumpSelected,
-        next_step: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME'
-      }
-    });
+      },
+      analyticsContext?.campaign_data
+    );
     if (campaign?.offeringStack.upsell) {
       router.replace(pathname + '/upsell');
     } else {
@@ -174,6 +161,16 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
           offeringStackId: campaign.offeringStackId,
           paymentMethodId: stripePaymentMethodId
         });
+
+        const latestUser = authStore.get.user();
+
+        if (latestUser) {
+          trackSignup(latestUser.email, {
+            analyticsContext,
+            analyticsParentId,
+            analyticsElementId: 'campaign-submit-button'
+          });
+        }
 
         if (!isMembershipProduct(product)) {
           skipOnboarding();
@@ -221,6 +218,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         {title}
       </Typography>
       <OfferingMain
+        userEmail={userEmail}
         analyticsParentId={analyticsParentId}
         analyticsContext={analyticsContext}
         isOptedIn={isOptedIn}
@@ -228,10 +226,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         isFree={isFree}
         formId={formId}
         afterSubmit={handleAfterSubmit}
-        setIsOptedIn={(email) => {
-          trackFlowStartEvent(email);
-          setIsOptedIn();
-        }}
+        handleOptIn={setIsOptedIn}
       >
         {orderBump && (
           <OfferingOrderBump

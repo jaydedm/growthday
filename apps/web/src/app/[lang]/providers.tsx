@@ -2,7 +2,6 @@
 
 import { DayjsUpdater } from '@/components/dayjs-updater';
 import { PlayerProvider } from '@/components/player/components/player-provider';
-import { WebVitals } from '@/components/web-vitals';
 import { useRenderCount } from '@/hooks/use-render-count';
 import { I18nProvider } from '@/i18n';
 import { I18nSetupData } from '@/i18n/types';
@@ -120,7 +119,7 @@ export function Providers({
                       theme={localizedTheme}
                     >
                       <CssBaseline />
-                      <WebVitals />
+                      {/*<WebVitals />*/}
                       {children}
                       <HashDeepLinks />
                       <PlayerProvider />

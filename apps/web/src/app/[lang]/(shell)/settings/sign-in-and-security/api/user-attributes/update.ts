@@ -1,12 +1,14 @@
 'use client';
 
 import { setBrazeUserAttributesFromSession } from '@/libs/braze/set-user-attributes';
+import { analyticsIdentify } from '@/libs/rudderstack';
 import { useMutation } from '@tanstack/react-query';
 import {
   updateUserAttributes,
   UpdateUserAttributesInput
 } from '@aws-amplify/auth';
 import { User } from '@/types';
+import { produce } from 'immer';
 import { useSession } from 'next-auth/react';
 import { useRouter } from '@/hooks/use-router';
 
@@ -23,17 +25,19 @@ export function useUpdateUserAttributes() {
       return updateUserAttributes(input);
     },
     // Email needs to be confirmed and should be skipped in the user attribute update
-    async onSuccess(
-      _,
-      { userAttributes: { email: __, address, ...attributes } }
-    ) {
-      const updatedUser = { ...attributes } as Partial<User>;
+    async onSuccess(_, { userAttributes: { address, ...attributes } }) {
+      const updatedUser = produce(attributes as Partial<User>, (draft) => {
+        if (address) {
+          draft.address = { formatted: address };
+        }
+      });
 
-      if (address) {
-        updatedUser['address'] = { formatted: address };
+      const existingUser = existingSession?.user;
+
+      if (existingUser) {
+        setBrazeUserAttributesFromSession(updatedUser, existingUser);
+        analyticsIdentify({ ...existingUser, ...updatedUser });
       }
-
-      setBrazeUserAttributesFromSession(updatedUser, existingSession?.user);
 
       await updateSession(updatedUser);
       router.refresh();

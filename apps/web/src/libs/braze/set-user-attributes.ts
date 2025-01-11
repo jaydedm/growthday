@@ -69,10 +69,8 @@ export function setBrazeUserAttributes(attributes: BrazeUserAttributes = {}) {
  */
 export function setBrazeUserAttributesFromSession(
   attributes: Partial<User> = {},
-  user?: Partial<User> | null
+  user: User
 ) {
-  if (!user) return;
-
   const attributesToUpdate: BrazeUserAttributes = {};
 
   if (attributes.given_name && attributes.given_name !== user.given_name) {
