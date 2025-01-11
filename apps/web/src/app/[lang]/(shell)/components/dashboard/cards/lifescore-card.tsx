@@ -19,6 +19,7 @@ import { DashboardCardItem } from '@/api/dashboard/types';
 import { useGetLifescoreByParentId } from '@/app/[lang]/(shell)/life-scores/api/read';
 import { LifescoreType } from '@/app/[lang]/(shell)/life-scores/assessments/constants/labels';
 import {
+
   Carousel,
   CarouselNavigation,
   NavigationState
@@ -182,6 +183,8 @@ export function LifescoreCard({
     }
   }, [journal, lifescore, isComplete, onStableComplete]);
 
+  const showNavigation = !isLoading && !lifescore && !journalParentId;
+
   return (
     <div id="evening-reflection" ref={ref}>
       {!isIntersecting ? (
@@ -201,6 +204,7 @@ export function LifescoreCard({
               </Trans>
             }
             action={
+              showNavigation && (
               <Stack direction="row" position="relative">
                 <div
                   className={`swiper-pagination swiper-pagination-${card.id}`}
@@ -211,6 +215,7 @@ export function LifescoreCard({
                   carouselId={card.id}
                 />
               </Stack>
+            )
             }
             sx={{ borderBottom: '1px solid', borderBottomColor: 'divider' }}
           />
