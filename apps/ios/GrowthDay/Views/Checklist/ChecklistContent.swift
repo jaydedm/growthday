@@ -31,6 +31,8 @@ struct ChecklistContent: View {
                     List {
                         ChecklistItems
                         PlaceholderItems
+                        AddNewItemButton
+                            .listRowSeparator(.hidden)
                     }
                     .scrollIndicators(.hidden)
                     .refreshable {
@@ -47,9 +49,7 @@ struct ChecklistContent: View {
                     }
                     .listStyle(PlainListStyle())
                 }
-                AddNewItemButton
-                    .padding(.horizontal)
-                    .padding(.vertical, 20)
+               
             }
         }
         .onChange(of: calendarModel.selectedDate) {
