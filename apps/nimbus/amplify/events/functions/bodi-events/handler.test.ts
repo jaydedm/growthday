@@ -192,19 +192,13 @@ describe('handler', () => {
           {
             email: 'alice.doe@growthday.com',
             external_id: 'user-uuid',
-            first_name: 'Alice',
-            last_name: 'Doe',
-            phone: undefined,
-            user_alias: {
-              alias_label: 'email',
-              alias_name: 'alice.doe@growthday.com'
-            }
+            gd_membership_status: expectedStatus.toLowerCase()
           }
         ],
         events: [
           {
-            email: 'alice.doe@growthday.com',
             external_id: 'user-uuid',
+            email: 'alice.doe@growthday.com',
             name: expectedType.toLowerCase(),
             properties: {
               billing_interval: 'MONTH',
@@ -225,8 +219,9 @@ describe('handler', () => {
         ],
         purchases: [
           {
-            currency: 'USD',
             external_id: 'user-uuid',
+            email: 'alice.doe@growthday.com',
+            currency: 'USD',
             price: 499,
             product_id: '01_Mastery',
             quantity: 1,

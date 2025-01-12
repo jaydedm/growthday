@@ -5,21 +5,23 @@ import {
   BrazeUserAttributes
 } from '../../common/types/types-braze';
 import { NimbusProduct } from '../../common/client/nimbus-client';
-import { PartnerSyncEvent } from '../../common/types/types-partner';
 import { BodiProduct } from './product-prices';
+import { MembershipStatus } from '../../common/types/types-revenue-cat';
 
 /**
  * Build Braze purchase event for BODi integration.
  */
 export function createPurchaseEvent(
-  uuid: string,
+  userUuid: string,
+  email: string | undefined,
   eventType: BrazeEventName,
   product: NimbusProduct,
   bodiProduct: BodiProduct,
   timestamp: Date
 ): BrazePurchase {
   return {
-    external_id: uuid,
+    external_id: userUuid,
+    email,
     product_id: product.productNamespace,
     currency: bodiProduct.currency,
     price: bodiProduct.price,
@@ -43,7 +45,7 @@ export function createPurchaseEvent(
  * Build Braze custom event for BODi integration.
  */
 export function createCustomEvent(
-  uuid: string,
+  userUuid: string,
   email: string | undefined,
   eventType: BrazeEventName,
   product: NimbusProduct,
@@ -51,9 +53,9 @@ export function createCustomEvent(
   timestamp: Date
 ): BrazeCustomEvent {
   return {
-    external_id: uuid,
-    name: eventType,
+    external_id: userUuid,
     email,
+    name: eventType,
     time: timestamp.toISOString(),
     properties: {
       billing_interval: product.billingInterval,
@@ -73,18 +75,13 @@ export function createCustomEvent(
 }
 
 export function createBrazeAttributes(
-  event: PartnerSyncEvent
+  userUuid: string,
+  email: string | undefined,
+  membershipStatus: MembershipStatus
 ): BrazeUserAttributes {
-  const userProfile = event.userProfile;
   return {
-    external_id: event.userUuid,
-    email: userProfile.email,
-    first_name: userProfile.firstName,
-    last_name: userProfile.lastName,
-    phone: userProfile.phoneNumber,
-    user_alias: {
-      alias_name: userProfile.email,
-      alias_label: 'email'
-    }
+    external_id: userUuid,
+    gd_membership_status: membershipStatus,
+    ...(email ? { email } : {})
   };
 }

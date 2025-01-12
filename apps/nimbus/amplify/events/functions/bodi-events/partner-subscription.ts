@@ -31,6 +31,7 @@ import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { BodiProduct, bodiProductsMap } from './product-prices';
 import { calcSubscriptionExpiryOnRenewal } from './utils';
 import { fetchUserProfileFromCognitoById } from '../../common/client/cognito-client';
+import { MembershipStatus } from '../../common/types/types-revenue-cat';
 
 const logger = new Logger({
   serviceName: 'BodiEventService',
@@ -65,6 +66,13 @@ export async function processCancel(event: PartnerEvent): Promise<void> {
 
   // Send events to Braze
   await postBrazeUserTrack({
+    attributes: [
+      createBrazeAttributes(
+        event.userUuid,
+        event.userProfile?.email,
+        MembershipStatus.CANCELLED
+      )
+    ],
     events: [
       createCustomEvent(
         event.userUuid,
@@ -124,6 +132,13 @@ export async function processRenewal(event: PartnerEvent): Promise<void> {
 
   // Send events to Braze
   await postBrazeUserTrack({
+    attributes: [
+      createBrazeAttributes(
+        event.userUuid,
+        event.userProfile?.email,
+        MembershipStatus.ACTIVE
+      )
+    ],
     events: [
       createCustomEvent(
         event.userUuid,
@@ -137,6 +152,7 @@ export async function processRenewal(event: PartnerEvent): Promise<void> {
     purchases: [
       createPurchaseEvent(
         event.userUuid,
+        userProfile?.email,
         BrazeEventName.RENEWAL,
         product,
         bodiProduct,
@@ -178,13 +194,29 @@ export async function processSync(event: PartnerSyncEvent): Promise<void> {
     });
   }
 
-  await createSubscriptionForSync(event, product, bodiProduct);
+  const membershipStatus = toMembershipStatus(event);
+
+  await createSubscriptionForSync(
+    event,
+    product,
+    bodiProduct,
+    membershipStatus === MembershipStatus.EXPIRED ? 'EXPIRED' : 'ACTIVE'
+  );
 
   const timestamp = toTransactionDate(event);
 
   // Send events to Braze
   await postBrazeUserTrack({
-    attributes: [createBrazeAttributes(event)],
+    // We set only `gd_membership_status`
+    // User attributes are set by migration script and `active_entitlements`
+    // are set by RC -> Braze integration lambda
+    attributes: [
+      createBrazeAttributes(
+        event.userUuid,
+        event.userProfile.email,
+        membershipStatus
+      )
+    ],
     events: [
       createCustomEvent(
         event.userUuid,
@@ -198,6 +230,7 @@ export async function processSync(event: PartnerSyncEvent): Promise<void> {
     purchases: [
       createPurchaseEvent(
         event.userUuid,
+        userProfile?.email,
         toBrazeEvent(event),
         product,
         bodiProduct,
@@ -281,17 +314,14 @@ async function renewSubscription(
 async function createSubscriptionForSync(
   event: PartnerSyncEvent,
   product: NimbusProduct,
-  bodiProduct: BodiProduct
+  bodiProduct: BodiProduct,
+  status: UserSubscriptionStatus
 ): Promise<void> {
   const userId = event.userProfile.userId
     ? event.userProfile.userId
     : (await fetchUserIdByUuid(event.userUuid)).owner;
 
   let userSub = await fetchUserSubscription(event.subscriptionId);
-
-  const now = new Date();
-  const expiryDate = toDate(event.subscriptionEnd);
-  const status = expiryDate < now ? 'EXPIRED' : 'ACTIVE';
 
   if (userSub) {
     logger.info('UserSubscription already exists, updating');
@@ -358,6 +388,12 @@ async function toSubscriptionAndProduct(subscriptionId: string): Promise<{
     bodiProduct: toBodiProduct(product),
     entitlement
   };
+}
+
+function toMembershipStatus(event: PartnerSyncEvent): MembershipStatus {
+  const now = new Date();
+  const expiryDate = toDate(event.subscriptionEnd);
+  return expiryDate < now ? MembershipStatus.EXPIRED : MembershipStatus.ACTIVE;
 }
 
 function toBrazeEvent(event: PartnerSyncEvent): BrazeEventName {

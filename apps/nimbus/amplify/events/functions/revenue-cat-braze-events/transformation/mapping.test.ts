@@ -195,20 +195,30 @@ describe('toBrazeEventName', () => {
 
 describe('mapToBrazeAttribute', () => {
   test.each([
-    { store: 'APP_STORE', includeMembershipStatus: true },
-    { store: 'PROMOTIONAL', includeMembershipStatus: false }
+    {
+      store: 'APP_STORE',
+      eventName: BrazeEventName.INITIAL_PURCHASE,
+      expectedMembershipStatus: 'none'
+    },
+    {
+      store: 'PROMOTIONAL',
+      eventName: BrazeEventName.INITIAL_PURCHASE,
+      expectedMembershipStatus: undefined
+    },
+    {
+      store: 'PROMOTIONAL',
+      eventName: BrazeEventName.EXPIRATION,
+      expectedMembershipStatus: 'none'
+    }
   ])(
-    'should map to Braze user attributes for store $store',
-    async ({ store, includeMembershipStatus }) => {
+    'should map to Braze user attributes for store $store and $eventName',
+    async ({ store, eventName, expectedMembershipStatus }) => {
       const rcEvent: RevenueCatEvent = deepCopy(RC_EVENT);
 
       rcEvent.properties.store = store;
       rcEvent.properties.subscriberAttributes = subscriberAttributes;
 
-      const userAttributes = await mapToBrazeAttribute(
-        rcEvent,
-        BrazeEventName.INITIAL_PURCHASE
-      );
+      const userAttributes = await mapToBrazeAttribute(rcEvent, eventName);
 
       expect(userAttributes).toEqual({
         external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
@@ -218,7 +228,7 @@ describe('mapToBrazeAttribute', () => {
         gender: 'M',
         phone: '+12345678900',
         active_entitlement_ids: ['entitlement-01', 'entitlement-02'],
-        gd_membership_status: includeMembershipStatus ? 'none' : undefined
+        gd_membership_status: expectedMembershipStatus
       });
     }
   );

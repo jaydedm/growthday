@@ -211,10 +211,25 @@ export async function mapToBrazeAttribute(
 
   // If `gd_membership_status` is not set explicitly in input event
   if (!attributes['gd_membership_status']) {
-    // Not setting `gd_membership_status` for PROMOTIONAL grants
-    // For Stripe customers should be set explicitly by `stratus` integration
-    // This might be problematic for evergreen grants
-    if (event.properties.store !== 'PROMOTIONAL') {
+    // Not setting `gd_membership_status` for PROMOTIONAL grants other than EXPIRATION
+    //
+    // BODi
+    // We won't receive EXPIRATION event from BODi. This is triggered only from
+    // RevenueCat, and therefore we need to forward the status to Braze.
+    //
+    // STRIPE
+    // Customers from Stripe should be set explicitly by lambda integration, but
+    // forwarding EXPIRY on RC event should result in the same state. We cannot
+    // differentiate between Stripe and BODi grants.
+
+    // EVERGREEN (manually granted)
+    //TODO:
+    // At the moment, they won't be synced. We haven't agreed on a solution for this.
+    const isPromotionalAndNotExpiration =
+      event.properties.store === 'PROMOTIONAL' &&
+      eventName !== BrazeEventName.EXPIRATION;
+
+    if (!isPromotionalAndNotExpiration) {
       const membershipStatus = getMembershipStatusV2(customer.subscriptions);
       if (membershipStatus) {
         attributes['gd_membership_status'] = membershipStatus;
