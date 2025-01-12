@@ -94,6 +94,7 @@ jest.mock('../../common/client/braze-client', () => {
 
 const USER_ID = 'user-id';
 const USER_UUID = 'user-uuid';
+const NOW = new Date();
 
 const partnerSyncEvent: PartnerEvent = {
   event: PartnerEventType.SYNC_PURCHASE,
@@ -120,16 +121,32 @@ describe('handler', () => {
   test.each([
     {
       subscriptionRenewed: undefined,
+      subscriptionEnd: shiftDays(NOW, 1),
+      expectedStatus: 'ACTIVE',
       expectedType: 'INITIAL_PURCHASE'
     },
     {
       subscriptionRenewed: 1738371600,
+      subscriptionEnd: shiftDays(NOW, -1),
+      expectedStatus: 'EXPIRED',
       expectedType: 'RENEWAL'
     }
   ])(
-    'should process sync event for $eventType',
-    async ({ subscriptionRenewed, expectedType }) => {
+    'should process sync event for $expectedType with $expectedStatus status',
+    async ({
+      subscriptionRenewed,
+      subscriptionEnd,
+      expectedStatus,
+      expectedType
+    }) => {
+      const expiryTimestampInSeconds = Math.floor(
+        subscriptionEnd.getTime() / 1000
+      );
+      const expiryDate = new Date(expiryTimestampInSeconds * 1000);
+
+      partnerSyncEvent.subscriptionEnd = expiryTimestampInSeconds;
       partnerSyncEvent.subscriptionRenewed = subscriptionRenewed;
+
       const sqsEvent = mockSqsEvent(partnerSyncEvent);
 
       await handler(sqsEvent);
@@ -143,17 +160,17 @@ describe('handler', () => {
 
       // Check the user was granted entitlement in RC
       expect(grantEntitlement).toHaveBeenCalledWith(USER_UUID, '01_MASTERY', {
-        endTime: 1739581200000
+        endTime: expiryTimestampInSeconds * 1000
       });
 
       // Check the UserSubscription was created
       expect(createUserSubscription).toHaveBeenCalledWith({
-        expirationDate: '2025-02-15T01:00:00.000Z',
+        expirationDate: expiryDate.toISOString(),
         owner: 'user-id',
         productId: 'product-dynamo-id',
         purchaseDate: '2025-01-01T01:00:00.000Z',
         renewalDate: subscriptionRenewed ? '2025-02-01T01:00:00.000Z' : null,
-        status: 'ACTIVE',
+        status: expectedStatus,
         subscriptionId: 'STORE_12345'
       });
 
@@ -233,6 +250,12 @@ describe('handler', () => {
     }
   );
 });
+
+function shiftDays(date: Date, days: number): Date {
+  const newDate = new Date();
+  newDate.setDate(date.getDate() + days);
+  return newDate;
+}
 
 function mockSqsEvent(event: PartnerEvent): any {
   const sqsEvent: SQSEvent = SQS_EVENT;

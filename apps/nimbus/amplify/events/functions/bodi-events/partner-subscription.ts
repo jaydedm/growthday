@@ -289,6 +289,10 @@ async function createSubscriptionForSync(
 
   let userSub = await fetchUserSubscription(event.subscriptionId);
 
+  const now = new Date();
+  const expiryDate = toDate(event.subscriptionEnd);
+  const status = expiryDate < now ? 'EXPIRED' : 'ACTIVE';
+
   if (userSub) {
     logger.info('UserSubscription already exists, updating');
 
@@ -300,7 +304,7 @@ async function createSubscriptionForSync(
         : null,
       expirationDate: toDate(event.subscriptionEnd).toISOString(),
       subscriptionId: event.subscriptionId,
-      status: 'ACTIVE' as UserSubscriptionStatus
+      status
     });
   } else {
     logger.info('Creating UserSubscription');
@@ -313,7 +317,7 @@ async function createSubscriptionForSync(
         ? toDate(event.subscriptionRenewed).toISOString()
         : null,
       expirationDate: toDate(event.subscriptionEnd).toISOString(),
-      status: 'ACTIVE'
+      status
     });
   }
 

@@ -6,7 +6,8 @@ import { Backend } from '../../../backend';
 
 export const revenueCatToBrazeHandler = defineFunction({
   name: 'revenueCatToBrazeHandler',
-  entry: './handler.ts'
+  entry: './handler.ts',
+  timeoutSeconds: 15
 });
 
 /**
