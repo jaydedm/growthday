@@ -151,7 +151,7 @@ export const prodCourseTitleLookup: Record<number, string> = {
   147: 'the-core-sessions'
 };
 
-const prodLessonLookup: Record<number, string> = {
+export const prodLessonLookup: Record<number, string> = {
   1: 'welcome-to-brendon-burchard-s-high-performance-habits-builder',
   2: 'the-1-mistake-part-i',
   3: 'clarity-builder-practice-one-envision-the-future-four',
