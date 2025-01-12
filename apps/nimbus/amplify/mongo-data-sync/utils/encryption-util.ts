@@ -34,7 +34,8 @@ export class EncryptionUtil {
   private async initializeSecretKey(ssmParameterPath: string): Promise<void> {
     try {
       //const encryptionKey = await this.getParameterFromSSM(ssmParameterPath);
-      const encryptionKey = 'Hk^sg6Nvdb$zMFmT';
+      // UAT - const encryptionKey = 'Hk^sg6Nvdb$zMFmT';
+      const encryptionKey = 'qqK$4L@s!ahkzcdd';
       this.secretKey = EncryptionUtil.createSecretKey(encryptionKey);
     } catch (error) {
       console.error('Error initializing secret key:', error);
