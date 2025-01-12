@@ -132,9 +132,10 @@ export const handler = async (
 
     // Open a write stream to write data to the CSV file incrementally
     const writeStream = fs.createWriteStream(file_path);
-    const updatedHeaders = ['cognitoUserId', ...CSV_HEADERS];
+    //const updatedHeaders = ['cognitoUserId', ...CSV_HEADERS];
     // Write the headers to the CSV file
-    writeStream.write(`${updatedHeaders.join(',')}\n`);
+    //writeStream.write(`${updatedHeaders.join(',')}\n`);
+    writeStream.write(`${CSV_HEADERS.join(',')}\n`);
 
     const query = UUID_FILTER ? { uuid: UUID_FILTER } : {};
     logger.info('Processing collection', { query, BATCH_START, BATCH_SIZE });
@@ -148,37 +149,37 @@ export const handler = async (
         !email ||
         email.includes('@yopmail') ||
         email.includes('@toptal') ||
-        email.includes('@mailinator')
+        email.includes('@mailinator') ||
+        !isValidEmail(email)
       ) {
         logger.warn('Skipping test email account', { email });
         ++skippedCount;
         continue;
       }
 
-      const uuid = doc['uuid'];
-      const cognitoUserId = await getCognitoUser({ uuid, email, doc });
+      //const uuid = doc['uuid'];
+      //const cognitoUserId = await getCognitoUser({ uuid, email, doc });
 
-      if (cognitoUserId) {
-        // Extract fields for the CSV row
-        const row = CSV_HEADERS.map((header) => {
-          // Handle nested fields like 'profile.backgroundImageKey'
-          if (header.includes('.')) {
-            const [firstKey, ...restKeys] = header.split('.');
-            let value = doc[firstKey];
-            for (const key of restKeys) {
-              value = value ? value[key] : null;
-            }
-            return value !== undefined && value !== null ? `"${value}"` : '""';
+      //if (cognitoUserId) {
+      // Extract fields for the CSV row
+      const row = CSV_HEADERS.map((header) => {
+        // Handle nested fields like 'profile.backgroundImageKey'
+        if (header.includes('.')) {
+          const [firstKey, ...restKeys] = header.split('.');
+          let value = doc[firstKey];
+          for (const key of restKeys) {
+            value = value ? value[key] : null;
           }
-          // Handle normal fields
-          const value = doc[header];
           return value !== undefined && value !== null ? `"${value}"` : '""';
-        });
+        }
+        // Handle normal fields
+        const value = doc[header];
+        return value !== undefined && value !== null ? `"${value}"` : '""';
+      });
 
-        // Write the row to the file immediately to save memory
-        const updatedEntries = [cognitoUserId, ...row];
-        writeStream.write(`${updatedEntries.join(',')}\n`);
-      }
+      // Write the row to the file immediately to save memory
+      //const updatedEntries = [cognitoUserId, ...row];
+      writeStream.write(`${row.join(',')}\n`);
     }
 
     // Ensure the MongoDB client connection is closed
@@ -231,270 +232,3 @@ export const handler = async (
     skippedCount
   };
 };
-
-async function getCognitoUser({
-  uuid,
-  email,
-  doc
-}: {
-  uuid: string;
-  email: string;
-  doc: any;
-}): Promise<string> {
-  const existingUser = await retryWithBackoff(
-    () => findUserByEmail({ email, userPoolId: USER_POOL_ID }),
-    logger
-  );
-
-  if (existingUser?.Username) {
-    return existingUser?.Username;
-  }
-
-  // This users doesn't exist in Cognito
-  logger.info(`User NOT_FOUND for email: ${email}`);
-
-  // Check if we should just skip them.
-  if (!isValidEmail(email)) {
-    logger.warn('User does not have a valid email address', {
-      email
-    });
-    return '';
-  }
-  // Skip test accounts
-  if (
-    email.includes('@yopmail') ||
-    email.includes('@toptal') ||
-    email.includes('@mailinator')
-  ) {
-    logger.warn('Skipping test email account', { email });
-    return '';
-  }
-
-  // Call the create process for this users
-  const userAttributes: any = getUserAttributes({ uuid, email, doc });
-
-  logger.info('Creating new user', {
-    email,
-    userAttributes
-  });
-  const newUser = await retryWithBackoff(
-    () =>
-      createUser(
-        {
-          email,
-          userPoolId: USER_POOL_ID,
-          createdAt: doc['createTimestamp']
-        },
-        userAttributes
-      ),
-    logger
-  );
-
-  logger.info('New User created.', { newUser });
-  // Increment global count.
-  ++createCount;
-  const cognitoUserId = newUser?.Username ?? '';
-  let badges = {};
-  // If the user is a growthday account then grant the team badge
-  if (email.includes('@growthday.com') || email.includes('@hpxlife.com')) {
-    logger.info('Granting team badge to growthday user', { email });
-
-    badges = {
-      growthday: true
-    };
-  }
-
-  const createdDate = new Date(Number(doc['createTimestamp'])).toISOString();
-
-  let normalizedProfileImageKey = undefined;
-  const profileImageKey = doc['profileImageKey'];
-  if (profileImageKey && profileImageKey?.trim().length > 0) {
-    normalizedProfileImageKey = profileImageKey.trim();
-  }
-
-  let backgroundImage: string = doc['profile.backgroundImageKey'];
-  logger.debug('background Image', { backgroundImage });
-  let normalizedBackgroundImage = undefined;
-  if (backgroundImage && backgroundImage?.trim().length > 0) {
-    normalizedBackgroundImage = backgroundImage.trim();
-  }
-
-  logger.debug('Profile Images', {
-    normalizedProfileImageKey,
-    normalizedBackgroundImage
-  });
-
-  // Create the initial UserProfile for the user in 3.0
-  const profilePromise = upsertUserProfile(
-    cognitoUserId,
-    {
-      badges,
-      displayName: userAttributes['name'],
-      ...(normalizedProfileImageKey && {
-        profileImage: {
-          url: `${CDN_URL}/${encodeURIComponent(normalizedProfileImageKey)}`
-        }
-      }),
-      ...(normalizedBackgroundImage && {
-        cover: {
-          url: `${CDN_URL}/${encodeURIComponent(normalizedBackgroundImage)}`
-        }
-      })
-    },
-    appsyncClient,
-    logger,
-    createdDate
-  );
-
-  await migrateFirstPromoterId(
-    cognitoUserId,
-    email,
-    userAttributes['given_name'],
-    userAttributes['family_name'],
-    uuid
-  );
-
-  const attributes: SyncBrazeUserAttributes = {
-    external_id: uuid,
-    email: email,
-    date_of_first_session: createdDate
-  };
-
-  logger.debug('user attributes', { userAttributes });
-  const phone_number = userAttributes['phone_number'];
-  if (phone_number && phone_number.trim().length > 3) {
-    attributes.phone = phone_number;
-  }
-
-  logger.debug('given_name');
-  if (
-    userAttributes['given_name'] &&
-    userAttributes['given_name']?.trim().length > 0
-  ) {
-    attributes.first_name = userAttributes['given_name'];
-  }
-
-  logger.debug('family_name');
-  if (
-    userAttributes['family_name'] &&
-    userAttributes['family_name']?.trim().length > 0
-  ) {
-    attributes.last_name = userAttributes['family_name'];
-  }
-
-  logger.debug('zoneinfo');
-  if (
-    userAttributes['zoneinfo'] &&
-    userAttributes['zoneinfo']?.trim().length > 0
-  ) {
-    attributes.time_zone = userAttributes['zoneinfo'];
-  }
-
-  logger.debug('iso2');
-  if (doc['iso2'] && doc['iso2']?.trim().length > 0) {
-    attributes.country = doc['iso2'];
-  }
-
-  logger.info('braze attributes', { attributes });
-  const identifierPromises: Promise<void>[] = [
-    upsertExternalIdentifier(cognitoUserId, 'UUID', uuid, logger),
-    upsertExternalIdentifier(cognitoUserId, 'EMAIL', email, logger),
-    updateRevenueCat(uuid, email, userAttributes['name'], phone_number),
-    syncBrazeUserAttributes(attributes, BRAZE_API_KEY ?? '', logger)
-  ];
-
-  // Add Stripe ID upsert if it exists
-  const stripeCustomerId = doc['stripeCustomerId'];
-  if (stripeCustomerId) {
-    const normalizedStripeId = stripeCustomerId.trim();
-    if (normalizedStripeId) {
-      logger.info('Stripe Id exists for user', { normalizedStripeId });
-      identifierPromises.push(
-        upsertExternalIdentifier(
-          cognitoUserId,
-          'STRIPE_GROWTHDAYINC',
-          normalizedStripeId,
-          logger
-        )
-      );
-    }
-  }
-
-  // Wait for the profile and external identifiers to be created
-  await Promise.all([profilePromise, ...identifierPromises]);
-
-  return cognitoUserId;
-}
-
-function getUserAttributes({
-  uuid,
-  email,
-  doc
-}: {
-  uuid: string;
-  email: string;
-  doc: any;
-}) {
-  const fullName = doc['fullName'];
-  logger.debug('Parsing name', { fullName });
-  const { given_name, family_name, name } = parseFullName(fullName, logger);
-
-  logger.debug('Name', { given_name, family_name, name });
-  // Collect various custom properties for Cognito
-  let customUserProps: Record<string, string> = {};
-  const phoneNumber: string = doc['phoneNumber'];
-  const countryCode: string = doc['countryCode'];
-  logger.debug('phone info', { phoneNumber, countryCode });
-
-  if (phoneNumber) {
-    // Normalize and set phone number with country code
-    const normalizedPhoneNumber = phoneNumber?.trim();
-    const normalizedCountryCode = countryCode?.trim();
-    if (normalizedPhoneNumber) {
-      const phoneNum = formatPhoneNumber(
-        normalizedPhoneNumber,
-        normalizedCountryCode
-      );
-
-      if (phoneNum) {
-        customUserProps['phone_number'] = phoneNum;
-      }
-    }
-  }
-
-  let address: { [key: string]: string } = {};
-  const zipCode = doc['zipCode'];
-  logger.debug('zipCode', { zipCode });
-  if (zipCode && zipCode?.trim().length > 0) {
-    address['postal_code'] = zipCode.trim();
-  }
-  const country = doc['country'];
-  const iso2 = doc['iso2'];
-  logger.debug('country info', { country, iso2 });
-  if (country && country.trim().length > 0) {
-    address['country'] = country.trim();
-  } else if (iso2 && iso2.trim().length > 0) {
-    address['country'] = iso2.trim();
-  }
-
-  const ianaTimezone = doc['ianaTimezone'];
-  logger.debug('ianaTimezone', { ianaTimezone });
-  if (ianaTimezone) {
-    let zoneinfo = ianaTimezone.trim();
-    if (zoneinfo.length > 0) {
-      customUserProps['zoneinfo'] = zoneinfo;
-    }
-  }
-
-  return {
-    given_name,
-    family_name,
-    name,
-    'custom:uuid': uuid,
-    'custom:migrated_user': 'true',
-    'custom:profile_completed': 'true',
-    email,
-    email_verified: 'true',
-    ...customUserProps
-  };
-}

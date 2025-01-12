@@ -42,13 +42,13 @@ import {
   certificateMigrationHandler,
   challengeNotesMigrationHandler,
   createElrondUserHandler,
-  createUsersCsvHandler,
   dailyLifeScoreMigrationHandler,
   deleteUserHandler,
   eventNoteMigrationHandler,
   growthCoinTransacionMigrationHandler,
   journalMigrationHandler,
   lessonNotesMigrationHandler,
+  lookupUserHandler,
   monthlyLifeScoreMigrationHandler,
   noteMigrationHandler,
   thirdPartyMigrationHandler
@@ -156,7 +156,7 @@ const schema = a
     allow.resource(certificateMigrationHandler),
     allow.resource(thirdPartyMigrationHandler),
     allow.resource(deleteUserHandler),
-    allow.resource(createUsersCsvHandler),
+    allow.resource(lookupUserHandler),
 
     // Firstpromoter handlers
     allow.resource(getReferralProfileHandler),

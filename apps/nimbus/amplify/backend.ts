@@ -87,6 +87,7 @@ import {
   growthCoinTransacionMigrationHandler,
   journalMigrationHandler,
   lessonNotesMigrationHandler,
+  lookupUserHandler,
   monthlyLifeScoreMigrationHandler,
   noteMigrationHandler,
   thirdPartyMigrationHandler
@@ -180,7 +181,8 @@ const backend = defineBackend({
   journalMigrationHandler,
   certificateMigrationHandler,
   thirdPartyMigrationHandler,
-  createUsersCsvHandler
+  createUsersCsvHandler,
+  lookupUserHandler
 });
 
 const s3PolicyStatement = new iam.PolicyStatement({

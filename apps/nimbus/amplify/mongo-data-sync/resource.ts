@@ -55,7 +55,8 @@ export function createMongoDataSync(backend: Backend) {
         backend.certificateMigrationHandler.resources.lambda,
       thirdPartyMigrationHandler:
         backend.thirdPartyMigrationHandler.resources.lambda,
-      createUsersCsvHandler: backend.createUsersCsvHandler.resources.lambda
+      createUsersCsvHandler: backend.createUsersCsvHandler.resources.lambda,
+      lookupUserHandler: backend.lookupUserHandler.resources.lambda
     }
   );
 
@@ -80,6 +81,7 @@ export interface MongoDataSyncStackProps extends NestedStackProps {
   certificateMigrationHandler: lambda.IFunction;
   thirdPartyMigrationHandler: lambda.IFunction;
   createUsersCsvHandler: lambda.IFunction;
+  lookupUserHandler: lambda.IFunction;
 }
 
 /**
@@ -101,6 +103,7 @@ export class MongoDataSyncStack extends NestedStack {
   private readonly certificateMigrationHandler: lambda.IFunction;
   private readonly thirdPartyMigrationHandler: lambda.IFunction;
   private readonly createUsersCsvHandler: lambda.IFunction;
+  private readonly lookupUserHandler: lambda.IFunction;
 
   constructor(scope: Construct, id: string, props: MongoDataSyncStackProps) {
     super(scope, id, props);
@@ -121,6 +124,7 @@ export class MongoDataSyncStack extends NestedStack {
     this.certificateMigrationHandler = props.certificateMigrationHandler;
     this.thirdPartyMigrationHandler = props.thirdPartyMigrationHandler;
     this.createUsersCsvHandler = props.createUsersCsvHandler;
+    this.lookupUserHandler = props.lookupUserHandler;
 
     // Create a new S3 bucket
     this.s3Bucket = new s3.Bucket(this, 'MongoDataSyncBucket', {
@@ -412,9 +416,16 @@ export class MongoDataSyncStack extends NestedStack {
       )
       .addRetry(STEP_RETRY_CONFIG);
 
+    const lookupUserTask = new LambdaInvoke(this, 'lookupUserHandler', {
+      lambdaFunction: this.lookupUserHandler,
+      outputPath: '$.Payload'
+    })
+      .addRetry(STEP_RETRY_CONFIG)
+      .next(migrateUserDataTasks);
+
     // Define Map for per user migration - s3 reading version..
     const migrateUserDataMap = new DistributedMap(this, 'MigrateUserDataMap', {
-      maxConcurrency: 150,
+      maxConcurrency: 100,
       mapExecutionType: StateMachineType.STANDARD,
       resultWriter: new stepfunctions.ResultWriter({
         bucket: this.s3Bucket,
@@ -424,7 +435,7 @@ export class MongoDataSyncStack extends NestedStack {
         bucket: this.s3Bucket,
         key: 'user_data_migration.csv'
       })
-    }).itemProcessor(migrateUserDataTasks, {
+    }).itemProcessor(lookupUserTask, {
       mode: ProcessorMode.DISTRIBUTED,
       executionType: ProcessorType.EXPRESS
     });

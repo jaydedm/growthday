@@ -39,6 +39,18 @@ export const createUsersCsvHandler = defineFunction({
   }
 });
 
+export const lookupUserHandler = defineFunction({
+  name: 'lookup-user',
+  entry: './lookup-user.ts',
+  timeoutSeconds: TIMEOUT_SECS,
+  environment: {
+    LOG_LEVEL: 'INFO',
+    POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
+    POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+    CDN_URL
+  }
+});
+
 export const createElrondUserHandler = defineFunction({
   name: 'create-elrond-user',
   entry: './create-elrond-user.ts',

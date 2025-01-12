@@ -26,8 +26,8 @@ import { getReferralEarningsSummaryHandler } from '../functions/queries/get-refe
 import { getReferralProfileHandler } from '../functions/queries/get-referral-profile/resource';
 import {
   createElrondUserHandler,
-  createUsersCsvHandler,
   deleteUserHandler,
+  lookupUserHandler,
   thirdPartyMigrationHandler
 } from '../mongo-data-sync/functions/resource';
 import { getResourceName } from '../utils/get-resource-name';
@@ -188,7 +188,7 @@ export const auth = defineAuth({
       .to(['updateUserAttributes', 'getUser']),
     allow.resource(deleteUserHandler).to(['deleteUser']),
     allow
-      .resource(createUsersCsvHandler)
+      .resource(lookupUserHandler)
       .to(['manageUsers', 'managePasswordRecovery', 'listUsers'])
   ]
 });
