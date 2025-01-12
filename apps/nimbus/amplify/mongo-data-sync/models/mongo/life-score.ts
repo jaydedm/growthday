@@ -97,7 +97,8 @@ export function transformDailyHabit(
     nutritionScore: getScore(DailyHabitCategory.NUTRITION),
     averageScorePercentage: averageScore,
     createdAt: new Date(assessment.createTimestamp).toISOString(),
-    owner
+    // LifeScores use the form Username::sub
+    owner: `${owner}::${owner}`
   };
 }
 
@@ -133,6 +134,7 @@ export function transformMonthlyHabit(
     learningScore: getScore(MonthlyHabitCategory.LEARNING),
     averageScorePercentage: averageScore,
     createdAt: new Date(assessment.createTimestamp).toISOString(),
-    owner
+    // LifeScores use the form Username::sub
+    owner: `${owner}::${owner}`
   };
 }
