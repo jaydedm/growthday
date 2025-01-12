@@ -101,6 +101,16 @@ export const handler: Schema['getReferralEarningsSummary']['functionHandler'] =
   async (event) => {
     logger.info('GetReferralEarningsSummary handler started');
 
+    const result: Schema['ReferralEarningsSummary']['type'] = {
+      totalCustomerCount: 0,
+      totalLeadsCount: 0,
+      totalVisitorCount: 0,
+      currentMonthEarnings: 0,
+      totalEarningsPaid: 0,
+      transactions: [],
+      nextPayDay: calculateNextPayDay()
+    };
+
     try {
       assertAuthValidation(event);
       const { username } = event.identity as AppSyncIdentityCognito;
@@ -124,7 +134,7 @@ export const handler: Schema['getReferralEarningsSummary']['functionHandler'] =
 
       if (!firstPromoterId) {
         logger.error('First promoter ID not found in user attributes');
-        throw new Error('FIRST_PROMOTER_ID_NOT_FOUND');
+        return result;
       }
 
       const params = {
@@ -140,16 +150,6 @@ export const handler: Schema['getReferralEarningsSummary']['functionHandler'] =
       };
 
       logger.debug('Sending request to FirstPromoter API');
-
-      const result: Schema['ReferralEarningsSummary']['type'] = {
-        totalCustomerCount: 0,
-        totalLeadsCount: 0,
-        totalVisitorCount: 0,
-        currentMonthEarnings: 0,
-        totalEarningsPaid: 0,
-        transactions: [],
-        nextPayDay: calculateNextPayDay()
-      };
 
       const { data } = await firstPromoterAxios.get('/reports/promoters', {
         params

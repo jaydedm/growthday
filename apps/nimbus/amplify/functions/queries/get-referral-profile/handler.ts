@@ -49,7 +49,7 @@ export const handler: Schema['getReferralProfile']['functionHandler'] = async (
 
     if (!firstPromoterId) {
       logger.error('First promoter ID not found in user attributes');
-      throw new Error('FIRST_PROMOTER_ID_NOT_FOUND');
+      return null;
     }
 
     const params = { id: firstPromoterId };

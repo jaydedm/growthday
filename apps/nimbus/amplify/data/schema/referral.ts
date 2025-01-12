@@ -19,7 +19,7 @@ export const referralSchema = {
   }),
 
   ReferralEarningsSummary: a.customType({
-    currentMonthEarnings: a.integer().required(),
+    currentMonthEarnings: a.float().required(),
     totalCustomerCount: a.integer().required(),
     transactions: a
       .ref('ReferralTransactionDetail')
