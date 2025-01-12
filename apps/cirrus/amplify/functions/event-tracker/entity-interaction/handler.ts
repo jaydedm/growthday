@@ -70,7 +70,7 @@ async function getImpressionData(event: RudderEvent<FrontEndEvent>) {
  * Checks if the given event is of type `Element visible`.
  */
 function isElementVisibleEvent(event: RudderEvent<FrontEndEvent>): boolean {
-  return event.event.toLowerCase() === RudderEventName.ELEMENT_VISIBLE;
+  return event.event?.toLowerCase() === RudderEventName.ELEMENT_VISIBLE;
 }
 
 /**

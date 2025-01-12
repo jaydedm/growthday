@@ -99,7 +99,11 @@ export class EventsConstruct extends constructs.Construct {
       enabled: true,
       eventBus: eventBus,
       eventPattern: {
-        source: ['rudderstack']
+        source: ['rudderstack'],
+        detailType: ['front-end-events'],
+        detail: {
+          type: ['page', 'track']
+        }
       },
       targets: [new targets.SqsQueue(this.interactionsQueue)]
     });

@@ -88,7 +88,7 @@ export interface RudderAwsEventBridgeEvent<T> {
 export interface RudderEvent<T> {
   channel: string;
   context: any;
-  event: RudderEventName | string;
+  event?: RudderEventName | string | undefined;
   messageId: string;
   originalTimestamp: string;
   properties: T;
