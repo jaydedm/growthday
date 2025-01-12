@@ -75,7 +75,9 @@ export const handler: Handler<any, any> = async (
 
   logger.info('existingUser', { existingUser });
 
-  if (!existingUser) {
+  if (existingUser) {
+    cognitoUserId = existingUser?.Username || '';
+  } else {
     logger.info('USER_NOT_FOUND', { email, uuid });
     logger.info('Parsing name', { fullName });
     const { given_name, family_name, name } = parseFullName(fullName, logger);
