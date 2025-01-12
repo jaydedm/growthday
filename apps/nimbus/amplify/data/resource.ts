@@ -9,6 +9,7 @@ import { postSignupConfirmation } from '../functions/auth/post-signup-confirmati
 import { postSignUpWorker } from '../functions/auth/post-signup-worker/resource';
 import { preSignUp } from '../functions/auth/pre-signup/resource';
 import { addMessageHandler } from '../functions/mutations/add-message/resource';
+import { createGiftSubscriptionsHandler } from '../functions/mutations/create-gift-subscriptions/resource';
 import { generateCourseCertificateHandler } from '../functions/mutations/generate-course-certificate/resource';
 import { joinReferralProgramHandler } from '../functions/mutations/join-referral-program/resource';
 import {
@@ -41,6 +42,7 @@ import {
   certificateMigrationHandler,
   challengeNotesMigrationHandler,
   createElrondUserHandler,
+  createUsersCsvHandler,
   dailyLifeScoreMigrationHandler,
   deleteUserHandler,
   eventNoteMigrationHandler,
@@ -82,7 +84,6 @@ import { socialProofSchema } from './schema/social-proof';
 import { teamSchema } from './schema/team';
 import { userSchema } from './schema/user';
 import { userSubscriptionSchema } from './schema/user-subscription';
-import { createGiftSubscriptionsHandler } from '../functions/mutations/create-gift-subscriptions/resource';
 
 const schema = a
   .schema({
@@ -155,6 +156,7 @@ const schema = a
     allow.resource(certificateMigrationHandler),
     allow.resource(thirdPartyMigrationHandler),
     allow.resource(deleteUserHandler),
+    allow.resource(createUsersCsvHandler),
 
     // Firstpromoter handlers
     allow.resource(getReferralProfileHandler),

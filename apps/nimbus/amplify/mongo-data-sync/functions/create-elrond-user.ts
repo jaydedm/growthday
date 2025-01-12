@@ -18,6 +18,7 @@ import { retryWithBackoff } from '../utils/retryWithBackoff';
 const USER_POOL_ID = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
 const CDN_URL = process.env.CDN_URL || 'https://d2e4f6qtfbb8d8.cloudfront.net';
+const UPDATE_EXISTING_USERS = process.env.UPDATE_EXISTING_USERS || 'false';
 
 export const logger = new Logger({
   logLevel: LOG_LEVEL as LogLevel,
@@ -225,7 +226,7 @@ export const handler: Handler<any, any> = async (
       });
       throw new Error('Unable to create the user!!');
     }
-  } else {
+  } else if (UPDATE_EXISTING_USERS === 'true') {
     logger.info('Existing User found', { existingUser });
     if (existingUser?.Username) {
       cognitoUserId = existingUser?.Username;

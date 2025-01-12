@@ -11,7 +11,8 @@ import {
   Map,
   ProcessorMode,
   ProcessorType,
-  StateMachine
+  StateMachine,
+  StateMachineType
 } from 'aws-cdk-lib/aws-stepfunctions';
 import { LambdaInvoke } from 'aws-cdk-lib/aws-stepfunctions-tasks';
 import { Construct } from 'constructs';
@@ -53,7 +54,8 @@ export function createMongoDataSync(backend: Backend) {
       certificateMigrationHandler:
         backend.certificateMigrationHandler.resources.lambda,
       thirdPartyMigrationHandler:
-        backend.thirdPartyMigrationHandler.resources.lambda
+        backend.thirdPartyMigrationHandler.resources.lambda,
+      createUsersCsvHandler: backend.createUsersCsvHandler.resources.lambda
     }
   );
 
@@ -77,6 +79,7 @@ export interface MongoDataSyncStackProps extends NestedStackProps {
   challengeNotesMigrationHandler: lambda.IFunction;
   certificateMigrationHandler: lambda.IFunction;
   thirdPartyMigrationHandler: lambda.IFunction;
+  createUsersCsvHandler: lambda.IFunction;
 }
 
 /**
@@ -97,6 +100,7 @@ export class MongoDataSyncStack extends NestedStack {
   private readonly challengeNotesMigrationHandler: lambda.IFunction;
   private readonly certificateMigrationHandler: lambda.IFunction;
   private readonly thirdPartyMigrationHandler: lambda.IFunction;
+  private readonly createUsersCsvHandler: lambda.IFunction;
 
   constructor(scope: Construct, id: string, props: MongoDataSyncStackProps) {
     super(scope, id, props);
@@ -116,6 +120,7 @@ export class MongoDataSyncStack extends NestedStack {
     this.challengeNotesMigrationHandler = props.challengeNotesMigrationHandler;
     this.certificateMigrationHandler = props.certificateMigrationHandler;
     this.thirdPartyMigrationHandler = props.thirdPartyMigrationHandler;
+    this.createUsersCsvHandler = props.createUsersCsvHandler;
 
     // Create a new S3 bucket
     this.s3Bucket = new s3.Bucket(this, 'MongoDataSyncBucket', {
@@ -229,6 +234,87 @@ export class MongoDataSyncStack extends NestedStack {
       }
     ).addRetry(STEP_RETRY_CONFIG);
 
+    const thirdPartyUserMigrationTask = new LambdaInvoke(
+      this,
+      'thirdParyUserMigrationTask',
+      {
+        lambdaFunction: this.thirdPartyMigrationHandler,
+        outputPath: '$.Payload'
+      }
+    );
+
+    const migrateDataTasks = new stepfunctions.Parallel(
+      this,
+      'MigrateDataParallel'
+    )
+      .branch(thirdPartyUserMigrationTask)
+      .addRetry(STEP_RETRY_CONFIG);
+    // Add Lambda task to process each batch in the Map state
+    const createElrondUserTask = new LambdaInvoke(
+      this,
+      'CreateElrondUserTask',
+      {
+        lambdaFunction: this.createElrondUserHandler,
+        outputPath: '$.Payload'
+      }
+    )
+      .addRetry(STEP_RETRY_CONFIG)
+      .next(migrateDataTasks);
+
+    // Define Map for per user migration - s3 reading version..
+    const migrateUserMap = new DistributedMap(this, 'MigrateUserMap', {
+      maxConcurrency: 90,
+      mapExecutionType: StateMachineType.STANDARD,
+      resultWriter: new stepfunctions.ResultWriter({
+        bucket: this.s3Bucket,
+        prefix: 'results'
+      }),
+      itemReader: new stepfunctions.S3CsvItemReader({
+        bucket: this.s3Bucket,
+        //key: stepfunctions.JsonPath.stringAt('$.fileName'),
+        key: 'user-data-batch.csv' // TODO: Might need to find a way to load multiple files in parallel in PROD?
+        //maxItems: 5 // TODO: change this for better paralliziation later.
+      })
+    }).itemProcessor(createElrondUserTask, {
+      mode: ProcessorMode.DISTRIBUTED,
+      executionType: ProcessorType.EXPRESS
+    });
+
+    // Define Map State for parallel processing of batches Retrieves all of the user data from Mongo and writes batches into CSV format
+    const processUsersMap = new Map(this, 'ProcessUsersMap', {
+      maxConcurrency: 10, // Concurrency limit for parallel execution
+      itemsPath: stepfunctions.JsonPath.stringAt('$.batches'),
+      parameters: {
+        'batch_start.$': '$$.Map.Item.Value.batch_start',
+        'batch_end.$': '$$.Map.Item.Value.batch_end',
+        'file_name.$': "States.Format('user-data-batch.csv')"
+        //"States.Format('user-data-batch={}.csv', $$.Map.Item.Value.batch_start)"
+      }
+    }).itemProcessor(generateCSVFromMongoTask.next(migrateUserMap));
+
+    // State Machine Definition
+    new StateMachine(this, getResourceName('MongoDataSyncStateMachine'), {
+      definition: createBatchesTask.next(processUsersMap),
+      timeout: cdk.Duration.minutes(180),
+      role: stepFunctionRole
+    });
+
+    // **************************************************************************************
+    // WORKFLOW 2 migrate already migrated cognito users data!
+    // **************************************************************************************
+    // Create Users need access to the S3 output bucket for the workflow
+    //this.s3Bucket.grantPut(this.createUsersCsvHandler);
+    //this.createUsersCsvHandler.addToRolePolicy(s3PolicyStatement);
+    // this.createUsersCsvHandler.addToRolePolicy(ssmPolicyStatement);
+    const createUsersCsvTask = new LambdaInvoke(this, 'createUsersCsvHandler', {
+      lambdaFunction: this.createUsersCsvHandler,
+      outputPath: '$.Payload',
+      payload: stepfunctions.TaskInput.fromObject({
+        bucket: this.s3Bucket.bucketName,
+        file_name: 'user_data_migration.csv'
+      })
+    });
+
     const dailyLifeScoreMigrationTask = new LambdaInvoke(
       this,
       'DailyLifeScoreMigrationTask',
@@ -309,77 +395,43 @@ export class MongoDataSyncStack extends NestedStack {
       }
     );
 
-    const thirdPartyUserMigrationTask = new LambdaInvoke(
+    const migrateUserDataTasks = new stepfunctions.Parallel(
       this,
-      'thirdParyUserMigrationTask',
-      {
-        lambdaFunction: this.thirdPartyMigrationHandler,
-        outputPath: '$.Payload'
-      }
-    );
-
-    const migrateDataTasks = new stepfunctions.Parallel(
-      this,
-      'MigrateDataParallel'
+      'MigrateUserDataParallel'
     )
       .branch(
-        // dailyLifeScoreMigrationTask,
-        // monthlyLifeScoreMigrationTask,
-        // growthCoinTransacionMigrationTask,
-        // noteMigrationTask,
-        // eventNotesMigrationTask,
-        // lessonNotesMigrationTask,
-        // challengeNotesMigrationTask,
-        // journalMigrationTask,
-        // certificateMigrationTask,
-        thirdPartyUserMigrationTask
+        dailyLifeScoreMigrationTask,
+        monthlyLifeScoreMigrationTask,
+        growthCoinTransacionMigrationTask,
+        noteMigrationTask,
+        eventNotesMigrationTask,
+        lessonNotesMigrationTask,
+        challengeNotesMigrationTask,
+        journalMigrationTask,
+        certificateMigrationTask
       )
       .addRetry(STEP_RETRY_CONFIG);
-    // Add Lambda task to process each batch in the Map state
-    const createElrondUserTask = new LambdaInvoke(
-      this,
-      'CreateElrondUserTask',
-      {
-        lambdaFunction: this.createElrondUserHandler,
-        outputPath: '$.Payload'
-      }
-    )
-      .addRetry(STEP_RETRY_CONFIG)
-      .next(migrateDataTasks);
 
     // Define Map for per user migration - s3 reading version..
-    const migrateUserMap = new DistributedMap(this, 'MigrateUserMap', {
-      maxConcurrency: 90,
+    const migrateUserDataMap = new DistributedMap(this, 'MigrateUserDataMap', {
+      maxConcurrency: 150,
+      mapExecutionType: StateMachineType.STANDARD,
       resultWriter: new stepfunctions.ResultWriter({
         bucket: this.s3Bucket,
         prefix: 'results'
       }),
       itemReader: new stepfunctions.S3CsvItemReader({
         bucket: this.s3Bucket,
-        //key: stepfunctions.JsonPath.stringAt('$.fileName'),
-        key: 'user-data-batch.csv' // TODO: Might need to find a way to load multiple files in parallel in PROD?
-        //maxItems: 5 // TODO: change this for better paralliziation later.
+        key: 'user_data_migration.csv'
       })
-    }).itemProcessor(createElrondUserTask, {
+    }).itemProcessor(migrateUserDataTasks, {
       mode: ProcessorMode.DISTRIBUTED,
       executionType: ProcessorType.EXPRESS
     });
 
-    // Define Map State for parallel processing of batches Retrieves all of the user data from Mongo and writes batches into CSV format
-    const processUsersMap = new Map(this, 'ProcessUsersMap', {
-      maxConcurrency: 10, // Concurrency limit for parallel execution
-      itemsPath: stepfunctions.JsonPath.stringAt('$.batches'),
-      parameters: {
-        'batch_start.$': '$$.Map.Item.Value.batch_start',
-        'batch_end.$': '$$.Map.Item.Value.batch_end',
-        'file_name.$': "States.Format('user-data-batch.csv')"
-        //"States.Format('user-data-batch={}.csv', $$.Map.Item.Value.batch_start)"
-      }
-    }).itemProcessor(generateCSVFromMongoTask.next(migrateUserMap));
-
     // State Machine Definition
-    new StateMachine(this, getResourceName('MongoDataSyncStateMachine'), {
-      definition: createBatchesTask.next(processUsersMap),
+    new StateMachine(this, getResourceName('MongoDataMigrationStateMachine'), {
+      definition: createUsersCsvTask.next(migrateUserDataMap),
       timeout: cdk.Duration.minutes(180),
       role: stepFunctionRole
     });

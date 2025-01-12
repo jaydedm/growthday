@@ -1,5 +1,6 @@
 import { defineBackend } from '@aws-amplify/backend';
 import { Stack } from 'aws-cdk-lib';
+import * as iam from 'aws-cdk-lib/aws-iam';
 import { config as readEnv } from 'dotenv';
 import { addBaselineTagsToFunctions } from './addBaselineTagsToLambdas';
 import { overrideAuthResources } from './auth/overrides';
@@ -80,6 +81,7 @@ import {
   certificateMigrationHandler,
   challengeNotesMigrationHandler,
   createElrondUserHandler,
+  createUsersCsvHandler,
   dailyLifeScoreMigrationHandler,
   eventNoteMigrationHandler,
   growthCoinTransacionMigrationHandler,
@@ -177,8 +179,17 @@ const backend = defineBackend({
   eventNoteMigrationHandler,
   journalMigrationHandler,
   certificateMigrationHandler,
-  thirdPartyMigrationHandler
+  thirdPartyMigrationHandler,
+  createUsersCsvHandler
 });
+
+const s3PolicyStatement = new iam.PolicyStatement({
+  actions: ['s3:PutObject'],
+  resources: ['*'] // Wildcard for all objects
+});
+backend.createUsersCsvHandler.resources.lambda.addToRolePolicy(
+  s3PolicyStatement
+);
 
 export type Backend = typeof backend;
 
@@ -278,7 +289,8 @@ overrideParameterStorePermissions(
   backend.revenueCatToBrazeHandler.resources.lambda,
   backend.stripeWebhookHandler.resources.lambda,
   backend.createElrondUserHandler.resources.lambda,
-  backend.thirdPartyMigrationHandler.resources.lambda
+  backend.thirdPartyMigrationHandler.resources.lambda,
+  backend.createUsersCsvHandler.resources.lambda
 );
 
 Stack.of(backend.data).tags.setTag('billing', 'GrowthDay 3.0');

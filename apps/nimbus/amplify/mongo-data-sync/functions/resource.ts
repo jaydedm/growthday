@@ -20,6 +20,25 @@ const JOURNAL_BUCKET_NAME = 'growth-day-journal-prod';
 const CDN_URL = 'https://d2e4f6qtfbb8d8.cloudfront.net';
 const BRAZE_API_KEY = '80f0e167-3aa2-42a2-b195-93cdbce7e24a';
 
+export const createUsersCsvHandler = defineFunction({
+  name: 'create-users-csv',
+  entry: './create-users-csv.ts',
+  timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
+  environment: {
+    LOG_LEVEL: 'INFO',
+    POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
+    POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+    DATABASE_NAME: 'GrowthDay',
+    DB_CONNECTION_URI,
+    CDN_URL,
+    BRAZE_API_KEY,
+    BATCH_START: '0',
+    BATCH_SIZE: '10',
+    UUID_FILTER: ''
+  }
+});
+
 export const createElrondUserHandler = defineFunction({
   name: 'create-elrond-user',
   entry: './create-elrond-user.ts',
@@ -37,6 +56,7 @@ export const dailyLifeScoreMigrationHandler = defineFunction({
   name: 'daily-life-score-migration',
   entry: './daily-life-score-migration.ts',
   timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
@@ -49,6 +69,7 @@ export const monthlyLifeScoreMigrationHandler = defineFunction({
   name: 'monthly-life-score-migration',
   entry: './monthly-life-score-migration.ts',
   timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
@@ -61,6 +82,7 @@ export const growthCoinTransacionMigrationHandler = defineFunction({
   name: 'growth-coin-transaction-migration',
   entry: './growth-coin-transaction-migration.ts',
   timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
@@ -73,6 +95,7 @@ export const noteMigrationHandler = defineFunction({
   name: 'note-migration',
   entry: './note-migration.ts',
   timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
@@ -85,6 +108,7 @@ export const eventNoteMigrationHandler = defineFunction({
   name: 'event-notes-migration',
   entry: './event-notes-migration.ts',
   timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
@@ -97,6 +121,7 @@ export const lessonNotesMigrationHandler = defineFunction({
   name: 'lesson-notes-migration',
   entry: './lesson-notes-migration.ts',
   timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
@@ -108,7 +133,8 @@ export const lessonNotesMigrationHandler = defineFunction({
 export const challengeNotesMigrationHandler = defineFunction({
   name: 'challenge-notes-migration',
   entry: './challenge-notes-migration.ts',
-  timeoutSeconds: 600,
+  timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'TIMEOUT_SECS',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
@@ -121,6 +147,7 @@ export const journalMigrationHandler = defineFunction({
   name: 'journal-migration',
   entry: './journal-migration.ts',
   timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
@@ -136,6 +163,7 @@ export const certificateMigrationHandler = defineFunction({
   name: 'certificate-migration',
   entry: './certificate-migration.ts',
   timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
@@ -148,6 +176,7 @@ export const thirdPartyMigrationHandler = defineFunction({
   name: 'third-party-user-migration',
   entry: './third-party-user-migration.ts',
   timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
@@ -160,6 +189,7 @@ export const deleteUserHandler = defineFunction({
   name: 'delete-user',
   entry: './delete-user.ts',
   timeoutSeconds: TIMEOUT_SECS,
+  memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'DEBUG'
   }

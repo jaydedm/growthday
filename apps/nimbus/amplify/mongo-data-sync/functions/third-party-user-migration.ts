@@ -22,6 +22,7 @@ import { getEnvVarBySuffix } from '../../utils/get-env-var-by-suffix';
 const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
 const USER_POOL_ID = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 const BRAZE_API_KEY = process.env.BRAZE_API_KEY; //await getSSMParameter(`/shared/braze/api-key`);
+const UPDATE_EXISTING_USERS = process.env.UPDATE_EXISTING_USERS || 'false';
 
 const logger = new Logger({
   logLevel: LOG_LEVEL as LogLevel,
@@ -97,13 +98,13 @@ export const handler: Handler<any, any> = async (
   return {};
 };
 
-async function migrateFirstPromoterId(
+export async function migrateFirstPromoterId(
   cognitoUserId: any,
   email: any,
   given_name: any,
   family_name: any,
   uuid: any
-) {
+): Promise<string | undefined> {
   const externalIdentifiers = await getExternalIdentifierQuery(
     { owner: cognitoUserId, type: { eq: 'FIRST_PROMOTER' } },
     logger
@@ -143,7 +144,7 @@ async function migrateFirstPromoterId(
   }
 }
 
-async function updateRevenueCat(
+export async function updateRevenueCat(
   uuid: string,
   email: string,
   name: string,
