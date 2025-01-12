@@ -210,6 +210,7 @@
   <string name="in_7_days">En 7 días</string>
   <string name="inappropriate_content">Contenido inapropiado</string>
   <string name="incentive_card_details">Gana rachas completando todas las tareas de tu panel de control. Las tablas de clasificación se restablecen todos los meses. Las ganancias en monedas influyen en los empates de racha.</string>
+  <string name="incorrect_username_or_password">Nombre de usuario o contraseña incorrectos</string>
   <string name="intent_collection_title">Vamos a trabajar. ¡Selecciona \n las áreas en las que deseas \n trabajar MÁS!</string>
   <string name="interest_brendon">Uniéndose a la mente maestra privada de Brendon</string>
   <string name="interest_certificate">Convertirse en un entrenador certificado</string>

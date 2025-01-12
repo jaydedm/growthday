@@ -184,6 +184,14 @@ class AuthSessionModel @Inject constructor(
         migrationOptions: AWSCognitoAuthSignInOptions? = null,
     ) {
         clearErrors()
+
+        fun recordMigratedUserSignInError(e: Exception) {
+            DataDogService.logException(
+                message = "AuthSessionModel - Failed to authenticate migrated user - $email",
+                throwable = e
+            )
+        }
+
         if (!isAuthenticating.value) {
             isAuthenticating.value = true
         }
@@ -212,12 +220,10 @@ class AuthSessionModel @Inject constructor(
                         .build()
                     signIn(email, password, options)
                 } else if (e.recoverySuggestion.contains("401")) {
-                    error.value = AuthException(
-                        message = "Incorrect username or password",
-                        recoverySuggestion = "oops"
-                    )
+                    recordMigratedUserSignInError(e)
+                    error.value = e
                 } else {
-                    println(e.message)
+                    recordMigratedUserSignInError(e)
                     error.value = e
                 }
             }

@@ -210,6 +210,7 @@
   <string name="in_7_days">Em 7 dias</string>
   <string name="inappropriate_content">Conteúdo Inapropriado</string>
   <string name="incentive_card_details">Ganhe sequências completando todas as tarefas no seu painel. As Tabelas de Líderes são reiniciadas todos os meses. Os ganhos das moedas são fatores nos laços de sequência.</string>
+  <string name="incorrect_username_or_password">Nome de utilizador ou palavra-passe incorrectos</string>
   <string name="intent_collection_title">Vamos trabalhar. Selecione \n as áreas nas quais você deseja \n trabalhar mais!</string>
   <string name="interest_brendon">Juntando-se ao Mastermind Privado de Brendon</string>
   <string name="interest_certificate">Tornar-se um Coach Certificado</string>

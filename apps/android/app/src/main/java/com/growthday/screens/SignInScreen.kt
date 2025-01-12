@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import aws.sdk.kotlin.services.cognitoidentityprovider.model.NotAuthorizedException
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
+import com.amplifyframework.auth.cognito.exceptions.service.UserLambdaValidationException
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.AuthSessionModel
@@ -112,12 +113,20 @@ private fun SignInForm() {
     val formState = remember { SignInState() }
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
     val authError = authSessionModel.error.collectAsState()
+    val context = LocalContext.current
 
     LaunchedEffect(authError.value) {
         authError.value?.let {
             when (it) {
                 is InvalidPasswordException, NotAuthorizedException -> formState.passwordError.value =
                     it.cause?.localizedMessage
+
+                is UserLambdaValidationException -> {
+                    if (it.recoverySuggestion.contains("401")) {
+                        formState.passwordError.value =
+                            context.getString(R.string.incorrect_username_or_password)
+                    }
+                }
 
                 else -> formState.emailError.value = it.cause?.localizedMessage
             }

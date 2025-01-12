@@ -210,6 +210,7 @@
   <string name="in_7_days">Dans 7 jours</string>
   <string name="inappropriate_content">Contenu inapproprié</string>
   <string name="incentive_card_details">Gagnez des séries en accomplissant toutes les tâches de votre tableau de bord. Les classements sont réinitialisés tous les mois. Les gains en pièces sont pris en compte dans les matchs nuls.</string>
+  <string name="incorrect_username_or_password">Nom d\'utilisateur ou mot de passe incorrect</string>
   <string name="intent_collection_title">Allons-y au travail. Sélectionnez \n les domaines dans lesquels vous voulez \n travailler sur le PLUS !</string>
   <string name="interest_brendon">Rejoindre le cerveau privé de Brendon</string>
   <string name="interest_certificate">Devenir coach certifié</string>
