@@ -2,7 +2,7 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { Context, Handler } from 'aws-lambda';
 import type { Schema } from '../../data/resource';
-import { LiveEvent, uatEventLookup } from '../models/mongo/live-event';
+import { LiveEvent, prodEventLookup } from '../models/mongo/live-event';
 import { closeMongoClient, getDocumentCollection } from '../utils/mongo-util';
 import { createNote, getNote } from './note-migration';
 
@@ -70,6 +70,7 @@ async function processDocuments(
 ) {
   let itemCount = 0;
   let skipCount = 0;
+  let notFoundCount = 0;
   let createCount = 0;
   const cursor = collection.find({ uuid });
 
@@ -84,13 +85,16 @@ async function processDocuments(
 
     if (!liveEvent.eventNotes || liveEvent.eventNotes.length == 0) {
       // No note for this event.
+      logger.debug('No note for Event', { liveEvent });
       continue;
     }
 
     // Handle for deleted events.
     let entityId = 'event-no-longer-available';
-    if (liveEvent.eventId in uatEventLookup) {
-      entityId = uatEventLookup[liveEvent.eventId];
+    if (liveEvent.eventId in prodEventLookup) {
+      entityId = prodEventLookup[liveEvent.eventId];
+    } else {
+      ++notFoundCount;
     }
 
     // Resolve the slug-id from the event ID
@@ -129,6 +133,7 @@ async function processDocuments(
     uuid,
     total: itemCount,
     skipped: skipCount,
-    created: createCount
+    created: createCount,
+    notFound: notFoundCount
   };
 }

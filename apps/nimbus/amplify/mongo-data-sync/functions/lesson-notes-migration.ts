@@ -6,8 +6,8 @@ import type { Schema } from '../../data/resource';
 import { appsyncClient } from '../../functions/utils/appsync-client';
 import {
   CourseNote,
-  uatCourseTitleLookup,
-  uatLessonLookup,
+  prodCourseTitleLookup,
+  prodLessonLookup,
   UserCourse
 } from '../models/mongo/user-course';
 import { closeMongoClient, getDocumentCollection } from '../utils/mongo-util';
@@ -103,7 +103,7 @@ async function processDocuments(
       continue;
     }
 
-    let courseEntityId = uatCourseTitleLookup[userCourse.courseId];
+    let courseEntityId = prodCourseTitleLookup[userCourse.courseId];
     if (!courseEntityId) {
       logger.warn('Course ID is no longer avail', { userCourse });
       courseEntityId = 'course-no-longer-available';
@@ -117,7 +117,7 @@ async function processDocuments(
     for (const [lessonId, note] of Object.entries(consolidatedNotes)) {
       const numericLessonId = Number(lessonId);
       // Resolve the slug-id from the lesson ID
-      let entityId = uatLessonLookup[numericLessonId];
+      let entityId = prodLessonLookup[numericLessonId];
 
       if (!entityId) {
         logger.warn('lesson ID is no longer avail', { numericLessonId });
@@ -206,7 +206,7 @@ async function migrateProgressToRecentlyPlayed(
 ) {
   logger.info('Migrating Course', { userCourse });
 
-  let courseEntityId = uatCourseTitleLookup[userCourse.courseId];
+  let courseEntityId = prodCourseTitleLookup[userCourse.courseId];
   if (!courseEntityId || courseEntityId === null) {
     logger.info(
       'Course is no longer valid so skipping RecentlyPlayed migration.'
@@ -261,7 +261,7 @@ async function transformRecentlyPlayed(
         input.children = [];
       }
       input.children.push({
-        entityId: uatLessonLookup[lesson.lessonId],
+        entityId: prodLessonLookup[lesson.lessonId],
         playbackPercentage: lesson.complete ? 100 : lesson.percentage,
         lastPlayedAt: new Date(lesson.updatedTimestamp).toISOString()
       });
