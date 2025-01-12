@@ -203,7 +203,7 @@ async function deleteDailyLifescores(owner: string): Promise<boolean> {
         query: nextToken
           ? listDailyLifescoreByOwnerAndCreatedAtNextQuery
           : listDailyLifescoreByOwnerAndCreatedAtQuery,
-        variables: { owner, nextToken }
+        variables: { owner: `${owner}::${owner}`, nextToken }
       })) as GraphQLResult<any>;
 
       logger.debug('List Daily Lifescores', { owner, result });
@@ -285,7 +285,7 @@ async function deleteMonthlyLifescores(owner: string): Promise<boolean> {
         query: nextToken
           ? listMonthlyLifescoreByOwnerAndCreatedAtNextQuery
           : listMonthlyLifescoreByOwnerAndCreatedAtQuery,
-        variables: { owner, nextToken }
+        variables: { owner: `${owner}::${owner}`, nextToken }
       })) as GraphQLResult<any>;
 
       logger.debug('List Monthly Lifescores', { owner, result });
