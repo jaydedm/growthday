@@ -1,1 +1,1 @@
-export const GROWTHDAY_REFERRAL_URL = 'https://www.growthday.com/?via=';
+export const GROWTHDAY_REFERRAL_URL = 'https://app.growthday.com/signup/referral/';

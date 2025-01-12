@@ -2,7 +2,8 @@ export const PUBLIC_ROUTES = [
   '/campaign',
   '/campaign/[slug]',
   '/signup/events/[slug]',
-  '/signup/meetups/[slug]'
+  '/signup/meetups/[slug]',
+  '/signup/referral/[slug]'
 ];
 
 export const AUTH_ROUTES = [
@@ -19,6 +20,7 @@ export const UNAUTHENTICATED_SIGNUP_REDIRECT_ROUTES = [
   MEETUPS_ROUTE,
   EVENTS_ROUTE
 ];
+export const REFERRAL_ROUTE = '/referral/[slug]';
 
 export const SIGNED_IN_ROUTES = ['/sign-out', '/campaign/[slug]/upsell'];
 

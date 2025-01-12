@@ -5,6 +5,7 @@
 // environment variables must be explicitly accessed through `process.env`
 // with the appropriate `NEXT_PUBLIC_` prefix.
 import { AnalyticsProps } from '@/types';
+import { getReferralCookie } from '@/utils/referral';
 
 const FIRSTPROMOTER_PUBLIC_KEY =
   process.env.NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_KEY;
@@ -56,8 +57,40 @@ export function trackSignup(
     analyticsElementId: string;
   }
 ) {
-  setTimeout(() => {
+  setTimeout(async () => {
     try {
+      // Backup signup with FP with our lambda
+      let ref_id = getReferralCookie();
+      let via_val = null;
+
+      if (!ref_id) {
+        // Try to get the refId from the referrer
+        if (document.referrer) {
+          try {
+            const referrerUrl = new URL(document.referrer);
+            via_val = referrerUrl.searchParams.get('via');
+            if (via_val) {
+              ref_id = via_val;
+            }
+          } catch (error) {
+            console.error('Failed to parse referrer:', error);
+          }
+        }
+      }
+
+      if (ref_id) {
+        await fetch('https://lnwtlnlauc.execute-api.us-east-1.amazonaws.com/dev/track/signup', {
+          method: 'POST',
+          body: JSON.stringify({
+            email,
+            ref_id
+          }),
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        });
+      }
+      
       if (typeof window !== 'undefined' && window.$FPROM?.trackSignup) {
         analytics.track('FirstPromoter Signup', {
           parent_id: analyticsParentId,
@@ -67,6 +100,8 @@ export function trackSignup(
             email,
             ref_id: window.$FPROM.data.ref_id,
             url_ref_id: window.$FPROM.data.url_ref_id,
+            gd_ref_id: ref_id,
+            via_val,
             tid: window.$FPROM.data.tid,
             fprom_data: window.$FPROM.data
           }
