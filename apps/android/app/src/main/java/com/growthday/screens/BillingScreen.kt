@@ -27,6 +27,7 @@ import com.growthday.models.SubscriptionStatus
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.LocalSubscriptionPlan
 import com.growthday.navigation.Screen
+import com.growthday.services.DataDogService
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.PlayerAwareScaffold
@@ -158,7 +159,14 @@ private fun PlanDetailsButton() {
         style = typography(textVariant = TextVariant.Button),
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.clickable {
-            uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
+            try {
+                uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
+            } catch (e: Exception) {
+                DataDogService.logException(
+                    message = "No management URL found for customer subscription plan",
+                    throwable = e
+                )
+            }
         }
     )
 }
