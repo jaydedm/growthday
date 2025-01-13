@@ -1,10 +1,8 @@
 import android.graphics.drawable.ShapeDrawable
 import android.graphics.drawable.shapes.RectShape
-import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.EditorInfo
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,8 +30,7 @@ fun RichTextEditor(
     onTextChanged: (String) -> Unit,
     showToolbarAlways: Boolean = false,
     autoFocus: Boolean = false,
-    autoBlur: Boolean = true,
-    removeSuggestions: Boolean = false
+    autoBlur: Boolean = true
 ) {
     var isTextSet by remember { mutableStateOf(false) }
     val keyboardState by keyboardAsState()
@@ -57,8 +54,7 @@ fun RichTextEditor(
                 onTextChanged,
                 cursorColor,
                 cursorColor,
-                12,
-                removeSuggestions
+                12
             )
 
             isTextSet = true
@@ -111,18 +107,9 @@ fun setupVisualEditor(
     onTextChanged: (String) -> Unit,
     cursorColor: Int, // Color resource
     textColor: Int,
-    cursorHeight: Int, // Height in pixels
-    removeSuggestions: Boolean
+    cursorHeight: Int // Height in pixels
 ) {
     visualEditor.enableSamsungPredictiveBehaviorOverride()
-
-    if (removeSuggestions) {
-        visualEditor.inputType = InputType.TYPE_CLASS_TEXT or
-            InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or
-            InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-
-        visualEditor.imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
-    }
 
     Aztec.with(visualEditor, toolbar, object : IAztecToolbarClickListener {
         override fun onToolbarCollapseButtonClicked() {}

@@ -53,7 +53,6 @@ fun JournalEditor(
     maxImageCount: Int,
     containerModifier: Modifier? = Modifier,
     imageUrl: String? = null,
-    isPromptSelected: Boolean = true,
 ) {
     val focusedEditorIndex = remember { mutableIntStateOf(0) }
 
@@ -94,13 +93,7 @@ fun JournalEditor(
                             Text(
                                 stringResource(R.string.journals_write_placeholder),
                                 style = MaterialTheme.typography.bodyMedium,
-                                modifier = Modifier.then(
-                                    if (!isPromptSelected) {
-                                        Modifier
-                                    } else {
-                                        Modifier.padding(vertical = 10.dp)
-                                    }
-                                )
+                                modifier = Modifier.padding(vertical = 10.dp)
                             )
                         }
                         RichTextEditor(
@@ -113,10 +106,9 @@ fun JournalEditor(
                                 onTextChanged(index, newValue)
                                 println(newValue)
                             },
-                            autoFocus = index > 0,
                             showToolbarAlways = true,
-                            autoBlur = false,
-                            removeSuggestions = !isPromptSelected
+                            autoFocus = index > 0,
+                            autoBlur = false
                         )
                     }
                 }

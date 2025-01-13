@@ -159,7 +159,7 @@ fun AuthenticatedStack(
         Screen.FeedDetails.route,
         Screen.ChallengeJournalDetails.routeTemplate,
         Screen.ChallengeJournalUpdate.routeTemplate,
-        Screen.ChallengeJournalCreate.route
+        Screen.ChallengeJournalCreate.routeTemplate
     )
     val routesWithoutStatusBar = listOf(
         Screen.MyProfile.route,
