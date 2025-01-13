@@ -1,3 +1,4 @@
+import { Logger } from '@aws-lambda-powertools/logger';
 import { ObjectId } from 'mongodb';
 import { v5 as uuidV5 } from 'uuid';
 import { Schema } from '../../../data/resource';
@@ -60,7 +61,8 @@ const getJournalType = (category: string): JournalTypeLiteral => {
  */
 export function transformJournal(
   mongoJournal: MongoJournal,
-  owner: string
+  owner: string,
+  logger: Logger
 ): Schema['Journal']['createType'] {
   // If the mongo journal is encrypted, decryption is needed
   const encryptionUtil = EncryptionUtil.getInstance();
@@ -73,6 +75,7 @@ export function transformJournal(
     : mongoJournal.data;
 
   let responses = [];
+  logger.info('Journal Size', { size: data.length });
 
   // If the type is one that needs to be parsed
   if (

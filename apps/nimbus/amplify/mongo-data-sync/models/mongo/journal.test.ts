@@ -1,3 +1,4 @@
+import { Logger } from '@aws-lambda-powertools/logger';
 import { ObjectId } from 'mongodb';
 import { v5 as uuidV5 } from 'uuid';
 import { MongoJournal, transformJournal } from './journal';
@@ -15,6 +16,7 @@ jest.mock('../../utils/encryption-util', () => ({
 }));
 
 const mockedUuidV5 = uuidV5 as jest.MockedFunction<typeof uuidV5>;
+const mockLogger = new Logger();
 
 describe('transformJournal', () => {
   beforeEach(() => {
@@ -44,7 +46,7 @@ describe('transformJournal', () => {
     };
     const owner = 'a2640a0e-d7e6-49ef-902b-5ea3c8573bcd';
 
-    const result = transformJournal(mongoJournal, owner);
+    const result = transformJournal(mongoJournal, owner, mockLogger);
 
     expect(result).toEqual({
       id: mockUuid,
@@ -78,7 +80,7 @@ describe('transformJournal', () => {
     };
     const owner = 'a2640a0e-d7e6-49ef-902b-5ea3c8573bcd';
 
-    const result = transformJournal(mongoJournal, owner);
+    const result = transformJournal(mongoJournal, owner, mockLogger);
 
     expect(result).toEqual({
       id: mockUuid,
@@ -122,7 +124,7 @@ describe('transformJournal', () => {
     };
     const owner = 'a2640a0e-d7e6-49ef-902b-5ea3c8573bcd';
 
-    const result = transformJournal(mongoJournal, owner);
+    const result = transformJournal(mongoJournal, owner, mockLogger);
 
     expect(result).toEqual({
       id: mockUuid,
@@ -163,7 +165,7 @@ describe('transformJournal', () => {
     };
 
     const owner = '83e3859c-107a-4778-8cd5-6e32ebd7590d';
-    const result = transformJournal(mongoJournal, owner);
+    const result = transformJournal(mongoJournal, owner, mockLogger);
 
     expect(result).toEqual({
       id: mockUuid,

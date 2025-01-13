@@ -96,7 +96,8 @@ async function processDocuments(
       throw new Error('Document belongs to a different user');
     }
 
-    let transformed = transformJournal(mongoJournal, cognitoUserId);
+    let transformed = transformJournal(mongoJournal, cognitoUserId, logger);
+
     if (!transformed.id) {
       logger.warn('Transformed Journal has no id', { transformed });
       ++skipCount;
@@ -164,6 +165,7 @@ async function processDocuments(
         }
       }
 
+      logger.debug('CreateJournalInput', { transformed });
       const createResponse = await createJournal(transformed);
       logger.info('Successfully created journal', { createResponse });
       ++createCount;
