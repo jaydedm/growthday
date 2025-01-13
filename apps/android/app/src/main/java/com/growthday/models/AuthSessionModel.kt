@@ -208,7 +208,6 @@ class AuthSessionModel @Inject constructor(
                     authStatus.value = AuthStatus.SIGNED_IN
                 }
             } catch (e: AuthException) {
-                Log.e(tag, "Failed to sign in: $e") // NON-NLS
                 if (e.recoverySuggestion.contains("PASSWORD_MIGRATION_REQUIRED")) {
                     val options = AWSCognitoAuthSignInOptions.builder()
                         .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
@@ -223,7 +222,6 @@ class AuthSessionModel @Inject constructor(
                     recordMigratedUserSignInError(e)
                     error.value = e
                 } else {
-                    recordMigratedUserSignInError(e)
                     error.value = e
                 }
             }
