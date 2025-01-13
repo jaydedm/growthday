@@ -13,16 +13,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.growthday.R
 import com.growthday.models.CommunityFeedListViewModel
+import com.growthday.models.FeedItem
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters
 import com.growthday.views.ProfileImageComponent
 
 @Composable
-fun CommunityFeedCardHeader(item: CommunityItem, viewModel: CommunityFeedListViewModel) {
+fun CommunityFeedCardHeader(item: FeedItem, viewModel: CommunityFeedListViewModel) {
+    val communityItem = item.communityItem
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -33,13 +34,13 @@ fun CommunityFeedCardHeader(item: CommunityItem, viewModel: CommunityFeedListVie
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             ProfileImageComponent(
-                url = item.profileImage?.url,
+                url = communityItem?.profileImage?.url,
                 dimension = 36,
             )
 
             Column(verticalArrangement = Arrangement.Center) {
                 Text(
-                    text = item.displayName.takeIf { !it.isNullOrEmpty() }
+                    text = communityItem?.displayName.takeIf { !it.isNullOrEmpty() }
                         ?: stringResource(R.string.guest),
                     style = typography(TextVariant.Heading6),
                     color = MaterialTheme.colorScheme.onBackground,
@@ -54,12 +55,14 @@ fun CommunityFeedCardHeader(item: CommunityItem, viewModel: CommunityFeedListVie
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text(
-                text = Formatters.howLongAgo(item.createdAt),
-                style = typography(TextVariant.Caption),
-                color = MaterialTheme.colorScheme.tertiary,
-            )
-            CommunityFeedItemOptions(item = item, viewModel = viewModel)
+            communityItem?.createdAt?.let {
+                Text(
+                    text = Formatters.howLongAgo(it),
+                    style = typography(TextVariant.Caption),
+                    color = MaterialTheme.colorScheme.tertiary,
+                )
+            }
+            CommunityFeedItemOptions(item = communityItem, viewModel = viewModel)
         }
     }
 }

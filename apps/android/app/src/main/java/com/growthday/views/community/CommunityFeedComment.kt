@@ -15,9 +15,9 @@ import com.growthday.utils.HtmlChatComponent
 import com.growthday.views.comments.CommentImagePickerRow
 
 @Composable
-fun CommunityFeedComment(item: CommunityItem) {
+fun CommunityFeedComment(item: CommunityItem?) {
     Column(modifier = Modifier.fillMaxWidth()) {
-        if (item.images != null && item.images.isNotEmpty()) {
+        if (item?.images != null && item.images!!.isNotEmpty()) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -33,7 +33,7 @@ fun CommunityFeedComment(item: CommunityItem) {
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        item.content?.let { content ->
+        item?.content?.let { content ->
             HtmlChatComponent(html = content)
         }
     }

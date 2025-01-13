@@ -12,17 +12,17 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.growthday.models.CommunityFeedListViewModel
+import com.growthday.models.FeedItem
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.views.LocalPaywallProviderModel
 import kotlinx.coroutines.launch
 
 @Composable
 fun CommunityFeedCard(
-    item: CommunityItem,
+    item: FeedItem,
     viewModel: CommunityFeedListViewModel,
-    onNavigateToDetail: (CommunityItem) -> Unit,
+    onNavigateToDetail: (FeedItem) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -44,7 +44,7 @@ fun CommunityFeedCard(
                 navigateToEntity = {
                     scope.launch {
                         viewModel.navigateToEntity(
-                            entityId = item.entityInfo?.entityId,
+                            entityId = item.communityItem?.entityInfo?.entityId,
                             player = player,
                             context = context,
                             paywallProvider = paywallModel
@@ -55,7 +55,7 @@ fun CommunityFeedCard(
         }
 
         Box(modifier = Modifier.padding(16.dp)) {
-            CommunityFeedComment(item = item)
+            CommunityFeedComment(item = item.communityItem)
         }
 
         HorizontalDivider(
@@ -68,7 +68,7 @@ fun CommunityFeedCard(
             navigateToEntity = {
                 scope.launch {
                     viewModel.navigateToEntity(
-                        entityId = item.entityInfo?.entityId,
+                        entityId = item.communityItem?.entityInfo?.entityId,
                         player = player,
                         context = context,
                         paywallProvider = paywallModel

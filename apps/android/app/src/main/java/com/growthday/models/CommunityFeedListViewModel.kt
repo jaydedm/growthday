@@ -13,11 +13,14 @@ import com.growthday.services.api.queries.getEntity
 import com.growthday.services.api.requests.createCommentLike
 import com.growthday.services.api.requests.deleteCommentById
 import com.growthday.services.api.requests.deleteCommentLike
+import com.growthday.services.api.requests.listCommentLikeByCommentIdAndUserProfileId
 import com.growthday.services.api.requests.listCommunityFeedType
 import com.growthday.services.api.requests.removeCdnImage
 import com.growthday.services.api.requests.updateComment
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -27,8 +30,8 @@ import kotlin.math.max
 @HiltViewModel
 class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
 
-    private val _communityItems = MutableStateFlow<List<CommunityItem>>(emptyList())
-    val communityItems: StateFlow<List<CommunityItem>> = _communityItems
+    private val _communityItems = MutableStateFlow<List<FeedItem>>(emptyList())
+    val communityItems: StateFlow<List<FeedItem>> = _communityItems
 
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading
@@ -36,8 +39,8 @@ class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
     private val _isLoadingMore = MutableStateFlow(false)
     val isLoadingMore: StateFlow<Boolean> = _isLoadingMore
 
-    private val _communityItem = MutableStateFlow<CommunityItem?>(null)
-    val communityItem: StateFlow<CommunityItem?> = _communityItem
+    private val _communityItem = MutableStateFlow<FeedItem?>(null)
+    val communityItem: StateFlow<FeedItem?> = _communityItem
 
     var query: String = ""
     var owner: String? = null
@@ -57,9 +60,10 @@ class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
         nextToken = null
     }
 
-    fun search(selfPublicProfileId: String, userAvatar: String) {
+    fun initialize(selfPublicProfileId: String, userAvatar: String) {
         this.selfPublicProfileId = selfPublicProfileId
         this.userAvatar = userAvatar
+
         resetState()
         loadCommunityItems()
     }
@@ -78,8 +82,17 @@ class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
             )
 
             response?.let {
-                val validItems = it.items
-                _communityItems.value += validItems
+                val items = it.items
+                val likedStatuses = items.map { item ->
+                    async { item.commentId to isLiked(item.commentId) }
+                }.awaitAll().toMap()
+
+                _communityItems.value += items.map { item ->
+                    FeedItem(
+                        communityItem = item,
+                        isLiked = likedStatuses[item.commentId] ?: false
+                    )
+                }
                 nextToken = it.nextToken
                 hasMoreData = nextToken != null
                 _isLoading.value = false
@@ -92,22 +105,24 @@ class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
         }
     }
 
-    fun cancelCurrentJob() {
-        currentJob?.cancel()
-        currentJob = null
+    private suspend fun isLiked(commentId: String): Boolean {
+        val response = listCommentLikeByCommentIdAndUserProfileId(commentId)
+        return response?.firstOrNull() != null
     }
 
-    fun likeComment(item: CommunityItem) {
+    fun likeComment(item: CommunityItem?) {
         viewModelScope.launch {
             createCommentLike(
-                commentId = item.commentId,
-                threadId = item.parentId ?: item.commentId
+                commentId = item?.commentId.orEmpty(),
+                threadId = item?.parentId ?: item?.commentId.orEmpty()
             )?.let {
                 _communityItems.value = _communityItems.value.map { existingItem ->
-                    if (existingItem.commentId == item.commentId) {
-                        existingItem.copyOfBuilder()
-                            .likesCount((existingItem.likesCount ?: 0) + 1)
-                            .build()
+                    val communityItem = existingItem.communityItem
+                    if (communityItem?.commentId == item?.commentId) {
+                        val updatedCommunityItem = communityItem?.copyOfBuilder()
+                            ?.likesCount((communityItem.likesCount ?: 0) + 1)
+                            ?.build()
+                        FeedItem(communityItem = updatedCommunityItem, isLiked = true)
                     } else {
                         existingItem
                     }
@@ -120,10 +135,12 @@ class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
         viewModelScope.launch {
             deleteCommentLike(id)?.let {
                 _communityItems.value = _communityItems.value.map { existingItem ->
-                    if (existingItem.commentId == id) {
-                        existingItem.copyOfBuilder()
-                            .likesCount(max((existingItem.likesCount ?: 0) - 1, 0))
+                    val communityItem = existingItem.communityItem
+                    if (communityItem?.commentId == id) {
+                        val updatedCommunityItem = communityItem.copyOfBuilder()
+                            .likesCount(max((communityItem.likesCount ?: 0) - 1, 0))
                             .build()
+                        FeedItem(communityItem = updatedCommunityItem, isLiked = false)
                     } else {
                         existingItem
                     }
@@ -132,9 +149,9 @@ class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
         }
     }
 
-    fun deleteCommentImage(item: CommunityItem) {
+    fun deleteCommentImage(item: CommunityItem?) {
         viewModelScope.launch {
-            item.images?.firstOrNull()?.cdnId?.let { cdnId ->
+            item?.images?.firstOrNull()?.cdnId?.let { cdnId ->
                 removeCdnImage(cdnId)?.let {
                     editComment(item.copyOfBuilder().images(emptyList()).build())
                 }
@@ -142,23 +159,26 @@ class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
         }
     }
 
-    fun editComment(item: CommunityItem) {
+    fun editComment(item: CommunityItem?) {
         viewModelScope.launch {
             updateComment(
-                id = item.commentId,
-                content = item.content ?: "",
-                imageInputs = item.images
+                id = item?.commentId.orEmpty(),
+                content = item?.content.orEmpty(),
+                imageInputs = item?.images
             )?.let { response ->
                 val currentItems = _communityItems.value.toMutableList()
-                val index = currentItems.indexOfFirst { it.commentId == item.commentId }
+                val index = currentItems.indexOfFirst {
+                    it.communityItem?.commentId == item?.commentId
+                }
 
                 if (index != -1) {
-                    val updatedItem = currentItems[index].copyOfBuilder()
-                        .content(response.content)
-                        .images(response.images ?: emptyList())
-                        .build()
+                    val feedItem = currentItems[index]
+                    val updatedItem = feedItem.communityItem?.copyOfBuilder()
+                        ?.content(response.content)
+                        ?.images(response.images ?: emptyList())
+                        ?.build()
 
-                    currentItems[index] = updatedItem
+                    currentItems[index] = FeedItem(updatedItem, feedItem.isLiked)
                     _communityItems.value = currentItems
                 }
             }
@@ -168,7 +188,9 @@ class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
     fun deleteComment(id: String) {
         viewModelScope.launch {
             deleteCommentById(id)?.let {
-                _communityItems.value = _communityItems.value.filterNot { it.commentId == id }
+                _communityItems.value = _communityItems.value.filterNot {
+                    it.communityItem?.commentId == id
+                }
             }
         }
     }
@@ -177,7 +199,7 @@ class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
         entityId: String?,
         context: Context,
         player: MediaPlayerViewModel,
-        paywallProvider: PaywallProviderViewModel
+        paywallProvider: PaywallProviderViewModel,
     ) {
         currentJob?.cancel()
         currentJob = viewModelScope.launch {
@@ -214,7 +236,7 @@ class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
         }
     }
 
-    fun setItemToDetails(item: CommunityItem) {
+    fun setItemToDetails(item: FeedItem) {
         _communityItem.value = item
     }
 }

@@ -64,7 +64,10 @@ fun CommunityFeedList(
     var isLoadingOlderItems by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        viewModel.search(userProfileId, avatar)
+        viewModel.initialize(
+            selfPublicProfileId = userProfileId,
+            userAvatar = avatar
+        )
     }
 
     LaunchedEffect(listState) {
@@ -87,7 +90,10 @@ fun CommunityFeedList(
             state = rememberSwipeRefreshState(false),
             onRefresh = {
                 coroutineScope.launch {
-                    viewModel.search(userProfileId, avatar)
+                    viewModel.initialize(
+                        selfPublicProfileId = userProfileId,
+                        userAvatar = avatar
+                    )
                 }
             }
         ) {

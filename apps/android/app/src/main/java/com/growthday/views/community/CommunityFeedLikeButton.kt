@@ -21,10 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.amplifyframework.datastore.generated.model.CommentLike
 import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.growthday.R
-import com.growthday.services.api.requests.listCommentLikeByCommentIdAndUserProfileId
+import com.growthday.models.FeedItem
 import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -32,21 +31,18 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun CommunityFeedLikeButton(
-    item: CommunityItem,
+    item: FeedItem,
     unLikeComment: (String) -> Unit,
-    likeComment: (CommunityItem) -> Unit,
+    likeComment: (CommunityItem?) -> Unit,
 ) {
-    var commentLike by remember { mutableStateOf<CommentLike?>(null) }
-    var likesCount by remember { mutableIntStateOf(item.likesCount ?: 0) }
-    var isLiked by remember { mutableStateOf(false) }
+    val communityItem = item.communityItem
+    var likesCount by remember { mutableIntStateOf(communityItem?.likesCount ?: 0) }
+    var isLiked by remember { mutableStateOf(item.isLiked ?: false) }
     val coroutineScope = rememberCoroutineScope()
 
-    LaunchedEffect(item.commentId) {
-        likesCount = item.likesCount ?: 0
-
-        val response = listCommentLikeByCommentIdAndUserProfileId(item.commentId)
-        commentLike = response?.firstOrNull()
-        isLiked = commentLike != null
+    LaunchedEffect(communityItem?.commentId) {
+        likesCount = communityItem?.likesCount ?: 0
+        isLiked = item.isLiked ?: false
     }
 
     Row(
@@ -70,11 +66,11 @@ fun CommunityFeedLikeButton(
                     .clickable {
                         coroutineScope.launch {
                             if (isLiked) {
-                                unLikeComment(item.commentId)
+                                unLikeComment(communityItem?.commentId.orEmpty())
                                 likesCount = maxOf(0, likesCount - 1)
                                 isLiked = false
                             } else {
-                                likeComment(item)
+                                likeComment(communityItem)
                                 likesCount++
                                 isLiked = true
                             }

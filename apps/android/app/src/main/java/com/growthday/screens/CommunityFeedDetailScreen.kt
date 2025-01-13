@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.R
 import com.growthday.models.CommunityFeedListViewModel
+import com.growthday.models.FeedItem
 import com.growthday.models.SubscriptionConnectionState
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
@@ -57,9 +58,10 @@ fun CommunityFeedDetailScreen() {
 
     val item by viewModel.communityItem.collectAsState()
 
-    var content by remember { mutableStateOf(item?.content.orEmpty()) }
-    var likesCount by remember { mutableIntStateOf(item?.likesCount ?: 0) }
-    var commentsCount by remember { mutableIntStateOf(item?.commentsCount ?: 0) }
+    val communityItem = item?.communityItem
+    var content by remember { mutableStateOf(communityItem?.content.orEmpty()) }
+    var likesCount by remember { mutableIntStateOf(communityItem?.likesCount ?: 0) }
+    var commentsCount by remember { mutableIntStateOf(communityItem?.commentsCount ?: 0) }
     var onCommentUpdateSubscriptionState by remember { mutableStateOf(SubscriptionConnectionState.DISCONNECTED) }
     val paywallProvider = LocalPaywallProviderModel.current
     val coroutineScope = rememberCoroutineScope()
@@ -67,11 +69,11 @@ fun CommunityFeedDetailScreen() {
     val player = rememberPlayerViewModel()
     val authNavController = LocalAuthNavController.current
 
-    LaunchedEffect(item?.commentId) {
-        if (item?.commentId?.isNotEmpty() == true && onCommentUpdateSubscriptionState == SubscriptionConnectionState.DISCONNECTED) {
+    LaunchedEffect(communityItem?.commentId) {
+        if (communityItem?.commentId?.isNotEmpty() == true && onCommentUpdateSubscriptionState == SubscriptionConnectionState.DISCONNECTED) {
             onCommentUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
 
-            GrowthDayAPI.subscribe(request = onCommentUpdateSubscriptionById(item?.commentId.orEmpty()))
+            GrowthDayAPI.subscribe(request = onCommentUpdateSubscriptionById(communityItem.commentId.orEmpty()))
                 ?.collect { event ->
                     val updatedComment = event.data
                     content = updatedComment.content
@@ -88,11 +90,14 @@ fun CommunityFeedDetailScreen() {
     }
 
     val updatedItem = remember(content, likesCount, commentsCount) {
-        item?.copyOfBuilder()
-            ?.content(content)
-            ?.likesCount(likesCount)
-            ?.commentsCount(commentsCount)
-            ?.build()
+        FeedItem(
+            communityItem = communityItem?.copyOfBuilder()
+                ?.content(content)
+                ?.likesCount(likesCount)
+                ?.commentsCount(commentsCount)
+                ?.build(),
+            isLiked = item?.isLiked
+        )
     }
 
     updatedItem?.let {
@@ -130,7 +135,7 @@ fun CommunityFeedDetailScreen() {
                             navigateToEntity = {
                                 coroutineScope.launch {
                                     viewModel.navigateToEntity(
-                                        entityId = updatedItem.entityInfo?.entityId,
+                                        entityId = updatedItem.communityItem?.entityInfo?.entityId,
                                         player = player,
                                         context = context,
                                         paywallProvider = paywallProvider
@@ -141,7 +146,7 @@ fun CommunityFeedDetailScreen() {
                     }
 
                     Box(modifier = Modifier.padding(16.dp)) {
-                        CommunityFeedComment(item = updatedItem)
+                        CommunityFeedComment(item = updatedItem.communityItem)
                     }
 
                     HorizontalDivider()
@@ -151,7 +156,7 @@ fun CommunityFeedDetailScreen() {
                         navigateToEntity = {
                             coroutineScope.launch {
                                 viewModel.navigateToEntity(
-                                    entityId = updatedItem.entityInfo?.entityId,
+                                    entityId = updatedItem.communityItem?.entityInfo?.entityId,
                                     player = player,
                                     context = context,
                                     paywallProvider = paywallProvider
@@ -168,8 +173,8 @@ fun CommunityFeedDetailScreen() {
                 }
 
                 RepliesListView(
-                    parentId = updatedItem.commentId,
-                    threadId = updatedItem.parentId,
+                    parentId = updatedItem.communityItem?.commentId.orEmpty(),
+                    threadId = updatedItem.communityItem?.parentId.orEmpty(),
                     showImagePicker = false,
                     profileId = viewModel.selfPublicProfileId,
                     avatar = viewModel.userAvatar,

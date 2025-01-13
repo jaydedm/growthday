@@ -24,7 +24,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.amplifyframework.datastore.generated.model.CommunityItemEntityInfo
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.EntityType.CHALLENGE
@@ -33,15 +32,17 @@ import com.amplifyframework.datastore.generated.model.EntityType.CHALLENGE_TASK_
 import com.amplifyframework.datastore.generated.model.EntityType.CHALLENGE_TASK_SHARE
 import com.amplifyframework.datastore.generated.model.EntityType.DAILYFIRE
 import com.growthday.extensions.getThumbImageUrl
+import com.growthday.models.FeedItem
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
 @Composable
 fun CommunityFeedEntityDetails(
-    item: CommunityItem,
+    item: FeedItem,
     navigateToEntity: () -> Unit,
 ) {
-    item.entityInfo?.let { entityInfo ->
+    val communityItem = item.communityItem
+    communityItem?.entityInfo?.let { entityInfo ->
         Box(
             modifier = Modifier
                 .fillMaxWidth()

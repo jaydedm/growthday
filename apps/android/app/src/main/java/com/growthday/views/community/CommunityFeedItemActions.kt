@@ -31,14 +31,15 @@ import com.amplifyframework.datastore.generated.model.EntityType.DAILYFIRE
 import com.amplifyframework.datastore.generated.model.EntityType.FEATURED_VIDEO
 import com.amplifyframework.datastore.generated.model.EntityType.valueOf
 import com.growthday.R
+import com.growthday.models.FeedItem
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
 @Composable
 fun CommunityFeedItemActions(
-    item: CommunityItem,
-    navigateToDetails: (CommunityItem) -> Unit,
-    likeComment: (CommunityItem) -> Unit,
+    item: FeedItem,
+    navigateToDetails: (FeedItem) -> Unit,
+    likeComment: (CommunityItem?) -> Unit,
     unLikeComment: (String) -> Unit,
     navigateToEntity: () -> Unit,
     isReply: Boolean = false,
@@ -62,12 +63,12 @@ fun CommunityFeedItemActions(
             navigateToDetails = navigateToDetails
         )
 
-        if (valueOf(item.entityInfo.entityType) == FEATURED_VIDEO) {
+        if (valueOf(item.communityItem?.entityInfo?.entityType.orEmpty()) == FEATURED_VIDEO) {
             return
         }
 
         EntityButton(
-            item = item,
+            item = item.communityItem,
             navigateToEntity = navigateToEntity
         )
     }
@@ -75,10 +76,10 @@ fun CommunityFeedItemActions(
 
 @Composable
 private fun EntityButton(
-    item: CommunityItem,
+    item: CommunityItem?,
     navigateToEntity: () -> Unit,
 ) {
-    item.entityInfo?.let { entity ->
+    item?.entityInfo?.let { entity ->
         Row(
             modifier = Modifier.clickable { navigateToEntity() },
             verticalAlignment = Alignment.CenterVertically
@@ -116,8 +117,8 @@ private fun EntityButton(
 @Composable
 private fun MessageButton(
     isReply: Boolean,
-    navigateToDetails: (CommunityItem) -> Unit,
-    item: CommunityItem,
+    navigateToDetails: (FeedItem) -> Unit,
+    item: FeedItem,
 ) {
     Row {
         Icon(

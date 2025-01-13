@@ -9,21 +9,14 @@ import com.growthday.services.api.GrowthDayAPI
 
 suspend fun listCommentLikeByCommentIdAndUserProfileId(
     commentId: String,
-): List<CommentLike>? {
+): List<String>? {
     val userId = AuthSessionModel.getUser().userId
     val operationName = "listCommentLikeByCommentIdAndUserProfileId"
     val document = """
        query ListCommentLikeByCommentIdAndUserProfileId(${'$'}commentId: ID!, ${'$'}userProfileId: ModelIDKeyConditionInput) {
             $operationName(commentId: ${'$'}commentId, userProfileId: ${'$'}userProfileId) {
                 items {
-                    userProfileId
-                    threadId
                     commentId
-                    id
-                    userProfile {
-                        publicProfileId
-                        displayName
-                    }
                 }
             }
         }
@@ -49,7 +42,7 @@ data class ListCommentLikeResponse(
 )
 
 data class CommentLikeItems(
-    val items: List<CommentLike>?
+    val items: List<String>?
 )
 
 suspend fun createCommentLike(

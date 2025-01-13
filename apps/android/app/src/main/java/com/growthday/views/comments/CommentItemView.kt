@@ -29,7 +29,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.amplifyframework.datastore.generated.model.CommentLike
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.growthday.R
 import com.growthday.models.CommentItem
@@ -54,16 +53,13 @@ fun CommentItemView(
     showReplies: Boolean
 ) {
     val coroutineScope = rememberCoroutineScope()
-    var commentLike by remember { mutableStateOf<CommentLike?>(null) }
     var likesCount by remember { mutableIntStateOf(0) }
     var isLiked by remember { mutableStateOf(false) }
 
     LaunchedEffect(comment.id) {
         likesCount = comment.likesCount ?: 0
-
         val response = listCommentLikeByCommentIdAndUserProfileId(commentId = comment.id)
-        commentLike = response?.firstOrNull()
-        isLiked = commentLike != null
+        isLiked = response?.firstOrNull() != null
     }
 
     Row(

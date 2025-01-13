@@ -24,19 +24,19 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun CommunityFeedItemOptions(
-    item: CommunityItem,
+    item: CommunityItem?,
     viewModel: CommunityFeedListViewModel,
 ) {
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
     val coroutineScope = rememberCoroutineScope()
     var showMenu by remember { mutableStateOf(false) }
     var showEditDialog by remember { mutableStateOf(false) }
-    var editedCommentText by remember { mutableStateOf(item.content.orEmpty()) }
+    var editedCommentText by remember { mutableStateOf(item?.content.orEmpty()) }
     var isUserSelf = false
     var hasActions = false
 
-    LaunchedEffect(item.commentId) {
-        isUserSelf = viewModel.selfPublicProfileId == item.authorId
+    LaunchedEffect(item?.commentId) {
+        isUserSelf = viewModel.selfPublicProfileId == item?.authorId
         hasActions = isUserSelf || (authSessionModel.groups.value?.contains("content") == true)
     }
 
@@ -54,12 +54,12 @@ fun CommunityFeedItemOptions(
                     DropdownMenuItem(
                         text = { Text("Edit") },
                         onClick = {
-                            editedCommentText = item.content ?: ""
+                            editedCommentText = item?.content.orEmpty()
                             showEditDialog = true
                             showMenu = false
                         }
                     )
-                    if (!item.images.isNullOrEmpty()) {
+                    if (!item?.images.isNullOrEmpty()) {
                         DropdownMenuItem(
                             text = { Text("Remove Image") },
                             onClick = {
@@ -74,7 +74,7 @@ fun CommunityFeedItemOptions(
                         text = { Text("Delete") },
                         onClick = {
                             coroutineScope.launch {
-                                viewModel.deleteComment(item.commentId)
+                                viewModel.deleteComment(item?.commentId.orEmpty())
                             }
                             showMenu = false
                         }
@@ -85,7 +85,7 @@ fun CommunityFeedItemOptions(
                         text = { Text("Delete") },
                         onClick = {
                             coroutineScope.launch {
-                                viewModel.deleteComment(item.commentId)
+                                viewModel.deleteComment(item?.commentId.orEmpty())
                             }
                             showMenu = false
                         }
@@ -111,13 +111,13 @@ fun CommunityFeedItemOptions(
 }
 
 private fun saveEditedComment(
-    item: CommunityItem,
+    item: CommunityItem?,
     updatedContent: String,
     viewModel: CommunityFeedListViewModel,
 ) {
-    val updatedItem = item.copyOfBuilder()
-        .content(updatedContent)
-        .build()
+    val updatedItem = item?.copyOfBuilder()
+        ?.content(updatedContent)
+        ?.build()
 
     viewModel.editComment(updatedItem)
 }
