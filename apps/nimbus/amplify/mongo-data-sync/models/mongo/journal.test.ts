@@ -39,6 +39,7 @@ describe('transformJournal', () => {
         category: '',
         text: ''
       },
+
       photosIds: {},
       linked: false,
       masterLink: false,
@@ -54,6 +55,7 @@ describe('transformJournal', () => {
       datetime: '2021-09-21T10:50:00.000Z',
       journalType: 'CUSTOM',
       customPrompts: [],
+      images: [],
       responses: ['<p>custom journal entry</p>']
     });
 
@@ -88,6 +90,7 @@ describe('transformJournal', () => {
       datetime: '2021-09-21T22:50:00.000Z',
       journalType: 'EVENING_REVIEW',
       customPrompts: [],
+      images: [],
       responses: [
         '<p>Evening 1</p>',
         '<p>Evening 2</p>',
@@ -132,7 +135,8 @@ describe('transformJournal', () => {
       datetime: '2021-09-22T10:50:00.000Z',
       journalType: 'GROWTH_PROMPT',
       customPrompts: ['What area do you want to grow in?'],
-      responses: ['<p>Growth journal entry</p>']
+      responses: ['<p>Growth journal entry</p>'],
+      images: []
     });
 
     expect(mockedUuidV5).toHaveBeenCalledTimes(1);
@@ -184,7 +188,8 @@ describe('transformJournal', () => {
         '<p>Answer Prompt 8</p>',
         '<p>Answer Prompt 9</p>',
         '<p>Answer Prompt 10</p>'
-      ]
+      ],
+      images: []
     });
 
     expect(mockedUuidV5).toHaveBeenCalledTimes(1);
@@ -203,7 +208,7 @@ describe('transformJournal', () => {
       masterLink: false,
       category: '1',
       createTimestamp: 1736312841744, // 2025-01-08T05:07:21.744Z
-      data: '[{\"answer\":\"<p>I can get \"excited\", about html anything.</p>\",\"question\":\"One thing I can get excited about today is ...\"}]',
+      data: '[{"answer":"<p>I can get "excited", about html anything.</p>","question":"One thing I can get excited about today is ..."}]',
       photosIds: {},
       prompt: {
         category: 'Morning mindset',
@@ -222,7 +227,8 @@ describe('transformJournal', () => {
       datetime: '2025-01-08T05:07:21.744Z',
       journalType: 'MORNING_MINDSET',
       customPrompts: [],
-      responses: ['<p>I can get \"excited\", about html anything.</p>']
+      responses: ['<p>I can get "excited", about html anything.</p>'],
+      images: []
     });
 
     expect(mockedUuidV5).toHaveBeenCalledTimes(1);

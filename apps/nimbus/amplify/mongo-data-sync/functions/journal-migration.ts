@@ -158,9 +158,12 @@ async function processDocuments(
               s3Key: path
             });
             logger.info('Successfully uploaded image to S3', { path });
-          } catch (error) {
+          } catch (error: any) {
             logger.error('Error uploading image to S3', { error });
-            throw error;
+            // Skip error if image couldn't be found, keep throwing error if some other error
+            if (error.name !== 'NoSuchKey') {
+              throw error;
+            }
           }
         }
       }
