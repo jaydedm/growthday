@@ -289,13 +289,13 @@ export async function getRecentlyPlayed(
     logger.info('Fetched entry from AppSync', { result });
 
     if (
-      !result?.data?.ListRecentlyPlayedByOwnerAndEntityId ||
-      result?.data?.ListRecentlyPlayedByOwnerAndEntityId.length == 0
+      !result?.data?.listRecentlyPlayedByOwnerAndEntityId ||
+      result?.data?.listRecentlyPlayedByOwnerAndEntityId.length == 0
     ) {
       return null;
     }
 
-    return result?.data?.ListRecentlyPlayedByOwnerAndEntityId[0];
+    return result?.data?.listRecentlyPlayedByOwnerAndEntityId[0];
   } catch (error) {
     logger.error('Error fetching from AppSync:', { error });
     throw new Error('Failed to fetch RecentlyPlayed');
