@@ -140,7 +140,12 @@ async function processDocuments(
         entityId:
           userChallenge?.cmsChallenge?.titleUid ??
           'challenge-no-longer-available',
-        createdAt: new Date(userChallenge.noteTimestamp).toISOString(),
+        createdAt:
+          userChallenge.noteTimestamp || userChallenge.createTimestamp
+            ? new Date(
+                userChallenge.createTimestamp || userChallenge.noteTimestamp
+              ).toISOString()
+            : new Date().toISOString(),
         owner: cognitoUserId
       };
 
