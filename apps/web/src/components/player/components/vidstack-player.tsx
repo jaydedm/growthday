@@ -149,7 +149,10 @@ export function VidstackPlayer({
   const [isBricked, setIsBricked] = useState<boolean>(bricked || false);
   const player = playerStore.use.playerInstance(entityId || '')?.ref.current;
 
-  const { isEntitled, showUpsell } = useUpsellOffering({ requiredEntitlements, entityId: parentEntityId || entityId });
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements,
+    entityId: parentEntityId || entityId
+  });
 
   const smallAudioLayoutQuery = useCallback<MediaPlayerQuery>(({ width }) => {
     return width < 600;
@@ -189,11 +192,7 @@ export function VidstackPlayer({
         }
       }
     }
-  }, [
-    isEntitled,
-    player,
-    enforceEntitlementsAt
-  ]);
+  }, [isEntitled, player, enforceEntitlementsAt]);
 
   /**
    * This event is fired when a play button is clicked.
@@ -207,9 +206,16 @@ export function VidstackPlayer({
     }
     if (!entitlementCheckIntervalRef.current) {
       onEntitlementCheck();
-      entitlementCheckIntervalRef.current = setInterval(onEntitlementCheck, 1000);
+      entitlementCheckIntervalRef.current = setInterval(
+        onEntitlementCheck,
+        1000
+      );
     }
-    if (!heartbeatIntervalRef.current && entityType === EntityType.EVENT && isLive) {
+    if (
+      !heartbeatIntervalRef.current &&
+      entityType === EntityType.EVENT &&
+      isLive
+    ) {
       onHeartbeat();
       heartbeatIntervalRef.current = setInterval(onHeartbeat, 15000);
     }
@@ -434,12 +440,15 @@ export function VidstackPlayer({
 
   useEffect(() => {
     if (
-      requiredEntitlements?.includes(Entitlement.ULTRA)
-      || requiredEntitlements?.some(entitlement => entitlement.includes('CHPC'))
+      !isEntitled &&
+      (requiredEntitlements?.includes(Entitlement.ULTRA) ||
+        requiredEntitlements?.some((entitlement) =>
+          entitlement.includes('CHPC')
+        ))
     ) {
       setIsBricked(true);
     }
-  }, [requiredEntitlements]);
+  }, [isEntitled, requiredEntitlements]);
 
   useEffect(handleUnmount, []);
 
