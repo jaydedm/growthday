@@ -76,7 +76,7 @@ export function transformJournal(
     ? encryptionUtil.decrypt(mongoJournal.data)
     : mongoJournal.data;
 
-  let responses = [];
+  let responses = [''];
   logger.info('Journal details', { size: data.length, journalType });
 
   // If the type is one that needs to be parsed
@@ -97,9 +97,11 @@ export function transformJournal(
       }
     }
 
-    responses = parsedResponses.map(
-      (entry: { answer: string }) => entry.answer
-    );
+    if (parsedResponses) {
+      responses = parsedResponses.map(
+        (entry: { answer: string }) => entry.answer
+      );
+    }
   } else {
     responses = [data];
   }
