@@ -92,7 +92,7 @@ export function getProductByIdQuery(
   return {
     queryKey,
     queryFn: async () => {
-      if (!owner) {
+      if (!owner || !productId) {
         return null;
       }
       const { data, errors } =

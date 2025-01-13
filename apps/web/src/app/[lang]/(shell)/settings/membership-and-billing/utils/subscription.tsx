@@ -1,6 +1,11 @@
 import { StripeSubscription } from '@/api/payments/types';
 import { Entitlement } from '@/entitlements/enums';
-import { RevenueCatStore, RevenueCatSubscriber } from '@/entitlements/types';
+import {
+  RevenueCatEntitlement,
+  RevenueCatStore,
+  RevenueCatSubscriber,
+  RevenueCatSubscription
+} from '@/entitlements/types';
 import type { Schema } from '@/schema';
 import { Trans } from '@lingui/macro';
 
@@ -37,6 +42,19 @@ export function getSubscriptionStatus(
   };
 }
 
+export function getSubscriptionNameByEntitlement(input: string) {
+  switch (input) {
+    case Entitlement.MASTERY:
+      return 'Mastery';
+    case Entitlement.PRO:
+      return 'Pro';
+    case Entitlement.STARTER:
+      return 'Starter';
+    default:
+      return null;
+  }
+}
+
 function mapRevenueCatStoreToDataStore(
   store: RevenueCatStore | 'promotional'
 ): Schema['Product']['type']['store'] | undefined {
@@ -46,6 +64,27 @@ function mapRevenueCatStoreToDataStore(
       return 'APP_STORE';
     case 'play_store':
       return 'PLAY_STORE';
+  }
+}
+
+function getProductId(
+  entitlement: RevenueCatEntitlement,
+  subscription: RevenueCatSubscription
+) {
+  switch (subscription.store) {
+    // For Android products, the productId is in the format "product_identifier:product_plan_identifier"
+    case 'play_store':
+      if (entitlement.product_plan_identifier) {
+        return `${entitlement.product_identifier}:${entitlement.product_plan_identifier}`;
+      }
+      return entitlement.product_identifier;
+    // For IOS, the productId will be product_identifier
+    case 'app_store':
+    case 'mac_app_store':
+      return entitlement.product_identifier;
+    // For external, we don't have a product identifier
+    default:
+      return null;
   }
 }
 
@@ -65,13 +104,7 @@ export function getExternalSubscriptionInfo(
       const subscription =
         subscriberInfo.subscriptions[entitlement.product_identifier];
 
-      // For Android products, the productId is in the format "product_identifier:product_plan_identifier"
-      // For IOS, Kajabi, BODi products, the productId will be product_identifier
-      const productId =
-        subscription.store === 'play_store' &&
-        entitlement.product_plan_identifier
-          ? `${entitlement.product_identifier}:${entitlement.product_plan_identifier}`
-          : entitlement.product_identifier;
+      const productId = getProductId(entitlement, subscription);
 
       return {
         store: mapRevenueCatStoreToDataStore(subscription.store),

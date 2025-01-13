@@ -13,6 +13,7 @@ import { Suspense } from 'react';
 import { ScheduledSubscriptionInfo } from './scheduled-subscription-info';
 import {
   getExternalSubscriptionInfo,
+  getSubscriptionNameByEntitlement,
   getSubscriptionStatus
 } from '../utils/subscription';
 import { IntervalPayment } from './interval-payment';
@@ -127,7 +128,7 @@ function RenderExternalSubscriptionInfo({
   externalSubscription
 }: RenderExternalSubscriptionInfoProps) {
   const { data: product } = useStreamProductById(
-    externalSubscription.productId,
+    externalSubscription.productId ?? '',
     externalSubscription.store
   );
 
@@ -149,7 +150,8 @@ function RenderExternalSubscriptionInfo({
           </Trans>
         </Typography>
         <Typography variant="h5" fontWeight={600}>
-          {product?.name}
+          {product?.name ||
+            getSubscriptionNameByEntitlement(externalSubscription.entitlement)}
         </Typography>
         <Typography variant="body2" color="text.secondary">
           <Trans id="settings.membership-and-billing.managedExternally">

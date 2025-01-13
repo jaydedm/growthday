@@ -58,6 +58,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
       offering_stack_id: campaign?.offeringStackId,
       offering_id: mainOffering?.id,
       offering_name: mainOffering?.readableTitle,
+      content_name: mainOffering?.readableTitle,
       offering_type: isFree ? 'FREE' : 'PAID',
       products:
         mainOffering?.products

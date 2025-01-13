@@ -7,7 +7,9 @@ import { GraphqlClient } from '@/libs/amplify/types';
 import { safeJsonParse } from '@/utils/safe-json';
 import type { DefaultError } from '@tanstack/query-core';
 import { UseSuspenseQueryOptions } from '@tanstack/react-query';
+import dayjs from 'dayjs';
 import { produce } from 'immer';
+import { omitBy } from 'lodash-es';
 
 export function getSubscriberInfoQueryKey(owner: string) {
   return ['GetSubscriberInfo', owner] as const;
@@ -45,7 +47,10 @@ export function getSubscriberInfoQuery(
 
       return produce(data.subscriber, (draft) => {
         delete draft.otherPurchases;
-        draft.entitlements = safeJsonParse(draft.entitlements as any);
+        draft.entitlements = omitBy(
+          safeJsonParse(draft.entitlements as any),
+          (value) => dayjs().isAfter(value.expires_date)
+        );
         draft.nonSubscriptions = safeJsonParse(draft.nonSubscriptions as any);
         draft.subscriptions = safeJsonParse(draft.subscriptions as any);
       }) as RevenueCatSubscriber;
