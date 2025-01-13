@@ -72,7 +72,7 @@ export const dailyLifeScoreMigrationHandler = defineFunction({
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
-    POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+
     DB_CONNECTION_URI
   }
 });
@@ -85,7 +85,7 @@ export const monthlyLifeScoreMigrationHandler = defineFunction({
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
-    POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+
     DB_CONNECTION_URI
   }
 });
@@ -98,7 +98,7 @@ export const growthCoinTransacionMigrationHandler = defineFunction({
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
-    POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+
     DB_CONNECTION_URI
   }
 });
@@ -111,7 +111,7 @@ export const noteMigrationHandler = defineFunction({
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
-    POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+
     DB_CONNECTION_URI
   }
 });
@@ -124,7 +124,7 @@ export const eventNoteMigrationHandler = defineFunction({
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
-    POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+
     DB_CONNECTION_URI
   }
 });
@@ -137,7 +137,7 @@ export const lessonNotesMigrationHandler = defineFunction({
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
-    POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+
     DB_CONNECTION_URI
   }
 });
@@ -150,7 +150,7 @@ export const challengeNotesMigrationHandler = defineFunction({
   environment: {
     LOG_LEVEL: 'TIMEOUT_SECS',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
-    POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+
     DB_CONNECTION_URI
   }
 });

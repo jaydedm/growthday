@@ -131,6 +131,7 @@ export function transformJournal(
     datetime: new Date(mongoJournal.createTimestamp).toISOString(),
     journalType: journalType,
     customPrompts: mongoJournal.prompt?.text ? [mongoJournal.prompt.text] : [],
-    responses: responses
+    responses: responses,
+    images: []
   };
 }
