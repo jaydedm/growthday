@@ -1,15 +1,15 @@
-import { logger } from './handler';
+import { logger } from '../../functions/stripe-webhook-events/handler';
 import { Stripe } from 'stripe';
-import { MembershipStatus } from '../../common/types/types-revenue-cat';
+import { MembershipStatus } from '../types/types-revenue-cat';
 import {
   BrazeCustomEvent,
   BrazeEventName,
   BrazePurchase,
   BrazeStore,
   BrazeUserAttributes
-} from '../../common/types/types-braze';
-import { NimbusProduct } from '../../common/client/nimbus-client';
-import { UserProfile } from '../../common/types/types-cognito';
+} from '../types/types-braze';
+import { NimbusProduct } from '../client/nimbus-client';
+import { UserProfile } from '../types/types-cognito';
 
 // Example of creating events:
 export function createPurchaseEvent(
@@ -18,7 +18,8 @@ export function createPurchaseEvent(
   invoice: Stripe.Invoice,
   eventType: BrazeEventName,
   product: NimbusProduct,
-  campaign_id: string | undefined
+  campaign_id: string | undefined,
+  store: BrazeStore
 ): BrazePurchase {
   return {
     external_id: uuid,
@@ -37,7 +38,7 @@ export function createPurchaseEvent(
       price_in_purchased_currency: invoice.amount_paid / 100,
       source_price_id: product.priceId,
       source_product_id: product.productId,
-      store: BrazeStore.STRIPE_GROWTHDAYINC,
+      store: store,
       transaction_id: invoice.id,
       type: eventType,
       product_name: invoice.lines.data[0].plan?.nickname,
@@ -51,7 +52,8 @@ export function createCustomEvent(
   email: string | undefined,
   eventType: BrazeEventName,
   product: NimbusProduct,
-  campaign_id: string | undefined
+  campaign_id: string | undefined,
+  store: BrazeStore
 ): BrazeCustomEvent {
   return {
     external_id: uuid,
@@ -68,7 +70,7 @@ export function createCustomEvent(
       product_id: product.productNamespace,
       source_price_id: product.priceId,
       source_product_id: product.productId,
-      store: BrazeStore.STRIPE_GROWTHDAYINC,
+      store: store,
       type: eventType
     }
   };
@@ -77,7 +79,7 @@ export function createCustomEvent(
 export function createBrazeAttributes(
   userProfile: UserProfile,
   activeEntitlements: string[],
-  membershipStatus?: MembershipStatus
+  membershipStatus?: MembershipStatus | undefined | null
 ): BrazeUserAttributes {
   return {
     external_id: userProfile.uuid,

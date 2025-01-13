@@ -100,6 +100,16 @@ import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { grantGenerateCertificateLambdaInvoke } from './utils/certificate-generation';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
+import { KajabiStripeWebhookConstruct } from './events/resources/kajabi-stripe-webhook-construct';
+import {
+  configureKajabiStripeWebhookHandler,
+  kajabiStripeWebhookHandler
+} from './events/functions/kajabi-stripe-webhook-events/resource';
+import { KajabiWebhookConstruct } from './events/resources/kajabi-webhook-construct';
+import {
+  configureKajabiWebhookHandler,
+  kajabiWebhookHandler
+} from './events/functions/kajabi-webhook-events/resource';
 
 // Load .env file
 readEnv();
@@ -169,6 +179,8 @@ const backend = defineBackend({
   revenueCatToBrazeHandler,
   stripeWebhookHandler,
   brazeEmailEventHandler,
+  kajabiStripeWebhookHandler,
+  kajabiWebhookHandler,
 
   createElrondUserHandler,
   dailyLifeScoreMigrationHandler,
@@ -237,6 +249,10 @@ const eventsStack = backend.createStack('events');
 const brazeEventsConstruct = new BrazeEventsConstruct(eventsStack);
 const partnerEventsConstruct = new PartnerEventsConstruct(eventsStack);
 const stripeWebhookConstruct = new StripeWebhookConstruct(eventsStack);
+const kajabiStripeWebhookConstruct = new KajabiStripeWebhookConstruct(
+  eventsStack
+);
+const kajabiWebhookConstruct = new KajabiWebhookConstruct(eventsStack);
 const brazeEmailEventsConstruct = new BrazeEmailEventIntegrationConstruct(
   eventsStack
 );
@@ -247,6 +263,8 @@ configureRevenueCatBrazeEvents(
   brazeEventsConstruct.revenueCatToBrazeQueue
 );
 configureStripeWebhookHandler(backend, stripeWebhookConstruct);
+configureKajabiStripeWebhookHandler(backend, kajabiStripeWebhookConstruct);
+configureKajabiWebhookHandler(backend, kajabiWebhookConstruct);
 configureBrazeEmailEventWebhookHandler(backend, brazeEmailEventsConstruct);
 
 // Create a shared RudderStack role
@@ -254,7 +272,9 @@ createRudderstackRole(eventsStack, [
   brazeEventsConstruct.revenueCatToBrazeBus,
   partnerEventsConstruct.eventsBus,
   stripeWebhookConstruct.eventBus,
-  brazeEmailEventsConstruct.eventBus
+  brazeEmailEventsConstruct.eventBus,
+  kajabiStripeWebhookConstruct.eventBus,
+  kajabiWebhookConstruct.eventBus
 ]);
 
 overrideParameterStorePermissions(
@@ -292,7 +312,10 @@ overrideParameterStorePermissions(
   backend.stripeWebhookHandler.resources.lambda,
   backend.createElrondUserHandler.resources.lambda,
   backend.thirdPartyMigrationHandler.resources.lambda,
-  backend.createUsersCsvHandler.resources.lambda
+  backend.createUsersCsvHandler.resources.lambda,
+  backend.stripeWebhookHandler.resources.lambda,
+  backend.kajabiStripeWebhookHandler.resources.lambda,
+  backend.kajabiWebhookHandler.resources.lambda
 );
 
 Stack.of(backend.data).tags.setTag('billing', 'GrowthDay 3.0');
@@ -325,7 +348,10 @@ addBaselineTagsToFunctions(
   backend.addMessageHandler.resources.lambda,
   backend.getRecommendationsHandler.resources.lambda,
   backend.processPurchaseHandler.resources.lambda,
-  backend.generateCourseCertificateHandler.resources.lambda
+  backend.generateCourseCertificateHandler.resources.lambda,
+  backend.generateCourseCertificateHandler.resources.lambda,
+  backend.kajabiStripeWebhookHandler.resources.lambda,
+  backend.kajabiWebhookHandler.resources.lambda
 );
 
 enabledXrayInLambdas(

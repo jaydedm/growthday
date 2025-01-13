@@ -31,6 +31,8 @@ import {
   thirdPartyMigrationHandler
 } from '../mongo-data-sync/functions/resource';
 import { getResourceName } from '../utils/get-resource-name';
+import { kajabiStripeWebhookHandler } from '../events/functions/kajabi-stripe-webhook-events/resource';
+import { kajabiWebhookHandler } from '../events/functions/kajabi-webhook-events/resource';
 
 const { APP_URL = 'http://localhost:3000' } = process.env;
 
@@ -178,6 +180,12 @@ export const auth = defineAuth({
     allow.resource(purchaseTeamSeatsHandler).to(['getUser']),
     allow.resource(bodiEventHandler).to(['listUsers']),
     allow.resource(stripeWebhookHandler).to(['listUsers']),
+    allow
+      .resource(kajabiStripeWebhookHandler)
+      .to(['manageUsers', 'managePasswordRecovery', 'listUsers']),
+    allow
+      .resource(kajabiWebhookHandler)
+      .to(['manageUsers', 'managePasswordRecovery', 'listUsers']),
     allow.resource(createGiftSubscriptionsHandler).to(['getUser']),
     allow.resource(inviteTeamMembersHandler).to(['getUser']),
     allow

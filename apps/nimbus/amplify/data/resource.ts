@@ -84,6 +84,8 @@ import { socialProofSchema } from './schema/social-proof';
 import { teamSchema } from './schema/team';
 import { userSchema } from './schema/user';
 import { userSubscriptionSchema } from './schema/user-subscription';
+import { kajabiStripeWebhookHandler } from '../events/functions/kajabi-stripe-webhook-events/resource';
+import { kajabiWebhookHandler } from '../events/functions/kajabi-webhook-events/resource';
 
 const schema = a
   .schema({
@@ -142,6 +144,8 @@ const schema = a
     allow.resource(bodiEventHandler),
     allow.resource(revenueCatToBrazeHandler),
     allow.resource(stripeWebhookHandler),
+    allow.resource(kajabiStripeWebhookHandler),
+    allow.resource(kajabiWebhookHandler),
 
     // Migration
     allow.resource(createElrondUserHandler),
@@ -172,7 +176,8 @@ const schema = a
     allow.resource(processPurchaseHandler),
 
     // Gifting
-    allow.resource(createGiftSubscriptionsHandler)
+    allow.resource(createGiftSubscriptionsHandler),
+    allow.resource(stripeWebhookHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

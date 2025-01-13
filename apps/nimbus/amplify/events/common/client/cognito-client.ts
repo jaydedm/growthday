@@ -53,12 +53,14 @@ export async function fetchUserProfileFromCognitoById(
 function toUserProfile(cognitoUser: UserType | undefined): UserProfile | null {
   return cognitoUser
     ? mapUserAttributesToUserProfile(
+        cognitoUser,
         getUserAttributesObject(cognitoUser.Attributes)
       )
     : null;
 }
 
 export function mapUserAttributesToUserProfile(
+  cognitoUser: UserType,
   userAttributes: Record<string, string>
 ): UserProfile {
   return {
@@ -67,6 +69,7 @@ export function mapUserAttributesToUserProfile(
     familyName: userAttributes.family_name,
     givenName: userAttributes.given_name,
     fullName: userAttributes.name,
-    phoneNumber: userAttributes.phone_number
+    phoneNumber: userAttributes.phone_number,
+    username: cognitoUser.Username
   };
 }

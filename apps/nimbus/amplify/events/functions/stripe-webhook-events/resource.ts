@@ -7,7 +7,7 @@ import { StripeWebhookConstruct } from '../../resources/stripe-webhook-construct
 export const stripeWebhookHandler = defineFunction({
   name: 'stripeWebhookHandler',
   entry: './handler.ts',
-  timeoutSeconds: 15
+  timeoutSeconds: 20
 });
 
 // for enabling the partial failure in the batch processing

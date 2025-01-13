@@ -4,7 +4,7 @@ import {
   createCustomEvent,
   createPurchaseEvent,
   determineSubscriptionStatus
-} from './braze';
+} from '../../common/utils/braze';
 import {
   BrazeCustomEvent,
   BrazeEventName,
@@ -20,12 +20,17 @@ import {
   updateCustomerAttributes
 } from '../../common/client/revenuecat-v1-client';
 import { getActiveEntitlements } from '../../common/client/revenuecat-client';
-import { fetchProduct, NimbusProduct } from '../../common/client/nimbus-client';
 import { postBrazeUserTrack } from '../../common/client/braze-client';
 import { isVideoOrAudioProduct } from '../../common/entitlements';
 import { getUserProfileFromApiService } from '../../common/client/api-service-client';
 import { UserProfile } from '../../common/types/types-cognito';
 import { fetchUserProfileFromCognitoByEmail } from '../../common/client/cognito-client';
+import {
+  determineStripeEventType,
+  getMetadata,
+  mapInvoiceToProduct,
+  mapSubscriptionToProduct
+} from '../../common/utils/stripe';
 
 const stripe = new Stripe(
   await getSSMParameter('/config/growthday_prod/revenuecat.stripe.key')
@@ -51,9 +56,8 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
     throw new Error('Stripe Customer Email not found');
   }
 
-  let userProfile: UserProfile | null = await fetchUserProfileFromCognitoByEmail(
-    stripeCustomer.email
-  );
+  let userProfile: UserProfile | null =
+    await fetchUserProfileFromCognitoByEmail(stripeCustomer.email);
   if (!userProfile) {
     //Fetch from 2.0 API first
     userProfile = await getUserProfileFromApiService(customerId);
@@ -83,7 +87,8 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
       );
 
       if (giftReceiverEmail) {
-        userProfile = await fetchUserProfileFromCognitoByEmail(giftReceiverEmail);
+        userProfile =
+          await fetchUserProfileFromCognitoByEmail(giftReceiverEmail);
         if (!userProfile) {
           throw new Error(`User profile not found for customer: ${customerId}`);
         }
@@ -92,7 +97,10 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
 
       const isManualInvoice = !invoice.subscription;
 
-      const product = await mapInvoiceToProduct(invoice);
+      const product = await mapInvoiceToProduct(
+        invoice,
+        BrazeStore.STRIPE_GROWTHDAYINC
+      );
 
       const entitlement = product.entitlements[0].identifier;
       if (!entitlement) {
@@ -130,7 +138,8 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
               invoice,
               eventType,
               product,
-              campaignId
+              campaignId,
+              BrazeStore.STRIPE_GROWTHDAYINC
             )
           );
         }
@@ -140,7 +149,8 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
             userProfile.email,
             eventType,
             product,
-            campaignId
+            campaignId,
+            BrazeStore.STRIPE_GROWTHDAYINC
           )
         );
       }
@@ -167,7 +177,10 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
             ? BrazeEventName.CANCELLATION
             : null;
 
-      const product = await mapSubscriptionToProduct(subscription);
+      const product = await mapSubscriptionToProduct(
+        subscription,
+        BrazeStore.STRIPE_GROWTHDAYINC
+      );
 
       if (eventType) {
         customEvents.push(
@@ -176,7 +189,8 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
             userProfile.email,
             eventType,
             product,
-            getMetadata(subscription, 'campaign_id')
+            getMetadata(subscription, 'campaign_id'),
+            BrazeStore.STRIPE_GROWTHDAYINC
           )
         );
       }
@@ -209,101 +223,4 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
     events: customEvents,
     purchases: purchaseEvents
   });
-}
-
-function determineStripeEventType(
-  invoice: Stripe.Invoice,
-  subscription: Stripe.Subscription | null
-): BrazeEventName | null {
-  // In case of one time purchases
-  if (!subscription) return null;
-
-  const trialEnd = subscription.trial_end; // Trial end timestamp, null if no trial
-  const invoicePeriodStart = invoice.period_start; // Start of the invoice period
-  const billingReason = invoice.billing_reason; // Reason for the invoice generation
-  const createdAt = invoice.created; // Timestamp when the invoice was created
-
-  // Case 1: Trial started
-  if (
-    billingReason === 'subscription_create' &&
-    trialEnd &&
-    createdAt <= trialEnd
-  ) {
-    return BrazeEventName.TRIAL_STARTED;
-  }
-  // Case 2: First invoice after trial (Subscription Cycle)
-  else if (
-    billingReason === 'subscription_cycle' &&
-    trialEnd &&
-    invoicePeriodStart > trialEnd &&
-    invoicePeriodStart - trialEnd < 48 * 60 * 60 // 2 days
-  ) {
-    return BrazeEventName.TRIAL_CONVERTED;
-  }
-  // Case 3: Initial purchase without trial
-  else if (
-    billingReason === 'subscription_create' &&
-    (!trialEnd || trialEnd === 0)
-  ) {
-    return BrazeEventName.INITIAL_PURCHASE;
-  }
-  // Case 4: Renewal invoice
-  else if (billingReason === 'subscription_cycle') {
-    return BrazeEventName.RENEWAL;
-  }
-
-  return null;
-}
-
-/**
- * Retrieves `priceId` and `productId` from Invoice line item and fetches
- * the associated product from `nimbus`.
- *
- * @see {@link https://docs.stripe.com/api/invoices/object}
- */
-async function mapInvoiceToProduct(
-  invoice: Stripe.Invoice
-): Promise<NimbusProduct> {
-  const lineItem = invoice.lines.data[0];
-  const priceId = lineItem?.price?.id;
-  const productId = lineItem?.price?.product as string;
-
-  return mapToProduct(priceId, productId);
-}
-
-/**
- * Retrieves `priceId` and `productId` from Subscription and fetches
- * the associated product from `nimbus`.
- *
- * @see {@link https://docs.stripe.com/api/subscriptions/object}
- */
-async function mapSubscriptionToProduct(
-  subscription: Stripe.Subscription
-): Promise<NimbusProduct> {
-  const item = subscription.items.data[0];
-  const priceId = item?.price?.id;
-  const productId = (item?.price?.product as string) || '';
-
-  return mapToProduct(priceId, productId);
-}
-
-async function mapToProduct(
-  priceId: string | null | undefined,
-  productId: string | null | undefined
-): Promise<NimbusProduct> {
-  if (!priceId) {
-    throw new Error('Price id is missing on line item');
-  }
-  if (!productId) {
-    throw new Error('Product id is missing on line item');
-  }
-  return await fetchProduct(BrazeStore.STRIPE_GROWTHDAYINC, productId, priceId);
-}
-
-function getMetadata(
-  subscription: Stripe.Subscription | null,
-  key: string
-): string | undefined {
-  const metadata = subscription?.metadata;
-  return metadata?.[key.toUpperCase()] || metadata?.[key.toLowerCase()];
 }

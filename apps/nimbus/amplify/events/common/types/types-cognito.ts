@@ -8,4 +8,5 @@ export interface UserProfile {
   givenName?: string | undefined;
   fullName?: string | undefined;
   phoneNumber?: string | undefined;
+  username?: string | undefined;
 }
