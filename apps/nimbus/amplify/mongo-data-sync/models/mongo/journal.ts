@@ -86,7 +86,16 @@ export function transformJournal(
     journalType === 'WEEKLY_REVIEW' ||
     journalType === 'MONTHLY_REVIEW'
   ) {
-    const parsedResponses = dJSON.parse(data);
+    let parsedResponses;
+    try {
+      parsedResponses = JSON.parse(data!);
+    } catch (e: any) {
+      try {
+        parsedResponses = dJSON.parse(data!);
+      } catch (e: any) {
+        logger.error(`JOURNAL_PARSE FAILURE  to parse JSON: ${e.message}`);
+      }
+    }
 
     responses = parsedResponses.map(
       (entry: { answer: string }) => entry.answer
