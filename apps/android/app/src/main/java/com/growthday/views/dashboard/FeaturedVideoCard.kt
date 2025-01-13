@@ -224,7 +224,7 @@ fun FeaturedVideoCardContent(featuredVideo: Entity, autoplay: Boolean = false) {
                     .align(Alignment.Top)
             ) {
                 Text(
-                    text = featuredVideo.title,
+                    text = featuredVideo.title.trim(),
                     style = typography(textVariant = TextVariant.Heading6).copy(fontWeight = FontWeight.ExtraBold),
                     color = MaterialTheme.colorScheme.onSurface
                 )
