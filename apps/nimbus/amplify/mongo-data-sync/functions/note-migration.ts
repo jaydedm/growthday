@@ -83,10 +83,11 @@ async function processDocuments(
   let itemCount = 0;
   let skipCount = 0;
   let createCount = 0;
-  const cursor = collection.find({ uuid });
+  const cursor = collection.find({ uuid }, { enableUtf8Validation: false });
 
   for await (const doc of cursor) {
     ++itemCount;
+    logger.info('Note Info', { id: doc._id, uuid: doc.uuid, itemCount });
 
     if (doc.uuid !== uuid) {
       logger.error('Assessment for incorrect user detected', { doc });
