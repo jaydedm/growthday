@@ -21,7 +21,7 @@ class CommentViewModel @Inject constructor(
             getUserProfileUseCase.invoke().collect { response ->
                 if (response is Response.Success) {
                     selfPublicProfileId = response.data.publicProfileId
-                    profileAvatar = response.data.profileImage.url
+                    profileAvatar = response.data.profileImage?.url ?: ""
                 }
             }
         }
