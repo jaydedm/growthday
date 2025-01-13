@@ -70,6 +70,8 @@ export function transformJournal(
   const encryptionUtil = EncryptionUtil.getInstance();
 
   const journalType = getJournalType(mongoJournal.category);
+  // Generate UUID for the journal
+  const id = uuidV5('journal' + mongoJournal._id.toString(), UUID_NAMESPACE);
 
   // Extract responses from data
   const data = mongoJournal.encrypted
@@ -77,7 +79,26 @@ export function transformJournal(
     : mongoJournal.data;
 
   let responses = [''];
-  logger.info('Journal details', { size: data?.length, journalType });
+  logger.info('Journal details', {
+    id: mongoJournal._id,
+    size: data?.length,
+    journalType
+  });
+
+  if (data?.length > 400000) {
+    logger.error('TOO_BIG to Migrate', { id: mongoJournal._id });
+    return {
+      id,
+      owner,
+      datetime: new Date(mongoJournal.createTimestamp).toISOString(),
+      journalType: journalType,
+      customPrompts: mongoJournal.prompt?.text
+        ? [mongoJournal.prompt.text]
+        : [],
+      responses: [''],
+      images: []
+    };
+  }
 
   // If the type is one that needs to be parsed
   if (
@@ -120,9 +141,6 @@ export function transformJournal(
   } else {
     responses = [data];
   }
-
-  // Generate UUID for the journal
-  const id = uuidV5('journal' + mongoJournal._id.toString(), UUID_NAMESPACE);
 
   // Return transformed journal
   return {
