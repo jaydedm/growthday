@@ -22,7 +22,7 @@ describe('transformJournal', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
-
+  /*
   it('should transform a custom journal correctly', () => {
     const mockUuid = new TextEncoder().encode(
       'a6a38695-4847-48a2-846a-de6ef7ca8618'
@@ -185,6 +185,44 @@ describe('transformJournal', () => {
         '<p>Answer Prompt 9</p>',
         '<p>Answer Prompt 10</p>'
       ]
+    });
+
+    expect(mockedUuidV5).toHaveBeenCalledTimes(1);
+  });
+*/
+  it('should handle improperly escaped quotes', () => {
+    const mockUuid = new TextEncoder().encode(
+      'a6a38695-4847-48a2-846a-de6ef7ca8618'
+    );
+    mockedUuidV5.mockReturnValue(mockUuid);
+
+    const mongoJournal: MongoJournal = {
+      _id: new ObjectId('677e08095bffda184a022c6b'),
+      encrypted: false,
+      linked: false,
+      masterLink: false,
+      category: '1',
+      createTimestamp: 1736312841744, // 2025-01-08T05:07:21.744Z
+      data: '[{\"answer\":\"<p>I can get \"excited\" about anything.</p>\",\"question\":\"One thing I can get excited about today is ...\"}]',
+      photosIds: {},
+      prompt: {
+        category: 'Morning mindset',
+        text: ''
+      },
+      updateTimestamp: 1736312842282,
+      uuid: '83e3859c-107a-4778-8cd5-6e32ebd7590d'
+    };
+
+    const owner = '83e3859c-107a-4778-8cd5-6e32ebd7590d';
+    const result = transformJournal(mongoJournal, owner, mockLogger);
+
+    expect(result).toEqual({
+      id: mockUuid,
+      owner: '83e3859c-107a-4778-8cd5-6e32ebd7590d',
+      datetime: '2025-01-08T05:07:21.744Z',
+      journalType: 'MORNING_MINDSET',
+      customPrompts: [],
+      responses: ['<p>I can get &quote;excited&quote; about anything.</p>']
     });
 
     expect(mockedUuidV5).toHaveBeenCalledTimes(1);

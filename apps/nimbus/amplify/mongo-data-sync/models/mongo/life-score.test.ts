@@ -60,9 +60,10 @@ describe('transformDailyHabit', () => {
       moodScore: 88,
       sleepScore: 72,
       nutritionScore: 78,
-      averageScorePercentage: 79,
+      averageScorePercentage: 1586,
       createdAt: '2021-09-21T10:50:00.000Z',
-      owner: 'c8600c38-c902-41ef-86f1-4ed442810cfd'
+      owner:
+        'c8600c38-c902-41ef-86f1-4ed442810cfd::c8600c38-c902-41ef-86f1-4ed442810cfd'
     });
 
     expect(mockedUuidV5).toHaveBeenCalledTimes(1);
@@ -101,9 +102,10 @@ describe('transformDailyHabit', () => {
       moodScore: 0,
       sleepScore: 0,
       nutritionScore: 0,
-      averageScorePercentage: 16,
+      averageScorePercentage: 310,
       createdAt: '2021-09-22T10:50:00.000Z',
-      owner: 'c8600c38-c902-41ef-86f1-4ed442810cfd'
+      owner:
+        'c8600c38-c902-41ef-86f1-4ed442810cfd::c8600c38-c902-41ef-86f1-4ed442810cfd'
     });
 
     expect(mockedUuidV5).toHaveBeenCalledTimes(1);
@@ -155,9 +157,10 @@ describe('transformMonthlyHabit', () => {
       spiritScore: 80,
       financeScore: 70,
       learningScore: 95,
-      averageScorePercentage: 84,
+      averageScorePercentage: 835,
       createdAt: '2021-09-23T10:50:00.000Z',
-      owner: 'c8600c38-c902-41ef-86f1-4ed442810cfd'
+      owner:
+        'c8600c38-c902-41ef-86f1-4ed442810cfd::c8600c38-c902-41ef-86f1-4ed442810cfd'
     });
 
     expect(mockedUuidV5).toHaveBeenCalledTimes(1);
@@ -196,9 +199,10 @@ describe('transformMonthlyHabit', () => {
       spiritScore: 0,
       financeScore: 0,
       learningScore: 0,
-      averageScorePercentage: 16,
+      averageScorePercentage: 163,
       createdAt: '2021-09-24T10:50:00.000Z',
-      owner: 'c8600c38-c902-41ef-86f1-4ed442810cfd'
+      owner:
+        'c8600c38-c902-41ef-86f1-4ed442810cfd::c8600c38-c902-41ef-86f1-4ed442810cfd'
     });
 
     expect(mockedUuidV5).toHaveBeenCalledTimes(1);

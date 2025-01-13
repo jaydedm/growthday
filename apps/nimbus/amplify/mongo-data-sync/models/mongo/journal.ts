@@ -56,6 +56,43 @@ const getJournalType = (category: string): JournalTypeLiteral => {
   }
 };
 
+export function sanitizeJsonString(jsonString: string): string {
+  let sanitized = '';
+  let insideString = false; // Tracks if we're inside a JSON value string
+
+  for (let i = 0; i < jsonString.length; i++) {
+    const char = jsonString[i];
+    if (insideString) {
+      // Handle escaped characters
+      if (char === '"') {
+        if (i + 1 < jsonString.length) {
+          const nextChar = jsonString[i + 1];
+
+          if (nextChar !== ',' && nextChar !== '}' && nextChar !== ':') {
+            sanitized += '&quot;';
+          } else {
+            insideString = !insideString;
+            sanitized += char;
+          }
+        } else {
+          // end of string
+          sanitized += char;
+        }
+      } else {
+        sanitized += char;
+      }
+    } else if (char === '"') {
+      // Toggle insideString status if it's not an escaped quote
+      insideString = !insideString;
+      sanitized += char;
+    } else {
+      sanitized += char; // Append other characters as-is
+    }
+  }
+
+  return sanitized;
+}
+
 /**
  * Transforms a mongo Journal object to a new Journal object based on the provided schema.
  */
@@ -84,8 +121,9 @@ export function transformJournal(
     journalType === 'WEEKLY_REVIEW' ||
     journalType === 'MONTHLY_REVIEW'
   ) {
-    logger.debug('JSON pre-parse', { data });
-    const parsedResponses = JSON.parse(data);
+    const sanitizedData = sanitizeJsonString(data);
+    logger.debug('JSON sanitized pre-parse (replaced)', { sanitizedData });
+    const parsedResponses = JSON.parse(sanitizedData);
 
     responses = parsedResponses.map(
       (entry: { answer: string }) => entry.answer
