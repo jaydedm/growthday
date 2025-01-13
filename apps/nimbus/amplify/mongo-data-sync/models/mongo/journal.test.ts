@@ -22,7 +22,7 @@ describe('transformJournal', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
-  /*
+
   it('should transform a custom journal correctly', () => {
     const mockUuid = new TextEncoder().encode(
       'a6a38695-4847-48a2-846a-de6ef7ca8618'
@@ -189,7 +189,7 @@ describe('transformJournal', () => {
 
     expect(mockedUuidV5).toHaveBeenCalledTimes(1);
   });
-*/
+
   it('should handle improperly escaped quotes', () => {
     const mockUuid = new TextEncoder().encode(
       'a6a38695-4847-48a2-846a-de6ef7ca8618'
@@ -203,7 +203,7 @@ describe('transformJournal', () => {
       masterLink: false,
       category: '1',
       createTimestamp: 1736312841744, // 2025-01-08T05:07:21.744Z
-      data: '[{\"answer\":\"<p>I can get \"excited\" about anything.</p>\",\"question\":\"One thing I can get excited about today is ...\"}]',
+      data: '[{\"answer\":\"<p>I can get \"excited\", about html anything.</p>\",\"question\":\"One thing I can get excited about today is ...\"}]',
       photosIds: {},
       prompt: {
         category: 'Morning mindset',
@@ -222,7 +222,7 @@ describe('transformJournal', () => {
       datetime: '2025-01-08T05:07:21.744Z',
       journalType: 'MORNING_MINDSET',
       customPrompts: [],
-      responses: ['<p>I can get &quote;excited&quote; about anything.</p>']
+      responses: ['<p>I can get &quot;excited&quot;, about html anything.</p>']
     });
 
     expect(mockedUuidV5).toHaveBeenCalledTimes(1);

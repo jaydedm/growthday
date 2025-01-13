@@ -59,6 +59,7 @@ const getJournalType = (category: string): JournalTypeLiteral => {
 export function sanitizeJsonString(jsonString: string): string {
   let sanitized = '';
   let insideString = false; // Tracks if we're inside a JSON value string
+  let lastChar = '';
 
   for (let i = 0; i < jsonString.length; i++) {
     const char = jsonString[i];
@@ -68,7 +69,9 @@ export function sanitizeJsonString(jsonString: string): string {
         if (i + 1 < jsonString.length) {
           const nextChar = jsonString[i + 1];
 
-          if (nextChar !== ',' && nextChar !== '}' && nextChar !== ':') {
+          // journal responses are HTML formated so the final character should be > from the `</p>`
+          if (lastChar !== '>') {
+            //if (nextChar !== ',' && nextChar !== '}' && nextChar !== ':') {
             sanitized += '&quot;';
           } else {
             insideString = !insideString;
@@ -88,10 +91,26 @@ export function sanitizeJsonString(jsonString: string): string {
     } else {
       sanitized += char; // Append other characters as-is
     }
+    lastChar = char;
   }
 
   return sanitized;
 }
+
+const encodeInnerHtmlInString = (inputString: string) => {
+  return inputString.replace(/<p>(.*?)<\/p>/g, (match, innerContent) => {
+    // Encode special HTML characters in the inner content
+    const encodedContent = innerContent
+      .replace(/&/g, '&amp;') // Encode &
+      .replace(/"/g, '&quot;') // Encode "
+      .replace(/'/g, '&#39;') // Encode '
+      .replace(/</g, '&lt;') // Encode <
+      .replace(/>/g, '&gt;'); // Encode >
+
+    // Return the reconstructed <p> with the encoded content
+    return `<p>${encodedContent}</p>`;
+  });
+};
 
 /**
  * Transforms a mongo Journal object to a new Journal object based on the provided schema.
@@ -121,7 +140,7 @@ export function transformJournal(
     journalType === 'WEEKLY_REVIEW' ||
     journalType === 'MONTHLY_REVIEW'
   ) {
-    const sanitizedData = sanitizeJsonString(data);
+    const sanitizedData = encodeInnerHtmlInString(data);
     logger.debug('JSON sanitized pre-parse (replaced)', { sanitizedData });
     const parsedResponses = JSON.parse(sanitizedData);
 
