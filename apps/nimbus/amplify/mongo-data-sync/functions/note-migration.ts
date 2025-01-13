@@ -194,6 +194,13 @@ export async function getNote(
  */
 export async function createNote(note: CreateNoteInput): Promise<any> {
   try {
+    if (note.content.length > 400000) {
+      logger.warn('NOTE TOO BIG', {
+        owern: note.owner,
+        entityId: note.entityId
+      });
+      return {};
+    }
     logger.info('Creating note', { note });
     const result = (await appsyncClient.graphql({
       query: createNoteQuery,
@@ -206,8 +213,8 @@ export async function createNote(note: CreateNoteInput): Promise<any> {
 
     return result;
   } catch (error) {
-    logger.error('Error creating lifescore in AppSync:', { error });
-    throw new Error('Failed to create lifescore');
+    logger.error('Error creating note in AppSync:', { error });
+    throw new Error('Failed to create note');
   }
 }
 
