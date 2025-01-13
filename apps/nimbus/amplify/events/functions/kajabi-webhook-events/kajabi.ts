@@ -32,9 +32,9 @@ export async function processKajabiWebhook(
 
   // Skip if payment processor is Stripe and recurring
   if (
-    kajabiData.payment_transaction_payment_processor?.toLowerCase() ===
+    kajabiData.payment_transaction.payment_processor?.toLowerCase() ===
       'stripe' &&
-    kajabiData.recurring_interval
+    kajabiData.recurring?.interval
   ) {
     logger.info('Skipping Stripe purchase event');
     return;
@@ -42,12 +42,12 @@ export async function processKajabiWebhook(
 
   // Get user profile first from Cognito 3.0
   const userProfile = await getUserProfile(
-    kajabiData.member_email,
-    kajabiData.member_name
+    kajabiData.member.email,
+    kajabiData.member.name
   );
   if (!userProfile) {
     throw new Error(
-      `User profile not found for customer: ${kajabiData.member_email}`
+      `User profile not found for customer: ${kajabiData.member.email}`
     );
   }
 
@@ -55,7 +55,10 @@ export async function processKajabiWebhook(
   const purchase: KajabiPurchase = mapKajabiEventToPurchase(webhookEvent);
 
   // Fetch product from Nimbus
-  const product = await fetchProduct(BrazeStore.KAJABI, purchase.offerId);
+  const product = await fetchProduct(
+    BrazeStore.KAJABI,
+    purchase.offerId.toString()
+  );
 
   const entitlement = product.entitlements[0].identifier;
   if (!entitlement) {
@@ -66,12 +69,13 @@ export async function processKajabiWebhook(
   await grantEntitlement(
     userProfile.uuid,
     entitlement,
-    purchase.interval == 'month' || purchase.interval == 'year'
+    purchase.recurringInterval == 'month' ||
+      purchase.recurringInterval == 'year'
       ? {
           endTime: calculateEndTime(
             purchase.purchaseDate,
-            purchase.interval,
-            purchase.intervalCount
+            purchase.recurringInterval,
+            purchase.recurringIntervalCount
           )
         }
       : 'lifetime'

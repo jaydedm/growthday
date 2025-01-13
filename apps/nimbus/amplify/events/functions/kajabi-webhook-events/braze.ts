@@ -73,7 +73,10 @@ export function createCustomEvent(
 export function determineKajabiSubscriptionStatus(
   kajabiPurchase: KajabiPurchase
 ) {
-  if (kajabiPurchase.interval && kajabiPurchase.intervalCount) {
+  if (
+    kajabiPurchase.recurringInterval &&
+    kajabiPurchase.recurringIntervalCount
+  ) {
     return MembershipStatus.ACTIVE;
   }
   return null;

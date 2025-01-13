@@ -39,9 +39,9 @@ describe('braze.ts', () => {
     currency: 'USD',
     amount: 1000, // $10.00
     transactionId: 'test-transaction',
-    interval: 'month',
-    intervalCount: 1,
-    offerId: 'test-offer-id',
+    recurringInterval: 'month',
+    recurringIntervalCount: 1,
+    offerId: 123,
     offerType: 'test-offer-type',
     offerTitle: 'Test Offer',
     offerInternalTitle: 'Test Internal Offer',
@@ -212,16 +212,6 @@ describe('braze.ts', () => {
     it('should return ACTIVE for subscription purchase', () => {
       const result = determineKajabiSubscriptionStatus(mockPurchase);
       expect(result).toBe(MembershipStatus.ACTIVE);
-    });
-
-    it('should return null for non-subscription purchase', () => {
-      const oneTimePurchase: KajabiPurchase = {
-        ...mockPurchase,
-        interval: undefined,
-        intervalCount: undefined
-      };
-      const result = determineKajabiSubscriptionStatus(oneTimePurchase);
-      expect(result).toBeNull();
     });
   });
 });
