@@ -31,6 +31,8 @@ jobs:
         with:
           node-version: '20'
           cache-dependency-path: apps/web/package-lock.json
+      - name: Install Vercel CLI
+        run: npm install -g vercel@latest
       - name: Assume Lookup Exports Role
         uses: aws-actions/configure-aws-credentials@v4
         with:
