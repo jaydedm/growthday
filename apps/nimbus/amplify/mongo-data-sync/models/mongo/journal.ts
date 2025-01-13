@@ -77,7 +77,7 @@ export function transformJournal(
     : mongoJournal.data;
 
   let responses = [''];
-  logger.info('Journal details', { size: data.length, journalType });
+  logger.info('Journal details', { size: data?.length, journalType });
 
   // If the type is one that needs to be parsed
   if (
