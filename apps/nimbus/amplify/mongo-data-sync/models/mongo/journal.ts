@@ -86,21 +86,36 @@ export function transformJournal(
     journalType === 'WEEKLY_REVIEW' ||
     journalType === 'MONTHLY_REVIEW'
   ) {
-    let parsedResponses;
-    try {
-      parsedResponses = JSON.parse(data!);
-    } catch (e: any) {
+    if (
+      data.startsWith('[{') &&
+      data.endsWith('}]') &&
+      data.includes('question') &&
+      data.includes('answer')
+    ) {
+      let parsedResponses;
       try {
-        parsedResponses = dJSON.parse(data!);
+        parsedResponses = JSON.parse(data!);
       } catch (e: any) {
-        logger.error(`JOURNAL_PARSE FAILURE  to parse JSON: ${e.message}`);
+        try {
+          parsedResponses = dJSON.parse(data!);
+        } catch (e: any) {
+          logger.error(`JOURNAL_PARSE FAILURE  to parse JSON: ${e.message}`);
+          responses = [data];
+        }
       }
-    }
 
-    if (parsedResponses) {
-      responses = parsedResponses.map(
-        (entry: { answer: string }) => entry.answer
-      );
+      if (parsedResponses) {
+        try {
+          responses = parsedResponses.map(
+            (entry: { answer: string }) => entry.answer
+          );
+        } catch (e: any) {
+          logger.warn(`Map responses failure.`);
+          responses = [data];
+        }
+      }
+    } else {
+      responses = [data];
     }
   } else {
     responses = [data];
