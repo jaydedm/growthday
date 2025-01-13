@@ -2,6 +2,7 @@ import Foundation
 import Rudder
 import Statsig
 import OSLog
+import AppTrackingTransparency
 
 struct Analytics {
     static func configure() {
@@ -13,6 +14,23 @@ struct Analytics {
             .withDataPlaneUrl(dataPlaneUrl)
         
         RSClient.getInstance(writeKey, config: builder.build())
+        
+        ATTrackingManager.requestTrackingAuthorization { status in
+            DispatchQueue.main.async {
+                switch status {
+                case .notDetermined:
+                    RSClient.sharedInstance()?.context.putAppTrackingConsent(RSATTNotDetermined)
+                case .restricted:
+                    RSClient.sharedInstance()?.context.putAppTrackingConsent(RSATTRestricted)
+                case .denied:
+                    RSClient.sharedInstance()?.context.putAppTrackingConsent(RSATTDenied)
+                case .authorized:
+                    RSClient.sharedInstance()?.context.putAppTrackingConsent(RSATTAuthorize)
+                @unknown default:
+                    logger.error("ATT Status: Unknown")
+                }
+            }
+        }
         logger.info("Analytics Configuration Finish")
     }
     
