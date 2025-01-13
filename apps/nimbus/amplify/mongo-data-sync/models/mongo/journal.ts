@@ -1,4 +1,5 @@
 import { Logger } from '@aws-lambda-powertools/logger';
+// @ts-ignore: Suppress implicit 'any' type error
 import dJSON from 'dirty-json';
 import { ObjectId } from 'mongodb';
 import { v5 as uuidV5 } from 'uuid';
