@@ -95,6 +95,7 @@ async function processDocuments(
       logger.error('Assessment for incorrect user detected', { doc });
       throw new Error('Document belongs to a different user');
     }
+    logger.debug('Mongo journal', { mongoJournal });
 
     let transformed = transformJournal(mongoJournal, cognitoUserId, logger);
 
@@ -104,7 +105,6 @@ async function processDocuments(
       continue;
     }
 
-    logger.debug('Mongo journal', { mongoJournal });
     const existingJournal = await getJournal(cognitoUserId, transformed.id);
 
     if (existingJournal) {
