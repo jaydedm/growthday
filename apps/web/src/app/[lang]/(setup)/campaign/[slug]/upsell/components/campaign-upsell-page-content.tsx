@@ -80,7 +80,6 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
       offering_stack_id: offeringStack?.id,
       offering_id: offering?.id,
       offering_name: offering?.readableTitle,
-      content_name: offering?.readableTitle,
       offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
       products:
         offering?.products?.items
@@ -206,6 +205,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           element_id: 'upsell-flow',
           type: 'FLOW',
           parent_id: analyticsParentId,
+          content_name: analyticsContext?.offering_name,
           context: {
             ...analyticsContext,
             selected_products:

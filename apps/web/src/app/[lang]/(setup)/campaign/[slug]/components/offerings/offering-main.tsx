@@ -115,6 +115,7 @@ export function OfferingMain({
           element_id: 'campaign-flow',
           type: 'FLOW',
           parent_id: analyticsParentId,
+          content_name: analyticsContext?.offering_name,
           context: {
             ...analyticsContext,
             email: inputEmail
@@ -137,6 +138,7 @@ export function OfferingMain({
         element_id: 'email-open-in-button',
         type: 'FORM',
         parent_id: analyticsParentId,
+        content_name: analyticsContext?.offering_name,
         context: {
           ...analyticsContext,
           email

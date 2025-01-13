@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.growthday",
+      "sha256_cert_fingerprints": [
+        "68:AC:3B:69:98:ED:59:4B:22:55:73:11:57:31:AE:4E:AF:76:EF:34:5E:F8:6B:3F:C4:7D:35:AF:31:6E:CF:79",
+        "81:CC:6A:2D:76:B6:AB:88:AF:3B:2C:84:C1:6A:7B:4B:12:6A:08:F1:F2:46:F0:70:DD:4F:C9:BB:85:1E:C3:72"
+      ]
+    }
+  }
+]

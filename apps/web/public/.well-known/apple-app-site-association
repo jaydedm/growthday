@@ -1,0 +1,59 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "2N8C7P4THJ.com.growthday.app",
+        "paths": [
+          "/ai/*",
+          "/buy",
+          "/buy-subscription",
+          "/buy-subscription/*",
+          "/buy/*",
+          "/certificate/*",
+          "/challenges",
+          "/challenges/*",
+          "/challenges/available",
+          "/challenges/view",
+          "/challenges/view/*",
+          "/community",
+          "/dailyfire",
+          "/featured",
+          "/group/*",
+          "/journal",
+          "/journal/add",
+          "/journals",
+          "/learn",
+          "/learn/challenges",
+          "/learn/challenges/*",
+          "/learn/course",
+          "/learn/course/*",
+          "/learn/courses",
+          "/learn/dashboard/audio-courses",
+          "/learn/dashboard/courses",
+          "/learn/dashboard/home",
+          "/learn/dashboard/live-events",
+          "/learn/event",
+          "/learn/event/*",
+          "/learn/events",
+          "/learn/replays",
+          "/life-scores",
+          "/life-scores/history/daily",
+          "/life-scores/history/monthly",
+          "/life-scores/history/weekly",
+          "/login",
+          "/login/reset",
+          "/meetup/*",
+          "/plan",
+          "/plan/add",
+          "/profile",
+          "/profile/my-profile",
+          "/profile/referral",
+          "/signup/pro",
+          "/subscription",
+          "/subscription/*"
+        ]
+      }
+    ]
+  }
+}

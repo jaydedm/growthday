@@ -47,6 +47,7 @@ export async function generateMetadata({
   const title = i18n.t('app.title');
   const description = i18n.t('app.description');
   return {
+    itunes: { appId: '1543291315' },
     title,
     description,
     metadataBase: APP_URL ? new URL(APP_URL) : null,

@@ -148,6 +148,7 @@ export function usePurchaseProducts({
               element_id: 'purchase-flow',
               type: 'FORM',
               parent_id: analyticsParentId,
+              content_name: analyticsContext?.offering_name,
               context: {
                 ...analyticsContext,
                 products: offeringWithProducts.map((item) => ({
@@ -206,6 +207,7 @@ export function usePurchaseProducts({
               element_id: 'purchase-flow',
               type: 'FORM',
               parent_id: analyticsParentId,
+              content_name: analyticsContext?.offering_name,
               context: {
                 ...analyticsContext,
                 products: offeringWithProducts.map((item) => ({

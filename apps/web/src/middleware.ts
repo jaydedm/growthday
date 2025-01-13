@@ -16,6 +16,6 @@ export default auth(async (request) => {
 
 export const config = {
   matcher: [
-    '/((?!api|locales|_next/static|_next/image|assets|favicon.ico|sw.js).*)'
+    '/((?!api|locales|_next/static|_next/image|assets|logo.svg|.well-known|favicon.ico|sw.js).*)'
   ]
 };

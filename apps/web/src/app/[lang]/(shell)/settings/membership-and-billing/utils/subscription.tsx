@@ -8,6 +8,17 @@ import {
 } from '@/entitlements/types';
 import type { Schema } from '@/schema';
 import { Trans } from '@lingui/macro';
+import dayjs from 'dayjs';
+
+/**
+ * Checks if the given date is more than 5 years in the future compared to the current date.
+ */
+export function isFarInFuture(date?: string | null) {
+  if (date) {
+    return dayjs(date).diff(dayjs(), 'years') > 5;
+  }
+  return false;
+}
 
 export function getSubscriptionStatus(
   subscription?: StripeSubscription | null
@@ -15,11 +26,15 @@ export function getSubscriptionStatus(
   const isTrial = subscription?.status === 'trialing';
   const isCanceled = !!subscription?.canceledAt;
   const isExpired = subscription?.status === 'canceled';
+  const farInFuture = isFarInFuture(subscription?.periodEnd);
+
   const date = isExpired
     ? subscription?.endedAt
     : isTrial
       ? subscription?.trialEnd
-      : subscription?.periodEnd;
+      : !farInFuture
+        ? subscription?.periodEnd
+        : null;
 
   const dateLabel = isExpired ? (
     <Trans id="settings.membership-and-billing.expiredOn">Expired On</Trans>
@@ -27,11 +42,11 @@ export function getSubscriptionStatus(
     <Trans id="settings.membership-and-billing.expiresOn">Expires On</Trans>
   ) : isTrial ? (
     <Trans id="settings.membership-and-billing.trialEnds">Trial Ends</Trans>
-  ) : (
+  ) : !farInFuture ? (
     <Trans id="settings.membership-and-billing.nextPaymentDue">
       Next Payment Due
     </Trans>
-  );
+  ) : null;
 
   return {
     isTrial,
@@ -106,12 +121,14 @@ export function getExternalSubscriptionInfo(
 
       const productId = getProductId(entitlement, subscription);
 
+      const farInFuture = isFarInFuture(entitlement.expires_date);
+
       return {
         store: mapRevenueCatStoreToDataStore(subscription.store),
         productId,
         managementUrl: subscriberInfo.managementUrl,
         periodStart: entitlement.purchase_date,
-        periodEnd: entitlement.expires_date,
+        periodEnd: !farInFuture ? entitlement.expires_date : null,
         entitlement: subscriptionEntitlement
       };
     }

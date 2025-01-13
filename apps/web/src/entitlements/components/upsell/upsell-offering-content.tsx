@@ -371,7 +371,6 @@ export function UpsellOfferingContent({
     return {
       offering_id: offering?.id,
       offering_name: offering?.readableTitle,
-      content_name: offering?.readableTitle,
       offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
       products: filteredProducts?.map((item) => ({
         price_id: item.product.priceId,

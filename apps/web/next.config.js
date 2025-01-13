@@ -54,7 +54,14 @@ const nextConfig = {
   async redirects() {
     return redirects;
   },
-
+  async headers() {
+    return [
+      {
+        source: '/.well-known/apple-app-site-association',
+        headers: [{ key: 'content-type', value: 'application/json' }]
+      }
+    ];
+  },
   experimental: {
     instrumentationHook: true,
     swcPlugins: [['@lingui/swc-plugin', {}]],
