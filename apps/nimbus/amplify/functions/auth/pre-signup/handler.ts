@@ -61,6 +61,16 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
       providerUserId,
       logger
     );
+
+    if (user.Username) {
+      await invokePostSignupWorker({
+        email,
+        userName: user.Username,
+        verifyEmailOnly: true
+      });
+    }
+
+    logger.debug('Post signup async tasks queued');
   } else {
     logger.info('User not found in Cognito, Creating new user in Cognito', {
       email
@@ -81,14 +91,6 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
 
       logger.info('New user account created', { newUser });
 
-      await invokePostSignupWorker({
-        email,
-        userName: newUser.Username,
-        userAttributes: { given_name, family_name, name }
-      });
-
-      logger.debug('Post signup async tasks queued');
-
       await linkUserSocialAccount(
         userPoolId,
         newUser,
@@ -96,6 +98,18 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
         providerUserId,
         logger
       );
+
+      await invokePostSignupWorker({
+        email,
+        userName: newUser.Username,
+        userAttributes: {
+          given_name,
+          family_name,
+          name
+        }
+      });
+
+      logger.debug('Post signup async tasks queued');
     } catch (error: any) {
       logger.error('Error processing new user', { error: error.message });
       throw error;

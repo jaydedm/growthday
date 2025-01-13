@@ -131,15 +131,16 @@ export async function getUserInfo(
 
       stripeCustomerId = updateStripePaymentMethodResult.stripeCustomerId;
       paymentMethodId = updateStripePaymentMethodResult.paymentMethodId;
-    } catch (e: any) {
+    } catch (error: any) {
       logger.error('Error updating stripe payment method', {
         username,
         userAttributes,
         inputPaymentMethodId,
         stripeCustomerId,
         email,
-        message: e.message
+        message: error.message
       });
+      throw error;
     }
 
     if (!stripeCustomerId) {
@@ -404,10 +405,11 @@ export async function updateStripeSubscription({
       });
 
       return scaResult;
-    } catch (error) {
+    } catch (error: any) {
       logger.error('Failed to update trial subscription', {
         subscriptionId: subscription.id,
-        error: error instanceof Error ? error.message : 'Unknown error'
+        error: error instanceof Error ? error.message : 'Unknown error',
+        code: error.code
       });
       throw error;
     }
@@ -456,11 +458,12 @@ export async function updateStripeSubscription({
         phase
       });
     }
-  } catch (error) {
+  } catch (error: any) {
     logger.error('Subscription update failed', {
       subscriptionId: subscription.id,
       error: error instanceof Error ? error.message : 'Unknown error',
-      stack: error instanceof Error ? error.stack : undefined
+      stack: error instanceof Error ? error.stack : undefined,
+      code: error.code
     });
     throw error;
   }

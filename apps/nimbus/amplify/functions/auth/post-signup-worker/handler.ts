@@ -23,6 +23,7 @@ const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
 export type PostSignupInput = {
   email: string;
+  verifyEmailOnly?: boolean;
   userName: string;
   uuid?: string;
   userAttributes?: Record<string, string>;
@@ -51,10 +52,25 @@ export const handler: SQSHandler = async (
 
       try {
         const message = parseSQSMessage(record);
-        const { userName, uuid, email, userAttributes } = message;
+        const { userName, uuid, email, userAttributes, verifyEmailOnly } =
+          message;
 
-        const userAttributesToUpdate: Record<string, string> = {};
+        if (verifyEmailOnly) {
+          await updateUserAttributes(
+            { userPoolId, username: userName },
+            { email_verified: 'true' }
+          );
+          logger.info('User email verified', {
+            userName,
+            email
+          });
+          return;
+        }
 
+        const userAttributesToUpdate: Record<string, string> = {
+          email_verified: 'true',
+          ...userAttributes
+        };
         const keycloakUser = await checkKeycloakUserExists(email);
         const customUuid = uuid || keycloakUser?.userId || userName;
 

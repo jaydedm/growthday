@@ -25,7 +25,12 @@ const isRudderStackEnabled = Boolean(
 );
 
 export function analyticsIdentify(user: User) {
-  analytics.identify(user.id, {
+  // Custom uuid for existing 2.0 users
+  // For newly created users, custom uuid and id is same
+  // After signup, custom:uuid is set in background thereby takes time and
+  // comes up null just after signup
+  const userId = user['custom:uuid'] || user.id;
+  analytics.identify(userId, {
     email: user.email,
     last_name: user.family_name,
     first_name: user.given_name

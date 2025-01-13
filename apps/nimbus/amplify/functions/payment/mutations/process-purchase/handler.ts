@@ -228,10 +228,10 @@ const lambdaHandler: Schema['processPurchase']['functionHandler'] = async (
       tracer.putMetadata('purchaseResult', result);
       return result;
     }
-  } catch (error) {
+  } catch (error: any) {
     logger.error('Error in ProcessPurchase handler', { error });
     tracer.addErrorAsMetadata(error as Error);
-    throw error;
+    throw new Error(error.code || error.message);
   }
 
   return { success: true };

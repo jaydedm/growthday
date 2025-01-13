@@ -21,7 +21,11 @@ export function InitializeBraze() {
   const authStore = useAuthStore();
   const session = authStore.useTracked.session();
 
-  const userId = session?.user?.['custom:uuid'];
+  // Custom uuid for existing 2.0 users
+  // For newly created users, custom uuid and id is same
+  // After signup, custom:uuid is set in background thereby takes time and
+  // comes up null just after signup
+  const userId = session?.user?.['custom:uuid'] || session?.user?.id;
 
   useEffect(() => {
     if (braze) {

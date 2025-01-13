@@ -208,6 +208,7 @@ export function usePurchaseProducts({
               type: 'FORM',
               parent_id: analyticsParentId,
               content_name: analyticsContext?.offering_name,
+              revenue: 0,
               context: {
                 ...analyticsContext,
                 products: offeringWithProducts.map((item) => ({
