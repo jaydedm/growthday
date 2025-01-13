@@ -79,7 +79,7 @@ export function transformDailyHabit(
     getScore(category)
   );
   const averageScore = Math.round(
-    scores.reduce((sum, score) => sum + score, 0) / scores.length
+    (scores.reduce((sum, score) => sum + score, 0) / scores.length) * 20
   );
 
   return {
@@ -116,8 +116,9 @@ export function transformMonthlyHabit(
   const scores = Object.values(MonthlyHabitCategory).map((category) =>
     getScore(category)
   );
+
   const averageScore = Math.round(
-    scores.reduce((sum, score) => sum + score, 0) / scores.length
+    (scores.reduce((sum, score) => sum + score, 0) / scores.length) * 10
   );
 
   return {
