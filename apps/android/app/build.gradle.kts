@@ -32,7 +32,7 @@ android {
     minSdk = 29
     targetSdk = 35
     versionCode = 5
-    versionName = "3.1"
+    versionName = "3.2"
     multiDexEnabled = true
     ndk {
       debugSymbolLevel = "FULL"

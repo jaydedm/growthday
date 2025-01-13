@@ -94,7 +94,7 @@ private val availableMonths: List<Date>
 
         if (calendar.isAfterDayOf(
                 Calendar.getInstance().apply {
-                    set(2024, Calendar.DECEMBER, 31)
+                    set(2025, Calendar.JANUARY, 31)
                     set(Calendar.HOUR_OF_DAY, 0)
                     set(Calendar.MINUTE, 0)
                     set(Calendar.SECOND, 0)
