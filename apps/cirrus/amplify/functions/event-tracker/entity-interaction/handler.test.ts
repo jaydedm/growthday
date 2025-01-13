@@ -220,6 +220,15 @@ describe('handle()', () => {
         parent_id: 'untracked-component'
       },
       type: 'track'
+    },
+    {
+      channel: 'mobile',
+      props: {
+        element_id: 'featured-video-card',
+        name: 'Featured Video Name',
+        type: 'CARD'
+      },
+      type: 'track'
     }
   ])(
     'should skip event for $channel $type $props',

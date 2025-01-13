@@ -118,6 +118,7 @@ function isPersonalizeInteractionEvent(
     // works on all platforms. Check method description.
     (eventName === RudderEventName.CLICK &&
       props.type === 'CARD' &&
+      props?.element_id !== 'featured-video-card' &&
       props?.parent_id !== 'featured-video-card' &&
       !!props.name)
   );
