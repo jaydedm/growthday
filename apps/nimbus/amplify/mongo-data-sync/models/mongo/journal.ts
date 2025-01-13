@@ -84,6 +84,7 @@ export function transformJournal(
     journalType === 'WEEKLY_REVIEW' ||
     journalType === 'MONTHLY_REVIEW'
   ) {
+    logger.debug('JSON pre-parse', { data });
     const parsedResponses = JSON.parse(data);
 
     responses = parsedResponses.map(
