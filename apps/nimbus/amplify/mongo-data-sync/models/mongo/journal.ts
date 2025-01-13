@@ -1,4 +1,5 @@
 import { Logger } from '@aws-lambda-powertools/logger';
+import dJSON from 'dirty-json';
 import { ObjectId } from 'mongodb';
 import { v5 as uuidV5 } from 'uuid';
 import { Schema } from '../../../data/resource';
@@ -56,62 +57,6 @@ const getJournalType = (category: string): JournalTypeLiteral => {
   }
 };
 
-export function sanitizeJsonString(jsonString: string): string {
-  let sanitized = '';
-  let insideString = false; // Tracks if we're inside a JSON value string
-  let lastChar = '';
-
-  for (let i = 0; i < jsonString.length; i++) {
-    const char = jsonString[i];
-    if (insideString) {
-      // Handle escaped characters
-      if (char === '"') {
-        if (i + 1 < jsonString.length) {
-          const nextChar = jsonString[i + 1];
-
-          // journal responses are HTML formated so the final character should be > from the `</p>`
-          if (lastChar !== '>') {
-            //if (nextChar !== ',' && nextChar !== '}' && nextChar !== ':') {
-            sanitized += '&quot;';
-          } else {
-            insideString = !insideString;
-            sanitized += char;
-          }
-        } else {
-          // end of string
-          sanitized += char;
-        }
-      } else {
-        sanitized += char;
-      }
-    } else if (char === '"') {
-      // Toggle insideString status if it's not an escaped quote
-      insideString = !insideString;
-      sanitized += char;
-    } else {
-      sanitized += char; // Append other characters as-is
-    }
-    lastChar = char;
-  }
-
-  return sanitized;
-}
-
-const encodeInnerHtmlInString = (inputString: string) => {
-  return inputString.replace(/<p>(.*?)<\/p>/g, (match, innerContent) => {
-    // Encode special HTML characters in the inner content
-    const encodedContent = innerContent
-      .replace(/&/g, '&amp;') // Encode &
-      .replace(/"/g, '&quot;') // Encode "
-      .replace(/'/g, '&#39;') // Encode '
-      .replace(/</g, '&lt;') // Encode <
-      .replace(/>/g, '&gt;'); // Encode >
-
-    // Return the reconstructed <p> with the encoded content
-    return `<p>${encodedContent}</p>`;
-  });
-};
-
 /**
  * Transforms a mongo Journal object to a new Journal object based on the provided schema.
  */
@@ -140,9 +85,7 @@ export function transformJournal(
     journalType === 'WEEKLY_REVIEW' ||
     journalType === 'MONTHLY_REVIEW'
   ) {
-    const sanitizedData = encodeInnerHtmlInString(data);
-    logger.debug('JSON sanitized pre-parse (replaced)', { sanitizedData });
-    const parsedResponses = JSON.parse(sanitizedData);
+    const parsedResponses = dJSON.parse(data);
 
     responses = parsedResponses.map(
       (entry: { answer: string }) => entry.answer

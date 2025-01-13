@@ -126,7 +126,7 @@ async function processDocuments(
 
       const transformed: Schema['Note']['createType'] = {
         content: note.content,
-        pinnedState: userCourse.pinned ? 'PINNED' : 'UNPINNED',
+        pinnedState: 'UNPINNED',
         parentType: 'ENTITY',
         parentId: entityId,
         entityType: 'COURSE_LESSON',

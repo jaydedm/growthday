@@ -222,7 +222,7 @@ describe('transformJournal', () => {
       datetime: '2025-01-08T05:07:21.744Z',
       journalType: 'MORNING_MINDSET',
       customPrompts: [],
-      responses: ['<p>I can get &quot;excited&quot;, about html anything.</p>']
+      responses: ['<p>I can get \"excited\", about html anything.</p>']
     });
 
     expect(mockedUuidV5).toHaveBeenCalledTimes(1);
