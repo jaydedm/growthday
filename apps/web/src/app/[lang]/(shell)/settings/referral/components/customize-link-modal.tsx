@@ -1,3 +1,4 @@
+import { REFERRAL_CODE_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import * as yup from 'yup';
@@ -19,7 +20,11 @@ export type CustomizeLinkModalProps = DialogProps & FormValues;
 
 function validationSchemaResolver(i18n: I18n) {
   const schema: yup.ObjectSchema<FormValues> = yup.object().shape({
-    referralCode: yup.string().required(i18n.t('validations.required'))
+    referralCode: yup
+      .string()
+      .required(i18n.t('validations.required'))
+      .matches(REFERRAL_CODE_REGEX, i18n.t('validations.referral-code'))
+      .max(20, i18n.t('validations.max-length', { maxLength: 20 }))
   });
   return yupResolver(schema);
 }

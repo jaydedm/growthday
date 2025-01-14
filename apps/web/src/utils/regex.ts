@@ -51,3 +51,18 @@ export const OTP_REGEX = /^\d{6}$/;
  * - Invalid: "123-456", "ABCDE"
  */
 export const ZIPCODE_REGEX = /(^$)|(^\d+$)/;
+
+/**
+ * Regular expression to validate FirstPromoter Referral code.
+ * This regex checks for:
+ * - A non-empty string consisting of one or more of the following characters:
+ *   - Lowercase letters (a-z)
+ *   - Numbers (0-9)
+ *   - Hyphens (-)
+ *   - Underscores (_)
+ *
+ * Examples:
+ * - Valid: "abc123", "my-code_01", "a_b-c"
+ * - Invalid: "ABC123", "my code", "a$b#c"
+ */
+export const REFERRAL_CODE_REGEX = /^[a-z0-9-_]+$/;

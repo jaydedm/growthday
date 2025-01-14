@@ -1960,6 +1960,7 @@
     "invalid-phone-number": "Should be a valid phone number",
     "max-length": "Should be less than {maxLength} characters",
     "password-match": "The passwords you entered don't match",
+    "referral-code": "Referral code can only contain lowercase letters, numbers, hyphens, and underscores. Make sure not to include URL. For example, a valid code could look like 'abc123', 'my-code_01', or 'example_code'.",
     "required": "Required"
   }
 }

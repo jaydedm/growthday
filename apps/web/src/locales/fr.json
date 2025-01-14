@@ -1960,6 +1960,7 @@
     "invalid-phone-number": "Doit être un numéro de téléphone valide",
     "max-length": "Doit contenir moins de {maxLength} caractères",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
+    "referral-code": "Le code de référence ne peut contenir que des lettres minuscules, des chiffres, des traits d'union et des traits de soulignement. Assurez-vous de ne pas inclure d'URL. Par exemple, un code valide peut ressembler à 'abc123', 'my-code_01' ou 'example_code'.",
     "required": "Nécessaire"
   }
 }
