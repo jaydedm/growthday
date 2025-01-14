@@ -14,6 +14,7 @@ import com.growthday.models.state.DailyCallState
 import com.growthday.models.state.EndCallState
 import com.growthday.models.state.ParticipantsState
 import com.growthday.models.state.SettingsState
+import com.growthday.services.DataDogService
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.endMeetup
 import com.growthday.services.api.requests.getMeetup
@@ -24,6 +25,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -90,12 +92,19 @@ class DailyCallViewModel @Inject constructor(
 
         onMeetupUpdateSubscriptionJob?.cancel()
         onMeetupUpdateSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(meetupSubscription(id))?.collect { response ->
-                val data = response.data
-                if (data.liveState == MeetupLiveState.ENDED || data.liveState == MeetupLiveState.CANCELED) {
-                    endCallState.value = EndCallState.Success
+            GrowthDayAPI.subscribe(meetupSubscription(id))
+                ?.catch { e ->
+                    DataDogService.logException(
+                        message = "DailyCallViewModel - Failed to process Update subscription event",
+                        throwable = e
+                    )
                 }
-            }
+                ?.collect { response ->
+                    val data = response.data
+                    if (data.liveState == MeetupLiveState.ENDED || data.liveState == MeetupLiveState.CANCELED) {
+                        endCallState.value = EndCallState.Success
+                    }
+                }
             onMeetupUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }

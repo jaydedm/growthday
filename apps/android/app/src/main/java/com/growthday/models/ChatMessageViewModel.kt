@@ -9,6 +9,7 @@ import com.amplifyframework.datastore.generated.model.ChatRoom
 import com.amplifyframework.datastore.generated.model.MessagePinnedState
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
+import com.growthday.services.DataDogService
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.createChatMessage
 import com.growthday.services.api.requests.deleteChatMessage
@@ -26,6 +27,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -134,25 +136,32 @@ class ChatMessageViewModel @Inject constructor(
 
         onMessageCreateSubscriptionJob?.cancel()
         onMessageCreateSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(onChatMessageCreateSubscription(id))?.collect { event ->
-                val message = event.data
-
-                if (createdMessageIds.contains(message.id)) {
-                    createdMessageIds.remove(message.id)
-                } else {
-                    _list.value = _list.value.toMutableList().apply {
-                        add(0, message)
-                    }
+            GrowthDayAPI.subscribe(onChatMessageCreateSubscription(id))
+                ?.catch { e ->
+                    DataDogService.logException(
+                        message = "ChatMessageViewModel - Failed to process Create subscription event",
+                        throwable = e
+                    )
                 }
+                ?.collect { event ->
+                    val message = event.data
 
-                pinnedMessageList = pinnedMessageList.toMutableList().apply {
-                    if (message.pinnedState == MessagePinnedState.PINNED) {
-                        add(0, message)
+                    if (createdMessageIds.contains(message.id)) {
+                        createdMessageIds.remove(message.id)
                     } else {
-                        removeIf { it.id == message.id }
+                        _list.value = _list.value.toMutableList().apply {
+                            add(0, message)
+                        }
+                    }
+
+                    pinnedMessageList = pinnedMessageList.toMutableList().apply {
+                        if (message.pinnedState == MessagePinnedState.PINNED) {
+                            add(0, message)
+                        } else {
+                            removeIf { it.id == message.id }
+                        }
                     }
                 }
-            }
             onMessageCreateSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }
@@ -162,9 +171,16 @@ class ChatMessageViewModel @Inject constructor(
 
         onChatRoomUpdateSubscriptionJob?.cancel()
         onChatRoomUpdateSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(onChatRoomUpdateSubscription(id))?.collect { event ->
-                chatRoom = event.data
-            }
+            GrowthDayAPI.subscribe(onChatRoomUpdateSubscription(id))
+                ?.catch { e ->
+                    DataDogService.logException(
+                        message = "ChatMessageViewModel - Failed to process Update subscription event",
+                        throwable = e
+                    )
+                }
+                ?.collect { event ->
+                    chatRoom = event.data
+                }
             onChatRoomUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }
@@ -174,28 +190,35 @@ class ChatMessageViewModel @Inject constructor(
 
         onMessageUpdateSubscriptionJob?.cancel()
         onMessageUpdateSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(onChatMessageUpdateSubscription(id))?.collect { event ->
-                val message = event.data
-                val isUnpinOnly = pinnedMessageList.any { it.id == message.id } ||
-                    message.pinnedState == MessagePinnedState.UNPINNED
+            GrowthDayAPI.subscribe(onChatMessageUpdateSubscription(id))
+                ?.catch { e ->
+                    DataDogService.logException(
+                        message = "ChatMessageViewModel - Failed to process Update subscription event",
+                        throwable = e
+                    )
+                }
+                ?.collect { event ->
+                    val message = event.data
+                    val isUnpinOnly = pinnedMessageList.any { it.id == message.id } ||
+                        message.pinnedState == MessagePinnedState.UNPINNED
 
-                pinnedMessageList = pinnedMessageList.toMutableList().apply {
-                    if (isUnpinOnly) {
-                        remove(message)
-                    } else if (message.pinnedState == MessagePinnedState.PINNED) {
-                        add(message)
+                    pinnedMessageList = pinnedMessageList.toMutableList().apply {
+                        if (isUnpinOnly) {
+                            remove(message)
+                        } else if (message.pinnedState == MessagePinnedState.PINNED) {
+                            add(message)
+                        }
+                    }
+
+                    if (isUnpinOnly) return@collect
+
+                    _list.value = _list.value.toMutableList().apply {
+                        val index = indexOfFirst { it.id == message.id }
+                        if (index >= 0) {
+                            this[index] = message
+                        }
                     }
                 }
-
-                if (isUnpinOnly) return@collect
-
-                _list.value = _list.value.toMutableList().apply {
-                    val index = indexOfFirst { it.id == message.id }
-                    if (index >= 0) {
-                        this[index] = message
-                    }
-                }
-            }
             onMessageUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }
@@ -205,16 +228,23 @@ class ChatMessageViewModel @Inject constructor(
 
         onMessageDeleteSubscriptionJob?.cancel()
         onMessageDeleteSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(onChatMessageDeleteSubscription(id))?.collect { event ->
-                val message = event.data
+            GrowthDayAPI.subscribe(onChatMessageDeleteSubscription(id))
+                ?.catch { e ->
+                    DataDogService.logException(
+                        message = "ChatMessageViewModel - Failed to process Delete subscription event",
+                        throwable = e
+                    )
+                }
+                ?.collect { event ->
+                    val message = event.data
 
-                _list.value = _list.value.toMutableList().apply {
-                    val index = indexOfFirst { it.id == message.id }
-                    if (index >= 0) {
-                        removeAt(index)
+                    _list.value = _list.value.toMutableList().apply {
+                        val index = indexOfFirst { it.id == message.id }
+                        if (index >= 0) {
+                            removeAt(index)
+                        }
                     }
                 }
-            }
             onMessageDeleteSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }

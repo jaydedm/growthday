@@ -52,7 +52,8 @@ abstract class MediaPlayerViewModel(
     val currentPosition: LiveData<Long> get() = statusListener.currentPosition
     val currentMediaItem: LiveData<MediaItem?> get() = statusListener.currentMediaItem
     val mediaItemDuration: LiveData<Long> get() = statusListener.mediaItemDuration
-    val recentlyPlayed: StateFlow<RecentlyPlayed?> = recentlyPlayedRepository.lastUpdatedRecentlyPlayed
+    val recentlyPlayed: StateFlow<RecentlyPlayed?> =
+        recentlyPlayedRepository.lastUpdatedRecentlyPlayed
     val playbackSpeed = MutableLiveData(PlaybackSpeedOptions.x1)
 
     fun initialize() {
@@ -204,8 +205,11 @@ abstract class MediaPlayerViewModel(
                 if (playbackException != null) {
                     mediaController?.currentMediaItem?.mediaId?.let {
                         DataDogService.logException(
-                            message = "Failed to start playback for Entity with id of: $it",
-                            throwable = playbackException
+                            message = "MediaPlayerViewModel - Failed to start playback for Entity",
+                            throwable = playbackException,
+                            attributes = mapOf(
+                                "entityId" to it
+                            )
                         )
                     }
                     handlePlaybackException()

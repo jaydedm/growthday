@@ -16,6 +16,7 @@ import com.growthday.models.state.MeetupAction
 import com.growthday.models.state.MeetupActionState
 import com.growthday.models.state.MeetupDetailsState
 import com.growthday.models.state.MeetupRSVPState
+import com.growthday.services.DataDogService
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.createEventRsvp
 import com.growthday.services.api.requests.deleteEventRsvp
@@ -30,6 +31,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -103,20 +105,27 @@ class MeetupDetailsViewModel @Inject constructor(
 
         onMeetupUpdateSubscriptionJob?.cancel()
         onMeetupUpdateSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(meetupSubscription(id))?.collect { meetup ->
-                val data = meetup.data
-                data.liveState?.let { state ->
-                    liveState.update { state }
+            GrowthDayAPI.subscribe(meetupSubscription(id))
+                ?.catch { e ->
+                    DataDogService.logException(
+                        message = "MeetupDetailsViewModel - Failed to process Update subscription event",
+                        throwable = e
+                    )
                 }
-                meetup.data.rsvpCount?.let { count ->
-                    meetupRsvpState.update {
-                        MeetupRSVPState(
-                            count = count,
-                            hasRSVP = it.hasRSVP
-                        )
+                ?.collect { meetup ->
+                    val data = meetup.data
+                    data.liveState?.let { state ->
+                        liveState.update { state }
+                    }
+                    meetup.data.rsvpCount?.let { count ->
+                        meetupRsvpState.update {
+                            MeetupRSVPState(
+                                count = count,
+                                hasRSVP = it.hasRSVP
+                            )
+                        }
                     }
                 }
-            }
             onMeetupUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }

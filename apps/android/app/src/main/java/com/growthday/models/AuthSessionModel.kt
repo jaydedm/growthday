@@ -193,8 +193,11 @@ class AuthSessionModel @Inject constructor(
 
         fun recordMigratedUserSignInError(e: Exception) {
             DataDogService.logException(
-                message = "AuthSessionModel - Failed to authenticate migrated user - $email",
-                throwable = e
+                message = "AuthSessionModel - Failed to authenticate migrated user.",
+                throwable = e,
+                attributes = mapOf(
+                    "userId" to email,
+                )
             )
         }
 

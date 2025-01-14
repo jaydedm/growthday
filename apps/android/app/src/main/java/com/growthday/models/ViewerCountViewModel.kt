@@ -7,10 +7,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.api.graphql.model.ModelQuery
 import com.amplifyframework.datastore.generated.model.SocialProof
+import com.growthday.services.DataDogService
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.SocialProofRequests.onUpdate
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -37,13 +39,20 @@ class ViewerCountViewModel : ViewModel() {
 
         onUpdateSubscriptionJob?.cancel()
         onUpdateSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(onUpdate(parentId))?.collect { event ->
-                event.data?.let { result ->
-                    result.viewerCount?.let {
-                        updateViewerCount(it)
+            GrowthDayAPI.subscribe(onUpdate(parentId))
+                ?.catch { e ->
+                    DataDogService.logException(
+                        message = "ViewerCountViewModel - Failed to process Update subscription event",
+                        throwable = e
+                    )
+                }
+                ?.collect { event ->
+                    event.data?.let { result ->
+                        result.viewerCount?.let {
+                            updateViewerCount(it)
+                        }
                     }
                 }
-            }
         }
     }
 

@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
+import com.growthday.services.DataDogService
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.createCommentLike
 import com.growthday.services.api.requests.deleteCommentById
@@ -20,6 +21,7 @@ import com.growthday.services.api.requests.updateComment
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import kotlin.math.max
 
@@ -95,12 +97,19 @@ abstract class BaseCommentsViewModel : ViewModel() {
 
         onCreateSubscriptionJob?.cancel()
         onCreateSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(onCreateSubscription(threadId))?.collect { event ->
-                val comment = event.data
-                _comments.value = _comments.value.toMutableList().apply {
-                    add(0, comment)
+            GrowthDayAPI.subscribe(onCreateSubscription(threadId))
+                ?.catch { e ->
+                    DataDogService.logException(
+                        message = "BaseCommentsViewModel - Failed to process Create subscription event",
+                        throwable = e
+                    )
                 }
-            }
+                ?.collect { event ->
+                    val comment = event.data
+                    _comments.value = _comments.value.toMutableList().apply {
+                        add(0, comment)
+                    }
+                }
             onCreateSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }
@@ -110,21 +119,28 @@ abstract class BaseCommentsViewModel : ViewModel() {
 
         onUpdateSubscriptionJob?.cancel()
         onUpdateSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(onCommentUpdateSubscription(threadId))?.collect { event ->
-                val updatedComment = event.data
-                _comments.value = _comments.value.toMutableList().apply {
-                    val index = indexOfFirst { it.id == updatedComment.id }
-                    if (index >= 0) {
-                        this[index] = this[index].copy(
-                            content = updatedComment.content,
-                            likesCount = updatedComment.likesCount,
-                            commentsCount = updatedComment.commentsCount,
-                            pinnedState = updatedComment.pinnedState,
-                            images = updatedComment.images
-                        )
+            GrowthDayAPI.subscribe(onCommentUpdateSubscription(threadId))
+                ?.catch { e ->
+                    DataDogService.logException(
+                        message = "BaseCommentsViewModel - Failed to process Update subscription event",
+                        throwable = e
+                    )
+                }
+                ?.collect { event ->
+                    val updatedComment = event.data
+                    _comments.value = _comments.value.toMutableList().apply {
+                        val index = indexOfFirst { it.id == updatedComment.id }
+                        if (index >= 0) {
+                            this[index] = this[index].copy(
+                                content = updatedComment.content,
+                                likesCount = updatedComment.likesCount,
+                                commentsCount = updatedComment.commentsCount,
+                                pinnedState = updatedComment.pinnedState,
+                                images = updatedComment.images
+                            )
+                        }
                     }
                 }
-            }
             onUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }
@@ -134,10 +150,17 @@ abstract class BaseCommentsViewModel : ViewModel() {
 
         onDeleteSubscriptionJob?.cancel()
         onDeleteSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(onCommentDeleteSubscription(threadId))?.collect { event ->
-                val deletedComment = event.data
-                _comments.value = _comments.value.filterNot { it.id == deletedComment.id }
-            }
+            GrowthDayAPI.subscribe(onCommentDeleteSubscription(threadId))
+                ?.catch { e ->
+                    DataDogService.logException(
+                        message = "BaseCommentsViewModel - Failed to process Delete subscription event",
+                        throwable = e
+                    )
+                }
+                ?.collect { event ->
+                    val deletedComment = event.data
+                    _comments.value = _comments.value.filterNot { it.id == deletedComment.id }
+                }
             onDeleteSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }

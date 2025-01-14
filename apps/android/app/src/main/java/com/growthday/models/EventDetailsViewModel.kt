@@ -1,6 +1,5 @@
 package com.growthday.models
 
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -14,6 +13,7 @@ import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.models.DailyCallViewModel.SubscriptionConnectionState
 import com.growthday.models.state.EventDetailsState
+import com.growthday.services.DataDogService
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.createEventRsvp
 import com.growthday.services.api.requests.deleteEventRsvp
@@ -94,7 +94,10 @@ class EventDetailsViewModel @Inject constructor(
         onEventUpdateSubscriptionJob = viewModelScope.launch {
             GrowthDayAPI.subscribe(eventSubscription(id))
                 ?.catch {
-                    Log.e(DailyCallViewModel::class.java.name, it.message.orEmpty())
+                    DataDogService.logException(
+                        message = "EventDetailsViewModel - Failed to process Update subscription event",
+                        throwable = it
+                    )
                 }
                 ?.collect { event ->
                     liveState.update {

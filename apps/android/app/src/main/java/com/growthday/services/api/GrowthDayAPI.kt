@@ -1,6 +1,5 @@
 package com.growthday.services.api
 
-import android.util.Log
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.graphql.GraphQLRequest
 import com.amplifyframework.api.graphql.GraphQLResponse
@@ -82,13 +81,13 @@ object GrowthDayAPI {
         e: Exception,
         requestType: RequestType
     ) {
-        Log.e(TAG, "Request failed", e)
         DataDogService.logException(
             message = "$TAG - Request failed",
             throwable = e,
             attributes = mapOf(
                 "request" to request.toString(),
-                "requestType" to requestType
+                "requestType" to requestType,
+                "responseType" to request.responseType
             ),
         )
     }

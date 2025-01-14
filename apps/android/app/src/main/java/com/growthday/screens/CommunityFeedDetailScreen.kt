@@ -40,6 +40,7 @@ import com.growthday.models.FeedItem
 import com.growthday.models.SubscriptionConnectionState
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
+import com.growthday.services.DataDogService
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.onCommentUpdateSubscriptionById
 import com.growthday.views.LocalPaywallProviderModel
@@ -48,6 +49,7 @@ import com.growthday.views.community.CommunityFeedCardHeader
 import com.growthday.views.community.CommunityFeedComment
 import com.growthday.views.community.CommunityFeedEntityDetails
 import com.growthday.views.community.CommunityFeedItemActions
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -74,6 +76,12 @@ fun CommunityFeedDetailScreen() {
             onCommentUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
 
             GrowthDayAPI.subscribe(request = onCommentUpdateSubscriptionById(communityItem.commentId.orEmpty()))
+                ?.catch { e ->
+                    DataDogService.logException(
+                        message = "CommunityFeedDetailScreen - Failed to process Update subscription event",
+                        throwable = e
+                    )
+                }
                 ?.collect { event ->
                     val updatedComment = event.data
                     content = updatedComment.content

@@ -1,7 +1,5 @@
 package com.growthday.services.repository
 
-import android.util.Log
-import com.amplifyframework.api.ApiException
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.model.ModelSubscription
@@ -13,6 +11,7 @@ import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.extensions.getChildList
 import com.growthday.models.AuthSessionModel
+import com.growthday.services.DataDogService
 import com.growthday.services.api.requests.CreateRecentlyPlayedInput
 import com.growthday.services.api.requests.RecentlyPlayedRequests
 import com.growthday.utils.isoTemporalDateTime
@@ -94,7 +93,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                 result = RecentlyPlayedRequests.create(input)
             }
         } catch (e: Exception) {
-            Log.e("RecentlyPlayedRepository", "Failed to create RecentlyPlayed for Course", e)
+            recordFailedRecentlyPlayedCreationFor(course, e)
         }
         return result
     }
@@ -133,7 +132,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                 result = RecentlyPlayedRequests.create(input)
             }
         } catch (e: Exception) {
-            Log.e("RecentlyPlayedRepository", "Failed to create RecentlyPlayed for Lesson", e)
+            recordFailedRecentlyPlayedCreationFor(selectedLesson, e)
         }
         return result
     }
@@ -154,7 +153,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                 result = RecentlyPlayedRequests.create(input)
             }
         } catch (e: Exception) {
-            Log.e("RecentlyPlayedRepository", "Failed to create RecentlyPlayed for Replay", e)
+            recordFailedRecentlyPlayedCreationFor(replay, e)
         }
         return result
     }
@@ -175,11 +174,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                 result = RecentlyPlayedRequests.create(input)
             }
         } catch (e: Exception) {
-            Log.e(
-                "RecentlyPlayedRepository",
-                "Failed to create RecentlyPlayed for Featured Video",
-                e
-            )
+            recordFailedRecentlyPlayedCreationFor(featuredVideo, e)
         }
         return result
     }
@@ -200,11 +195,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                 result = RecentlyPlayedRequests.create(input)
             }
         } catch (e: Exception) {
-            Log.e(
-                "RecentlyPlayedRepository",
-                "Failed to create RecentlyPlayed for Daily Fire",
-                e
-            )
+            recordFailedRecentlyPlayedCreationFor(dailyFire, e)
         }
         return result
     }
@@ -224,22 +215,19 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                         .build<RecentlyPlayed>()
                 Amplify.API.subscribe(req)
                     .catch {
-                        val err = it
-                        Log.e("RecentlyPlayedRepository", "onCreate Subscription Error:", err)
+                        DataDogService.logException(
+                            message = "RecentlyPlayedRepository - Failed to process Update subscription event",
+                            throwable = it
+                        )
                     }
                     .collect {
                         updateLocalRecentlyPlayed(it.data)
                     }
-            } catch (notEstablished: ApiException) {
-                Log.e(
-                    "RecentlyPlayedRepository",
-                    "onCreate Subscription not established",
-                    notEstablished
-                )
-            } catch (e: NullPointerException) {
-                Log.e("RecentlyPlayedRepository", "NullPointerException", e)
             } catch (e: Exception) {
-                Log.e("RecentlyPlayedRepository", "Unknown Exception", e)
+                DataDogService.logException(
+                    message = "RecentlyPlayedRepository - Failed to establish onCreate Subscription",
+                    throwable = e
+                )
             }
         }
     }
@@ -255,41 +243,58 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                         .build<RecentlyPlayed>()
                 Amplify.API.subscribe(req)
                     .catch {
-                        val err = it
-                        Log.e("RecentlyPlayedRepository", "onUpdate Subscription Error:", err)
+                        DataDogService.logException(
+                            message = "RecentlyPlayedRepository - Failed to process Update subscription event",
+                            throwable = it
+                        )
                     }
                     .collect {
                         updateLocalRecentlyPlayed(it.data)
                     }
-            } catch (notEstablished: ApiException) {
-                Log.e(
-                    "RecentlyPlayedRepository",
-                    "onUpdate Subscription not established",
-                    notEstablished
-                )
-            } catch (e: NullPointerException) {
-                Log.e("RecentlyPlayedRepository", "NullPointerException", e)
             } catch (e: Exception) {
-                Log.e("RecentlyPlayedRepository", "Unknown Exception", e)
+                DataDogService.logException(
+                    message = "RecentlyPlayedRepository - Failed to establish onUpdate Subscription",
+                    throwable = e
+                )
             }
         }
     }
 
 
     private fun updateLocalRecentlyPlayed(newRecentlyPlayed: RecentlyPlayed) {
-        _lastUpdatedRecentlyPlayed.value = newRecentlyPlayed
-        _items.value.let { recentlyPlayedList ->
-            val updatedRecentlyPlayedItems = recentlyPlayedList?.toMutableList() ?: mutableListOf()
-            val index = recentlyPlayedList?.indexOfFirst { item ->
-                item.entityId == newRecentlyPlayed.entityId
-            } ?: -1
-            if (index != -1) {
-                updatedRecentlyPlayedItems[index] = newRecentlyPlayed
-            } else {
-                updatedRecentlyPlayedItems.add(newRecentlyPlayed)
+        try {
+            _lastUpdatedRecentlyPlayed.value = newRecentlyPlayed
+            _items.value.let { recentlyPlayedList ->
+                val updatedRecentlyPlayedItems =
+                    recentlyPlayedList?.toMutableList() ?: mutableListOf()
+                val index = recentlyPlayedList?.indexOfFirst { item ->
+                    item.entityId == newRecentlyPlayed.entityId
+                } ?: -1
+                if (index != -1) {
+                    updatedRecentlyPlayedItems[index] = newRecentlyPlayed
+                } else {
+                    updatedRecentlyPlayedItems.add(newRecentlyPlayed)
+                }
+                _items.value =
+                    (updatedRecentlyPlayedItems.sortedByDescending { it.lastPlayedAt })
             }
-            _items.value =
-                (updatedRecentlyPlayedItems.sortedByDescending { it.lastPlayedAt })
+        } catch (e: Exception) {
+            DataDogService.logException(
+                message = "RecentlyPlayedRepository - Failed to update local RecentlyPlayed",
+                throwable = e
+            )
         }
+    }
+
+    private fun recordFailedRecentlyPlayedCreationFor(entity: Entity, e: Exception) {
+        DataDogService.logException(
+            message = "RecentlyPlayedRepository - Failed to create RecentlyPlayed for ${entity.entityType}",
+            throwable = e,
+            attributes = mapOf(
+                "entityID" to entity.id,
+                "title" to entity.title,
+                "parentId" to entity.rootEntityId,
+            )
+        )
     }
 }
