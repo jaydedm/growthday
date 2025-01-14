@@ -102,7 +102,6 @@ import com.growthday.views.checklist.ChecklistCelebrationModal
 import com.growthday.views.checklist.ChecklistDialog
 import com.growthday.views.checklist.ChecklistDialogVariant
 import kotlinx.coroutines.async
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toJavaLocalDate
@@ -285,7 +284,7 @@ private fun CheckListContent(
                                 AddChecklistItemButton(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(start = 12.dp),
+                                        .padding(start = 12.dp, bottom = 60.dp),
                                     onAddClicked = {
                                         scope.launch {
                                             async {
