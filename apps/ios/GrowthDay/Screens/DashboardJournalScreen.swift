@@ -33,7 +33,7 @@ struct DashboardJournalScreen: View {
         
         VStack(alignment: .leading) {
             ZStack {
-                if status != .complete {
+                if status != .complete || journal.item == nil  {
                     JournalCreate(
                         viewModel: listJournalModel,
                         isPromptSelectable: false,

@@ -28,14 +28,14 @@ class GrowthLoop {
                let index = dashboardProgress.children?.firstIndex(where: { $0.parentId == stepItem?.id }) {
                 
                 dashboardProgress.children?[index].completeTime = Temporal.DateTime.now()
-
+                
                 let isGrowthLoopComplete = dashboardProgress.children?.allSatisfy({ $0.completeTime != nil }) ?? false
-
+                
                 if isGrowthLoopComplete {
                     dashboardProgress.completeTime = Temporal.DateTime.now()
                     isShowingCompletionAlert = true
                 }
-
+                
                 if let response = await DashboardProgress.update(dashboardProgress) {
                     updateProgressCache(response.children)
                 }
@@ -92,7 +92,7 @@ class GrowthLoop {
             let key = GrowthLoopStep(from: card.order)
             let progress = dashboardProgressItems.first(where: { $0.parentId == card.id })?.completeTime ?? nil
             let value: StreakIndicatorStatus = progress == nil ? .inComplete : .complete
-
+            
             return (key, value)
         })
         
@@ -182,6 +182,7 @@ class GrowthLoop {
             }
         } ?? []
         
+        self.dashboardProgressItems = dashboardProgressItems
         if !dashboardProgressItems.isEmpty {
             try? modelContext.delete(model: DashboardProgressItemModel.self)
             dashboardProgressItems.forEach {

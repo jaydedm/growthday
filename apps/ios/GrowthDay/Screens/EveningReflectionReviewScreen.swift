@@ -11,7 +11,8 @@ struct EveningReflectionReviewScreen: View {
     @Query var cards: [DashboardCardItemModel]
     @State var dailyLifeScores: [DailyLifescore] = []
     @State var journal: WrappedStruct<Journal> = WrappedStruct(withItem: Journal(datetime: Temporal.DateTime.now(), journalType: JournalType.custom))
-    
+    @State private var isJournalCreationSheetPresented = false
+
     init(dailyLifeScore: DailyLifescore?) {
         self.dailyLifeScore = dailyLifeScore
         let order = GrowthLoopStep.evening.order
@@ -28,24 +29,36 @@ struct EveningReflectionReviewScreen: View {
         ScrollView {
             VStack {
                 Spacer(minLength: 12)
-                
-                NavigationLink(destination: {
+                if let journal = journal.item, journal.responses != nil  {
+                    NavigationLink(destination: {
                         JournalUpdate(
                             journal: Binding($journal.item)!,
                             viewModel: listJournalModel,
                             label: label,
                             imageUrl: imageUrl
                         )
-                }) {
-                    JournalCard(
-                        journal: Binding($journal.item)!,
-                        showTypeChip: false,
-                        label: label,
-                        imageUrl: imageUrl
-                    )
-                    .environment(listJournalModel)
-                    .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
-                    
+                    }) {
+                        JournalCard(
+                            journal: Binding($journal.item)!,
+                            showTypeChip: false,
+                            label: label,
+                            imageUrl: imageUrl
+                        )
+                        .environment(listJournalModel)
+                        .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
+                        
+                    }
+                }else{
+                    Button(action: {isJournalCreationSheetPresented = true}){
+                        JournalCard(
+                            journal: Binding($journal.item)!,
+                            showTypeChip: false,
+                            label: label,
+                            imageUrl: imageUrl
+                        )
+                        .environment(listJournalModel)
+                        .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
+                    }
                 }
                         
                 Spacer(minLength: 24)
@@ -73,6 +86,19 @@ struct EveningReflectionReviewScreen: View {
                 }
                 
                 Spacer()
+            }
+            .sheet(isPresented: $isJournalCreationSheetPresented) {
+                JournalCreate(
+                    viewModel: listJournalModel,
+                    isPromptSelectable: false,
+                    label: label,
+                    imageUrl: imageUrl,
+                    onCreate: {
+                        isJournalCreationSheetPresented = false
+                    }
+                )
+                .presentationDragIndicator(.visible)
+
             }
             .onAppear {
                 getJournal()
