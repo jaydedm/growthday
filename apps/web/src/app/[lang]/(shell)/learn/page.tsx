@@ -238,7 +238,7 @@ export default async function LearnPage(
                 component={EntityCarousel}
                 title={<Trans id="learn.chpcReplaysTitle">CHPC Replays</Trans>}
                 data-testid="ultra-replay-carousel"
-                path="/learn/replays/tag/ultra"
+                path="/learn/replays/tag/chpc"
                 entityType={EntityType.REPLAY}
                 tags={['chpc']}
                 sortField="startTime"
