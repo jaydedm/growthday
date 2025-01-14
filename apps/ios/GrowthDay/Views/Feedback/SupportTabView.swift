@@ -5,6 +5,8 @@ struct SupportTabView: View {
     @State private var viewModel = FeedbackViewModel()
     @State private var isSuccessToastPresented = false
     @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
+    @Environment(AuthSessionModel.self) private var authSession
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
 
     private let supportCategories = ["General question", "Membership/billing question"]
 
@@ -36,6 +38,10 @@ struct SupportTabView: View {
         .onChange(of: viewModel.growthCoin?.coinsAdded) {
             growthCoinSnackBar.title = "Feedback Submitted"
             growthCoinSnackBar.transaction = viewModel.growthCoin
+        }
+        .onAppear{
+            viewModel.email = authSession.user?.email
+            viewModel.name = userProfileViewModel.userProfile?.displayName
         }
     }
 

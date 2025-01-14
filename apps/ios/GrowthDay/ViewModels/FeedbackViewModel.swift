@@ -12,6 +12,8 @@ class FeedbackViewModel {
     var selectedImageItems: [PhotosPickerItem] = []
     var isLoading: Bool = false
     var growthCoin: GrowthCoinTransaction?
+    var name: String? = nil
+    var email: String? = nil
 
     let feedbackFeatureCategories = [
          "Home", "Journal", "Life scores", "Checklist", "Challenges", "Learn",
@@ -25,7 +27,16 @@ class FeedbackViewModel {
         isSubmitting = true
 
         Task {
-            await UserBackService.submitFeedback(subject: title, description: description, primaryCategory: primaryCategory, secondaryCategory: secondaryCategory, image: image) { result in
+            await UserBackService
+                .submitFeedback(
+                    subject: title,
+                    description: description,
+                    primaryCategory: primaryCategory,
+                    secondaryCategory: secondaryCategory,
+                    name: name,
+                    email: email,
+                    image: image
+                ) { result in
                 DispatchQueue.main.async {
                     self.isSubmitting = false
                     switch result {

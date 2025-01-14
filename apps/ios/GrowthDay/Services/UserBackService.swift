@@ -4,7 +4,7 @@ import Statsig
 struct UserBackService {
     private static let contentTypeHeader = "application/x-www-form-urlencoded;charset=UTF-8"
     
-    static func submitFeedback(subject: String, description: String, primaryCategory: String, secondaryCategory: String, image: UIImage?, completion: @escaping (Result<Void, Error>) -> Void) async {
+    static func submitFeedback(subject: String, description: String, primaryCategory: String, secondaryCategory: String, name: String?, email: String?,  image: UIImage?, completion: @escaping (Result<Void, Error>) -> Void) async {
         
         let config = Statsig.getConfig("elrond")
         let userBackKey = config.getValue(forKey: "userBackKey", defaultValue: "")
@@ -25,8 +25,8 @@ struct UserBackService {
             "access_token": userBackKey,
             "page": "mobile app",
             "page_title": "mobile app",
-            "name": user?.username ?? "",
-            "email": user?.username ?? "",
+            "name": name ?? "",
+            "email": email ?? "",
             "title": subject,
             "description": description,
             "attachment": "data:image/jpg;base64,\(encodedAttachment)",

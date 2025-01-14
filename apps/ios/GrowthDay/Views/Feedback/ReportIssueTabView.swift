@@ -4,6 +4,8 @@ import PopupView
 struct ReportIssueTabView: View {
     @State private var viewModel = FeedbackViewModel()
     @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
+    @Environment(AuthSessionModel.self) private var authSession
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
 
     var body: some View {
         ScrollView {
@@ -33,6 +35,10 @@ struct ReportIssueTabView: View {
             .padding()
             .onTapGesture {
                 dismissKeyboard()
+            }
+            .onAppear{
+                viewModel.email = authSession.user?.email
+                viewModel.name = userProfileViewModel.userProfile?.displayName
             }
         }
     }

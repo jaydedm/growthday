@@ -4,6 +4,8 @@ import PopupView
 struct FeedbackTabView: View {
     @State private var viewModel = FeedbackViewModel()
     @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
+    @Environment(AuthSessionModel.self) private var authSession
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
 
     private let feedbackCategories = ["Feature suggestion", "Inappropriate Content"]
 
@@ -38,6 +40,10 @@ struct FeedbackTabView: View {
             .padding()
             .onTapGesture {
                 dismissKeyboard()
+            }
+            .onAppear{
+                viewModel.email = authSession.user?.email
+                viewModel.name = userProfileViewModel.userProfile?.displayName
             }
         }
     }
