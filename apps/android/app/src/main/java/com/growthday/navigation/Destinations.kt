@@ -467,6 +467,12 @@ sealed class Screen(
         eventName = "Change Password",
     )
 
+    data object ChangeName : Screen(
+        "account_info/name",
+        R.string.name_label,
+        eventName = "Change Name",
+    )
+
     data object ChangePhone : Screen(
         "account_info/phone",
         R.string.name_phone,

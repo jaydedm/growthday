@@ -37,7 +37,7 @@ fun AccountInfoView(avatar: String?, username: String?) {
     val subscriptionPlan = LocalSubscriptionPlan.current
     val authSession = LocalAuthSession.current
 
-    var subscriptionName = subscriptionPlan.name.collectAsState()
+    val subscriptionName = subscriptionPlan.name.collectAsState()
 
     Column(modifier = Modifier.padding(top = 28.dp)) {
 
@@ -49,7 +49,7 @@ fun AccountInfoView(avatar: String?, username: String?) {
             label = stringResource(R.string.name_label),
             content = username.orEmpty(),
             onClick = {
-                navigation.navigate("account_info/name")
+                navigation.navigate(Screen.ChangeName.route)
             }
         )
 
@@ -59,7 +59,7 @@ fun AccountInfoView(avatar: String?, username: String?) {
             label = stringResource(R.string.name_phone),
             content = authSession.phone.value.orEmpty(),
             onClick = {
-                navigation.navigate("account_info/phone")
+                navigation.navigate(Screen.ChangePhone.route)
             }
         )
 
@@ -79,7 +79,7 @@ fun AccountInfoView(avatar: String?, username: String?) {
             label = stringResource(R.string.settings_email_label),
             content = authSession.email.value.orEmpty(),
             onClick = {
-                navigation.navigate("account_info/email")
+                navigation.navigate(Screen.ChangeEmail.route)
             }
         )
 
@@ -99,7 +99,7 @@ fun AccountInfoView(avatar: String?, username: String?) {
             label = stringResource(R.string.settings_timezone_label),
             content = authSession.timezone.value.orEmpty(),
             onClick = {
-                navigation.navigate("account_info/timezone")
+                navigation.navigate(Screen.ChangeTimeZone.route)
             }
         )
 
@@ -109,7 +109,7 @@ fun AccountInfoView(avatar: String?, username: String?) {
             label = stringResource(R.string.settings_password_label),
             content = stringResource(R.string.settings_password_content),
             onClick = {
-                navigation.navigate("account_info/change_password")
+                navigation.navigate(Screen.ChangePassword.route)
             }
         )
     }
