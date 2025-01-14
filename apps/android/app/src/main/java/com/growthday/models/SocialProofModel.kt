@@ -2,24 +2,23 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
-
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.api.graphql.model.ModelQuery
-
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.services.api.GrowthDayAPI
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 class SocialProofViewModel : ViewModel() {
     val socialProof = MutableStateFlow<SocialProof?>(null)
+    val parentId = MutableStateFlow<String?>(null)
 
     fun getOrCreate(parentId: String) {
+        this.parentId.value = parentId
+
         viewModelScope.launch {
             val existingSocialProof = get(parentId)
-
             if (existingSocialProof == null) {
                 create(parentId)
             } else {
@@ -54,22 +53,33 @@ class SocialProofViewModel : ViewModel() {
     }
 
     fun incrementShareCount() {
+        socialProof.value?.let {
+            incrementCount(it)
+        } ?: kotlin.run {
+            getOrCreate(parentId.value.orEmpty()).also {
+                socialProof.value?.let { social ->
+                    incrementCount(social)
+                }
+            }
+        }
+    }
+
+    private fun incrementCount(
+        social: SocialProof,
+    ) {
         var updatePending = true
         var retries = 0
-        if (socialProof == null) {
-            return
-        }
-
         viewModelScope.launch {
-
             // Optimistic UI update
-            socialProof.update { sp -> sp!!.copyOfBuilder().sharesCount(sp!!.sharesCount + 1).build() }
+            socialProof.update { sp ->
+                sp?.copyOfBuilder()?.sharesCount(sp.sharesCount + 1)?.build()
+            }
 
             while (updatePending && retries < 3) {
                 retries += 1
 
                 // Fetch Latest
-                var existingSocialProof = get(socialProof.value!!.parentId)
+                val existingSocialProof = get(social.parentId)
 
                 // Increment Version and Share count
                 val newSharesCount = existingSocialProof?.sharesCount?.plus(1)
