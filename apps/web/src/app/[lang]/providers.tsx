@@ -99,20 +99,20 @@ export function Providers({
   const localizedTheme = createLocalizedTheme(lang);
 
   return (
-    <I18nProvider {...i18nSetupData}>
-      <AuthProvider session={session}>
-        <AppStoreProvider colorMode={colorMode}>
-          <StatsigProvider>
-            <InitColorSchemeScript defaultMode={colorMode} />
-            <InitializeDataDog />
-            <InitializeRudderstack />
-            <InitializeBranchIO />
-            <InitializeDayjs lang={lang} />
-            <DayjsUpdater />
-            <ConfirmNavigationProvider>
-              <AppRouterCacheProvider>
-                <QueryClientProvider client={queryClient}>
-                  <ReactQueryStreamedHydration>
+    <QueryClientProvider client={queryClient}>
+      <ReactQueryStreamedHydration>
+        <I18nProvider {...i18nSetupData}>
+          <AuthProvider session={session}>
+            <AppStoreProvider colorMode={colorMode}>
+              <StatsigProvider>
+                <InitColorSchemeScript defaultMode={colorMode} />
+                <InitializeDataDog />
+                <InitializeRudderstack />
+                <InitializeBranchIO />
+                <InitializeDayjs lang={lang} />
+                <DayjsUpdater />
+                <ConfirmNavigationProvider>
+                  <AppRouterCacheProvider>
                     <InitializeBraze />
                     <CssVarsProvider
                       defaultMode={colorMode}
@@ -129,13 +129,13 @@ export function Providers({
                       <UpsellRedirectProvider />
                     </CssVarsProvider>
                     <ReactQueryDevtools initialIsOpen={false} />
-                  </ReactQueryStreamedHydration>
-                </QueryClientProvider>
-              </AppRouterCacheProvider>
-            </ConfirmNavigationProvider>
-          </StatsigProvider>
-        </AppStoreProvider>
-      </AuthProvider>
-    </I18nProvider>
+                  </AppRouterCacheProvider>
+                </ConfirmNavigationProvider>
+              </StatsigProvider>
+            </AppStoreProvider>
+          </AuthProvider>
+        </I18nProvider>
+      </ReactQueryStreamedHydration>
+    </QueryClientProvider>
   );
 }

@@ -32,6 +32,13 @@ export function getEntitlementsQuery(
   };
 }
 
+export function useGetSubscriberInfo() {
+  const authStore = useAuthStore();
+  const graphqlClient = useGraphqlClient();
+  const userId = authStore.useTracked.userId() ?? '';
+  return useQuery(getSubscriberInfoQuery(graphqlClient, userId));
+}
+
 export function useStreamGetSubscriberInfo() {
   const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
