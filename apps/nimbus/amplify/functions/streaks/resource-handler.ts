@@ -102,7 +102,8 @@ export class StreakHandlerResource extends constructs.Construct {
     this.handler.addEventSource(
       new lambdaEventSources.DynamoEventSource(table, {
         startingPosition: lambda.StartingPosition.LATEST,
-        batchSize: 5,
+        batchSize: 100,
+        maxBatchingWindow: cdk.Duration.seconds(10),
         bisectBatchOnError: true,
         retryAttempts: 10
       })
