@@ -216,7 +216,7 @@
   <string name="interest_certificate">Becoming a Certified Coach</string>
   <string name="interest_coaching">Receiving Personalized 1:1 Coaching</string>
   <string name="interest_community">Hosting Community Meetups</string>
-  <string name="interest_events">Attending Live Events &amp;amp; Workshops</string>
+  <string name="interest_events"><![CDATA[Attending Live Events & Workshops]]></string>
   <string name="introduction_label">Introduction</string>
   <string name="invalid_link">Invalid Link</string>
   <string name="invalid_phone_number">Invalid phone number</string>
