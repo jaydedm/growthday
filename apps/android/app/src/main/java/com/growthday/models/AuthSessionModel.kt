@@ -21,7 +21,6 @@ import com.amplifyframework.auth.result.AuthSignUpResult
 import com.amplifyframework.auth.result.AuthUpdateAttributeResult
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
-import com.growthday.enums.ParameterStoreKey
 import com.growthday.services.BrazeService
 import com.growthday.services.DataDogService
 import com.growthday.services.RevenueCatService
@@ -442,10 +441,6 @@ class AuthSessionModel @Inject constructor(
             zipcode
         )
         return Amplify.Auth.updateUserAttribute(zipCodeAttribute)
-    }
-
-    fun setWebSubscriptionManagemetnUrl(): String {
-        return StatsigService.getString(ParameterStoreKey.WEB_SUBSCRIPTION_MANAGEMENT_URL)
     }
 
     fun clearErrors() {

@@ -15,19 +15,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.growthday.LocalAuthSession
 import com.growthday.R
+import com.growthday.enums.ParameterStoreKey
 import com.growthday.models.SubscriptionStatus
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.LocalSubscriptionPlan
 import com.growthday.navigation.Screen
 import com.growthday.services.DataDogService
+import com.growthday.services.StatsigService
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.PlayerAwareScaffold
@@ -152,7 +154,7 @@ private fun StatusLabel(
 @Composable
 private fun PlanDetailsButton() {
     val uriHandler = LocalUriHandler.current
-    val subscriptionPlan = LocalSubscriptionPlan.current
+    val subManagementUrl = rememberSubscriptionManagementUrl()
 
     Text(
         text = stringResource(R.string.view_additional_plan_details),
@@ -160,10 +162,10 @@ private fun PlanDetailsButton() {
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.clickable {
             try {
-                uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
+                uriHandler.openUri(subManagementUrl)
             } catch (e: Exception) {
                 DataDogService.logException(
-                    message = "No management URL found for customer subscription plan",
+                    message = "BillingScreen - View Plan Details - Invalid Management URL provided",
                     throwable = e
                 )
             }
@@ -176,10 +178,9 @@ private fun ActionButton(
     status: SubscriptionStatus,
     modifier: Modifier = Modifier
 ) {
-    val subscriptionPlan = LocalSubscriptionPlan.current
-    val authSessionModel = LocalAuthSession.current
     val uriHandler = LocalUriHandler.current
     val navController = LocalAuthNavController.current
+    val subManagementUrl = rememberSubscriptionManagementUrl()
 
     val buttonText = when (status) {
         SubscriptionStatus.ACTIVE -> stringResource(R.string.manage)
@@ -193,8 +194,17 @@ private fun ActionButton(
         modifier = modifier,
         type = ButtonType.Ghost,
         onClick = when {
-            subscriptionPlan.isExternallyManaged() && status == SubscriptionStatus.ACTIVE -> {
-                { uriHandler.openUri(authSessionModel.setWebSubscriptionManagemetnUrl()) }
+            status == SubscriptionStatus.ACTIVE -> {
+                {
+                    try {
+                        uriHandler.openUri(subManagementUrl)
+                    } catch (e: Exception) {
+                        DataDogService.logException(
+                            message = "BillingScreen - Manage Subscription - Invalid Management URL provided",
+                            throwable = e
+                        )
+                    }
+                }
             }
 
             else -> {
@@ -212,7 +222,7 @@ private fun ActionButton(
 @Composable
 private fun CancelSubscriptionButton() {
     val uriHandler = LocalUriHandler.current
-    val subscriptionPlan = LocalSubscriptionPlan.current
+    val subManagementUrl = rememberSubscriptionManagementUrl()
     Row(
         Modifier.padding(bottom = 12.dp)
     ) {
@@ -220,7 +230,14 @@ private fun CancelSubscriptionButton() {
             modifier = Modifier,
             type = ButtonType.Ghost,
             onClick = {
-                uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
+                try {
+                    uriHandler.openUri(subManagementUrl)
+                } catch (e: Exception) {
+                    DataDogService.logException(
+                        message = "BillingScreen - Cancel Subscription - Invalid Management URL provided",
+                        throwable = e
+                    )
+                }
             }
         ) {
             Text(
@@ -229,5 +246,16 @@ private fun CancelSubscriptionButton() {
                 style = typography(textVariant = TextVariant.Button)
             )
         }
+    }
+}
+
+@Composable
+private fun rememberSubscriptionManagementUrl(): String {
+    val subscriptionPlan = LocalSubscriptionPlan.current
+    val customerInfo by subscriptionPlan.customerInfo.collectAsState()
+    val webManagementUrl =
+        StatsigService.getString(ParameterStoreKey.WEB_SUBSCRIPTION_MANAGEMENT_URL)
+    return remember(customerInfo) {
+        customerInfo?.managementURL?.toString() ?: webManagementUrl
     }
 }

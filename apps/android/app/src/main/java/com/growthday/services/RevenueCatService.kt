@@ -13,6 +13,7 @@ import com.revenuecat.purchases.PurchasesException
 import com.revenuecat.purchases.awaitCustomerInfo
 import com.revenuecat.purchases.awaitGetProducts
 import com.revenuecat.purchases.awaitLogIn
+import com.revenuecat.purchases.awaitLogOut
 import com.revenuecat.purchases.awaitOfferings
 import com.revenuecat.purchases.interfaces.UpdatedCustomerInfoListener
 import com.revenuecat.purchases.models.StoreProduct
@@ -61,9 +62,9 @@ class RevenueCatService {
         }
 
 
-        fun signOut() {
+        suspend fun signOut() {
             try {
-                Purchases.sharedInstance.logOut()
+                Purchases.sharedInstance.awaitLogOut()
             } catch (e: UninitializedPropertyAccessException) {
                 recordError(e)
             }
