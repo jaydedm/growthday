@@ -79,15 +79,12 @@ export function trackSignup(
       }
 
       if (ref_id) {
-        await fetch('https://lnwtlnlauc.execute-api.us-east-1.amazonaws.com/dev/track/signup', {
+        await fetch(`https://lnwtlnlauc.execute-api.us-east-1.amazonaws.com/dev/track/signup?email=${encodeURI(email)}&ref_id=${encodeURI(ref_id)}`, {
           method: 'POST',
-          body: JSON.stringify({
-            email,
-            ref_id
-          }),
           headers: {
             'Content-Type': 'application/json'
-          }
+          },
+          mode: 'no-cors'
         });
       }
       
