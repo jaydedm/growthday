@@ -50,6 +50,8 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
+import com.datadog.android.compose.ExperimentalTrackingApi
+import com.datadog.android.compose.NavigationViewTrackingEffect
 import com.growthday.R
 import com.growthday.enums.Entitlement
 import com.growthday.enums.PlayerMode
@@ -124,11 +126,11 @@ val LocalSearchJournalViewModelProvider =
 val LocalLifescoreViewModelProvider =
     compositionLocalOf<LifescoresViewModel> { error("No LifescoreViewModel provided") }
 
+@OptIn(ExperimentalTrackingApi::class)
 @Composable
 fun AuthenticatedStack(
     authenticatedViewModel: AuthenticatedViewModel = hiltViewModel(),
 ) {
-    val navController = rememberNavController()
     val paywallProvider = LocalPaywallProviderModel.current
     val searchNoteModel: SearchNoteModel = viewModel()
     val developerOptionsModel: DeveloperOptionsModel = viewModel()
@@ -142,6 +144,13 @@ fun AuthenticatedStack(
     val mediaPlayerMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.FULL)
     val currentRoute = remember { mutableStateOf<String?>(null) }
     val showBottomBar = remember { mutableStateOf(true) }
+    val navController = rememberNavController().apply {
+        NavigationViewTrackingEffect(
+            navController = this,
+            trackArguments = true,
+            destinationPredicate = DestinationPredicate()
+        )
+    }
 
     val routesWithoutBottomBar = listOf(
         Screen.LifeScores.route,

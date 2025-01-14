@@ -25,6 +25,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.datadog.android.compose.ExperimentalTrackingApi
+import com.datadog.android.compose.NavigationViewTrackingEffect
 import com.growthday.R
 import com.growthday.extensions.handleNavigation
 import com.growthday.models.UnauthenticatedViewModel
@@ -48,11 +50,18 @@ val LocalForgotPasswordState = compositionLocalOf { ForgotPasswordState() }
 val LocalUnauthNavController =
     compositionLocalOf<NavHostController> { error("No Unauthenticated Nav Controller provided") }
 
+@OptIn(ExperimentalTrackingApi::class)
 @Composable
 fun UnauthenticatedStack(
     viewModel: UnauthenticatedViewModel = hiltViewModel()
 ) {
-    val navController = rememberNavController()
+    val navController = rememberNavController().apply {
+        NavigationViewTrackingEffect(
+            navController = this,
+            trackArguments = true,
+            destinationPredicate = DestinationPredicate()
+        )
+    }
     TrackScreenEvents(navController)
 
     CompositionLocalProvider(

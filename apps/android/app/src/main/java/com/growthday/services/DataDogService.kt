@@ -1,5 +1,6 @@
 package com.growthday.services
 
+import android.app.Activity
 import android.app.Application
 import android.util.Log
 import com.datadog.android.Datadog
@@ -11,6 +12,9 @@ import com.datadog.android.ndk.NdkCrashReports
 import com.datadog.android.privacy.TrackingConsent
 import com.datadog.android.rum.Rum
 import com.datadog.android.rum.RumConfiguration
+import com.datadog.android.rum.tracking.ActivityViewTrackingStrategy
+import com.datadog.android.rum.tracking.ComponentPredicate
+import com.growthday.MainActivity
 import com.growthday.enums.AppEnvironment
 import com.growthday.enums.ParameterStoreKey
 import org.jetbrains.annotations.NonNls
@@ -35,6 +39,17 @@ object DataDogService {
 
         val rumConfiguration = RumConfiguration.Builder(appId)
             .trackUserInteractions()
+            .useViewTrackingStrategy(
+                ActivityViewTrackingStrategy(
+                    trackExtras = true,
+                    componentPredicate = object : ComponentPredicate<Activity> {
+                        override fun accept(component: Activity): Boolean {
+                            return component !is MainActivity
+                        }
+
+                        override fun getViewName(component: Activity): String? = null
+                    })
+            )
             .build()
 
         Datadog.initialize(application, dataDogConfiguration, TrackingConsent.GRANTED)

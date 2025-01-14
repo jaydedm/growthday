@@ -172,6 +172,7 @@ dependencies {
   implementation("com.datadoghq:dd-sdk-android-rum:2.17.0")
   implementation("com.datadoghq:dd-sdk-android-ndk:2.17.0")
   implementation("com.datadoghq:dd-sdk-android-logs:2.17.0")
+  implementation("com.datadoghq:dd-sdk-android-compose:2.17.0")
   implementation("androidx.compose.material:material-icons-extended:1.7.6")
   implementation("androidx.compose.material:material:1.7.6")
   implementation("androidx.work:work-runtime-ktx:2.10.0")
