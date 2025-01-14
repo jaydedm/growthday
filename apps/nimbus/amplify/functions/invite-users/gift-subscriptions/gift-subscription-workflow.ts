@@ -1,16 +1,16 @@
-import type { Backend } from '../../../backend';
 import * as cdk from 'aws-cdk-lib';
+import * as iam from 'aws-cdk-lib/aws-iam';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as stepfunctions from 'aws-cdk-lib/aws-stepfunctions';
-import * as stepfunctions_tasks from 'aws-cdk-lib/aws-stepfunctions-tasks';
-import * as iam from 'aws-cdk-lib/aws-iam';
-import * as cr from 'aws-cdk-lib/custom-resources';
 import { DefinitionBody } from 'aws-cdk-lib/aws-stepfunctions';
+import * as stepfunctions_tasks from 'aws-cdk-lib/aws-stepfunctions-tasks';
+import * as cr from 'aws-cdk-lib/custom-resources';
 import url from 'node:url';
-import { InviteUserWorkflow } from '../invite-users-workflow';
-import { overrideParameterStorePermissions } from '../../../utils/override-parameter-store-permissions';
+import type { Backend } from '../../../backend';
 import { getResourceName } from '../../../utils/get-resource-name';
+import { overrideParameterStorePermissions } from '../../../utils/override-parameter-store-permissions';
+import { InviteUserWorkflow } from '../invite-users-workflow';
 
 export type GiftSubscriptionWorkflowInput = {
   recipients: Array<{
@@ -84,6 +84,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
       'SendPurchaseFailureEmailHandler',
       {
         runtime: lambda.Runtime.NODEJS_20_X,
+        memorySize: 1024,
         entry: url.fileURLToPath(
           new URL('handlers/send-purchase-failure-email.ts', import.meta.url)
         ),
@@ -134,6 +135,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
       'PurchaseGiftHandler',
       {
         runtime: lambda.Runtime.NODEJS_20_X,
+        memorySize: 1024,
         entry: url.fileURLToPath(
           new URL('handlers/purchase-gift.ts', import.meta.url)
         ),
@@ -177,6 +179,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
       'SendInfoEmailHandler',
       {
         runtime: lambda.Runtime.NODEJS_20_X,
+        memorySize: 1024,
         entry: url.fileURLToPath(
           new URL('handlers/send-info-email.ts', import.meta.url)
         ),
@@ -228,6 +231,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
       'SendEmailHandler',
       {
         runtime: lambda.Runtime.NODEJS_20_X,
+        memorySize: 1024,
         entry: url.fileURLToPath(
           new URL('handlers/send-invite-email.ts', import.meta.url)
         ),
@@ -278,6 +282,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
       'AddGiftRecipientHandler',
       {
         runtime: lambda.Runtime.NODEJS_20_X,
+        memorySize: 1024,
         entry: url.fileURLToPath(
           new URL('./handlers/add-gift-recipient.ts', import.meta.url)
         ),
@@ -328,6 +333,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
       'SendSummaryEmailHandler',
       {
         runtime: lambda.Runtime.NODEJS_20_X,
+        memorySize: 1024,
         entry: url.fileURLToPath(
           new URL('handlers/send-purchase-summary-email.ts', import.meta.url)
         ),

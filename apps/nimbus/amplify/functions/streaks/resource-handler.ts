@@ -1,12 +1,12 @@
-import { ITable } from 'aws-cdk-lib/aws-dynamodb';
-import * as lambdaEventSources from 'aws-cdk-lib/aws-lambda-event-sources';
-import * as constructs from 'constructs';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
-import * as iam from 'aws-cdk-lib/aws-iam';
-import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as cdk from 'aws-cdk-lib';
-import { getResourceName } from '../../utils/get-resource-name';
 import { IGraphqlApi } from 'aws-cdk-lib/aws-appsync';
+import { ITable } from 'aws-cdk-lib/aws-dynamodb';
+import * as iam from 'aws-cdk-lib/aws-iam';
+import * as lambda from 'aws-cdk-lib/aws-lambda';
+import * as lambdaEventSources from 'aws-cdk-lib/aws-lambda-event-sources';
+import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
+import * as constructs from 'constructs';
+import { getResourceName } from '../../utils/get-resource-name';
 
 /**
  * Properties for the StreakHandlerResource construct.
@@ -83,6 +83,7 @@ export class StreakHandlerResource extends constructs.Construct {
       entry: handlerUrl,
       runtime: lambda.Runtime.NODEJS_20_X,
       timeout: cdk.Duration.seconds(120),
+      memorySize: 2048,
       functionName: getResourceName(this.id),
       environment: {
         LOG_LEVEL: 'INFO',

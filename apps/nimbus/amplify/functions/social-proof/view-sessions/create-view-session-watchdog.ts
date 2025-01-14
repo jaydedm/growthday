@@ -1,15 +1,15 @@
-import * as constructs from 'constructs';
-import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
-import * as iam from 'aws-cdk-lib/aws-iam';
 import * as cdk from 'aws-cdk-lib';
+import { IGraphqlApi } from 'aws-cdk-lib/aws-appsync';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
+import * as iam from 'aws-cdk-lib/aws-iam';
+import * as lambda from 'aws-cdk-lib/aws-lambda';
+import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
+import * as constructs from 'constructs';
+import url from 'node:url';
 import { getResourceName } from '../../../utils/get-resource-name';
 import { getParamStoreName } from '../../../utils/parameter-store';
-import url from 'node:url';
-import { IGraphqlApi } from 'aws-cdk-lib/aws-appsync';
 
 export class ViewSessionWatchdogHandler extends constructs.Construct {
   readonly handler: lambda.IFunction;
@@ -58,6 +58,7 @@ export class ViewSessionWatchdogHandler extends constructs.Construct {
         new URL('view-session-watchdog-handler.ts', import.meta.url)
       ),
       runtime: lambda.Runtime.NODEJS_20_X,
+      memorySize: 2048,
       timeout: cdk.Duration.seconds(120),
       role,
       functionName: getResourceName(id),

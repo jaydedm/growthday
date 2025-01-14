@@ -1,15 +1,14 @@
 import * as cdk from 'aws-cdk-lib';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
+import * as sqs from 'aws-cdk-lib/aws-sqs';
 import * as stepfunctions from 'aws-cdk-lib/aws-stepfunctions';
 import * as stepfunctions_tasks from 'aws-cdk-lib/aws-stepfunctions-tasks';
 import url from 'node:url';
 import { Backend } from '../../backend';
-import { overrideParameterStorePermissions } from '../../utils/override-parameter-store-permissions';
-import * as sqs from 'aws-cdk-lib/aws-sqs';
-import * as iam from 'aws-cdk-lib/aws-iam';
-import { postSignupWorkerQueueId } from '../auth/post-signup-worker/overrides';
 import { getResourceName } from '../../utils/get-resource-name';
+import { overrideParameterStorePermissions } from '../../utils/override-parameter-store-permissions';
+import { postSignupWorkerQueueId } from '../auth/post-signup-worker/overrides';
 
 /*
 InviteUserWorkflow Flow Diagram:
@@ -105,6 +104,7 @@ export class InviteUserWorkflow {
       'CheckUserExistsHandler',
       {
         runtime: lambda.Runtime.NODEJS_20_X,
+        memorySize: 1024,
         entry: url.fileURLToPath(
           new URL('handlers/check-user-exists.ts', import.meta.url)
         ),
@@ -169,6 +169,7 @@ export class InviteUserWorkflow {
       'CreateUserHandler',
       {
         runtime: lambda.Runtime.NODEJS_20_X,
+        memorySize: 1024,
         entry: url.fileURLToPath(
           new URL('handlers/create-user.ts', import.meta.url)
         ),

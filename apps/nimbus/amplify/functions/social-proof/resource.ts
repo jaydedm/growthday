@@ -107,6 +107,7 @@ export class SocialProofHandler extends constructs.Construct {
       entry: handlerUrl,
       runtime: lambda.Runtime.NODEJS_20_X,
       timeout: cdk.Duration.seconds(120),
+      memorySize: 2048,
       role,
       functionName: this.createName(this.id),
       environment: {
