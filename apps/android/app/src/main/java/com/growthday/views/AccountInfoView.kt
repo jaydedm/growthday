@@ -89,7 +89,7 @@ fun AccountInfoView(avatar: String?, username: String?) {
             label = stringResource(R.string.settings_billing_label),
             content = subscriptionName.value,
             onClick = {
-                navigation.navigate("detail_screen/BillingAndMembership")
+                navigation.navigate(Screen.Billing.route)
             }
         )
 
