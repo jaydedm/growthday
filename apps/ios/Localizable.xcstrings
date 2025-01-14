@@ -6189,6 +6189,7 @@
       }
     },
     "Evening Reflection" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -12253,7 +12254,11 @@
         }
       }
     },
+    "Score habits, capture gratitude!" : {
+
+    },
     "Score your day & capture gratitude" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12298,6 +12303,9 @@
           }
         }
       }
+    },
+    "Score Your Day." : {
+
     },
     "Search" : {
       "localizations" : {
@@ -12390,6 +12398,9 @@
           }
         }
       }
+    },
+    "See More" : {
+
     },
     "See Recommendations" : {
       "extractionState" : "stale",
