@@ -35,9 +35,9 @@ struct ReferralTabs: View {
                     .tag(tabBarItems[1])
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            .onTapGesture {
-                dismissKeyboard()
-            }
+            .simultaneousGesture(
+                TapGesture().onEnded { dismissKeyboard() }
+            )
         }
     }
 }
