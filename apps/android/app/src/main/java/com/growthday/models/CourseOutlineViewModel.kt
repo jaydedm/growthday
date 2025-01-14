@@ -141,15 +141,17 @@ class CourseOutlineViewModel @Inject constructor(
             }
         }
 
-        outline.update {
-            CourseOutline(
-                courseId = children.first().rootEntityId,
-                lessons = courseLessons,
-                chapters = chapters,
-                certificate = cert,
-                progress = recentlyPlayed.value?.playbackPercentage ?: 0.0,
-                completeTime = recentlyPlayed.value?.completeTime
-            )
+        children.firstOrNull()?.rootEntityId?.let { id ->
+            outline.update {
+                CourseOutline(
+                    courseId = id,
+                    lessons = courseLessons,
+                    chapters = chapters,
+                    certificate = cert,
+                    progress = recentlyPlayed.value?.playbackPercentage ?: 0.0,
+                    completeTime = recentlyPlayed.value?.completeTime
+                )
+            }
         }
     }
 
