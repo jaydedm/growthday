@@ -164,7 +164,7 @@ export function LifescoreCard({
 
   const title = (
     <Typography variant="h6" fontWeight={600}>
-      <Trans id="dashboard.lifescoreTitle">Evening Reflection</Trans>
+      <Trans id="dashboard.lifescoreTitle">Score Your Day</Trans>
     </Typography>
   );
 
@@ -200,7 +200,7 @@ export function LifescoreCard({
             title={title}
             subheader={
               <Trans id="dashboard.lifescoreSubheader">
-                Score your day & capture gratitude
+                Score habits, capture gratitude!
               </Trans>
             }
             action={
