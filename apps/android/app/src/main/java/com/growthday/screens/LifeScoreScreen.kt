@@ -1,5 +1,6 @@
 package com.growthday.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,6 +43,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.navigation.NavHostController
+import androidx.navigation.NavOptions
 import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.growthday.R
 import com.growthday.enums.Entitlement
@@ -92,6 +95,8 @@ fun LifeScoreScreen() {
         viewModel.fetchRecommendations()
     }
 
+    BackHandler(true) { navigateBack(navController) }
+
     val currentDate = LocalDate.now()
     val formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)
     val formattedDate = currentDate.format(formatter)
@@ -105,7 +110,7 @@ fun LifeScoreScreen() {
         topBar = {
             TopBar(
                 titleResId = R.string.life_scores_label,
-                onBackTap = { navController.popBackStack() }
+                onBackTap = { navigateBack(navController) }
             )
         }
     ) { paddingValues ->
@@ -229,6 +234,18 @@ fun LifeScoreScreen() {
             )
         }
     }
+}
+
+private fun navigateBack(navController: NavHostController) {
+    navController.navigate(
+        route = Screen.YouStack.route,
+        navOptions = NavOptions.Builder()
+            .setPopUpTo(
+                route = Screen.LifeScoreStack.route,
+                inclusive = true
+            )
+            .build()
+    )
 }
 
 @Composable
