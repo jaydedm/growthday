@@ -40,7 +40,10 @@ export const handler: Schema['createGiftSubscriptions']['functionHandler'] =
       throw new Error('STRIPE_CUSTOMER_NOT_FOUND');
     }
 
-    const buyerUuid = userAttributes['custom:uuid'];
+    // If UUID not found, fallback to username
+    // for 3.0 users, customUuid = username
+    // for 2.0 users, customUuid will always exists
+    const buyerUuid = userAttributes['custom:uuid'] || username;
 
     if (!buyerUuid) {
       logger.error('UUID ID not found');

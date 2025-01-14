@@ -109,7 +109,12 @@ export async function getUserInfo(
     hasStripeCustomerId: !!stripeCustomerId
   });
 
-  let { 'custom:uuid': uuid, email } = userAttributes;
+  let { 'custom:uuid': customUuid, email } = userAttributes;
+
+  // If UUID not found, fallback to username
+  // for 3.0 users, customUuid = username
+  // for 2.0 users, customUuid will always exists
+  const uuid = customUuid || username;
 
   if (!uuid) {
     logger.error('User UUID not found in user attributes', {

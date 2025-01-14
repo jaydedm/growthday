@@ -67,7 +67,7 @@ describe('GetEntitlements Handler', () => {
     (getUserAttributes as jest.Mock).mockResolvedValue({});
 
     await expect(
-      handler(mockEvent as any, {} as any, jest.fn())
+      handler({ identity: {} } as any, {} as any, jest.fn())
     ).rejects.toThrow('UUID_NOT_FOUND');
   });
 

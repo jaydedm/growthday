@@ -44,7 +44,12 @@ export const handler: Schema['getEntitlements']['functionHandler'] = async (
     });
 
     // Extract UUID of the user for RevenueCat API call
-    const { 'custom:uuid': uuid } = userAttributes;
+    const { 'custom:uuid': customUuid } = userAttributes;
+
+    // If UUID not found, fallback to username
+    // for 3.0 users, customUuid = username
+    // for 2.0 users, customUuid will always exists
+    const uuid = customUuid || username;
 
     // Check if UUID information is present
     if (!uuid) {
