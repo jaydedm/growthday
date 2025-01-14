@@ -1,6 +1,5 @@
 'use client';
 
-import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useUserbackWidget } from './use-userback-widget';
 import { useAuthStore } from '@/stores/auth-store-provider';
@@ -171,7 +170,6 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
   const _forceUpdate = useForcedRerendering();
   const forceUpdate = useDebounceCallback(_forceUpdate, 100);
   const user = authStore.useTracked.user();
-  const { data: userProfile, isLoading } = useGetCurrentUserProfile();
   const [isLoaded, setIsLoaded] = useState(false);
 
   const { data: ub } = useUserbackWidget({
@@ -181,14 +179,22 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
   });
 
   useEffect(() => {
-    if (userProfile && user && ub) {
-      const name = userProfile.displayName || 'Guest User';
+    if (user && ub) {
+      // Custom uuid for existing 2.0 users
+      // For newly created users, custom uuid and id is same
+      // After signup, custom:uuid is set in background thereby takes time and
+      // comes up null just after signup
+      const userId = user['custom:uuid'] || user.id;
+      const name =
+        user.name ||
+        `${user.given_name ?? ''} ${user.family_name ?? ''}`.trim() ||
+        'Guest User';
       const email = user.email;
-      ub.identify(user.sub, { name, email });
+      ub.identify(userId, { name, email });
       ub.setName(name);
       ub.setEmail(email);
     }
-  }, [isLoading, userProfile, user, ub]);
+  }, [user, ub]);
 
   const isOpen = (() => {
     const el = getUserbackContainerEl();
