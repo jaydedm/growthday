@@ -79,13 +79,17 @@ export function trackSignup(
       }
 
       if (ref_id) {
-        await fetch(`https://lnwtlnlauc.execute-api.us-east-1.amazonaws.com/dev/track/signup?email=${encodeURI(email)}&ref_id=${encodeURI(ref_id)}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          mode: 'no-cors'
-        });
+        try {
+          await fetch(`https://lnwtlnlauc.execute-api.us-east-1.amazonaws.com/dev/track/signup?email=${encodeURI(email)}&ref_id=${encodeURI(ref_id)}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            mode: 'no-cors'
+          });
+        } catch (error) {
+          console.error('Failed to report referral via lambda due to ', error);
+        }
       }
       
       if (typeof window !== 'undefined' && window.$FPROM?.trackSignup) {
