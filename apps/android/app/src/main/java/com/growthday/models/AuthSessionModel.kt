@@ -5,6 +5,7 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.map
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.api.aws.auth.CognitoJWTParser
 import com.amplifyframework.auth.AuthException
@@ -65,6 +66,12 @@ class AuthSessionModel @Inject constructor(
     val userUuid = MutableLiveData<String?>(null)
     val firstName = MutableLiveData<String?>(null)
     val lastName = MutableLiveData<String?>(null)
+
+    val isUserModerator = groups.map { groupsList ->
+        groupsList?.any { group ->
+            group == "admin" || group == "content"
+        } == true
+    }
 
     /**
      * Fetches auth session via the auth service - If user is authenticated,
@@ -404,6 +411,7 @@ class AuthSessionModel @Inject constructor(
             recentlyPlayedRepository.reset() // HACK: will be handled automatically after nav refactor
             userId.value = null
             userUuid.value = null
+            groups.value = emptyList()
             Amplify.Auth.signOut()
             RevenueCatService.signOut()
             authStatus.value = AuthStatus.SIGNED_OUT

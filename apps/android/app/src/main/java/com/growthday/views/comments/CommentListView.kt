@@ -16,6 +16,7 @@ import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
 import com.growthday.enums.Entitlement
 import com.growthday.models.CommentViewModel
+import com.growthday.models.state.CommentState
 import com.growthday.views.LocalPaywallProviderModel
 import kotlinx.coroutines.launch
 
@@ -30,6 +31,7 @@ fun CommentListView(
     viewModel: CommentViewModel = hiltViewModel(),
     navigateToPublicProfile: (String) -> Unit,
 ) {
+    val state by viewModel.state.collectAsState()
     val comments by viewModel.comments.collectAsState()
     val paywallProvider = LocalPaywallProviderModel.current
     var shouldDisplayLoadingIndicator by remember { mutableStateOf(true) }
@@ -74,38 +76,44 @@ fun CommentListView(
         }
     }
 
-    CommentContent(
-        threadId = threadId,
-        isLoading = shouldDisplayLoadingIndicator,
-        showImagePicker = showImagePicker,
-        requiredEntitlements = requiredEntitlements,
-        coroutineScope = coroutineScope,
-        listState = listState,
-        comments = comments.filter { it.type == CommentType.COMMENT },
-        navigateToPublicProfile = navigateToPublicProfile,
-        isAtBottom = isAtBottom,
-        profileAvatar = viewModel.profileAvatar,
-        profileId = viewModel.selfPublicProfileId,
-        onCreateComment = { content, images ->
-            viewModel.createComment(
-                content = content,
-                imageInputs = images,
-                commentType = CommentType.COMMENT,
-                parentType = commentParentType
+    when (val data = state) {
+        is CommentState.Data -> {
+            CommentContent(
+                threadId = threadId,
+                isLoading = shouldDisplayLoadingIndicator,
+                showImagePicker = showImagePicker,
+                requiredEntitlements = requiredEntitlements,
+                coroutineScope = coroutineScope,
+                listState = listState,
+                comments = comments.filter { it.type == CommentType.COMMENT },
+                navigateToPublicProfile = navigateToPublicProfile,
+                isAtBottom = isAtBottom,
+                profileAvatar = data.profileAvatar,
+                profileId = data.selfPublicProfileId,
+                onCreateComment = { content, images ->
+                    viewModel.createComment(
+                        content = content,
+                        imageInputs = images,
+                        commentType = CommentType.COMMENT,
+                        parentType = commentParentType
+                    )
+                },
+                onDeleteComment = viewModel::deleteComment,
+                onDeleteImage = viewModel::deleteImage,
+                onEditComment = viewModel::editComment,
+                onLikeComment = viewModel::likeComment,
+                onUnLikeComment = viewModel::unlikeComment,
+                loadMore = {
+                    isLoadingOlderComments = true
+                    viewModel.loadMoreComments()
+                    isLoadingOlderComments = false
+                },
+                showReplies = true,
+                modifier = modifier
             )
-        },
-        onDeleteComment = viewModel::deleteComment,
-        onDeleteImage = viewModel::deleteImage,
-        onEditComment = viewModel::editComment,
-        onLikeComment = viewModel::likeComment,
-        onUnLikeComment = viewModel::unlikeComment,
-        loadMore = {
-            isLoadingOlderComments = true
-            viewModel.loadMoreComments()
-            isLoadingOlderComments = false
-        },
-        showReplies = true,
-        modifier = modifier
-    )
+        }
+
+        else -> {}
+    }
 }
 

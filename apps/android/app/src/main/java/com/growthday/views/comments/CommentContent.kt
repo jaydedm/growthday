@@ -26,6 +26,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -33,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.enums.Entitlement
 import com.growthday.models.CommentItem
@@ -67,6 +69,8 @@ fun CommentContent(
     verticalArrangement: Arrangement.Vertical = Arrangement.Bottom,
     modifier: Modifier = Modifier,
 ) {
+    val authSession = LocalAuthSession.current
+    val isUserModerator by authSession.isUserModerator.observeAsState(false)
     var selectedCommentForEditState by remember { mutableStateOf<CommentItem?>(null) }
     var selectedCommentForReplyState by remember { mutableStateOf<String?>(null) }
     var commentTextState by remember { mutableStateOf("") }
@@ -138,24 +142,25 @@ fun CommentContent(
 
                             Spacer(modifier = Modifier.height(8.dp))
 
-                            if (showCommentActions) {
-                                CommentMessageActions(
-                                    profileId = profileId,
-                                    comment = comment,
-                                    onEdit = {
-                                        showCommentActions = false
-                                        selectedCommentForEditState = comment
-                                    },
-                                    onDelete = {
-                                        showCommentActions = false
-                                        onDeleteComment(comment.id)
-                                    },
-                                    onRemoveImage = {
-                                        showCommentActions = false
-                                        onDeleteImage(comment)
-                                    }
-                                )
-                            }
+                            CommentMessageActions(
+                                profileId = profileId,
+                                expanded = showCommentActions,
+                                comment = comment,
+                                isUserModerator = isUserModerator,
+                                onDismiss = { showCommentActions = false },
+                                onEdit = {
+                                    showCommentActions = false
+                                    selectedCommentForEditState = comment
+                                },
+                                onDelete = {
+                                    showCommentActions = false
+                                    onDeleteComment(comment.id)
+                                },
+                                onRemoveImage = {
+                                    showCommentActions = false
+                                    onDeleteImage(comment)
+                                }
+                            )
                         }
                     }
                 }
