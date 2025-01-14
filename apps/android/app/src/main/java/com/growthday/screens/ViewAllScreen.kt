@@ -25,11 +25,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
+import com.growthday.enums.LearnType
 import com.growthday.models.ViewAllEntitiesModel
-import com.growthday.services.api.FetchStatus
 import com.growthday.navigation.LocalAuthNavController
+import com.growthday.services.api.FetchStatus
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.EntityInfiniteScrollView
@@ -40,20 +40,14 @@ val LocalViewAllModel = compositionLocalOf<ViewAllEntitiesModel> {
 }
 
 @Composable
-fun ViewAllScreen(typeString: String) {
+fun ViewAllScreen(learnType: LearnType) {
     val viewAllModel = ViewAllEntitiesModel()
-    val entities = viewAllModel.allEntities.observeAsState()
+    val entities = viewAllModel.feedItems.observeAsState()
     val status = viewAllModel.status.observeAsState()
     val scope = rememberCoroutineScope()
 
-    val type = when (typeString.lowercase()) {
-        "courses" -> EntityType.COURSE
-        "events" -> EntityType.EVENT
-        else -> EntityType.REPLAY
-    }
-
     LaunchedEffect(Unit) {
-        viewAllModel.initialize(type)
+        viewAllModel.fetchEntities(learnType)
     }
 
     CompositionLocalProvider(
@@ -67,7 +61,7 @@ fun ViewAllScreen(typeString: String) {
             Column(
                 Modifier.padding(vertical = 10.dp)
             ) {
-                Header()
+                Header(learnType)
                 when (status.value) {
                     FetchStatus.LOADING_DATA ->
                         Box(
@@ -82,7 +76,7 @@ fun ViewAllScreen(typeString: String) {
                             entities = entities.value,
                             getNextBatch = {
                                 scope.launch {
-                                    viewAllModel.nextPage()
+                                    viewAllModel.fetchEntities(learnType)
                                 }
                             }
                         )
@@ -107,19 +101,17 @@ fun ViewAllScreen(typeString: String) {
 }
 
 @Composable
-fun Header() {
-    val viewAllModel = LocalViewAllModel.current
+private fun Header(learnType: LearnType) {
     val navController = LocalAuthNavController.current
-    val entityType = viewAllModel.entityType.observeAsState()
-    val entityTypeLabel = when (entityType.value) {
-        EntityType.COURSE -> stringResource(R.string.courses)
-        EntityType.REPLAY -> stringResource(R.string.replays)
-        EntityType.DAILYFIRE -> TODO()
-        EntityType.FEATURED_VIDEO -> TODO()
-        EntityType.COURSE_LESSON -> TODO()
-        EntityType.COURSE_CHAPTER -> TODO()
-        else -> ""
+
+    val title = when (learnType) {
+        LearnType.COURSE -> stringResource(R.string.courses)
+        LearnType.REPLAY -> stringResource(R.string.replays)
+        LearnType.MASTERCLASS -> stringResource(R.string.masterclass_series)
+        LearnType.ULTRA -> stringResource(R.string.ultra_courses)
+        LearnType.CHPC -> stringResource(R.string.chcp_courses)
     }
+
     Row(
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
@@ -133,7 +125,7 @@ fun Header() {
             )
         }
         Text(
-            text = entityTypeLabel,
+            text = title,
             style = typography(TextVariant.Heading3),
             textAlign = TextAlign.Left
         )

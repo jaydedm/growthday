@@ -1,39 +1,89 @@
 package com.growthday.models
 
 import androidx.lifecycle.MutableLiveData
-import com.amplifyframework.api.graphql.GraphQLRequest
-import com.amplifyframework.api.graphql.PaginatedResult
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.growthday.enums.LearnType
+import com.growthday.services.RevenueCatService
 import com.growthday.services.api.FetchStatus
-import com.growthday.services.api.GrowthDayAPI
-import com.growthday.services.api.queries.listEntitiesByType
+import com.growthday.services.api.queries.browseEntities
+import com.growthday.services.api.queries.browseEntityWithTagsByStartTime
 
 class ViewAllEntitiesModel {
-    private val limit = 15
-    private val nextPageReq = MutableLiveData<GraphQLRequest<PaginatedResult<Entity>>?>(null)
-    val entityType = MutableLiveData<EntityType?>(null)
-    val allEntities = MutableLiveData(emptyList<Entity>())
+    val feedItems = MutableLiveData(emptyList<Entity>())
     val status = MutableLiveData(FetchStatus.LOADING_DATA)
 
-    suspend fun initialize(type: EntityType) {
-        entityType.value = type
-        listEntitiesByType(type, limit)?.let {
-            nextPageReq.postValue(it.requestForNextResult)
-            allEntities.postValue(it.items.toList())
+    private var allItemsFetched: Boolean = false
+    private var pageStart: Int = 0
+    private var total: Int? = null
+    private val pageSize: Int = 20
+
+    suspend fun fetchEntities(type: LearnType) {
+        if (allItemsFetched) return
+
+        getBrowseRequest(type)?.let { response ->
+            pageStart += response.hits.size
+            total = response.total
+            feedItems.value = feedItems.value?.toMutableList()?.apply {
+                addAll(response.hits.mapNotNull { it._source })
+            }
             status.postValue(FetchStatus.SUCCESS)
+        } ?: run {
+            status.postValue(FetchStatus.ERROR)
+        }
+
+        if (feedItems.value?.size == total) {
+            allItemsFetched = true
         }
     }
 
-    suspend fun nextPage() {
-        nextPageReq.value?.let {
-            val currentEntities = allEntities.value
-            GrowthDayAPI.query(it)?.let { res ->
-                val updatedEntities = currentEntities?.plus(res.items)
-                nextPageReq.postValue(res.requestForNextResult)
-                allEntities.postValue(updatedEntities)
-                status.postValue(FetchStatus.SUCCESS)
-            }
+    private suspend fun getBrowseRequest(type: LearnType) = when (type) {
+        LearnType.COURSE -> {
+            browseEntities(
+                entityType = EntityType.COURSE,
+                sortField = "publishAt",
+                pageStart = pageStart,
+                pageSize = pageSize
+            )
+        }
+
+        LearnType.REPLAY -> {
+            browseEntities(
+                entityType = EntityType.REPLAY,
+                sortField = "startTime",
+                pageStart = pageStart,
+                pageSize = pageSize
+            )
+        }
+
+        LearnType.MASTERCLASS -> {
+            browseEntityWithTagsByStartTime(
+                entityType = EntityType.COURSE,
+                tags = listOf(LearnType.MASTERCLASS.type),
+                pageStart = pageStart,
+                pageSize = pageSize,
+                userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
+            )
+        }
+
+        LearnType.ULTRA -> {
+            browseEntityWithTagsByStartTime(
+                entityType = EntityType.COURSE,
+                tags = listOf(LearnType.ULTRA.type),
+                pageStart = pageStart,
+                pageSize = pageSize,
+                userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
+            )
+        }
+
+        LearnType.CHPC -> {
+            browseEntityWithTagsByStartTime(
+                entityType = EntityType.COURSE,
+                tags = listOf(LearnType.CHPC.type),
+                pageStart = pageStart,
+                pageSize = pageSize,
+                userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
+            )
         }
     }
 }

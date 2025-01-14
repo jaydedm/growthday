@@ -52,6 +52,7 @@ import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.growthday.R
+import com.growthday.enums.LearnType
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
 import com.growthday.extensions.getImageUrl
@@ -206,7 +207,7 @@ private fun LearnContent(
     recentlyPlayed: List<RecentlyPlayed>?,
     replays: List<SearchHit>?,
     replayFetchStatus: FetchStatus,
-    courses: List<Entity>?,
+    courses: List<SearchHit>?,
     courseFetchStatus: FetchStatus,
     challenges: List<ChallengeWithProof>?,
     challengesFetchStatus: FetchStatus?,
@@ -260,42 +261,47 @@ private fun LearnContent(
                 }
             }
             events?.let { eventsList ->
-                Spacer(modifier = Modifier.padding(top = 24.dp))
-                EventsShelfHeader()
-                when (eventsFetchStatus) {
-                    FetchStatus.LOADING_DATA -> LoadingIndicator()
-                    FetchStatus.SUCCESS -> EventShelf(
-                        events = eventsList,
-                        onNavigateToDetails = {
-                            authNavController.navigate("${Screen.EventDetails.route}/$it")
-                        }
-                    )
+                if (eventsList.isNotEmpty()) {
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
+                    EventsShelfHeader()
+                    when (eventsFetchStatus) {
+                        FetchStatus.LOADING_DATA -> LoadingIndicator()
+                        FetchStatus.SUCCESS -> EventShelf(
+                            events = eventsList,
+                            onNavigateToDetails = {
+                                authNavController.navigate("${Screen.EventDetails.route}/$it")
+                            }
+                        )
 
-                    else -> NoContentView()
+                        else -> NoContentView()
+                    }
                 }
             }
             replays?.let {
                 Spacer(modifier = Modifier.padding(top = 24.dp))
-                ReplaysShelfHeader(
-                    hits = it,
-                    status = replayFetchStatus
+                EntityShelfHeader(
+                    hasData = it.isNotEmpty(),
+                    status = replayFetchStatus,
+                    title = stringResource(R.string.latest_classes),
+                    type = LearnType.REPLAY.type
                 )
                 when (replayFetchStatus) {
                     FetchStatus.LOADING_DATA -> LoadingIndicator()
-                    FetchStatus.SUCCESS -> ReplaysShelf(hits = it)
+                    FetchStatus.SUCCESS -> EntityShelf(hits = it)
                     else -> NoContentView()
                 }
             }
             courses?.let {
                 Spacer(modifier = Modifier.padding(top = 24.dp))
                 EntityShelfHeader(
-                    entities = it,
+                    hasData = it.isNotEmpty(),
+                    status = courseFetchStatus,
                     title = stringResource(id = R.string.courses),
-                    status = courseFetchStatus
+                    type = LearnType.COURSE.type
                 )
                 when (courseFetchStatus) {
                     FetchStatus.LOADING_DATA -> LoadingIndicator()
-                    FetchStatus.SUCCESS -> EntityShelf(entities = it)
+                    FetchStatus.SUCCESS -> EntityShelf(hits = it)
                     else -> NoContentView()
                 }
             }
@@ -341,13 +347,15 @@ private fun LearnContent(
             masterclass?.let {
                 if (masterclass.isNotEmpty()) {
                     Spacer(modifier = Modifier.padding(top = 24.dp))
-                    MasterclassShelfHeader(
-                        hits = masterclass,
-                        status = masterclassFetchStatus
+                    EntityShelfHeader(
+                        hasData = masterclass.isNotEmpty(),
+                        status = masterclassFetchStatus,
+                        title = stringResource(R.string.masterclass_series),
+                        type = LearnType.MASTERCLASS.type
                     )
                     when (masterclassFetchStatus) {
                         FetchStatus.LOADING_DATA -> LoadingIndicator()
-                        FetchStatus.SUCCESS -> MasterclassShelf(hits = it)
+                        FetchStatus.SUCCESS -> EntityShelf(hits = it)
                         else -> NoContentView()
                     }
                 }
@@ -368,13 +376,15 @@ private fun LearnContent(
             ultra?.let {
                 if (ultra.isNotEmpty()) {
                     Spacer(modifier = Modifier.padding(top = 24.dp))
-                    UltraShelfHeader(
-                        hits = ultra,
-                        status = ultraFetchStatus
+                    EntityShelfHeader(
+                        hasData = ultra.isNotEmpty(),
+                        status = ultraFetchStatus,
+                        title = stringResource(R.string.ultra_courses),
+                        type = LearnType.ULTRA.type
                     )
                     when (ultraFetchStatus) {
                         FetchStatus.LOADING_DATA -> LoadingIndicator()
-                        FetchStatus.SUCCESS -> UltraShelf(hits = it)
+                        FetchStatus.SUCCESS -> EntityShelf(hits = it)
                         else -> NoContentView()
                     }
                 }
@@ -382,13 +392,15 @@ private fun LearnContent(
             chcp?.let {
                 if (chcp.isNotEmpty()) {
                     Spacer(modifier = Modifier.padding(top = 24.dp))
-                    ChcpShelfHeader(
-                        hits = chcp,
-                        status = chcpFetchStatus
+                    EntityShelfHeader(
+                        hasData = chcp.isNotEmpty(),
+                        status = chcpFetchStatus,
+                        title = stringResource(R.string.chcp_courses),
+                        type = LearnType.CHPC.type
                     )
                     when (chcpFetchStatus) {
                         FetchStatus.LOADING_DATA -> LoadingIndicator()
-                        FetchStatus.SUCCESS -> ChcpShelf(hits = it)
+                        FetchStatus.SUCCESS -> EntityShelf(hits = it)
                         else -> NoContentView()
                     }
                 }
@@ -414,70 +426,6 @@ private fun ChallengeShelf(
                     days = challengeWithProof.days,
                     joinCount = challengeWithProof.socialProof?.joinCount,
                     challengeId = challengeWithProof.challenge.id
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun MasterclassShelf(hits: List<SearchHit>) {
-    val context = LocalContext.current
-    val paywallProvider = LocalPaywallProviderModel.current
-    val playerModel = rememberPlayerViewModel()
-    LazyRow(
-        Modifier
-            .height(180.dp)
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(15.dp)
-    ) {
-        items(count = hits.size) {
-            val entity = hits[it]._source
-            entity?.getImageUrl()?.let { imageUrl ->
-                EntityCard(
-                    handleClick = {
-                        entity.act(
-                            ActionContext(
-                                appContext = context,
-                                playerModel = playerModel,
-                                paywallProvider = paywallProvider
-                            )
-                        )
-                    },
-                    imageUrl = imageUrl,
-                    contentDescription = entity.description
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ReplaysShelf(hits: List<SearchHit>) {
-    val context = LocalContext.current
-    val paywallProvider = LocalPaywallProviderModel.current
-    val playerModel = rememberPlayerViewModel()
-    LazyRow(
-        Modifier
-            .height(180.dp)
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(15.dp)
-    ) {
-        items(count = hits.size) {
-            val entity = hits[it]._source
-            entity?.getImageUrl()?.let { imageUrl ->
-                EntityCard(
-                    handleClick = {
-                        entity.act(
-                            ActionContext(
-                                appContext = context,
-                                playerModel = playerModel,
-                                paywallProvider = paywallProvider
-                            )
-                        )
-                    },
-                    imageUrl = imageUrl,
-                    contentDescription = entity.description
                 )
             }
         }
@@ -515,38 +463,6 @@ private fun RecommendedShelf(items: List<RecommendedItem>) {
     }
 }
 
-
-@Composable
-private fun EntityShelf(entities: List<Entity>) {
-    val context = LocalContext.current
-    val playerModel = rememberPlayerViewModel()
-    val paywallProvider = LocalPaywallProviderModel.current
-    LazyRow(
-        Modifier
-            .height(180.dp)
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(15.dp)
-    ) {
-        items(count = entities.size) {
-            entities[it].getImageUrl()?.let { imageUrl ->
-                EntityCard(
-                    handleClick = {
-                        entities[it].act(
-                            ActionContext(
-                                appContext = context,
-                                playerModel = playerModel,
-                                paywallProvider = paywallProvider
-                            )
-                        )
-                    },
-                    imageUrl = imageUrl,
-                    contentDescription = entities[it].description
-                )
-            }
-        }
-    }
-}
-
 @Composable
 fun EventShelf(
     events: List<Event>,
@@ -567,9 +483,22 @@ fun EventShelf(
     }
 }
 
+private fun navigateToViewAll(
+    navController: NavHostController,
+    entityType: String,
+) {
+    navController.navigate(
+        Screen.ViewAll.createRoute(mapOf("entityType" to entityType))
+    )
+}
 
 @Composable
-private fun EntityShelfHeader(entities: List<Entity>, title: String, status: FetchStatus) {
+private fun EntityShelfHeader(
+    hasData: Boolean,
+    status: FetchStatus,
+    title: String,
+    type: String
+) {
     val navController = LocalAuthNavController.current
     val scope = rememberCoroutineScope()
     Row(
@@ -582,8 +511,7 @@ private fun EntityShelfHeader(entities: List<Entity>, title: String, status: Fet
             style = typography(TextVariant.Heading3),
             textAlign = TextAlign.Left
         )
-        if (status == FetchStatus.SUCCESS && entities.isNotEmpty()) {
-            val entityType = entities.first().entityType.name
+        if (status == FetchStatus.SUCCESS && hasData) {
             Button(
                 modifier = Modifier
                     .height(35.dp)
@@ -591,193 +519,21 @@ private fun EntityShelfHeader(entities: List<Entity>, title: String, status: Fet
                 type = ButtonType.Ghost,
                 onClick = {
                     scope.launch {
-                        navigateToViewAll(navController, entityType)
-                    }
-                }
-            ) {
-                ViewAllLabel()
-            }
-        }
-    }
-}
-
-@Composable
-private fun ReplaysShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
-    val navController = LocalAuthNavController.current
-    val scope = rememberCoroutineScope()
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.latest_classes),
-            style = typography(TextVariant.Heading3),
-            textAlign = TextAlign.Left
-        )
-        if (status == FetchStatus.SUCCESS && hits.isNotEmpty()) {
-            val entityType = hits.first()._source?.entityType?.name
-            Button(
-                modifier = Modifier
-                    .height(35.dp)
-                    .padding(end = 16.dp),
-                type = ButtonType.Ghost,
-                onClick = {
-                    scope.launch {
-                        navigateToViewAll(navController, entityType)
-                    }
-                }
-            ) {
-                ViewAllLabel()
-            }
-        }
-    }
-}
-
-private fun navigateToViewAll(
-    navController: NavHostController,
-    entityType: String?,
-) {
-    navController.navigate(
-        Screen.ViewAll.createRoute(
-            mapOf("entityType" to entityType)
-        )
-    )
-}
-
-@Composable
-private fun MasterclassShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
-    val navController = LocalAuthNavController.current
-    val scope = rememberCoroutineScope()
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.masterclass_series),
-            style = typography(TextVariant.Heading3),
-            textAlign = TextAlign.Left
-        )
-        if (status == FetchStatus.SUCCESS && hits.isNotEmpty()) {
-            val entityType = hits.first()._source?.entityType?.name
-            Button(
-                modifier = Modifier
-                    .height(35.dp)
-                    .padding(end = 16.dp),
-                type = ButtonType.Ghost,
-                onClick = {
-                    scope.launch {
-                        navigateToViewAll(navController, entityType)
-                    }
-                }
-            ) {
-                ViewAllLabel()
-            }
-        }
-    }
-}
-
-@Composable
-private fun UltraShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
-    val navController = LocalAuthNavController.current
-    val scope = rememberCoroutineScope()
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.ultra_courses),
-            style = typography(TextVariant.Heading3),
-            textAlign = TextAlign.Left
-        )
-        if (status == FetchStatus.SUCCESS && hits.isNotEmpty()) {
-            val entityType = hits.first()._source?.entityType?.name
-            Button(
-                modifier = Modifier
-                    .height(35.dp)
-                    .padding(end = 16.dp),
-                type = ButtonType.Ghost,
-                onClick = {
-                    scope.launch {
-                        navigateToViewAll(navController, entityType)
-                    }
-                }
-            ) {
-                ViewAllLabel()
-            }
-        }
-    }
-}
-
-@Composable
-private fun ChcpShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
-    val navController = LocalAuthNavController.current
-    val scope = rememberCoroutineScope()
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.chcp_courses),
-            style = typography(TextVariant.Heading3),
-            textAlign = TextAlign.Left
-        )
-        if (status == FetchStatus.SUCCESS && hits.isNotEmpty()) {
-            val entityType = hits.first()._source?.entityType?.name
-            Button(
-                modifier = Modifier
-                    .height(35.dp)
-                    .padding(end = 16.dp),
-                type = ButtonType.Ghost,
-                onClick = {
-                    scope.launch {
-                        navigateToViewAll(navController, entityType)
-                    }
-                }
-            ) {
-                ViewAllLabel()
-            }
-        }
-    }
-}
-
-@Composable
-private fun UltraShelf(hits: List<SearchHit>) {
-    val context = LocalContext.current
-    val paywallProvider = LocalPaywallProviderModel.current
-    val playerModel = rememberPlayerViewModel()
-    LazyRow(
-        Modifier
-            .height(180.dp)
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(15.dp)
-    ) {
-        items(count = hits.size) {
-            val entity = hits[it]._source
-            entity?.getImageUrl()?.let { imageUrl ->
-                EntityCard(
-                    handleClick = {
-                        entity.act(
-                            ActionContext(
-                                appContext = context,
-                                playerModel = playerModel,
-                                paywallProvider = paywallProvider
-                            )
+                        navigateToViewAll(
+                            navController = navController,
+                            entityType = type,
                         )
-                    },
-                    imageUrl = imageUrl,
-                    contentDescription = entity.description
-                )
+                    }
+                }
+            ) {
+                ViewAllLabel()
             }
         }
     }
 }
 
 @Composable
-private fun ChcpShelf(hits: List<SearchHit>) {
+private fun EntityShelf(hits: List<SearchHit>) {
     val context = LocalContext.current
     val paywallProvider = LocalPaywallProviderModel.current
     val playerModel = rememberPlayerViewModel()

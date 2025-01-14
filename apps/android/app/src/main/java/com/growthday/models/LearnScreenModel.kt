@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import aws.smithy.kotlin.runtime.time.Instant
 import com.amplifyframework.api.graphql.model.ModelQuery
 import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.EventRsvpParentType
 import com.amplifyframework.datastore.generated.model.GetRecommendationsRecommenderType
@@ -21,10 +20,9 @@ import com.growthday.services.RevenueCatService
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.SearchHit
-import com.growthday.services.api.queries.browseEntity
-import com.growthday.services.api.queries.browseReplays
+import com.growthday.services.api.queries.browseEntityWithTagsByStartTime
+import com.growthday.services.api.queries.browseEntities
 import com.growthday.services.api.queries.getRecommendations
-import com.growthday.services.api.queries.listEntitiesByType
 import com.growthday.services.api.requests.createEventRsvp
 import com.growthday.services.api.requests.getEventRsvp
 import com.growthday.services.api.requests.listChallenges
@@ -44,7 +42,7 @@ class LearnScreenModel @Inject constructor(
 ) : ViewModel() {
     val recentlyPlayed: StateFlow<List<RecentlyPlayed>?> = recentlyPlayedRepository.items
 
-    val courses = MutableLiveData(emptyList<Entity>())
+    val courses = MutableLiveData(emptyList<SearchHit>())
     val replays = MutableLiveData(emptyList<SearchHit>())
     val topPicks = MutableLiveData(emptyList<RecommendedItem>())
     val trending = MutableLiveData(emptyList<RecommendedItem>())
@@ -71,14 +69,18 @@ class LearnScreenModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            listEntitiesByType(type = EntityType.COURSE, limit = 20)?.let {
+            browseEntities(
+                entityType = EntityType.COURSE,
+                sortField = "publishAt"
+            )?.let {
+                val searchHitList = it.hits
                 when {
-                    it.items.toList().isEmpty() -> {
+                    searchHitList.isEmpty() -> {
                         courseFetchStatus.postValue(FetchStatus.NO_RESULTS)
                     }
 
                     else -> {
-                        courses.postValue(it.items.toList())
+                        courses.postValue(searchHitList)
                         courseFetchStatus.postValue(FetchStatus.SUCCESS)
                     }
                 }
@@ -86,15 +88,21 @@ class LearnScreenModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            browseReplays(entityType = EntityType.REPLAY)?.let {
+            browseEntities(
+                entityType = EntityType.REPLAY,
+                sortField = "startTime"
+            )?.let {
+                val searchHitList = it.hits
                 when {
-                    it.isEmpty() -> {
+                    searchHitList.isEmpty() -> {
                         replayFetchStatus.postValue(FetchStatus.NO_RESULTS)
                     }
 
                     else -> {
                         replays.postValue(
-                            it.filter { item -> item._source?.entityType != EntityType.EVENT }
+                            searchHitList.filter { item ->
+                                item._source?.entityType != EntityType.EVENT
+                            }
                         )
                         replayFetchStatus.postValue(FetchStatus.SUCCESS)
                     }
@@ -103,18 +111,19 @@ class LearnScreenModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            browseEntity(
+            browseEntityWithTagsByStartTime(
                 entityType = EntityType.COURSE,
                 tags = listOf("masterclass"),
                 userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
             )?.let {
+                val searchHitList = it.hits
                 when {
-                    it.isEmpty() -> {
+                    searchHitList.isEmpty() -> {
                         masterclassFetchStatus.postValue(FetchStatus.NO_RESULTS)
                     }
 
                     else -> {
-                        masterclass.postValue(it)
+                        masterclass.postValue(searchHitList)
                         masterclassFetchStatus.postValue(FetchStatus.SUCCESS)
                     }
                 }
@@ -122,18 +131,19 @@ class LearnScreenModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            browseEntity(
+            browseEntityWithTagsByStartTime(
                 entityType = EntityType.COURSE,
                 tags = listOf("ultra"),
                 userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
             )?.let {
+                val searchHitList = it.hits
                 when {
-                    it.isEmpty() -> {
+                    searchHitList.isEmpty() -> {
                         ultraFetchStatus.postValue(FetchStatus.NO_RESULTS)
                     }
 
                     else -> {
-                        ultra.postValue(it)
+                        ultra.postValue(searchHitList)
                         ultraFetchStatus.postValue(FetchStatus.SUCCESS)
                     }
                 }
@@ -143,20 +153,21 @@ class LearnScreenModel @Inject constructor(
         viewModelScope.launch {
             val isChpcUser = RevenueCatService.hasValidEntitlement(Entitlement.anyChpc)
             if (isChpcUser) {
-                browseEntity(
+                browseEntityWithTagsByStartTime(
                     entityType = EntityType.COURSE,
                     tags = listOf("chpc"),
                     userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
                 )?.let {
+                    val searchHitList = it.hits
                     when {
-                        it.isEmpty() -> {
+                        searchHitList.isEmpty() -> {
                             println(it)
                             chpcFetchStatus.postValue(FetchStatus.NO_RESULTS)
                         }
 
                         else -> {
                             println(it)
-                            chpc.postValue(it)
+                            chpc.postValue(searchHitList)
                             chpcFetchStatus.postValue(FetchStatus.SUCCESS)
                         }
                     }

@@ -54,6 +54,7 @@ import com.datadog.android.compose.ExperimentalTrackingApi
 import com.datadog.android.compose.NavigationViewTrackingEffect
 import com.growthday.R
 import com.growthday.enums.Entitlement
+import com.growthday.enums.LearnType
 import com.growthday.enums.PlayerMode
 import com.growthday.extensions.handleNavigation
 import com.growthday.models.AuthenticatedViewModel
@@ -477,18 +478,14 @@ fun AuthenticatedStack(
                         }
                     }
                 }
-                dialog(
+                composable(
                     route = Screen.ViewAll.routeTemplate,
                     deepLinks = Screen.ViewAll.deepLinks,
-                    dialogProperties = DialogProperties(
-                        usePlatformDefaultWidth = false,
-                        decorFitsSystemWindows = false
-                    ),
                     arguments = Screen.ViewAll.navArgs,
                 ) { backStackEntry ->
                     backStackEntry.arguments?.let {
-                        it.getString("entityType")?.let { typeString ->
-                            ViewAllScreen(typeString)
+                        it.getString("entityType")?.let { type ->
+                            ViewAllScreen(LearnType.valueOf(type.uppercase()))
                         }
                     }
                 }

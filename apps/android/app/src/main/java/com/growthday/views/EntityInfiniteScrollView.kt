@@ -79,8 +79,7 @@ fun EntityInfiniteScrollViewAlt(
 }
 
 @Composable
-fun EntityInfiniteScrollCard(entity: Entity) {
-    val navController = LocalAuthNavController.current
+fun EntityInfiniteScrollCard(entity: Entity?) {
     val authNavController = LocalAuthNavController.current
 
     val playerModel = rememberPlayerViewModel()
@@ -92,7 +91,7 @@ fun EntityInfiniteScrollCard(entity: Entity) {
         modifier = Modifier
             .height(125.dp)
             .clickable {
-                when (entity.entityType) {
+                when (entity?.entityType) {
                     EntityType.CHALLENGE -> {
                         authNavController.navigate("${Screen.Challenge.route}/${entity.id}")
                     }
@@ -103,7 +102,7 @@ fun EntityInfiniteScrollCard(entity: Entity) {
 
                     else -> {
                         scope.launch {
-                            entity.act(
+                            entity?.act(
                                 ActionContext(
                                     playerModel = playerModel,
                                     appContext = context,
@@ -116,7 +115,7 @@ fun EntityInfiniteScrollCard(entity: Entity) {
             }
     ) {
         SubcomposeAsyncImage(
-            model = entity.getImageUrl(),
+            model = entity?.getImageUrl(),
             loading = { CircularProgressIndicator() },
             error = { /* TODO */ },
             success = {
@@ -126,12 +125,10 @@ fun EntityInfiniteScrollCard(entity: Entity) {
                         .clip(RoundedCornerShape(12.dp)),
                 )
             },
-            contentDescription = entity.description
+            contentDescription = entity?.description
         )
         Spacer(modifier = Modifier.padding(8.dp))
-        Text(
-            text = entity.title
-        )
+        Text(text = entity?.title.orEmpty())
     }
 }
 
