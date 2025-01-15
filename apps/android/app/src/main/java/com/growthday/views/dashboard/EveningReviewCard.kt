@@ -106,7 +106,7 @@ fun EveningReviewCard(
                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                 DashboardCardScaffold(
                     imageResId = imageResId,
-                    titleResId = R.string.evening_reflection,
+                    titleResId = R.string.score_your_day,
                     subtitleResId = R.string.score_your_day_capture_gratitude,
                     modifyToDarkMode = systemInDarkTheme,
                     onClick = {

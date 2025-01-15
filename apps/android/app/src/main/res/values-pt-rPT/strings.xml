@@ -436,7 +436,6 @@
   <string name="role_student">Estudante</string>
   <string name="rsvp_going">%1$d Indo</string>
   <string name="save">Salvar</string>
-  <string name="score_your_day_capture_gratitude">Marque o seu dia e capte a gratidão</string>
   <string name="search_label">Pesquisar</string>
   <string name="search_topics_or_teachers">Procurem temas ou professores</string>
   <string name="see_less">Ver menos</string>
@@ -617,4 +616,6 @@
     <item quantity="one">O evento começa em %d minuto</item>
     <item quantity="other">O evento começa em %d minutos</item>
   </plurals>
+  <string name="score_your_day_capture_gratitude">Avalie hábitos, registre gratidão!</string>
+  <string name="score_your_day">Avalie seu dia.</string>
 </resources>

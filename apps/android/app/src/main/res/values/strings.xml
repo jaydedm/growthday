@@ -460,8 +460,6 @@
   <string name="one_reply">1 Reply</string>
   <string name="replies_format">%1$s Replies</string>
   <string name="replies">Replies</string>
-  <string name="evening_reflection">Evening Reflection</string>
-  <string name="score_your_day_capture_gratitude"><![CDATA[Score your day & capture gratitude]]></string>
   <string name="off_to_a_great_start">Off to a great start!</string>
   <string name="community_ultra_locked_message">This is a private space for ULTRA members only</string>
   <string name="community_chpc_locked_message">This is a private space for CHPC members only</string>
@@ -636,4 +634,6 @@
   <string name="failed_to_download_file">Failed to download file</string>
   <string name="incorrect_username_or_password">Incorrect username or password</string>
   <string name="get_access">Get Access</string>
+  <string name="score_your_day_capture_gratitude">Score habits, capture gratitude!</string>
+  <string name="score_your_day">Score Your Day.</string>
 </resources>

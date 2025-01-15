@@ -143,7 +143,6 @@
   <string name="error_invalid_zip_code">Should be a valid postcode</string>
   <string name="error_passwords_do_not_match">Passwords do not match</string>
   <string name="error_required">Required</string>
-  <string name="evening_reflection">Evening Reflection</string>
   <string name="event_detail_label">Event Details</string>
   <string name="event_has_ended">Event has ended</string>
   <string name="expired">Expired</string>
@@ -436,7 +435,6 @@
   <string name="role_student">Student</string>
   <string name="rsvp_going">%1$d Going</string>
   <string name="save">Save</string>
-  <string name="score_your_day_capture_gratitude">Score your day &amp;amp; capture gratitude</string>
   <string name="search_label">Search</string>
   <string name="search_topics_or_teachers">Search Topics or Teachers</string>
   <string name="see_less">See less</string>
@@ -601,4 +599,6 @@
     <item quantity="one">Event starts in %d minute</item>
     <item quantity="other">Event starts in %d minutes</item>
   </plurals>
+  <string name="score_your_day_capture_gratitude">Score habits, capture gratitude!</string>
+  <string name="score_your_day">Score Your Day.</string>
 </resources>
