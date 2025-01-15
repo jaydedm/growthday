@@ -116,7 +116,10 @@ struct YouStack: View {
                 case .privacy:
                     PrivacyScreen()
                 case .paywallScreen:
-                    PaywallScreen()
+                    PaywallScreen(
+                        entitlements: Entitlement.baseSubscription,
+                        offeringIdentifier: "mastery_default"
+                    )
                 }
             }
         }

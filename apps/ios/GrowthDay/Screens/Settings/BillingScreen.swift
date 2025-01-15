@@ -36,28 +36,32 @@ struct BillingScreen: View {
                         
                         Spacer()
                         
-                        if subscriptionPlan.isExternallyManaged() {
+                        switch subscriptionPlan.status {
+                        case .active:
                             Button("Manage") {
-                                let url = StatsigService.store(for: .webSubscriptionManagementUrl, defaultValue: "")
-                                openUrl(URL(string: url)!)
-                            }
-                            .buttonStyle(.inline)
-                        } else {
-                            NavigationLink(value: YouStackNavigationPath.paywallScreen) {
-                                switch subscriptionPlan.status {
-                                case .active:
-                                    Text("Manage")
-                                case .expired:
-                                    Text("Renew")
-                                case .cancelled:
-                                    Text("Renew")
-                                case .none:
-                                    Text("Subscribe")
+                                Task {
+                                    if let url = await subscriptionPlan.getManagementUrl() {
+                                        openUrl(url)
+                                    }
                                 }
                             }
                             .buttonStyle(.inline)
+                        case .expired:
+                            NavigationLink(value: YouStackNavigationPath.paywallScreen) {
+                                Text("Renew")
+                            }
+                            .buttonStyle(.inline)
+                        case .cancelled:
+                            NavigationLink(value: YouStackNavigationPath.paywallScreen) {
+                                Text("Renew")
+                            }
+                            .buttonStyle(.inline)
+                        case .none:
+                            NavigationLink(value: YouStackNavigationPath.paywallScreen) {
+                                Text("Subscribe")
+                            }
+                            .buttonStyle(.inline)
                         }
-                        
                     }
                     
                     if subscriptionPlan.status == .active,
@@ -90,9 +94,7 @@ struct BillingScreen: View {
         if subscriptionPlan.status == .active {
             Button("Cancel Subscription") {
                 Task {
-                    if let customerInfo = await RevenueCatService.customerInfo(.fetchCurrent),
-                       let url = URL(string: customerInfo.managementURL?.absoluteString ?? "")
-                    {
+                    if let url = await subscriptionPlan.getManagementUrl() {
                         openUrl(url)
                     }
                 }

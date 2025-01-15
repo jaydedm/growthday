@@ -17,8 +17,22 @@ class SubscriptionPlan {
         await syncSubscriptionAttributes()
     }
     
-    func isExternallyManaged() -> Bool {
-        customerInfo?.managementURL != nil
+    func isWebManagedSubscription() -> Bool {
+        if status == .active && customerInfo?.managementURL == nil {
+            return true
+        }
+        
+        return false
+    }
+    
+    func getManagementUrl() async -> URL? {
+        if isWebManagedSubscription() {
+            let url = StatsigService.store(for: .webSubscriptionManagementUrl, defaultValue: "")
+            return URL(string: url)!
+        } else {
+            let customerInfo = await RevenueCatService.customerInfo(.fetchCurrent)
+            return URL(string: customerInfo?.managementURL?.absoluteString ?? "")!
+        }
     }
     
     /// In the case where the user has multiple active entitlements, we set their active plan to the highest value entitlement.
@@ -51,7 +65,7 @@ class SubscriptionPlan {
     private func refreshPlanDetails() async {
         guard let productId = currentSubscription?.value.productIdentifier else { return }
         
-        /// Handle google play edge case
+        /// First logic branch is for Google Play, 2nd is for App Store, 3rd is for Web Subscriptions
         if let productPlanId = currentSubscription?.value.productPlanIdentifier,
            let subscriptionProduct = SubscriptionProduct(rawValue: productId + ":" + productPlanId)
         {
@@ -60,6 +74,11 @@ class SubscriptionPlan {
             self.name = product.localizedTitle
             self.localizedPrice = "\(product.localizedPriceString) \(product.currencyCode ?? "")"
             self.nextPayment = currentSubscription?.value.expirationDate?.toYearMonthDay()
+        } else if status == .active {
+            let entitlementKey = currentSubscription?.key ?? ""
+            guard let subscriptionPlanName = Entitlement(rawValue: entitlementKey)?.displayName else { return }
+            
+            self.name = subscriptionPlanName
         }
     }
     

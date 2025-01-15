@@ -3,8 +3,8 @@ import RevenueCat
 import RevenueCatUI
 
 struct PaywallScreen: View {
-    let entitlements: [Entitlement] = Entitlement.baseSubscription
-    let placement: OfferPlacement = .none
+    let entitlements: [Entitlement]
+    let offeringIdentifier: String
     @Environment(\.dismiss) var dismiss
     @State var offering: RevenueCat.Offering? = nil
     
@@ -16,7 +16,9 @@ struct PaywallScreen: View {
                     .padding(.bottom, 60)
             }
         }
-        .onAppear(perform: { getOfferings(for: placement) })
+        .onAppear(perform: {
+            getOfferings(for: offeringIdentifier)
+        })
         .scrollIndicators(.hidden)
         .toolbar {
             Toolbars.basic("Manage Subscription", dismiss: dismiss)
@@ -24,15 +26,17 @@ struct PaywallScreen: View {
         .track("Paywall")
     }
     
-    private func getOfferings(for placement: OfferPlacement) {
+    private func getOfferings(for identifier: String) {
         Task {
             if await !RevenueCatService.hasValidEntitlement(entitlements) {
-                offering = await RevenueCatService.currentOffering(for: placement)
+                offering = await RevenueCatService.getOffering(by: identifier)
             }
         }
     }
 }
 
 #Preview {
-    PaywallScreen()
+    PaywallScreen(
+        entitlements: Entitlement.baseSubscription, offeringIdentifier: "mastery_default"
+    )
 }

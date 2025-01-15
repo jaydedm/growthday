@@ -75,7 +75,19 @@ class RevenueCatService {
     static func currentOffering(for placement: OfferPlacement = .onboarding) async -> RevenueCat.Offering? {
         do {
             let offerings = try await Purchases.shared.offerings()
-            return offerings.currentOffering(forPlacement: placement.rawValue)
+            let offering = offerings.currentOffering(forPlacement: placement.rawValue)
+            return offering
+        } catch let error {
+            logger.error("Error fetching the current offering: \(error.localizedDescription)")
+        }
+        
+        return nil
+    }
+    
+    static func getOffering(by identifier: String) async -> RevenueCat.Offering? {
+        do {
+            let offerings = try await Purchases.shared.offerings()
+            return offerings.offering(identifier: identifier)
         } catch let error {
             logger.error("Error fetching the current offering: \(error.localizedDescription)")
         }
@@ -169,5 +181,14 @@ enum Entitlement: String, CaseIterable {
     
     static var oneTimeOffers: [Entitlement] {
         [.nySuccessAccelerator, .selfDisciplineMasteryCollection, .performanceEdge]
+    }
+    
+    var displayName: String {
+        switch self {
+            case .starter: "Starter"
+            case .pro: "Pro"
+            case .mastery: "Mastery"
+            default: ""
+        }
     }
 }
