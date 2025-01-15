@@ -1,10 +1,27 @@
 'use client';
 
+import { CommentParentType } from '@/__generated__/API';
+import { DashboardCardItem } from '@/api/dashboard/types';
 import { LifescoreCardSkeleton } from '@/app/[lang]/(shell)/components/dashboard/dashboard-cards-skeleton';
 import { useListJournalsByParentId } from '@/app/[lang]/(shell)/journal/api/list';
 import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
+import { useGetLifescoreByParentId } from '@/app/[lang]/(shell)/life-scores/api/read';
+import { AssessmentTopScoreSectionContainer } from '@/app/[lang]/(shell)/life-scores/assessments/components/daily-assessment-top-section-container';
+import { LifescoreType } from '@/app/[lang]/(shell)/life-scores/assessments/constants/labels';
+import { useLifescoreState } from '@/app/[lang]/(shell)/life-scores/assessments/hooks/use-lifescore-state';
+import { LifescoreHistoryCard } from '@/app/[lang]/(shell)/life-scores/components/lifescore-history-card';
+import {
+  Carousel,
+  CarouselNavigation,
+  NavigationState
+} from '@/components/carousel';
+import useStableCallback from '@/hooks/use-stable-callback';
+import { lifescoresStore } from '@/stores/lifescore-store';
+import { Trans } from '@lingui/macro';
+import { Box, CardContent, CardHeader, Typography } from '@mui/material';
 import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   MutableRefObject,
   useCallback,
@@ -13,32 +30,14 @@ import {
   useState
 } from 'react';
 import { SwiperClass, SwiperRef } from 'swiper/react';
-import { Trans } from '@lingui/macro';
-import { Box, CardContent, CardHeader, Typography } from '@mui/material';
-import { DashboardCardItem } from '@/api/dashboard/types';
-import { useGetLifescoreByParentId } from '@/app/[lang]/(shell)/life-scores/api/read';
-import { LifescoreType } from '@/app/[lang]/(shell)/life-scores/assessments/constants/labels';
-import {
-
-  Carousel,
-  CarouselNavigation,
-  NavigationState
-} from '@/components/carousel';
-import { CommentParentType } from '@/__generated__/API';
-import { lifescoresStore } from '@/stores/lifescore-store';
-import useStableCallback from '@/hooks/use-stable-callback';
-import { useLifescoreState } from '@/app/[lang]/(shell)/life-scores/assessments/hooks/use-lifescore-state';
-import { AssessmentTopScoreSectionContainer } from '@/app/[lang]/(shell)/life-scores/assessments/components/daily-assessment-top-section-container';
-import { LifescoreHistoryCard } from '@/app/[lang]/(shell)/life-scores/components/lifescore-history-card';
 import { useIntersectionObserver } from 'usehooks-ts';
-import { DashboardCardWrapper } from './card-wrapper';
-import { DashboardCardProps } from './types';
 import {
   dashboardCardItemCompleted,
   sendBrazeDashboardTaskStartedEvent
 } from '../utils/send-braze-dashboard-events';
-import { useQueryClient } from '@tanstack/react-query';
+import { DashboardCardWrapper } from './card-wrapper';
 import './lifescore-card.scss';
+import { DashboardCardProps } from './types';
 
 type LifescoreCreateCardProps = {
   lifescoreType: LifescoreType;
@@ -164,7 +163,7 @@ export function LifescoreCard({
 
   const title = (
     <Typography variant="h6" fontWeight={600}>
-      <Trans id="dashboard.lifescoreTitle">Score Your Day</Trans>
+      <Trans id="dashboard.lifescoreTitle">Score your day</Trans>
     </Typography>
   );
 
@@ -200,22 +199,22 @@ export function LifescoreCard({
             title={title}
             subheader={
               <Trans id="dashboard.lifescoreSubheader">
-                Score habits, capture gratitude!
+                Capture gratitude and score your habits
               </Trans>
             }
             action={
               showNavigation && (
-              <Stack direction="row" position="relative">
-                <div
-                  className={`swiper-pagination swiper-pagination-${card.id}`}
-                />
-                <CarouselNavigation
-                  navState={navigationState}
-                  enabled={!(isLoading || lifescore || parentId)}
-                  carouselId={card.id}
-                />
-              </Stack>
-            )
+                <Stack direction="row" position="relative">
+                  <div
+                    className={`swiper-pagination swiper-pagination-${card.id}`}
+                  />
+                  <CarouselNavigation
+                    navState={navigationState}
+                    enabled={!(isLoading || lifescore || parentId)}
+                    carouselId={card.id}
+                  />
+                </Stack>
+              )
             }
             sx={{ borderBottom: '1px solid', borderBottomColor: 'divider' }}
           />
