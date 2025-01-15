@@ -176,7 +176,7 @@ fun LeaderboardAmbassadorsView(
 
 @Composable
 private fun AmbassadorLink(profile: ReferralProfile) {
-    val referralLink = "https://www.growthday.com/?via=${profile.referralCode ?: ""}"
+    val referralLink = "https://app.growthday.com/signup/referral/${profile.referralCode ?: ""}"
 
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),

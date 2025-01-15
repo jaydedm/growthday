@@ -59,7 +59,7 @@ struct LeaderboardReferralsView: View {
                             .typography(.bodySmall)
                             .foregroundColor(.textPrimary)
                         
-                        Text(verbatim: "https://www.growthday.com/?via=\(referralProfile?.referralCode ?? "")")
+                        Text(verbatim: "https://app.growthday.com/signup/referral/\(referralProfile?.referralCode ?? "")")
                             .typography(.bodySmall)
                             .foregroundColor(.textSecondary)
                             .truncationMode(.head)
@@ -75,7 +75,7 @@ struct LeaderboardReferralsView: View {
                     Spacer()
                     
                     Button("Copy Link") {
-                        UIPasteboard.general.string = "https://www.growthday.com/?via=\(referralProfile?.referralCode ?? "")"
+                        UIPasteboard.general.string = "https://app.growthday.com/signup/referral/\(referralProfile?.referralCode ?? "")"
                         alertPopup.message = "Link copied to clipboard!"
                         alertPopup.isError = false
                     }
