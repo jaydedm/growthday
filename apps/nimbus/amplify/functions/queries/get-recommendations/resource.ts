@@ -8,7 +8,6 @@ export const getRecommendationsHandler = defineFunction({
   entry: './handler.ts',
   runtime: 20,
   environment: {
-    LOG_LEVEL: 'DEBUG',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`
   }
 });
