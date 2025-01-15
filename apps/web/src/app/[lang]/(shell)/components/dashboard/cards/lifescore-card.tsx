@@ -149,7 +149,7 @@ export function LifescoreCard({
     isIntersecting
   );
   const journalParentId = lifescore
-    ? `dashboard#${card.date}#${lifescore.id}`
+    ? `dashboard#${card.date}#${card.id}`
     : '';
 
   const { data: journalList } = useListJournalsByParentId(
