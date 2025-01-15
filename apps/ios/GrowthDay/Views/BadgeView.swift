@@ -30,7 +30,7 @@ struct CHPCBadgeView: View {
 
 struct TeamBadgeView: View {
     var body: some View {
-        Text("Team")
+        Text("TEAM")
             .font(.caption)
             .fontWeight(.bold)
             .padding(.horizontal, 4)

@@ -62,10 +62,16 @@ struct CommentItemView: View {
         HStack(alignment: .lastTextBaseline) {
             Text(displayName)
                 .typography(.subHeading1)
-            if badges?.ultra == true{
+                
+            if badges?.growthday == true {
+                TeamBadgeView()
+            }
+            
+            if badges?.ultra == true {
                 UtlraBadgeView()
             }
-            if badges?.chpc == true{
+            
+            if badges?.chpc == true {
                 CHPCBadgeView()
             }
             Spacer()
