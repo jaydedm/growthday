@@ -41,5 +41,12 @@ export const surveyInterestList: SurveyInterest[] = [
       id: 'onboarding.survey-interest.list.mastermind',
       message: "Joining Brendon's Private Mastermind"
     })
+  },
+  {
+    id: 'NONE',
+    title: msg({
+      id: 'onboarding.survey-interest.list.none-of-the-above',
+      message: "None of the above"
+    })
   }
 ];
