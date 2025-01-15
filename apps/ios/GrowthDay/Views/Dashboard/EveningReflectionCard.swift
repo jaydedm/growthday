@@ -59,14 +59,14 @@ struct EveningReflectionCard: View {
             VStack {
                 HStack {
                     VStack(alignment: .leading) {
-                        Text("Score Your Day.")
+                        Text("Score Your Day")
                             .typography(.heading5)
                             .fontWeight(.regular)
                             .foregroundStyle(.black.opacity(0.87))
                         
-                        Text("Score habits, capture gratitude!")
+                        Text("Capture gratitude and score your habits")
                             .multilineTextAlignment(.leading)
-                            .typography(.bodySmall)
+                            .typography(.caption)
                             .foregroundStyle(.black.opacity(0.6))
                     }
 

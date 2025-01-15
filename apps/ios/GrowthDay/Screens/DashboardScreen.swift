@@ -81,7 +81,7 @@ struct DashboardScreen: View {
                             /// Evening Reflection
                             StreakIndicator(status: $growthLoopBinding.completionStatus[.evening])
                             EveningReflectionCard(status: growthLoop.completionStatus[.evening])
-                                .frame(minHeight: 140)
+                                .frame(minHeight: 112)
                             
                         }
                         .padding(.horizontal, 16)
