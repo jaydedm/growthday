@@ -616,6 +616,6 @@
     <item quantity="one">L\'événement commence dans %d minute</item>
     <item quantity="other">L\'événement commence dans %d minutes</item>
   </plurals>
-  <string name="score_your_day_capture_gratitude">Évaluez les habitudes, capturez la gratitude !</string>
-  <string name="score_your_day">Évaluez votre journée.</string>
+  <string name="score_your_day_capture_gratitude">Capturez votre gratitude et évaluez vos habitudes</string>
+  <string name="score_your_day">Évaluez votre journée</string>
 </resources>

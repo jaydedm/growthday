@@ -634,6 +634,6 @@
   <string name="failed_to_download_file">Failed to download file</string>
   <string name="incorrect_username_or_password">Incorrect username or password</string>
   <string name="get_access">Get Access</string>
-  <string name="score_your_day_capture_gratitude">Score habits, capture gratitude!</string>
-  <string name="score_your_day">Score Your Day.</string>
+  <string name="score_your_day_capture_gratitude">Capture gratitude and score your habits</string>
+  <string name="score_your_day">Score Your Day</string>
 </resources>

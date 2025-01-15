@@ -616,6 +616,6 @@
     <item quantity="one">El evento comienza en %d minuto</item>
     <item quantity="other">El evento comienza en %d minutos</item>
   </plurals>
-  <string name="score_your_day_capture_gratitude">Califica hábitos, captura gratitud.</string>
-  <string name="score_your_day">Califica tu día.</string>
+  <string name="score_your_day_capture_gratitude">Captura gratitud y puntúa tus hábitos</string>
+  <string name="score_your_day">Califica tu día</string>
 </resources>
