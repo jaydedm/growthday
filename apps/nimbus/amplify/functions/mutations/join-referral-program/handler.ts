@@ -1,20 +1,15 @@
 import { env } from '$amplify/env/join-referral-program';
+import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../data/resource';
-import { Logger } from '@aws-lambda-powertools/logger';
-import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
-import { setupFirstpromoterAccount } from '../../auth/utils';
-import { getUserAttributes } from '../../utils/cognito';
-import { getExternalIdentifierQuery } from '../../utils/external-identifiers';
 import { assertAuthValidation } from '../../utils/validations';
+import { upsertReferralProfile } from '../update-referral-profile/utils';
 
 const logger = new Logger({
   serviceName: 'JoinReferralProgramHandler',
   logLevel: env.LOG_LEVEL as LogLevel
 });
-
-const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
 /**
  * Lambda handler for joining the referral program.
@@ -40,61 +35,7 @@ export const handler: Schema['joinReferralProgram']['functionHandler'] = async (
 
     const { username } = event.identity as AppSyncIdentityCognito;
 
-    logger.debug('Fetching user attributes', { username, userPoolId });
-
-    const [userAttributes, externalIdentifiers] = await Promise.all([
-      getUserAttributes({
-        userPoolId,
-        username
-      }),
-      getExternalIdentifierQuery(
-        {
-          owner: username,
-          type: { eq: 'FIRST_PROMOTER' }
-        },
-        logger
-      )
-    ]);
-
-    const firstPromoterId = externalIdentifiers?.[0]?.externalIdentifier;
-
-    if (firstPromoterId) {
-      logger.error('Referral program already joined', { firstPromoterId });
-      throw new Error('REFERRAL_ID_EXISTS');
-    }
-
-    let {
-      'custom:uuid': customUuid,
-      email,
-      given_name = '',
-      family_name = ''
-    } = userAttributes;
-
-    const firstPromoterUser = await setupFirstpromoterAccount(
-      {
-        email,
-        userName: username,
-        customUuid,
-        firstName: given_name,
-        lastName: family_name
-      },
-      logger
-    );
-
-    if (!firstPromoterUser) {
-      logger.error('Referral program cannot be joined right now');
-      throw new Error('REFERRAL_JOIN_ERROR');
-    }
-
-    const result = {
-      referralCode: firstPromoterUser.default_ref_id,
-      paypalEmail: firstPromoterUser.profile?.paypal_email ?? ''
-    };
-
-    logger.info('Handler completed successfully', {
-      referralCode: result.referralCode
-    });
-    return result;
+    return upsertReferralProfile({ username, paypalEmail }, logger);
   } catch (error) {
     logger.error('Error in JoinReferralProgram handler', { error });
     throw error;

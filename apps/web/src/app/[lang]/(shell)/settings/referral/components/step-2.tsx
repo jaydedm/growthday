@@ -43,7 +43,10 @@ export function ReferralStep2() {
       i18n.t({
         id: 'referral.step2.link-copied',
         message: 'Link copied to your clipboard!'
-      })
+      }),
+      {
+        preventDuplicate: true
+      }
     );
   };
 

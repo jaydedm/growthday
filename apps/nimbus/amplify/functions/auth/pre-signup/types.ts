@@ -39,6 +39,9 @@ export type SetupFirstpromoterAccountInput = {
   lastName: string;
   customUuid: string;
   userName: string;
+  paypalEmail?: string | null;
+  firstPromoterId?: string | null;
+  referralCode?: string | null;
 };
 
 export type FirstpromoterUser = {

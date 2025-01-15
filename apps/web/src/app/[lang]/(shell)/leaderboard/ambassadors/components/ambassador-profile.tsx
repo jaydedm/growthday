@@ -21,6 +21,7 @@ import { MouseEvent, useEffect } from 'react';
 import { useCopyToClipboard } from 'usehooks-ts';
 import * as yup from 'yup';
 import { useForm, FormContainer, TextFieldElement } from 'react-hook-form-mui';
+import LoadingButton from '@mui/lab/LoadingButton';
 
 export const StyledTextFieldElement = styled(TextFieldElement)(
   ({ theme: { palette, shape } }) => ({
@@ -54,7 +55,7 @@ export function AmbassadorProfile() {
   const user = authStore.useTracked.user();
   const owner = user?.id ?? '';
   const graphqlClient = useGraphqlClient();
-  const { data: referralProfile } = useQuery(
+  const { data: referralProfile, isPending: getProfileLoading } = useQuery(
     getReferralProfileQuery(graphqlClient, owner)
   );
 
@@ -76,7 +77,10 @@ export function AmbassadorProfile() {
     isPending: updateReferralProfileLoading
   } = useUpdateReferralProfile();
 
-  const isPending = joinReferralProgramLoading || updateReferralProfileLoading;
+  const isPending =
+    joinReferralProgramLoading ||
+    updateReferralProfileLoading ||
+    getProfileLoading;
 
   useEffect(() => {
     if (referralProfile) {
@@ -132,7 +136,10 @@ export function AmbassadorProfile() {
       i18n.t({
         id: 'leaderboard.ambassador.link-copied',
         message: 'Link copied to your clipboard!'
-      })
+      }),
+      {
+        preventDuplicate: true
+      }
     );
   };
 
@@ -144,33 +151,37 @@ export function AmbassadorProfile() {
         onSuccess={handleSuccess}
       >
         <Grid spacing={2} container>
-          <Grid xs={12} md={8.5} lg={9.5}>
-            <StyledTextFieldElement
-              name="referralLink"
-              onClick={handleCopy}
-              size="small"
-              fullWidth
-              margin="none"
-              variant="filled"
-              disabled={!referralProfile}
-              InputProps={{ disableUnderline: true, readOnly: true }}
-              label={
-                <Trans id="leaderboard.ambassador.ambassadorLinkLabel">
-                  Ambassador Link
-                </Trans>
-              }
-            />
-          </Grid>
-          <Grid xs={12} md={3.5} lg={2.5}>
-            <Button
-              sx={{ mt: { xs: 0, md: 0.5 } }}
-              size="large"
-              disabled={!referralProfile}
-              onClick={handleCopy}
-            >
-              <Trans id="leaderboard.ambassador.copyLink">Copy Link</Trans>
-            </Button>
-          </Grid>
+          {referralProfile && (
+            <>
+              <Grid xs={12} md={8.5} lg={9.5}>
+                <StyledTextFieldElement
+                  name="referralLink"
+                  onClick={handleCopy}
+                  size="small"
+                  fullWidth
+                  margin="none"
+                  variant="filled"
+                  disabled={!referralProfile}
+                  InputProps={{ disableUnderline: true, readOnly: true }}
+                  label={
+                    <Trans id="leaderboard.ambassador.ambassadorLinkLabel">
+                      Ambassador Link
+                    </Trans>
+                  }
+                />
+              </Grid>
+              <Grid xs={12} md={3.5} lg={2.5}>
+                <Button
+                  sx={{ mt: { xs: 0, md: 0.5 } }}
+                  size="large"
+                  disabled={!referralProfile}
+                  onClick={handleCopy}
+                >
+                  <Trans id="leaderboard.ambassador.copyLink">Copy Link</Trans>
+                </Button>
+              </Grid>
+            </>
+          )}
           <Grid xs={12} md={8.5} lg={9.5}>
             <StyledTextFieldElement
               name="paypalEmail"
@@ -192,7 +203,8 @@ export function AmbassadorProfile() {
             />
           </Grid>
           <Grid xs={12} md={3.5} lg={2.5}>
-            <Button
+            <LoadingButton
+              loading={isPending}
               sx={{ mt: { xs: 0, md: 0.5 } }}
               disabled={!formContext.formState.isDirty}
               type="submit"
@@ -203,7 +215,7 @@ export function AmbassadorProfile() {
               ) : (
                 <Trans id="leaderboard.ambassador.save">Save</Trans>
               )}
-            </Button>
+            </LoadingButton>
           </Grid>
         </Grid>
       </FormContainer>

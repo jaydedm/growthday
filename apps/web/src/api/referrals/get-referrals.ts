@@ -3,16 +3,23 @@ import type { Schema } from '@/schema';
 import type { DefaultError } from '@tanstack/query-core';
 import { UseSuspenseQueryOptions } from '@tanstack/react-query';
 
-export function getReferralProfileQueryKey() {
-  return ['GetReferralProfile'] as const;
+export function getReferralProfileQueryKey(owner: string) {
+  return ['GetReferralProfile', owner] as const;
 }
 
 export type GetReferralProfileQueryKey = ReturnType<
   typeof getReferralProfileQueryKey
 >;
 
-export function getReferralEarningsSummaryQueryKey() {
-  return ['GetReferralEarningsSummary'] as const;
+export function getReferralEarningsSummaryQueryKey(
+  owner: string,
+  startDate?: string
+) {
+  return [
+    'GetReferralEarningsSummary',
+    owner,
+    startDate ? { startDate } : {}
+  ] as const;
 }
 
 export type GetReferralEarningsSummaryQueryKey = ReturnType<
@@ -32,7 +39,7 @@ export function getReferralProfileQuery(
   GetReferralProfile | null,
   GetReferralProfileQueryKey
 > {
-  const queryKey = getReferralProfileQueryKey();
+  const queryKey = getReferralProfileQueryKey(owner);
   return {
     queryKey,
     queryFn: async () => {
@@ -51,14 +58,14 @@ export function getReferralProfileQuery(
 export function getReferralEarningsSummaryQuery(
   graphqlClient: GraphqlClient,
   owner: string,
-  startDate: string
+  startDate?: string
 ): UseSuspenseQueryOptions<
   GetReferralEarningsSummary | null,
   DefaultError,
   GetReferralEarningsSummary | null,
   GetReferralEarningsSummaryQueryKey
 > {
-  const queryKey = getReferralEarningsSummaryQueryKey();
+  const queryKey = getReferralEarningsSummaryQueryKey(owner, startDate);
   return {
     queryKey,
     queryFn: async () => {

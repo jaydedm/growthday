@@ -2,11 +2,15 @@ import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { UserType } from '@aws-sdk/client-cognito-identity-provider';
 import { Client } from 'aws-amplify/api';
+import { AxiosError } from 'axios';
 import { v4 as uuidv4 } from 'uuid';
 import type { Schema } from '../../data/resource';
 import { brazeAxios } from '../utils/braze';
 import { linkSocialAccount, updateUserAttributes } from '../utils/cognito';
-import { createExternalIdentifierQuery } from '../utils/external-identifiers';
+import {
+  createExternalIdentifierQuery,
+  upsertExternalIdentifier
+} from '../utils/external-identifiers';
 import { firstPromoterAxios } from '../utils/first-promoter';
 import {
   CreateUserProfileInput,
@@ -449,60 +453,58 @@ export async function setupFirstpromoterAccount(
   input: SetupFirstpromoterAccountInput,
   logger: Logger
 ) {
-  const { firstName, lastName, customUuid, email, userName } = input;
+  let {
+    firstName,
+    lastName,
+    customUuid,
+    email,
+    userName,
+    paypalEmail,
+    firstPromoterId,
+    referralCode
+  } = input;
 
   logger.info(`Setting Firstpromoter account for email: ${email}`);
   logger.debug('Firstpromoter account to be setup', { email, input });
 
   let firstPromoterUser: FirstpromoterUser | undefined;
+  let shouldNeedUpdate = false;
 
-  try {
-    logger.info('Attempting to find existing promoter with email');
-    const { data: existingUser } = await firstPromoterAxios.get(
-      '/promoters/show',
-      {
-        params: { promoter_email: email }
-      }
-    );
-    firstPromoterUser = existingUser;
-    logger.debug(`Firstpromoter account found with user email: ${email}`, {
-      firstPromoterUser
-    });
-  } catch {}
-
-  if (firstPromoterUser) {
-    const needsUpdate =
-      (!firstPromoterUser.profile?.first_name && firstName) ||
-      (!firstPromoterUser.profile?.last_name && lastName) ||
-      (!firstPromoterUser.cust_id && customUuid);
-
-    if (needsUpdate) {
-      logger.info('Updating firstpromoter account with missing properties');
-      const { data: updatedUser } = await firstPromoterAxios.put(
-        '/promoters/update',
+  if (firstPromoterId) {
+    try {
+      logger.info(
+        'Attempting to find existing promoter with existing firstpromoter id'
+      );
+      const { data: existingUser } = await firstPromoterAxios.get(
+        '/promoters/show',
         {
-          id: firstPromoterUser.id,
-          ...(!firstPromoterUser.profile?.first_name &&
-            firstName && {
-              first_name: firstName
-            }),
-          ...(!firstPromoterUser.profile?.last_name &&
-            lastName && {
-              last_name: lastName
-            }),
-          ...(!firstPromoterUser.cust_id &&
-            customUuid && {
-              new_cust_id: customUuid
-            })
+          params: { id: firstPromoterId }
         }
       );
-
-      firstPromoterUser = updatedUser;
-      logger.debug(`Firstpromoter account updated`, {
+      firstPromoterUser = existingUser;
+      logger.debug(`Firstpromoter account found with id: ${firstPromoterId}`, {
         firstPromoterUser
       });
-    }
-  } else {
+    } catch {}
+  }
+
+  if (!firstPromoterUser && email) {
+    try {
+      logger.info('Attempting to find existing promoter with email');
+      const { data: existingUser } = await firstPromoterAxios.get(
+        '/promoters/show',
+        {
+          params: { promoter_email: email }
+        }
+      );
+      firstPromoterUser = existingUser;
+      logger.debug(`Firstpromoter account found with user email: ${email}`, {
+        firstPromoterUser
+      });
+    } catch {}
+  }
+
+  if (!firstPromoterUser) {
     try {
       logger.info(
         'Firstpromoter account not found, creating new user in firstpromoter'
@@ -513,25 +515,98 @@ export async function setupFirstpromoterAccount(
           cust_id: customUuid,
           email,
           first_name: lastName,
-          last_name: firstName
+          last_name: firstName,
+          ...(referralCode ? { ref_id: referralCode } : {}),
+          ...(paypalEmail ? { paypal_email: paypalEmail } : {})
         }
       );
       firstPromoterUser = newUser;
       logger.debug(`Firstpromoter account created with user email: ${email}`, {
         firstPromoterUser
       });
-    } catch {}
+    } catch (error: any) {
+      if (
+        error?.response?.data?.['company_user.user.email']?.[0] ===
+        'has already been taken'
+      ) {
+        shouldNeedUpdate = true;
+      } else {
+        logger.error('Firstpromoter account create error', {
+          firstName,
+          lastName,
+          customUuid,
+          email
+        });
+      }
+    }
+  } else {
+    shouldNeedUpdate = true;
   }
 
-  const firstPromoterId = firstPromoterUser?.id?.toString?.() || '';
+  if (shouldNeedUpdate) {
+    const attributesToUpdate: Record<string, string> = {};
+
+    if (firstName && firstPromoterUser?.profile?.first_name !== firstName) {
+      attributesToUpdate['first_name'] = firstName;
+    }
+
+    if (lastName && firstPromoterUser?.profile?.last_name !== lastName) {
+      attributesToUpdate['last_name'] = lastName;
+    }
+
+    if (email && firstPromoterUser?.email !== email) {
+      attributesToUpdate['email'] = email;
+    }
+
+    if (
+      paypalEmail &&
+      firstPromoterUser?.profile?.paypal_email !== paypalEmail
+    ) {
+      attributesToUpdate['paypal_email'] = paypalEmail;
+    }
+
+    if (referralCode && firstPromoterUser?.default_ref_id !== referralCode) {
+      attributesToUpdate['new_ref_id'] = referralCode;
+    }
+
+    if (customUuid && firstPromoterUser?.cust_id !== customUuid) {
+      attributesToUpdate['new_cust_id'] = customUuid;
+    }
+
+    if (Object.keys(attributesToUpdate).length) {
+      try {
+        logger.info('Updating firstpromoter account with missing properties');
+        const { data: updatedUser } = await firstPromoterAxios.put(
+          '/promoters/update',
+          {
+            promoter_email: email,
+            ...(firstPromoterUser ? { id: firstPromoterUser.id } : {}),
+            ...attributesToUpdate
+          }
+        );
+
+        firstPromoterUser = updatedUser;
+        logger.debug('Firstpromoter account updated', {
+          firstPromoterUser
+        });
+      } catch (error: any) {
+        logger.error('Firstpromoter account update error', {
+          firstName,
+          lastName,
+          customUuid,
+          email
+        });
+      }
+    }
+  }
+
+  firstPromoterId = firstPromoterUser?.id?.toString?.() || '';
 
   if (firstPromoterId) {
-    await createExternalIdentifierQuery(
-      {
-        type: 'FIRST_PROMOTER',
-        externalIdentifier: firstPromoterId,
-        owner: userName
-      },
+    await upsertExternalIdentifier(
+      userName,
+      'FIRST_PROMOTER',
+      firstPromoterId,
       logger
     );
   } else {

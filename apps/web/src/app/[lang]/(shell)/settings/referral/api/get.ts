@@ -1,39 +1,21 @@
-import { useAuthStore } from '@/stores/auth-store-provider';
+import {
+  getReferralEarningsSummaryQuery,
+  getReferralProfileQuery
+} from '@/api/referrals/get-referrals';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useQuery } from '@tanstack/react-query';
-
-export const GetReferralQueryKey = ['referral-profile'];
-export const GetReferralEarningsSummaryQueryKey = [
-  ...GetReferralQueryKey,
-  'earnings'
-];
 
 export function useGetReferralProfile() {
   const authStore = useAuthStore();
-  const isSignedIn = authStore.useTracked.isSignedIn();
+  const owner = authStore.useTracked.userId() ?? '';
   const graphqlClient = useGraphqlClient();
-  return useQuery({
-    queryKey: GetReferralQueryKey,
-    queryFn: async () => {
-      const { data } = await graphqlClient.queries.getReferralProfile();
-      return data;
-    },
-    enabled: isSignedIn
-  });
+  return useQuery(getReferralProfileQuery(graphqlClient, owner));
 }
 
 export function useGetReferralEarningsSummary() {
   const authStore = useAuthStore();
-  const isSignedIn = authStore.useTracked.isSignedIn();
+  const owner = authStore.useTracked.userId() ?? '';
   const graphqlClient = useGraphqlClient();
-  return useQuery({
-    queryKey: GetReferralEarningsSummaryQueryKey,
-    queryFn: async () => {
-      const { data } = await graphqlClient.queries.getReferralEarningsSummary(
-        {}
-      );
-      return data;
-    },
-    enabled: isSignedIn
-  });
+  return useQuery(getReferralEarningsSummaryQuery(graphqlClient, owner));
 }

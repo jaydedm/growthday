@@ -436,7 +436,9 @@ describe('Auth Utility Functions', () => {
         id: 1,
         first_name: 'John',
         last_name: 'Doe',
-        new_cust_id: '12345'
+        new_cust_id: '12345',
+        email: 'john.doe@example.com',
+        promoter_email: 'john.doe@example.com'
       });
       expect(mockLogger.info).toHaveBeenCalledWith(
         'Updating firstpromoter account with missing properties'
@@ -447,6 +449,7 @@ describe('Auth Utility Functions', () => {
     it('should return the ID of an existing firstpromoter user if no update is needed', async () => {
       (firstPromoterAxios.get as jest.Mock).mockResolvedValueOnce({
         data: {
+          email: 'john.doe@example.com',
           id: 1,
           profile: { first_name: 'John', last_name: 'Doe' },
           cust_id: '12345'
@@ -460,6 +463,7 @@ describe('Auth Utility Functions', () => {
       });
       expect(firstPromoterAxios.put).not.toHaveBeenCalled();
       expect(result).toEqual({
+        email: 'john.doe@example.com',
         cust_id: '12345',
         id: 1,
         profile: {

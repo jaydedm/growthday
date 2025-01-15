@@ -48,7 +48,7 @@ export const handler: Schema['getReferralProfile']['functionHandler'] = async (
     const firstPromoterId = externalIdentifiers?.[0]?.externalIdentifier;
 
     if (!firstPromoterId) {
-      logger.error('First promoter ID not found in user attributes');
+      logger.warn('First promoter ID not found in user attributes');
       return null;
     }
 
