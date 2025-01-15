@@ -89,9 +89,7 @@ export const monthlyLifescoreLabels = {
 
 export const lifescoreTypeLabels: Record<LifescoreType, ReactNode> = {
   daily: <Trans id="life-scores.daily.title">Daily Habits</Trans>,
-  monthly: (
-    <Trans id="life-scores.monthly.title">Monthly Whole Life Habits</Trans>
-  )
+  monthly: <Trans id="life-scores.monthly.title">Whole Life Habits</Trans>
 };
 
 export const lifescoreDayRanges: Record<LifescoreType, number> = {
