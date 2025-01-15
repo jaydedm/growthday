@@ -31,16 +31,21 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.growthday.LocalAuthSession
 import com.growthday.R
+import com.growthday.models.AuthSessionModel
 import com.growthday.models.FeedbackViewModel
 import com.growthday.views.GrowthCoinSnackbar
 
 @Composable
-fun SupportTab() {
-    val viewModel = remember { FeedbackViewModel() }
+fun SupportTab(
+    viewModel: FeedbackViewModel = hiltViewModel()
+) {
     var isSuccessToastPresented by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val supportCategories = listOf(stringResource(R.string.general_question), stringResource(R.string.membership_question))
+    val authSessionModel: AuthSessionModel = LocalAuthSession.current
 
     val focusManager = LocalFocusManager.current
 
@@ -93,10 +98,12 @@ fun SupportTab() {
                 isSubmitting = viewModel.isSubmitting,
                 isDisabled = viewModel.title.isEmpty() || viewModel.description.isEmpty()
             ) {
-                viewModel.submitFeedback(context) {
+                viewModel.submitFeedback(
+                    context = context,
+                    email = authSessionModel.email.value.orEmpty()
+                ) {
                     focusManager.clearFocus()
                     isSuccessToastPresented = true
-
                 }
             }
         }

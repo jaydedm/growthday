@@ -5,7 +5,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Base64
-import com.growthday.models.AuthSessionModel
 import com.statsig.androidsdk.Statsig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -28,13 +27,14 @@ class UserBackService(private val context: Context) {
         primaryCategory: String,
         secondaryCategory: String,
         imageUri: Uri?,
+        name: String,
+        email: String,
         onSuccess: () -> Unit,
         onError: (Exception) -> Unit
     ) {
         val config = Statsig.getConfig("elrond")
         val userBackKey = config.getString("userBackKey", "")
 
-        val user = AuthSessionModel.getUser()
         val windowBounds = context.resources.displayMetrics
         val userAgent = "${android.os.Build.MODEL}; Android ${android.os.Build.VERSION.RELEASE}"
 
@@ -44,8 +44,8 @@ class UserBackService(private val context: Context) {
             "access_token" to "${userBackKey}",
             "page" to "mobile app",
             "page_title" to "mobile app",
-            "name" to user.username,
-            "email" to user.username,
+            "name" to name,
+            "email" to email,
             "title" to subject,
             "description" to description,
             "attachment" to "data:image/jpg;base64,$encodedAttachment",

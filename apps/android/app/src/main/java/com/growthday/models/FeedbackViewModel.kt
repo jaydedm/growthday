@@ -10,12 +10,20 @@ import androidx.lifecycle.viewModelScope
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransaction
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
+import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.services.UserBackService
+import com.growthday.services.api.response.Response
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-class FeedbackViewModel : ViewModel() {
+@HiltViewModel
+class FeedbackViewModel @Inject constructor(
+    private val getUserProfileUseCase: GetUserProfileUseCase,
+) : ViewModel() {
+
     var primaryCategory: String by mutableStateOf("")
     var secondaryCategory: String by mutableStateOf("")
     var title: String by mutableStateOf("")
@@ -31,26 +39,30 @@ class FeedbackViewModel : ViewModel() {
         "Community", "Profile", "Notes", "Notifications", "Other issue"
     )
 
-    fun submitFeedback(context: Context,  onSuccess: () -> Unit,) {
+    fun submitFeedback(context: Context, email: String, onSuccess: () -> Unit) {
         isSubmitting = true
 
         viewModelScope.launch {
-            UserBackService(context).submitFeedback(
-                subject = title,
-                description = description,
-                primaryCategory = primaryCategory,
-                secondaryCategory = secondaryCategory,
-                imageUri = imageUri,
-                onSuccess = {
-                    reset()
-                    onSuccess()
-                    isSubmitting = false
-                },
-                onError = { error ->
-                    isSubmitting = false
-
-                }
-            )
+            getUserProfileUseCase.invoke().collect { response ->
+                val displayName = (response as? Response.Success)?.data?.displayName.orEmpty()
+                UserBackService(context).submitFeedback(
+                    subject = title,
+                    description = description,
+                    primaryCategory = primaryCategory,
+                    secondaryCategory = secondaryCategory,
+                    imageUri = imageUri,
+                    name = displayName,
+                    email = email,
+                    onSuccess = {
+                        reset()
+                        onSuccess()
+                        isSubmitting = false
+                    },
+                    onError = { _ ->
+                        isSubmitting = false
+                    }
+                )
+            }
         }
     }
 
