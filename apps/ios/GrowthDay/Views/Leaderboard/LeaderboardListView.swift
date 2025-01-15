@@ -6,10 +6,10 @@ struct LeaderboardListView: View {
     var onScrollEnd: (() -> Void)?
     var type: LeaderboardType = .streaks
 
-    let january1st2025: Date = {
+    let february1st2025: Date = {
         var components = DateComponents()
         components.year = 2025
-        components.month = 1
+        components.month = 2
         components.day = 1
         components.hour = 0
         components.minute = 0
@@ -48,7 +48,7 @@ struct LeaderboardListView: View {
             
             Spacer()
             
-            if type.isMonthSelectable && Date() >= january1st2025 {
+            if type.isMonthSelectable && Date() >= february1st2025 {
                 LeaderboardMonthPicker()
             } else {
                 Text("This Month")
