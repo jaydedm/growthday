@@ -48,6 +48,7 @@ android {
 
   buildTypes {
     release {
+      isDebuggable = true
       isMinifyEnabled = false
       proguardFiles(
         getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -55,6 +56,7 @@ android {
       )
     }
     debug {
+      isDebuggable = true
       kotlinOptions {
         freeCompilerArgs = listOf("-Xdebug")
       }
