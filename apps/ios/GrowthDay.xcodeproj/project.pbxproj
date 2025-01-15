@@ -708,6 +708,7 @@
 		7CCDCBF62C8F316000B93AA0 /* ChallengeJournalTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBF12C8F316000B93AA0 /* ChallengeJournalTask.swift */; };
 		7CCDCBF72C8F316000B93AA0 /* ChallengeTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBF22C8F316000B93AA0 /* ChallengeTaskView.swift */; };
 		7CCEB2DD2CE37C9E00204CD7 /* CommunityChat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCEB2DC2CE37C9E00204CD7 /* CommunityChat.swift */; };
+		7CD2A80E2D2CD8A30091DDE7 /* GrowthCoinEarnedEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD2A80D2D2CD8A30091DDE7 /* GrowthCoinEarnedEvent.swift */; };
 		7CD326AE2CC25FC5002053FC /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD326AD2CC25FC5002053FC /* ChatMessage.swift */; };
 		7CD326B02CC25FD5002053FC /* ChatMessageRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD326AF2CC25FD5002053FC /* ChatMessageRequests.swift */; };
 		7CD326B62CC26055002053FC /* ChatMessageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD326B52CC26055002053FC /* ChatMessageViewModel.swift */; };
@@ -1528,6 +1529,7 @@
 		7CCDCBF12C8F316000B93AA0 /* ChallengeJournalTask.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeJournalTask.swift; sourceTree = "<group>"; };
 		7CCDCBF22C8F316000B93AA0 /* ChallengeTaskView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeTaskView.swift; sourceTree = "<group>"; };
 		7CCEB2DC2CE37C9E00204CD7 /* CommunityChat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityChat.swift; sourceTree = "<group>"; };
+		7CD2A80D2D2CD8A30091DDE7 /* GrowthCoinEarnedEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthCoinEarnedEvent.swift; sourceTree = "<group>"; };
 		7CD326AD2CC25FC5002053FC /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
 		7CD326AF2CC25FD5002053FC /* ChatMessageRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageRequests.swift; sourceTree = "<group>"; };
 		7CD326B52CC26055002053FC /* ChatMessageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageViewModel.swift; sourceTree = "<group>"; };
@@ -2235,6 +2237,7 @@
 				5271E35E2D287F2C00B6BF03 /* Search.swift */,
 				5271E3622D287F9F00B6BF03 /* GrowthLoopEvent.swift */,
 				5271E3642D28801100B6BF03 /* LifeScoreCompleted.swift */,
+				7CD2A80D2D2CD8A30091DDE7 /* GrowthCoinEarnedEvent.swift */,
 				7C5AE18D2D2E8B93005FF2F3 /* ChallengeEvent.swift */,
 			);
 			path = Events;
@@ -3366,6 +3369,7 @@
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				7C9E667F2C63B4420064541C /* DateExtensions.swift in Sources */,
 				7C1ED32F2C5A825A00F210F1 /* TapGestureModifier.swift in Sources */,
+				7CD2A80E2D2CD8A30091DDE7 /* GrowthCoinEarnedEvent.swift in Sources */,
 				7C1ED32F2C5A825A00F210F1 /* TapGestureModifier.swift in Sources */,
 				529A4C232CDEA84800FDF926 /* Streaks.swift in Sources */,
 				52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */,

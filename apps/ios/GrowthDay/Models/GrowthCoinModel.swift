@@ -50,9 +50,20 @@ struct GrowthCoinModel {
             )
             
             // Create the transaction via GraphQL API
-            return await GrowthDayAPI.mutate(
-                request: .create(transaction, authMode: .amazonCognitoUserPools)
-            )
+            if let res = await GrowthDayAPI.mutate(
+                request: .create(transaction, authMode: .amazonCognitoUserPools)){
+                Analytics.track(
+                    event: GrowthCoinEarnedEvent (
+                        eventName: "coin_earned",
+                        source: res.source.rawValue,
+                        sourceEvent: res.sourceEvent.rawValue,
+                        count: coinsAdded,
+                        balance: res.endBalance
+                    )
+                )
+                return res
+            }
+            
         }
         return nil
     }
