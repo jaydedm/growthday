@@ -15,23 +15,19 @@ object BranchService {
         Branch.getAutoInstance(application)
     }
 
-    fun init(activity: AppCompatActivity) {
+    fun init(activity: AppCompatActivity, branchReplicator: BranchReplicator) {
         Branch.sessionBuilder(activity)
             .withCallback { branchUniversalObject, linkProperties, error ->
                 if (error != null) {
                     Log.e(TAG, "Branch SDK init failed. Caused by -" + error.message)
                 } else {
                     Log.i(TAG, "Branch SDK init complete!")
-                    if (branchUniversalObject != null) {
-                        Log.i(TAG, "title " + branchUniversalObject.title)
-                        Log.i(
-                            TAG, "CanonicalIdentifier " + branchUniversalObject.canonicalIdentifier
-                        )
-                        Log.i(
-                            TAG, "metadata " + branchUniversalObject.contentMetadata.convertToJson()
-                        )
-                    }
                     if (linkProperties != null) {
+                        val uriString =
+                            linkProperties.controlParams.get("${'$'}android_deeplink_path")
+                        if (!uriString.isNullOrBlank()) {
+                            branchReplicator.sendEvent(uriString)
+                        }
                         Log.i(TAG, "Channel " + linkProperties.channel)
                         Log.i(TAG, "control params " + linkProperties.controlParams)
                     }

@@ -93,7 +93,7 @@
           android:scheme="https" />
       </intent-filter>
 
-      <intent-filter>
+      <intent-filter android:autoVerify="true">
         <data
           android:scheme="https"
           android:host="app.growthday.com" />
@@ -103,6 +103,7 @@
         <category android:name="android.intent.category.BROWSABLE" />
       </intent-filter>
     </activity>
+
     <service
       android:name=".services.MediaPlayerService"
       android:exported="true"

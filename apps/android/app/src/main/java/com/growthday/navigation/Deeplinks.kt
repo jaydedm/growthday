@@ -1,6 +1,7 @@
 package com.growthday.navigation
 
 const val ROOT_URI = "growthday://app"
+const val ROOT_WEB_URL = "https://app.growthday.com"
 
 interface DeepLink {
     val value: String

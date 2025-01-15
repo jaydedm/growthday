@@ -68,7 +68,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        BranchService.init(this)
+        BranchService.init(this, branchReplicator)
     }
 
     override fun onNewIntent(intent: Intent) {

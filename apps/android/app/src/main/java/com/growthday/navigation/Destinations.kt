@@ -112,6 +112,9 @@ sealed class Screen(
             navDeepLink {
                 uriPattern = "$ROOT_URI/{card}"
             },
+            navDeepLink {
+                uriPattern = "https://app.growthday.com"
+            }
         ),
         navArgs = listOf(
             navArgument("card") {
@@ -235,6 +238,10 @@ sealed class Screen(
             navDeepLink {
                 uriPattern =
                     "$ROOT_URI/learn/{entityType}/{entityId}/{childEntityId}"
+            },
+            navDeepLink {
+                uriPattern =
+                    "$ROOT_WEB_URL/learn"
             }
         ),
         navArgs = listOf(
@@ -528,6 +535,9 @@ sealed class Screen(
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/community/meetup/{meetupId}"
+            },
+            navDeepLink {
+                uriPattern = "$ROOT_WEB_URL/meetups/{meetupId}"
             }
         ),
         navArgs = listOf(navArgument("meetupId") { type = NavType.StringType })
@@ -558,6 +568,9 @@ sealed class Screen(
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/event/{id}"
+            },
+            navDeepLink {
+                uriPattern = "$ROOT_WEB_URL/learn/events/{id}"
             }
         ),
         navArgs = listOf(navArgument("id") { type = NavType.StringType })

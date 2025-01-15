@@ -1,9 +1,11 @@
 package com.growthday.utils
 
+import android.net.Uri
+import android.text.style.URLSpan
+import android.view.MotionEvent
 import android.widget.TextView
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -13,6 +15,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.text.HtmlCompat
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.styles.TextVariant
 
 @Composable
@@ -23,6 +26,7 @@ fun CustomHtmlTextComponent(
     textColor: Color = MaterialTheme.colorScheme.onBackground,
     linkColor: Color = MaterialTheme.colorScheme.primary,
 ) {
+    val navController = LocalAuthNavController.current
     val processedHtml = preprocessHtml(html)
     val parts = processedHtml.split(Regex("<hr */?>", RegexOption.IGNORE_CASE))
 
@@ -38,7 +42,43 @@ fun CustomHtmlTextComponent(
                             else -> 14f
                         }
                         setLineSpacing(1f, 1f)
-                        movementMethod = android.text.method.LinkMovementMethod.getInstance()
+                        movementMethod = object : android.text.method.LinkMovementMethod() {
+                            // Handle URL tap
+                            override fun onTouchEvent(
+                                widget: TextView,
+                                buffer: android.text.Spannable,
+                                event: MotionEvent
+                            ): Boolean {
+                                if (event.action == MotionEvent.ACTION_UP) {
+                                    val link = buffer.getSpans(
+                                        widget.selectionStart,
+                                        widget.selectionEnd,
+                                        URLSpan::class.java
+                                    ).firstOrNull()
+                                    link?.url?.let { url ->
+                                        val uri = Uri.parse(url)
+                                        if (uri.host == "app.growthday.com") {
+                                            uri.path?.let { path ->
+                                                try {
+                                                    navController.navigate(uri)
+                                                } catch (e: Exception) {
+                                                    println(e.message)
+                                                }
+                                            }
+                                            return true
+                                        } else {
+                                            return super.onTouchEvent(
+                                                widget,
+                                                buffer,
+                                                event
+                                            )
+                                        }
+                                        widget.invalidate()
+                                    }
+                                }
+                                return super.onTouchEvent(widget, buffer, event)
+                            }
+                        }
                         textAlignment = TextView.TEXT_ALIGNMENT_TEXT_START
                         setPadding(0, 0, 0, 0)
                     }
@@ -48,8 +88,7 @@ fun CustomHtmlTextComponent(
                         HtmlCompat.fromHtml(part.trim(), HtmlCompat.FROM_HTML_MODE_LEGACY)
                     textView.text = formattedHtml
                     textView.setLinkTextColor(linkColor.toArgb())
-                },
-                modifier = Modifier.padding(bottom = if (index < parts.size - 1) 4.dp else 0.dp)
+                }
             )
 
             if (index < parts.size - 1) {
@@ -68,6 +107,21 @@ fun CustomHtmlTextComponent(
  */
 fun preprocessHtml(html: String): String {
     var processedHtml = html
+
+
+    // Automatically wrap plain URLs in <a> tags if they are not already links
+    // Prepend with https:// if not present in the url string
+    processedHtml = processedHtml.replace(
+        Regex("""(?<!href=["'])(https?://[^\s<]+|www\.[^\s<]+)""")
+    ) { matchResult ->
+        val url = matchResult.value
+        val processedUrl = if (!url.startsWith("http://") && !url.startsWith("https://")) {
+            "https://$url"
+        } else {
+            url
+        }
+        """<a href="$processedUrl">$url</a>"""
+    }
 
     // Remove <p> tags inside <li> to avoid extra padding or margins in lists
     processedHtml =
