@@ -159,16 +159,6 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
                   setHover={setHover}
                 />
               )}
-              <Typography
-                sx={{
-                  fontSize: '12px',
-                  lineHeight: '20px',
-                  color: 'text.secondary',
-                  paddingRight: '4px'
-                }}
-              >
-                {dayjs.utc(message?.createdAt).tz().format('LT')}
-              </Typography>
             </Box>
           </Box>
           <Box>
