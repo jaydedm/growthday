@@ -240,7 +240,7 @@ struct YouStack_Previews: PreviewProvider {
 struct YouStackDeepLinkManager: DeepLinkFeatureManager {
     func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, nestedTabRawValue: Binding<String>, player: MediaPlayerModel?) async -> Bool {
         
-        if Router.match(url: deepLink, patterns: ["/profile/referral"]) != nil {
+        if Router.match(url: deepLink, patterns: ["/profile/referral", "/settings/referral"]) != nil {
             selectedTab.wrappedValue = .you
             navigationPath.wrappedValue.append(YouStackNavigationPath.referral)
                    return true

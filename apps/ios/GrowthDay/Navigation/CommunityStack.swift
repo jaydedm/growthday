@@ -30,7 +30,7 @@ enum CommunityStackNavigationPath: Hashable {
 struct CommunityStackDeepLinkManager: DeepLinkFeatureManager {
     func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, nestedTabRawValue: Binding<String>, player: MediaPlayerModel?) async -> Bool {
                 
-        if let params = Router.match(url: deepLink, patterns: ["/group/:meetupId", "/meetup/:meetupId"]),
+        if let params = Router.match(url: deepLink, patterns: ["/group/:meetupId", "/meetup/:meetupId", "/meetups/:meetupId"]),
            let meetupId = params["meetupId"] {
             navigationPath.wrappedValue.append(CommunityStackNavigationPath.meetupDetail(meetupId: meetupId))
             selectedTab.wrappedValue = .community
