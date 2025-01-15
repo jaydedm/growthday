@@ -508,8 +508,8 @@ export function VidstackPlayer({
           <Image
             src={props.poster || ''}
             alt="Poster"
-            width={200}
-            height={100}
+            width={1280}
+            height={720}
             style={{
               width: '100%',
               height: '100%'
