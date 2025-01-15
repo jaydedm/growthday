@@ -10,7 +10,7 @@ import { RenderHTML } from '@/libs/editor/html';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { Typography, Link, Box } from '@mui/material';
+import { Box, Link, Typography } from '@mui/material';
 import Image from 'next/image';
 import urlJoin from 'proper-url-join';
 
@@ -95,7 +95,7 @@ export function MeetupsSignUpForm({ meetup }: MeetupsSignUpForm) {
           form={formId}
           loading={isLoading}
         >
-          <Trans id="meetup-sign-up.button">Create Account</Trans>
+          <Trans id="meetup-sign-up.button">Continue</Trans>
         </LoadingButton>
       </Box>
       <Typography
