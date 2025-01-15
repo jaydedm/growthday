@@ -9491,6 +9491,9 @@
         }
       }
     },
+    "More" : {
+
+    },
     "Mute" : {
       "localizations" : {
         "en-GB" : {
@@ -11994,6 +11997,9 @@
           }
         }
       }
+    },
+    "Resources" : {
+
     },
     "Rich Content" : {
       "comment" : "Editor",

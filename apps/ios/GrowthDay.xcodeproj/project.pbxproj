@@ -647,6 +647,7 @@
 		7C7653C92CCF8D8600106DA3 /* EventScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653C82CCF8D8600106DA3 /* EventScreen.swift */; };
 		7C7653CB2CCF8D9700106DA3 /* EventToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653CA2CCF8D9700106DA3 /* EventToolBar.swift */; };
 		7C7653CD2CCF8DAB00106DA3 /* EventViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653CC2CCF8DAB00106DA3 /* EventViewModel.swift */; };
+		7C8B13962D28FE9800A57F38 /* FileUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8B13952D28FE9800A57F38 /* FileUtils.swift */; };
 		7C96E37F2C6A2FBF002241F1 /* FeedbackScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E37E2C6A2FBF002241F1 /* FeedbackScreen.swift */; };
 		7C96E3822C6A311A002241F1 /* FeedbackTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E3812C6A311A002241F1 /* FeedbackTabView.swift */; };
 		7C96E3842C6A312A002241F1 /* SupportTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E3832C6A312A002241F1 /* SupportTabView.swift */; };
@@ -1469,6 +1470,7 @@
 		7C7653C82CCF8D8600106DA3 /* EventScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventScreen.swift; sourceTree = "<group>"; };
 		7C7653CA2CCF8D9700106DA3 /* EventToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventToolBar.swift; sourceTree = "<group>"; };
 		7C7653CC2CCF8DAB00106DA3 /* EventViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventViewModel.swift; sourceTree = "<group>"; };
+		7C8B13952D28FE9800A57F38 /* FileUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileUtils.swift; sourceTree = "<group>"; };
 		7C96E37E2C6A2FBF002241F1 /* FeedbackScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackScreen.swift; sourceTree = "<group>"; };
 		7C96E3812C6A311A002241F1 /* FeedbackTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackTabView.swift; sourceTree = "<group>"; };
 		7C96E3832C6A312A002241F1 /* SupportTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportTabView.swift; sourceTree = "<group>"; };
@@ -2673,6 +2675,7 @@
 				7C4F3D1D2CBE975C0063397A /* Calendar.swift */,
 				7CD9DDDD2CDA2CB300B875F3 /* KeyboardAware.swift */,
 				7C666F072D13186E009DAF0B /* UIDeviceExtensions.swift */,
+				7C8B13952D28FE9800A57F38 /* FileUtils.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -3772,6 +3775,7 @@
 				7C96E3992C6B5E36002241F1 /* FeedbackDescriptionEditor.swift in Sources */,
 				4C67D2B92C7F768A00AFC520 /* ChecklistContent.swift in Sources */,
 				7CF85A642CE89D5A006A0A91 /* Router.swift in Sources */,
+				7C8B13962D28FE9800A57F38 /* FileUtils.swift in Sources */,
 				7CF85A652CE89D5A006A0A91 /* DeepLinkManager.swift in Sources */,
 				7C3AEB9A2CAD957D00B1AF5C /* MeetupToolBar.swift in Sources */,
 				7C96E39F2C6B65EC002241F1 /* FeedbackViewModel.swift in Sources */,

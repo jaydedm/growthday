@@ -321,6 +321,7 @@ class CurrentItem {
     var mediaType: AVMediaType = .video
     var liveState: String? = nil
     var image: String? = nil
+    var resourceUrls: [String] = []
 
     /// Empty initializer
     @MainActor
@@ -345,6 +346,7 @@ class CurrentItem {
             )
             let mediaTypeItems = metadata.filter { $0.key as? String == "mediaType" }
             let liveStateItems = metadata.filter { $0.key as? String == "liveState" }
+            let resourceUrlsItems = metadata.filter { $0.key as? String == "resourceUrls" }
 
             if let title = try await titleItems.first?.load(.value) as? String { currentItem.title = title }
             if let description = try await descriptionItems.first?.load(.value) as? String { currentItem.description = description }
@@ -359,6 +361,15 @@ class CurrentItem {
             currentItem.mediaType = playerItem.tracks.first?.assetTrack?.mediaType ?? .video
 
             if let mediaType = try await mediaTypeItems.first?.load(.value) { currentItem.mediaType =  AVMediaType(rawValue: mediaType as! String) }
+
+            if let resourceUrlsValue = try await resourceUrlsItems.first?.load(.value) as? String {
+                currentItem.resourceUrls = resourceUrlsValue
+                    .split(separator: ",")
+                    .compactMap {
+                        let trimmed = $0.trimmingCharacters(in: .whitespacesAndNewlines)
+                        return URL(string: trimmed) != nil ? trimmed : nil
+                    }
+            }
 
         } catch {
             print("Error loading metadata: \(error)")
