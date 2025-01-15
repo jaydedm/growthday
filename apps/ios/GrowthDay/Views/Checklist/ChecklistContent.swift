@@ -70,7 +70,8 @@ struct ChecklistContent: View {
                     newItemIndex = nil
                     focusedChecklistItem = item.checklistItem.id
                 },
-                isEditing: .constant(focusedChecklistItem == item.checklistItem.id)
+                isEditing: .constant(focusedChecklistItem == item.checklistItem.id),
+                isMiniView: isMiniView
             )
                 .focused($focusedChecklistItem, equals: item.checklistItem.id)
                 .id(item.checklistItem.id)

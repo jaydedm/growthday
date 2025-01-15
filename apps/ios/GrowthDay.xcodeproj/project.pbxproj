@@ -697,6 +697,7 @@
 		7CB485EA2CDCAF1100B9E4F1 /* CommentLikeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB485E92CDCAF1100B9E4F1 /* CommentLikeRequests.swift */; };
 		7CB485EE2CDDFB0100B9E4F1 /* CommentReplyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB485ED2CDDFB0100B9E4F1 /* CommentReplyScreen.swift */; };
 		7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */; };
+		7CC371D22D37D34200618E36 /* SwipeActions in Frameworks */ = {isa = PBXBuildFile; productRef = 7CC371D12D37D34200618E36 /* SwipeActions */; };
 		7CC99B272D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC99B262D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift */; };
 		7CC99B292D1ABB660067B592 /* iPhoneNumberField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC99B282D1ABB650067B592 /* iPhoneNumberField.swift */; };
 		7CC99B2C2D1ABD130067B592 /* PhoneNumberKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7CC99B2B2D1ABD130067B592 /* PhoneNumberKit */; };
@@ -1679,6 +1680,7 @@
 				527405962BB371EB00E1AEE9 /* Rudder in Frameworks */,
 				52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */,
 				52B5F3F82BB5AF7C0028FE5D /* DatadogCrashReporting in Frameworks */,
+				7CC371D22D37D34200618E36 /* SwipeActions in Frameworks */,
 				7C0C34072C524F6400AAD8B4 /* SwiftUIMasonry in Frameworks */,
 				C04519DF2CC895C400E12C48 /* BranchSDK in Frameworks */,
 				7C4CBF222CB008EC008D0F00 /* Daily in Frameworks */,
@@ -3103,6 +3105,7 @@
 				52BBA5F32CCFD3E80097FE02 /* BrazeNotificationService */,
 				529A4C3D2CE29F1C00FDF926 /* Lottie */,
 				7CC99B2B2D1ABD130067B592 /* PhoneNumberKit */,
+				7CC371D12D37D34200618E36 /* SwipeActions */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -3214,6 +3217,7 @@
 				52BBA5F02CCFD3E80097FE02 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */,
 				529A4C3C2CE29F1C00FDF926 /* XCRemoteSwiftPackageReference "lottie-spm" */,
 				7CC99B2A2D1ABD130067B592 /* XCRemoteSwiftPackageReference "PhoneNumberKit" */,
+				7CC371D02D37D34200618E36 /* XCRemoteSwiftPackageReference "SwipeActions" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -4729,6 +4733,14 @@
 				minimumVersion = 7.12.0;
 			};
 		};
+		7CC371D02D37D34200618E36 /* XCRemoteSwiftPackageReference "SwipeActions" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/aheze/SwipeActions";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.1.0;
+			};
+		};
 		7CC99B2A2D1ABD130067B592 /* XCRemoteSwiftPackageReference "PhoneNumberKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/marmelroy/PhoneNumberKit";
@@ -4881,6 +4893,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7CA846AD2C35B8EB0071FA9E /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
+		};
+		7CC371D12D37D34200618E36 /* SwipeActions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7CC371D02D37D34200618E36 /* XCRemoteSwiftPackageReference "SwipeActions" */;
+			productName = SwipeActions;
 		};
 		7CC99B2B2D1ABD130067B592 /* PhoneNumberKit */ = {
 			isa = XCSwiftPackageProductDependency;

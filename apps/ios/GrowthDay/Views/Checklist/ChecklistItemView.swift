@@ -1,11 +1,13 @@
 import SwiftUI
-import Foundation
+import SwipeActions
 
 struct ChecklistItemView: View {
     var item: CompletableChecklistItem
     var removeFocus: () -> Void
     var setFocus: () -> Void
     @Binding var isEditing: Bool
+    var isMiniView: Bool
+
     @State private var title = ""
     @State private var complete = false
     @State var isPresentingDeleteDialog = false
@@ -16,6 +18,37 @@ struct ChecklistItemView: View {
     @FocusState private var isfieldFocused: Bool
 
     var body: some View {
+        if isMiniView {
+            SwipeView {
+                ItemContentView
+            } trailingActions : { context in
+                trailingActionsContent(context: context)
+            }
+            .swipeActionWidth(56)
+            .swipeActionCornerRadius(0)
+            .swipeSpacing(0)
+            .swipeActionsMaskCornerRadius(0)
+            
+        }else{
+            ItemContentView
+            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                DeleteTaskButton
+                if canEditRecurringTask && item.checklistItem.endDate == nil {
+                    if item.checklistItem.frequency == .none {
+                        SetTaskRecurrenceButton
+                    }
+                    if item.checklistItem.frequency == .daily {
+                        RemoveTaskRecurrenceButton
+                    }
+                }
+            }
+            
+        }
+    }
+    
+    
+    @ViewBuilder
+    private var ItemContentView: some View {
         HStack {
             HStack(alignment: .top, spacing: 16) {
                 Checkbox
@@ -27,17 +60,6 @@ struct ChecklistItemView: View {
             }
             if isEditing {
                 SaveTaskTitleButton
-            }
-        }
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            DeleteTaskButton
-            if canEditRecurringTask && item.checklistItem.endDate == nil {
-                if item.checklistItem.frequency == .none {
-                    SetTaskRecurrenceButton
-                }
-                if item.checklistItem.frequency == .daily {
-                    RemoveTaskRecurrenceButton
-                }
             }
         }
         .onAppear {
@@ -61,7 +83,6 @@ struct ChecklistItemView: View {
             Text("Do you want to save this updated task for today only, or today and all future days?")
         }
     }
-    
     @ViewBuilder
     private var DeleteTaskConfirmationDialog: some View {
         Button(role: .destructive) {
@@ -95,6 +116,7 @@ struct ChecklistItemView: View {
         }
         .tint(.red)
     }
+    
     
     @ViewBuilder
     private var SetTaskRecurrenceButton: some View {
@@ -206,6 +228,49 @@ struct ChecklistItemView: View {
                     }
                 }
             }
+    }
+    
+    @ViewBuilder
+    private func trailingActionsContent(context: SwipeContext) -> some View {
+        Group {
+            SwipeAction(systemImage: "trash", backgroundColor: .red){ 
+                if item.checklistItem.frequency != .none && canEditRecurringTask && item.checklistItem.endDate == nil {
+                    isPresentingDeleteDialog.toggle()
+                    context.state.wrappedValue = .closed
+                } else {
+                    checklistModel.delete(itemId: item.checklistItem.id)
+                    context.state.wrappedValue = .closed
+                }
+            }
+            .foregroundColor(.white)
+            
+            if canEditRecurringTask && item.checklistItem.endDate == nil {
+                if item.checklistItem.frequency == .none {
+                    SwipeAction(systemImage: "repeat", backgroundColor: .gray){
+                        snackbarModel.title = "Task set to recur daily"
+                        checklistModel.setItemRecurrence(
+                            itemId: item.checklistItem.id,
+                            frequency: .daily
+                        )
+                        context.state.wrappedValue = .closed
+                    }
+                    .foregroundColor(.white)
+                }
+                if item.checklistItem.frequency == .daily {
+                    SwipeAction(systemImage: "stop", backgroundColor: .gray){
+                        snackbarModel.title = "Cancelled daily recurrence"
+                        checklistModel.removeItemRecurrence(itemId: item.checklistItem.id)
+                        context.state.wrappedValue = .closed
+                    }
+                    .foregroundColor(.white)
+                }
+            }
+            
+        }.onChange(of: isfieldFocused){
+            if isfieldFocused {
+                context.state.wrappedValue = .closed
+            }
+        }
     }
     
     private var canEditRecurringTask: Bool {
