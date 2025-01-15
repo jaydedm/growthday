@@ -33,7 +33,7 @@
     "@aws-sdk/client-sqs": "^3.726.1",
     "@aws-sdk/client-ssm": "^3.726.1",
     "@middy/core": "^6.0.0",
-    "@opensearch-project/opensearch": "^3.0.0",
+    "@opensearch-project/opensearch": "^2.13.0",
     "@rudderstack/rudder-sdk-node": "^2.1.1",
     "aws-amplify": "^6.12.0",
     "aws-cdk": "^2.175.1",

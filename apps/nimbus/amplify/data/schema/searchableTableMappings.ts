@@ -1,6 +1,11 @@
+import { MappingTypeMapping } from '@opensearch-project/opensearch/api/types';
+
 export const searchableTables = ['Entity', 'Note', 'Journal', 'Meetup'];
 export type TableName = (typeof searchableTables)[number];
-export const searchableTableMappings: Record<TableName, any> = {
+export const searchableTableMappings: Record<
+  TableName,
+  MappingTypeMapping['properties']
+> = {
   Entity: {
     entityType: { type: 'keyword' },
     title: { type: 'search_as_you_type' },
