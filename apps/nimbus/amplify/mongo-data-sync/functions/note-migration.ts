@@ -83,6 +83,7 @@ async function processDocuments(
   let itemCount = 0;
   let skipCount = 0;
   let createCount = 0;
+  let noNotesCount = 0;
   const cursor = collection.find({ uuid }, { enableUtf8Validation: false });
 
   for await (const doc of cursor) {
@@ -108,6 +109,12 @@ async function processDocuments(
       cognitoUserId,
       entityId
     );
+
+    logger.info('transformed note', {
+      entityId,
+      entityType: transformed.entityType,
+      parentType: transformed.parentType
+    });
     if (!transformed.entityId) {
       logger.warn('Transformed Note has no entity-id', { transformed });
       ++skipCount;
@@ -137,21 +144,22 @@ async function processDocuments(
     uuid,
     total: itemCount,
     skipped: skipCount,
-    created: createCount
+    created: createCount,
+    noNote: noNotesCount
   };
 }
 
 async function getGroupInstanceSlugId(instanceId: string): Promise<string> {
   try {
-    logger.debug('Looking up GroupId', { instanceId });
+    logger.info('Looking up GroupId', { instanceId });
 
     const docs = await getDocuments(
       DB_CONNECTION_URI,
       DATABASE_NAME,
       'GrowthGroupInstance',
       { id: instanceId },
-      1,
-      1
+      10,
+      0
     );
 
     // Get the slugId from the GGInstance
@@ -159,6 +167,8 @@ async function getGroupInstanceSlugId(instanceId: string): Promise<string> {
       const ggInstance = docs[0] as GrowthGroupInstance;
       logger.info('Found GG Instance', { ggInstance });
       return ggInstance.slug;
+    } else {
+      logger.warn('Unable to find GG Instance');
     }
 
     return '';

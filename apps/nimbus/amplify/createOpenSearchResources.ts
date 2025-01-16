@@ -1,19 +1,19 @@
+import { PythonFunction } from '@aws-cdk/aws-lambda-python-alpha';
 import {
   CustomResource,
   Duration,
-  Stack,
   NestedStack,
-  NestedStackProps
+  NestedStackProps,
+  Stack
 } from 'aws-cdk-lib';
-import * as opensearchserverless from 'aws-cdk-lib/aws-opensearchserverless';
 import * as iam from 'aws-cdk-lib/aws-iam';
-import { searchableTables } from './data/schema/searchableTableMappings';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
+import * as opensearchserverless from 'aws-cdk-lib/aws-opensearchserverless';
 import url from 'node:url';
-import { PythonFunction } from '@aws-cdk/aws-lambda-python-alpha';
-import { getSearchResourceName } from './utils/get-resource-name';
 import type { Backend } from './backend';
+import { searchableTables } from './data/schema/searchableTableMappings';
+import { getSearchResourceName } from './utils/get-resource-name';
 
 import {
   AwsCustomResource,
@@ -76,7 +76,7 @@ class OpenSearchTableStack extends NestedStack {
           DEBUG: '0',
           OPENSEARCH_USE_EXTERNAL_VERSIONING: 'true'
         },
-        memorySize: 512,
+        memorySize: 1024,
         timeout: Duration.seconds(60)
       }
     );

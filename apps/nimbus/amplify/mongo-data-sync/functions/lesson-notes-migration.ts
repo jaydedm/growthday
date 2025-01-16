@@ -83,6 +83,7 @@ async function processDocuments(
   let itemCount = 0;
   let skipCount = 0;
   let createCount = 0;
+  let noNotesCount = 0;
   const cursor = collection.find({ uuid });
 
   for await (const doc of cursor) {
@@ -100,6 +101,7 @@ async function processDocuments(
 
     if (!userCourse.notes || userCourse.notes.length == 0) {
       // No note for this event.
+      ++noNotesCount;
       continue;
     }
 
@@ -141,6 +143,12 @@ async function processDocuments(
         transformed.parentId
       );
 
+      logger.info('transformed note', {
+        entityId,
+        entityType: transformed.entityType,
+        parentType: transformed.parentType
+      });
+
       if (existing) {
         logger.info('Skipping existing note', { existing });
         ++skipCount;
@@ -158,7 +166,8 @@ async function processDocuments(
     uuid,
     total: itemCount,
     skipped: skipCount,
-    created: createCount
+    created: createCount,
+    noNote: noNotesCount
   };
 }
 

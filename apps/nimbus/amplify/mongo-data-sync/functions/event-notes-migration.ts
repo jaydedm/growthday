@@ -70,6 +70,7 @@ async function processDocuments(
 ) {
   let itemCount = 0;
   let skipCount = 0;
+  let noNotesCount = 0;
   let notFoundCount = 0;
   let createCount = 0;
   const cursor = collection.find({ uuid });
@@ -86,6 +87,7 @@ async function processDocuments(
     if (!liveEvent.eventNotes || liveEvent.eventNotes.length == 0) {
       // No note for this event.
       logger.debug('No note for Event', { liveEvent });
+      ++noNotesCount;
       continue;
     }
 
@@ -108,6 +110,12 @@ async function processDocuments(
       createdAt: new Date(liveEvent.createTimestamp).toISOString(),
       owner: cognitoUserId
     };
+
+    logger.info('transformed note', {
+      entityId,
+      entityType: transformed.entityType,
+      parentType: transformed.parentType
+    });
 
     const existing = await getNote(
       cognitoUserId,
@@ -134,6 +142,7 @@ async function processDocuments(
     total: itemCount,
     skipped: skipCount,
     created: createCount,
+    noNote: noNotesCount,
     notFound: notFoundCount
   };
 }
