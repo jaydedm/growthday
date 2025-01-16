@@ -14,10 +14,12 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { Suspense } from 'react';
 import { EntityGrid } from '../../../components/entities/entity-grid';
 import { GridSkeleton } from '../../../components/entities/skeleton-grid';
+import { getEntitlements } from '@/entitlements/server/get-entitlements';
 
 export default async function TagBrowsePage(
   props: PageProps<{ tag: [string]; params?: { lang?: string } }>
 ) {
+  const { userEntitlements } = await getEntitlements();
   const tags = props.params.tag;
   const lang = props.params?.lang || 'en';
   await getI18nServer(lang);
@@ -29,7 +31,8 @@ export default async function TagBrowsePage(
     tags,
     sortField: 'publishAt',
     sortDirection: 'DESC',
-    numResults: 24
+    numResults: 24,
+    userEntitlements
   };
   // Masterclasses shelf
   queryClient.prefetchInfiniteQuery({

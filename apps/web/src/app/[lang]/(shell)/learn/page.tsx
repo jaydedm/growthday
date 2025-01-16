@@ -226,7 +226,7 @@ export default async function LearnPage(
             path="/learn/courses/tag/ultra"
             entityType={EntityType.COURSE}
             tags={['ultra']}
-            sortField="publishAt"
+            sortField="startTime"
             sortDirection="DESC"
             numItems={NUMBER_OF_ITEMS}
             userEntitlements={userEntitlements}
@@ -253,7 +253,7 @@ export default async function LearnPage(
                 path="/learn/courses/tag/chpc"
                 entityType={EntityType.COURSE}
                 tags={['chpc']}
-                sortField="publishAt"
+                sortField="startTime"
                 sortDirection="DESC"
                 numItems={NUMBER_OF_ITEMS}
                 userEntitlements={userEntitlements}
