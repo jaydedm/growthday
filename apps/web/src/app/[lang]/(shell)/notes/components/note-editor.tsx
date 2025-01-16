@@ -40,7 +40,8 @@ export function NoteEditor({
               '> div': {
                 minHeight,
                 '> div': {
-                  borderRadius: '0'
+                  borderRadius: '0',
+                  height: 200
                 }
               }
             }
