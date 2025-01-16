@@ -696,6 +696,7 @@
 		7CB485E82CDCAE9B00B9E4F1 /* CommentItemActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB485DE2CDCAE9B00B9E4F1 /* CommentItemActions.swift */; };
 		7CB485EA2CDCAF1100B9E4F1 /* CommentLikeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB485E92CDCAF1100B9E4F1 /* CommentLikeRequests.swift */; };
 		7CB485EE2CDDFB0100B9E4F1 /* CommentReplyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB485ED2CDDFB0100B9E4F1 /* CommentReplyScreen.swift */; };
+		7CB7F3752D382BF00019F794 /* ChecklistItemOptionsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB7F3742D382BF00019F794 /* ChecklistItemOptionsSheet.swift */; };
 		7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */; };
 		7CC371D22D37D34200618E36 /* SwipeActions in Frameworks */ = {isa = PBXBuildFile; productRef = 7CC371D12D37D34200618E36 /* SwipeActions */; };
 		7CC99B272D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC99B262D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift */; };
@@ -1519,6 +1520,7 @@
 		7CB485E22CDCAE9B00B9E4F1 /* EditCommentModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditCommentModal.swift; sourceTree = "<group>"; };
 		7CB485E92CDCAF1100B9E4F1 /* CommentLikeRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentLikeRequests.swift; sourceTree = "<group>"; };
 		7CB485ED2CDDFB0100B9E4F1 /* CommentReplyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentReplyScreen.swift; sourceTree = "<group>"; };
+		7CB7F3742D382BF00019F794 /* ChecklistItemOptionsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistItemOptionsSheet.swift; sourceTree = "<group>"; };
 		7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextDivider.swift; sourceTree = "<group>"; };
 		7CC99B262D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "iPhoneNumberField+ViewModifiers.swift"; sourceTree = "<group>"; };
 		7CC99B282D1ABB650067B592 /* iPhoneNumberField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iPhoneNumberField.swift; sourceTree = "<group>"; };
@@ -2025,6 +2027,7 @@
 				4C67D2BA2C7F76BC00AFC520 /* PlaceholderChecklistItem.swift */,
 				4C67D2BC2C7F771A00AFC520 /* ChecklistItemView.swift */,
 				4C0742752C8644A9000A792E /* ChecklistSnackbar.swift */,
+				7CB7F3742D382BF00019F794 /* ChecklistItemOptionsSheet.swift */,
 			);
 			path = Checklist;
 			sourceTree = "<group>";
@@ -3675,6 +3678,7 @@
 				525CCA5A2D106FD20084E556 /* StripeSubscriptionProratedAmount+Schema.swift in Sources */,
 				525CCA5B2D106FD20084E556 /* RevenueCatSubscriber+Schema.swift in Sources */,
 				525CCA5C2D106FD20084E556 /* DashboardCardItemAssessmentType.swift in Sources */,
+				7CB7F3752D382BF00019F794 /* ChecklistItemOptionsSheet.swift in Sources */,
 				525CCA5D2D106FD20084E556 /* StripePrice.swift in Sources */,
 				525CCA5E2D106FD20084E556 /* ChallengeDayProgress.swift in Sources */,
 				525CCA5F2D106FD20084E556 /* CommunityItem.swift in Sources */,
