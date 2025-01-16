@@ -50,8 +50,10 @@ struct StreakIndicator: View {
     
     private func refreshDots(height: Double) {
         let heightMinusCheckmark = height - 26
+        let calculatedDots = heightMinusCheckmark / (dotHeight + dotSpacing)
+        
         withAnimation {
-            dots = Int(heightMinusCheckmark / (dotHeight + dotSpacing))            
+            dots = max(0, Int(calculatedDots))
         }
     }
 }
