@@ -8,17 +8,20 @@ const environment = {
 export const startMeetupHandler = defineFunction({
   name: 'start-meetup',
   entry: './start-meetup.ts',
+  memoryMB: 1024,
   environment
 });
 
 export const joinMeetupHandler = defineFunction({
   name: 'join-meetup',
   entry: './join-meetup.ts',
+  memoryMB: 1024,
   environment
 });
 
 export const onMeetupEndHandler = defineFunction({
   name: 'on-meetup-end',
   entry: './daily-webhooks/on-meetup-end.ts',
+  memoryMB: 1024,
   environment
 });

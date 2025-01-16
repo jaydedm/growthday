@@ -5,4 +5,5 @@ import { defineFunction } from '@aws-amplify/backend';
 export const createGiftSubscriptionsHandler = defineFunction({
   name: 'create-gift-subscriptions',
   entry: './handler.ts',
+  memoryMB: 1024
 });
