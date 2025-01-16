@@ -14,6 +14,7 @@ import com.amplifyframework.auth.AuthUser
 import com.amplifyframework.auth.AuthUserAttribute
 import com.amplifyframework.auth.AuthUserAttributeKey
 import com.amplifyframework.auth.cognito.AWSCognitoAuthSession
+import com.amplifyframework.auth.cognito.exceptions.invalidstate.SignedInException
 import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignInOptions
 import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignUpOptions
 import com.amplifyframework.auth.cognito.options.AuthFlowType
@@ -191,7 +192,17 @@ class AuthSessionModel @Inject constructor(
     ) {
         clearErrors()
 
-        fun recordMigratedUserSignInError(e: Exception) {
+        fun recordDefaultSignInError(e: AuthException) {
+            DataDogService.logException(
+                message = "AuthSessionModel - Failed to sign in.",
+                throwable = e,
+                attributes = mapOf(
+                    "userId" to email,
+                )
+            )
+        }
+
+        fun recordMigratedUserSignInError(e: AuthException) {
             DataDogService.logException(
                 message = "AuthSessionModel - Failed to authenticate migrated user.",
                 throwable = e,
@@ -204,6 +215,7 @@ class AuthSessionModel @Inject constructor(
         if (!isAuthenticating.value) {
             isAuthenticating.value = true
         }
+
         viewModelScope.launch {
             try {
                 val options =
@@ -217,21 +229,32 @@ class AuthSessionModel @Inject constructor(
                     authStatus.value = AuthStatus.SIGNED_IN
                 }
             } catch (e: AuthException) {
-                if (e.recoverySuggestion.contains("PASSWORD_MIGRATION_REQUIRED")) {
-                    val options = AWSCognitoAuthSignInOptions.builder()
-                        .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
-                        .metadata(
-                            mapOf(
-                                "password" to password,
-                            )
-                        )
-                        .build()
-                    signIn(email, password, options)
-                } else if (e.recoverySuggestion.contains("401")) {
-                    recordMigratedUserSignInError(e)
-                    error.value = e
-                } else {
-                    error.value = e
+                when (e) {
+                    // Sign user out if already signed in (ie token expired, other mysterious scenarios?)
+                    is SignedInException -> {
+                        resetSession()
+                        signIn(email, password)
+                    }
+
+                    else -> {
+                        if (e.recoverySuggestion.contains("PASSWORD_MIGRATION_REQUIRED")) {
+                            val options = AWSCognitoAuthSignInOptions.builder()
+                                .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
+                                .metadata(
+                                    mapOf(
+                                        "password" to password,
+                                    )
+                                )
+                                .build()
+                            signIn(email, password, options)
+                        } else if (e.recoverySuggestion.contains("401")) {
+                            recordMigratedUserSignInError(e)
+                            error.value = e
+                        } else {
+                            recordDefaultSignInError(e)
+                            error.value = e
+                        }
+                    }
                 }
             }
             isAuthenticating.value = false
@@ -410,16 +433,20 @@ class AuthSessionModel @Inject constructor(
 
     fun signOut() {
         viewModelScope.launch {
-            recentlyPlayedRepository.reset() // HACK: will be handled automatically after nav refactor
-            userId.value = null
-            userUuid.value = null
-            groups.value = emptyList()
-            Amplify.Auth.signOut()
-            RevenueCatService.signOut()
-            authStatus.value = AuthStatus.SIGNED_OUT
-            hasOnboarded.value = false
-            profileCompleted.value = false
+            resetSession()
         }
+    }
+
+    private suspend fun resetSession() {
+        recentlyPlayedRepository.reset() // HACK: will be handled automatically after nav refactor
+        userId.value = null
+        userUuid.value = null
+        groups.value = emptyList()
+        Amplify.Auth.signOut()
+        RevenueCatService.signOut()
+        authStatus.value = AuthStatus.SIGNED_OUT
+        hasOnboarded.value = false
+        profileCompleted.value = false
     }
 
     suspend fun updateTimezone(timezone: String): AuthUpdateAttributeResult {
