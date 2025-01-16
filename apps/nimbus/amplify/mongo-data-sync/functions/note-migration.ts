@@ -101,6 +101,12 @@ async function processDocuments(
       throw new Error('Unexpected Note Type!');
     }
 
+    if (!userNote.content || userNote.content.length == 0) {
+      // No note for this event.
+      ++noNotesCount;
+      continue;
+    }
+
     // Resolve the slug-id from the GG instance
     const { slugId, isWorkshop } = await getGroupInstanceSlugId(
       userNote.subEntityId
