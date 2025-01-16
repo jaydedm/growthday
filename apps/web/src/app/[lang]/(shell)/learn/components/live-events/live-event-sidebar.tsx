@@ -42,14 +42,14 @@ enum LiveEventTabsEnum {
 export function LiveEventSidebar({ entity }: LiveEventSidebarProps) {
   const theme = useTheme();
   const { data: event } = useGetEntity({ id: entity?.id });
-  const [value, setValue] = useState<LiveEventTabsEnum>(
+  const [currentTab, setCurrentTab] = useState<LiveEventTabsEnum>(
     event && (event.liveState === 'LIVE' || event?.liveState === 'ENDED') 
       ? LiveEventTabsEnum.CHAT
       : LiveEventTabsEnum.NOTES
   );
 
   const handleChange = (event: SyntheticEvent, newValue: LiveEventTabsEnum) => {
-    setValue(newValue);
+    setCurrentTab(newValue);
   };
 
   useOnUpdateEntity({
@@ -57,15 +57,14 @@ export function LiveEventSidebar({ entity }: LiveEventSidebarProps) {
   });
 
   useEffect(() => {
-    setValue(
-      event && (event.liveState === 'LIVE' || event?.liveState === 'ENDED')
-        ? LiveEventTabsEnum.CHAT
-        : LiveEventTabsEnum.NOTES
-    );
-  }, [event]);
+    if (currentTab === LiveEventTabsEnum.CHAT 
+      && !(event?.liveState === 'LIVE' || event?.liveState === 'ENDED')) {
+      setCurrentTab(LiveEventTabsEnum.NOTES);
+    }
+  }, [event?.liveState, currentTab]);
 
   return (
-    <TabContext value={value}>
+    <TabContext value={currentTab}>
       <Box
         sx={{
           borderBottom: 1,
