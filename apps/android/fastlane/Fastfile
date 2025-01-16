@@ -41,7 +41,7 @@ platform :android do
     gradle(task: "clean")
     gradle(
       task: "bundle",
-      build_type: "Release",
+      build_type: "release",
       properties: {
         "android.injected.signing.store.file" => ENV["KEYSTORE_FILE"],
         "android.injected.signing.store.password" => ENV["KEYSTORE_PASSWORD"],
