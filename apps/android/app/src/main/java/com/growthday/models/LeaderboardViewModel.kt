@@ -103,7 +103,7 @@ class LeaderboardViewModel @Inject constructor(
         LeaderboardState.Loading
     )
 
-    init {
+    fun refresh() {
         viewModelScope.launch {
             subscribeToBrazeContentCardsUseCase.invoke(brazeCardSubscriber)
             getStreakData()

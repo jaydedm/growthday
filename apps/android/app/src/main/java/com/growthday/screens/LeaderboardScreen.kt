@@ -14,6 +14,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -40,6 +41,10 @@ fun LeaderboardScreen(
     val state by viewModel.state.collectAsState()
     val selectedLeaderboardView =
         (state as? LeaderboardState.Data)?.uiState?.selectedTab ?: LeaderboardType.STREAKS
+
+    LaunchedEffect(Unit) {
+        viewModel.refresh()
+    }
 
     Scaffold(
         topBar = {
