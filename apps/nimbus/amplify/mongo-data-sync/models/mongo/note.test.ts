@@ -29,7 +29,12 @@ describe('transformUserNoteToNote', () => {
     };
     const owner = 'a6a38695-4847-48a2-846a-de6ef7ca8618';
 
-    const result = transformUserNoteToNote(userNote, owner, 'growth-group-456');
+    const result = transformUserNoteToNote(
+      userNote,
+      owner,
+      'growth-group-456',
+      false
+    );
 
     expect(result).toEqual({
       content: 'Test note content',
@@ -58,7 +63,12 @@ describe('transformUserNoteToNote', () => {
     };
     const owner = 'a6a38695-4847-48a2-846a-de6ef7ca8618';
 
-    const result = transformUserNoteToNote(userNote, owner, 'growth-group-789');
+    const result = transformUserNoteToNote(
+      userNote,
+      owner,
+      'growth-group-789',
+      false
+    );
 
     expect(result).toEqual({
       content: 'Unpinned note',
@@ -66,6 +76,41 @@ describe('transformUserNoteToNote', () => {
       parentType: 'MEETUP',
       entityId: 'growth-group-789',
       parentId: 'growth-group-789',
+      createdAt: '2021-09-22T11:00:00.000Z',
+      owner: 'a6a38695-4847-48a2-846a-de6ef7ca8618'
+    });
+  });
+
+  it('should handle unpinned notes correctly', () => {
+    const userNote: UserNote = {
+      _id: new ObjectId(456),
+      uuid: 'a2640a0e-d7e6-49ef-902b-5ea3c8573bcd',
+      entityType: 'GROWTH_GROUP',
+      entityId: 'growth-group-789',
+      subEntityId: 'sub-012',
+      content: 'Unpinned note',
+      pinned: false,
+      notePhotos: {},
+      textNote: true,
+      timeCode: 0,
+      createTimestamp: 1632308400000 // 2021-09-22T11:00:00.000Z
+    };
+    const owner = 'a6a38695-4847-48a2-846a-de6ef7ca8618';
+
+    const result = transformUserNoteToNote(
+      userNote,
+      owner,
+      'workshop-789',
+      true
+    );
+
+    expect(result).toEqual({
+      content: 'Unpinned note',
+      pinnedState: 'UNPINNED',
+      parentType: 'ENTITY',
+      entityId: 'workshop-789',
+      entityType: 'EVENT',
+      parentId: 'workshop-789',
       createdAt: '2021-09-22T11:00:00.000Z',
       owner: 'a6a38695-4847-48a2-846a-de6ef7ca8618'
     });

@@ -102,16 +102,19 @@ async function processDocuments(
     }
 
     // Resolve the slug-id from the GG instance
-    const entityId = await getGroupInstanceSlugId(userNote.subEntityId);
+    const { slugId, isWorkshop } = await getGroupInstanceSlugId(
+      userNote.subEntityId
+    );
 
     const transformed = transformUserNoteToNote(
       doc as UserNote,
       cognitoUserId,
-      entityId
+      slugId,
+      isWorkshop
     );
 
     logger.info('transformed note', {
-      entityId,
+      slugId,
       entityType: transformed.entityType,
       parentType: transformed.parentType
     });
@@ -149,7 +152,9 @@ async function processDocuments(
   };
 }
 
-async function getGroupInstanceSlugId(instanceId: string): Promise<string> {
+async function getGroupInstanceSlugId(
+  instanceId: string
+): Promise<{ slugId: string; isWorkshop: boolean }> {
   try {
     logger.info('Looking up GroupId', { instanceId });
 
@@ -166,12 +171,12 @@ async function getGroupInstanceSlugId(instanceId: string): Promise<string> {
     if (docs.length > 0) {
       const ggInstance = docs[0] as GrowthGroupInstance;
       logger.info('Found GG Instance', { ggInstance });
-      return ggInstance.slug;
+      return { slugId: ggInstance.slug, isWorkshop: ggInstance.isWorkshop };
     } else {
       logger.warn('Unable to find GG Instance');
     }
 
-    return '';
+    return { slugId: '', isWorkshop: false };
   } catch (error) {
     logger.error('Error fetching group instance ID', { instanceId, error });
     throw new Error('Failed to fetch Group Information for Note');
