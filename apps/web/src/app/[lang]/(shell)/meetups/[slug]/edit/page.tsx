@@ -46,6 +46,7 @@ export default async function EditMeetupPage({
   }
 
   const meetup = meetupResponse.value;
+  const meetupTitle = meetup?.title;
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
@@ -60,10 +61,14 @@ export default async function EditMeetupPage({
         PageBreadcrumbsProps={{
           breadcrumbs: [
             {
-              href: '/meetups',
+              href: '/community/meetups',
               label: (
                 <Trans id={'meetups.edit.breadcrumb.meetups'}>Meetups</Trans>
               )
+            },
+            {
+              href: `/meetups/${meetup?.slugId}`,
+              label: meetupTitle
             }
           ]
         }}
