@@ -4,6 +4,7 @@ export const postSignUpWorker = defineFunction({
   name: 'post-signup-worker',
   entry: './handler.ts',
   timeoutSeconds: 10,
+  memoryMB: 1024,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
