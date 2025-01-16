@@ -32,6 +32,7 @@ export function DifferentTimezoneDetectDialog() {
   const authStore = useAuthStore();
   const { options: timezones } = useTimezoneSelect({ labelStyle: 'abbrev' });
 
+  const isSignedIn = authStore.useTracked.isSignedIn();
   const user = authStore.useTracked.user();
 
   const userTimezone = useMemo(
@@ -63,11 +64,11 @@ export function DifferentTimezoneDetectDialog() {
   );
 
   useEffect(() => {
-    if (isDifferentTimezone && shouldShowWarning) {
+    if (isSignedIn && isDifferentTimezone && shouldShowWarning) {
       dialogState.open();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDifferentTimezone, shouldShowWarning]);
+  }, [isSignedIn, isDifferentTimezone, shouldShowWarning]);
 
   const { mutateAsync: updateUserAttributes, isPending: timezoneUpdating } =
     useUpdateUserAttributes();
