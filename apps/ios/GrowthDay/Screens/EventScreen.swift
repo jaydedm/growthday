@@ -44,6 +44,13 @@ struct EventScreen: View {
         .task {
             await loadEventData()
         }
+        .onChange(of: userProfileViewModel.userProfile?.publicProfileId){
+            if userProfileViewModel.userProfile?.publicProfileId != nil && viewModel.event == nil{
+                Task{
+                    await loadEventData()
+                }
+            }
+        }
         .track("Event")
         .environment(viewModel)
     }

@@ -38,6 +38,13 @@ struct MeetupScreen: View {
         .task {
             await loadMeetupData()
         }
+        .onChange(of: userProfileViewModel.userProfile?.publicProfileId){
+            if userProfileViewModel.userProfile?.publicProfileId != nil && viewModel.meetup == nil{
+                Task{
+                    await loadMeetupData()
+                }
+            }
+        }
         .onAppear(perform: { Task {await viewModel.refreshMeetup() }})
         .environment(viewModel)
         .track("Meetup")
