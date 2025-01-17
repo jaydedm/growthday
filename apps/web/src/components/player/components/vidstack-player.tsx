@@ -1,8 +1,8 @@
 'use client';
 
 import { EntityLiveState, EntityType } from '@/__generated__/API';
+import { useSendHeartbeat } from '@/components/player/utils/use-send-heartbeat';
 import { SocialShareButton } from '@/components/social-share/social-share-button';
-import { useGraphqlClient } from '@/libs/amplify/client';
 import { RenderHTML } from '@/libs/editor/html';
 import { useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
@@ -138,16 +138,14 @@ export function VidstackPlayer({
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
   const translations = usePlayerTranslations();
-  const graphqlClient = useGraphqlClient();
-  const sessionIdRef = useRef<string>();
   const containerRef = useRef<HTMLDivElement>();
   const isLive = entityLiveState === EntityLiveState.LIVE;
-  const heartbeatIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const entitlementCheckIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const retryCountRef = useRef(0);
   const retryTimeoutRef = useRef<NodeJS.Timeout>();
   const [isBricked, setIsBricked] = useState<boolean>(bricked || false);
   const player = playerStore.use.playerInstance(entityId || '')?.ref.current;
+  const { startHeartbeat, stopHeartbeat } = useSendHeartbeat(entityId);
 
   const { isEntitled, showUpsell } = useUpsellOffering({
     requiredEntitlements,
@@ -164,22 +162,6 @@ export function VidstackPlayer({
     },
     []
   );
-
-  /* This function fires on every count of the heartbeat interval. */
-  const onHeartbeat = async () => {
-    if (entityId) {
-      const response = await graphqlClient.mutations.sendViewHeartbeat({
-        sessionId: sessionIdRef.current,
-        entityId
-      });
-      if (response.errors) {
-        console.error('heartbeat error: ', response.errors);
-      }
-      if (response.data?.sessionId) {
-        sessionIdRef.current = response.data.sessionId;
-      }
-    }
-  };
 
   const onEntitlementCheck = useCallback(() => {
     if (enforceEntitlementsAt) {
@@ -211,13 +193,9 @@ export function VidstackPlayer({
         1000
       );
     }
-    if (
-      !heartbeatIntervalRef.current &&
-      entityType === EntityType.EVENT &&
-      isLive
-    ) {
-      onHeartbeat();
-      heartbeatIntervalRef.current = setInterval(onHeartbeat, 15000);
+
+    if (entityType === EntityType.EVENT && isLive) {
+      startHeartbeat();
     }
   };
 
@@ -252,10 +230,7 @@ export function VidstackPlayer({
     if (props.onPause) {
       props.onPause(event);
     }
-    if (heartbeatIntervalRef.current) {
-      clearInterval(heartbeatIntervalRef.current);
-      heartbeatIntervalRef.current = null;
-    }
+    stopHeartbeat();
     if (entitlementCheckIntervalRef.current) {
       clearInterval(entitlementCheckIntervalRef.current);
       entitlementCheckIntervalRef.current = null;
@@ -349,10 +324,7 @@ export function VidstackPlayer({
    * This event is fired when the component unmounts, and clears interval if one exists.
    */
   const handleUnmount = () => () => {
-    if (heartbeatIntervalRef.current) {
-      clearInterval(heartbeatIntervalRef.current);
-      heartbeatIntervalRef.current = null;
-    }
+    stopHeartbeat();
     if (entitlementCheckIntervalRef.current) {
       clearInterval(entitlementCheckIntervalRef.current);
       entitlementCheckIntervalRef.current = null;
@@ -450,7 +422,7 @@ export function VidstackPlayer({
     }
   }, [isEntitled, requiredEntitlements]);
 
-  useEffect(handleUnmount, []);
+  useEffect(handleUnmount, [stopHeartbeat]);
 
   return (
     <Box
