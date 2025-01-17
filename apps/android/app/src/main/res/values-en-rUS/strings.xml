@@ -6,6 +6,7 @@
   <string name="active_label">Active</string>
   <string name="activity">Activity</string>
   <string name="add_a_comment">Add a comment…</string>
+  <string name="add_a_task">Add a task</string>
   <string name="add_new_checklist_item">Add New Task</string>
   <string name="add_new_checklist_item_icon">Add New Checklist Item Icon</string>
   <string name="add_photo">Add Photo</string>
@@ -20,6 +21,7 @@
   <string name="ambassadors_link">Ambassadors Link</string>
   <string name="and">and</string>
   <string name="app_name" translatable="false">GrowthDay</string>
+  <string name="awesome_effort_task_completed">Awesome effort! Task completed!</string>
   <string name="back">Back</string>
   <string name="back_nav_content_desc">Go back</string>
   <string name="back_to_sign_in">Back to Sign in</string>
@@ -34,6 +36,7 @@
   <string name="cancel_rsvp">Cancel RSVP</string>
   <string name="cancel_subscription">Cancel Subscription</string>
   <string name="cancelled">Cancelled</string>
+  <string name="cancelled_daily_recurrence">Cancelled daily recurrence</string>
   <string name="certificate_downloaded">Certificate downloaded!</string>
   <string name="certificate_of_completion">Certificate of Completion</string>
   <string name="certificates_of_completion">Certificates of Completion</string>
@@ -108,7 +111,10 @@
   <string name="discard_changes">Discard Changes</string>
   <string name="discard_changes_title">Are you sure you want to discard your changes?</string>
   <string name="discipline">Discipline</string>
+  <string name="dismiss">Dismiss</string>
   <string name="download">Download</string>
+  <string name="downloading_file">Downloading file…</string>
+  <string name="downloading_file">Downloading file…</string>
   <string name="draft">Draft</string>
   <string name="earn_25_percent_first_order_commission">You’ll earn 25%% first order commissions on these referred member levels:</string>
   <string name="earn_25_percent_recurring_commission">You’ll earn 25%% recurring commission on these referred member levels:</string>
@@ -147,6 +153,8 @@
   <string name="event_has_ended">Event has ended</string>
   <string name="expired">Expired</string>
   <string name="explore">Explore</string>
+  <string name="failed_to_download_file">Failed to download file</string>
+  <string name="failed_to_download_file">Failed to download file</string>
   <string name="family">Family</string>
   <string name="feature_request_for">Feature Request for</string>
   <string name="feature_suggestion">Feature suggestion</string>
@@ -211,7 +219,6 @@
   <string name="incorrect_username_or_password">Incorrect username or password</string>
   <string name="intent_collection_title">Let\'s go to work. Select \n the areas you want to \n work on the MOST!</string>
   <string name="interest_brendon">Joining Brendon\'s Private Mastermind</string>
-  <string name="interest_none">None of the above</string>
   <string name="interest_certificate">Becoming a Certified Coach</string>
   <string name="interest_coaching">Receiving Personalized 1:1 Coaching</string>
   <string name="interest_community">Hosting Community Meetups</string>
@@ -403,6 +410,7 @@
   <string name="promote_growthday">Earn 50% Commissions!</string>
   <string name="public_profile_label">Public Profile</string>
   <string name="recommended_for_you">Recommended for You</string>
+  <string name="recurring_task_saved">Recurring task saved</string>
   <string name="referral_code_label">Referral Code</string>
   <string name="referral_leaderboard_header">Get 50% commission for referring anyone to GrowthDay via your link! You will need a Paypal account to receive commissions. Enter it below.</string>
   <string name="referral_program">Ambassador Program</string>
@@ -416,6 +424,8 @@
   <string name="remove_recurrence">Remove recurrence</string>
   <string name="remove_weekly">Remove Weekly</string>
   <string name="renew">Renew</string>
+  <string name="repeat">Repeat</string>
+  <string name="repeat_daily">Repeat daily</string>
   <string name="repeat_item">Repeat item</string>
   <string name="repeat_weekly">Repeat Weekly</string>
   <string name="replays">Replays</string>
@@ -434,6 +444,10 @@
   <string name="role_student">Student</string>
   <string name="rsvp_going">%1$d Going</string>
   <string name="save">Save</string>
+  <string name="score_your_day">Score Your Day</string>
+  <string name="score_your_day">Score Your Day</string>
+  <string name="score_your_day_capture_gratitude">Capture gratitude and score your habits</string>
+  <string name="score_your_day_capture_gratitude">Capture gratitude and score your habits</string>
   <string name="search_label">Search</string>
   <string name="search_topics_or_teachers">Search Topics or Teachers</string>
   <string name="see_less">See less</string>
@@ -481,6 +495,8 @@
   <string name="step_1">Step 1</string>
   <string name="step_2">Step 2</string>
   <string name="step_3">Step 3</string>
+  <string name="stop">Stop</string>
+  <string name="stop_repeating">Stop repeating</string>
   <string name="streak_reset_message">The new month has just begun! Be the first to complete your daily growth streaks and lead the way!</string>
   <string name="streaks">Streaks</string>
   <string name="streaks_and_leaderboard">Streaks and Leaderboard</string>
@@ -494,6 +510,8 @@
   <string name="survey_question_1_title">Are you:</string>
   <string name="survey_question_2_title">Which of the following are you interested in:</string>
   <string name="take_notes_label">Take notes</string>
+  <string name="task_saved">Task saved</string>
+  <string name="task_set_to_recur_daily">Task set to recur daily</string>
   <string name="tasks_completed">Tasks completed!</string>
   <string name="tasks_label">Tasks</string>
   <string name="terms_message">"You\'re one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our "</string>
@@ -614,9 +632,4 @@
     <item quantity="one">Event starts in %d minute</item>
     <item quantity="other">Event starts in %d minutes</item>
   </plurals>
-  <string name="resources">Resources</string>
-  <string name="downloading_file">Downloading file…</string>
-  <string name="failed_to_download_file">Failed to download file</string>
-  <string name="score_your_day_capture_gratitude">Capture gratitude and score your habits</string>
-  <string name="score_your_day">Score Your Day</string>
 </resources>

@@ -10,11 +10,11 @@ class DialogViewModel : ViewModel() {
     private val _dialogState = MutableStateFlow<DialogState>(DialogState.Dismissed)
     val dialogState: StateFlow<DialogState> = _dialogState
 
-    fun showDialog(content: @Composable () -> Unit) {
+    fun show(content: @Composable () -> Unit) {
         _dialogState.value = DialogState.Content(content)
     }
 
-    fun dismissDialog() {
+    fun hide() {
         _dialogState.value = DialogState.Dismissed
     }
 }

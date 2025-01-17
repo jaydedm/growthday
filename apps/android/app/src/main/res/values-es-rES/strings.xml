@@ -6,6 +6,7 @@
   <string name="active_label">Activo</string>
   <string name="activity">Actividad</string>
   <string name="add_a_comment">Añadir un comentario…</string>
+  <string name="add_a_task">Add a task</string>
   <string name="add_new_checklist_item">Agregar nueva tarea</string>
   <string name="add_new_checklist_item_icon">Icono de agregar un nuevo elemento de la lista de verificación</string>
   <string name="add_photo">Agregar Foto</string>
@@ -19,6 +20,7 @@
   <string name="ambassadors">Embajadores</string>
   <string name="ambassadors_link">Enlace de embajadores</string>
   <string name="and">y</string>
+  <string name="awesome_effort_task_completed">Awesome effort! Task completed!</string>
   <string name="back">Volver</string>
   <string name="back_nav_content_desc">Regresar</string>
   <string name="back_to_sign_in">Volver para iniciar sesión</string>
@@ -33,6 +35,7 @@
   <string name="cancel_rsvp">Cancelar RSVP</string>
   <string name="cancel_subscription">Cancelar suscripción</string>
   <string name="cancelled">Cancelado</string>
+  <string name="cancelled_daily_recurrence">Cancelled daily recurrence</string>
   <string name="certificate_downloaded">¡Certificado descargado!</string>
   <string name="certificate_of_completion">Certificado de finalización</string>
   <string name="certificates_of_completion">Certificados de finalización</string>
@@ -107,6 +110,7 @@
   <string name="discard_changes">Descartar cambios</string>
   <string name="discard_changes_title">¿Está seguro de que desea descartar los cambios?</string>
   <string name="discipline">DISCIPLINA</string>
+  <string name="dismiss">Descartar</string>
   <string name="download">Descargar</string>
   <string name="downloading_file">Descargando archivo…</string>
   <string name="draft">Borrador</string>
@@ -404,6 +408,7 @@
   <string name="promote_growthday">Earn 50%% Commissions!</string>
   <string name="public_profile_label">Perfil público</string>
   <string name="recommended_for_you">Recommended for You</string>
+  <string name="recurring_task_saved">Recurring task saved</string>
   <string name="referral_code_label">Código de referencia</string>
   <string name="referral_leaderboard_header">¡Obtén una comisión del 50% por recomendar a alguien a GrowthDay a través de tu enlace! Necesitarás una cuenta de Paypal para recibir comisiones. Introdúcela a continuación.</string>
   <string name="referral_program">Programa de Referidos</string>
@@ -417,6 +422,8 @@
   <string name="remove_recurrence">Eliminar la recurrencia</string>
   <string name="remove_weekly">Eliminar semanalmente</string>
   <string name="renew">Renovar</string>
+  <string name="repeat">Repeat</string>
+  <string name="repeat_daily">Repite todos los días</string>
   <string name="repeat_item">Repetir artículo</string>
   <string name="repeat_weekly">Repite semanalmente</string>
   <string name="replays">Grabaciones</string>
@@ -436,6 +443,10 @@
   <string name="role_student">Estudiante</string>
   <string name="rsvp_going">%1$d Yendo</string>
   <string name="save">Guardar</string>
+  <string name="score_your_day">Califica tu día</string>
+  <string name="score_your_day">Califica tu día</string>
+  <string name="score_your_day_capture_gratitude">Captura gratitud y puntúa tus hábitos</string>
+  <string name="score_your_day_capture_gratitude">Captura gratitud y puntúa tus hábitos</string>
   <string name="search_label">Buscar</string>
   <string name="search_topics_or_teachers">Buscar temas o profesores</string>
   <string name="see_less">Ver menos</string>
@@ -483,6 +494,8 @@
   <string name="step_1">Paso 1</string>
   <string name="step_2">Paso 2</string>
   <string name="step_3">Paso 3</string>
+  <string name="stop">Stop</string>
+  <string name="stop_repeating">Deja de repetir</string>
   <string name="streak_reset_message">¡El nuevo mes acaba de empezar! ¡Sé el primero en completar tus rachas de crecimiento diarias y liderar el camino!</string>
   <string name="streaks">Rayas</string>
   <string name="streaks_and_leaderboard">Rachas y clasificación</string>
@@ -496,6 +509,8 @@
   <string name="survey_question_1_title">Eres:</string>
   <string name="survey_question_2_title">¿Cuál de las siguientes opciones le interesa?</string>
   <string name="take_notes_label">Toma notas</string>
+  <string name="task_saved">Task saved</string>
+  <string name="task_set_to_recur_daily">Task set to recur daily</string>
   <string name="tasks_completed">¡Tareas completadas!</string>
   <string name="tasks_label">Tareas</string>
   <string name="terms_message">«Estás a un paso de un crecimiento extraordinario en tu vida. Date de baja en cualquier momento Al registrarte, aceptas nuestra»</string>
@@ -616,6 +631,4 @@
     <item quantity="one">El evento comienza en %d minuto</item>
     <item quantity="other">El evento comienza en %d minutos</item>
   </plurals>
-  <string name="score_your_day_capture_gratitude">Captura gratitud y puntúa tus hábitos</string>
-  <string name="score_your_day">Califica tu día</string>
 </resources>

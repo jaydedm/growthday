@@ -636,4 +636,15 @@
   <string name="get_access">Get Access</string>
   <string name="score_your_day_capture_gratitude">Capture gratitude and score your habits</string>
   <string name="score_your_day">Score Your Day</string>
+  <string name="repeat_daily">Repeat daily</string>
+  <string name="stop_repeating">Stop repeating</string>
+  <string name="dismiss">Dismiss</string>
+  <string name="cancelled_daily_recurrence">Cancelled daily recurrence</string>
+  <string name="stop">Stop</string>
+  <string name="repeat">Repeat</string>
+  <string name="task_set_to_recur_daily">Task set to recur daily</string>
+  <string name="add_a_task">Add a task</string>
+  <string name="recurring_task_saved">Recurring task saved</string>
+  <string name="task_saved">Task saved</string>
+  <string name="awesome_effort_task_completed">Awesome effort! Task completed!</string>
 </resources>

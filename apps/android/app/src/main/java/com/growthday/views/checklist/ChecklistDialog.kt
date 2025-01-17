@@ -58,7 +58,7 @@ fun ChecklistDialog(variant: ChecklistDialogVariant) {
                     type = ButtonType.Ghost,
                     onClick = {
                         variant.handleSingleInstanceSave()
-                        dialogModelProvider.dismissDialog()
+                        dialogModelProvider.hide()
                     }) {
                     Text(text = variant.singleInstanceLabel)
                 }
@@ -70,7 +70,7 @@ fun ChecklistDialog(variant: ChecklistDialogVariant) {
                     type = ButtonType.Ghost,
                     onClick = {
                         variant.handleAllInstancesSave()
-                        dialogModelProvider.dismissDialog()
+                        dialogModelProvider.hide()
                     }) {
                     Text(text = variant.allInstancesLabel)
                 }
@@ -81,7 +81,7 @@ fun ChecklistDialog(variant: ChecklistDialogVariant) {
                     modifier = Modifier.padding(2.dp),
                     type = ButtonType.Primary,
                     onClick = {
-                        dialogModelProvider.dismissDialog()
+                        dialogModelProvider.hide()
                     }) {
                     Text(text = "Cancel")
                 }

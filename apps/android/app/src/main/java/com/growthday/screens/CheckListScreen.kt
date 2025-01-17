@@ -11,6 +11,7 @@ import androidx.compose.foundation.gestures.DraggableAnchors
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.anchoredDraggable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -30,14 +31,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -66,6 +70,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -80,6 +85,7 @@ import com.amplifyframework.datastore.generated.model.ChecklistItem
 import com.amplifyframework.datastore.generated.model.ItemFrequency
 import com.growthday.R
 import com.growthday.enums.OfferPlacement
+import com.growthday.extensions.isRecurring
 import com.growthday.models.CalendarViewModel
 import com.growthday.models.ChecklistItemType
 import com.growthday.models.ChecklistViewModel
@@ -95,6 +101,7 @@ import com.growthday.utils.ClearFocusOnTap
 import com.growthday.utils.HideMiniPlayerByKeyboard
 import com.growthday.utils.KeyboardListener
 import com.growthday.utils.getCurrentLocalDate
+import com.growthday.views.LocalBottomSheetModelProvider
 import com.growthday.views.LocalDialogModelProvider
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.WeeklyCalendarView
@@ -311,13 +318,15 @@ fun CheckListItem(
     growthLoopStepId: String? = null,
     swipeActionsEnabled: Boolean = true
 ) {
-    var isEditing by remember { mutableStateOf(false) }
-    val focusManager = LocalFocusManager.current
-    val scope = rememberCoroutineScope()
-    val density = LocalDensity.current
     val calendarViewModel = LocalCalendarViewModelProvider.current
     val checklistViewModel = LocalCheckListViewModelProvider.current
     val dialogViewModel = LocalDialogModelProvider.current
+    val bottomSheet = LocalBottomSheetModelProvider.current
+    val focusManager = LocalFocusManager.current
+    val density = LocalDensity.current
+    val context = LocalContext.current
+    var isEditing by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     val currentDate = getCurrentLocalDate()
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
     val focusRequester = remember { FocusRequester() }
@@ -379,7 +388,7 @@ fun CheckListItem(
                             }
                         }
                         if (completed) {
-                            SnackbarManager.show("Awesome effort! Task completed!")
+                            SnackbarManager.show(context.getString(R.string.awesome_effort_task_completed))
                         }
                     }
                 )
@@ -409,10 +418,10 @@ fun CheckListItem(
                                     )
                                     taskName = editedTaskName.text
                                     focusManager.clearFocus()
-                                    SnackbarManager.show("Task saved")
+                                    SnackbarManager.show(context.getString(R.string.task_saved))
                                 }
                             } else {
-                                dialogViewModel.showDialog {
+                                dialogViewModel.show {
                                     ChecklistDialog(
                                         variant = ChecklistDialogVariant.EditTaskConfirmation(
                                             handleSingleInstanceSave = {
@@ -421,7 +430,7 @@ fun CheckListItem(
                                                     checklistItem.item.id
                                                 )
                                                 focusManager.clearFocus()
-                                                SnackbarManager.show("Task saved")
+                                                SnackbarManager.show(context.getString(R.string.task_saved))
                                             },
                                             handleAllInstancesSave = {
                                                 checklistViewModel.changeTaskTitle(
@@ -430,13 +439,29 @@ fun CheckListItem(
                                                     includeAllFutureInstances = true
                                                 )
                                                 focusManager.clearFocus()
-                                                SnackbarManager.show("Recurring task saved")
+                                                SnackbarManager.show(context.getString(R.string.recurring_task_saved))
                                             }
                                         )
                                     )
                                 }
                             }
                         }
+                    } else {
+                        TaskActionButton(
+                            item = checklistItem.item,
+                            selectedDate = selectedDate,
+                            currentDate = currentDate,
+                            showActionSheet = { content ->
+                                bottomSheet.show(content)
+                            },
+                            hideActionSheet = {
+                                bottomSheet.hide()
+                            },
+                            showDialog = { content ->
+                                dialogViewModel.show(content)
+                            },
+                            checklistViewModel = checklistViewModel
+                        )
                     }
                 }
             },
@@ -588,7 +613,7 @@ private fun EditableTaskTitle(
                     innerTextField()
                     if (value.text.isEmpty()) {
                         Text(
-                            text = "Add a task",
+                            text = stringResource(R.string.add_a_task),
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
                         )
                     }
@@ -632,13 +657,14 @@ private fun SwipeActionButtons(
     currentDate: LocalDate,
     modifier: Modifier = Modifier
 ) {
+    val canEditRecurrence = selectedDate == currentDate
     Row(modifier = modifier) {
         val buttonModifier = Modifier
             .fillMaxHeight()
             .width(75.dp)
         val isRecurring = item.endDate == null && item.frequency != ItemFrequency.NONE
 
-        if (selectedDate == currentDate) {
+        if (canEditRecurrence) {
             if (!isRecurring) {
                 RepeatTaskButton(item, buttonModifier, ItemFrequency.DAILY)
             } else {
@@ -652,10 +678,11 @@ private fun SwipeActionButtons(
 @Composable
 private fun RepeatTaskButton(item: ChecklistItem, modifier: Modifier, frequency: ItemFrequency) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
+    val context = LocalContext.current
     ActionButton(
         onClick = {
             checklistViewModel.setItemRecurrence(item.id, frequency)
-            SnackbarManager.show("Task set to recur daily")
+            SnackbarManager.show(context.getString(R.string.task_set_to_recur_daily))
         },
         icon = {
             Icon(
@@ -663,7 +690,7 @@ private fun RepeatTaskButton(item: ChecklistItem, modifier: Modifier, frequency:
                 stringResource(id = R.string.repeat_item)
             )
         },
-        text = "Repeat",
+        text = stringResource(R.string.repeat),
         modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)
     )
 }
@@ -671,11 +698,11 @@ private fun RepeatTaskButton(item: ChecklistItem, modifier: Modifier, frequency:
 @Composable
 private fun RemoveRecurrenceButton(item: ChecklistItem, modifier: Modifier) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
-
+    val context = LocalContext.current
     ActionButton(
         onClick = {
             checklistViewModel.removeItemRecurrence(item.id)
-            SnackbarManager.show("Cancelled daily recurrence")
+            SnackbarManager.show(context.getString(R.string.cancelled_daily_recurrence))
         },
         icon = {
             Icon(
@@ -684,7 +711,7 @@ private fun RemoveRecurrenceButton(item: ChecklistItem, modifier: Modifier) {
                 tint = MaterialTheme.colorScheme.onSurface
             )
         },
-        text = "Stop",
+        text = stringResource(R.string.stop),
         modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)
     )
 }
@@ -701,7 +728,7 @@ private fun DeleteTaskButton(item: ChecklistItem, modifier: Modifier) {
             if (item.frequency == ItemFrequency.NONE || selectedDate < getCurrentLocalDate()) {
                 checklistViewModel.delete(item.id)
             } else {
-                dialogProvider.showDialog {
+                dialogProvider.show {
                     ChecklistDialog(
                         variant = ChecklistDialogVariant.DeleteTaskConfirmation(
                             handleSingleInstanceSave = {
@@ -805,6 +832,201 @@ fun AddChecklistItemButton(
         }
     )
 }
+
+@Composable
+private fun TaskActionButton(
+    item: ChecklistItem,
+    selectedDate: LocalDate,
+    currentDate: LocalDate,
+    showActionSheet: (@Composable () -> Unit) -> Unit,
+    hideActionSheet: () -> Unit,
+    showDialog: (@Composable () -> Unit) -> Unit,
+    checklistViewModel: ChecklistViewModel,
+) {
+    val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
+    IconButton(onClick = {
+        showActionSheet {
+            TaskActionSheetContent(
+                isTaskRecurring = item.isRecurring(),
+                canEditRecurrence = selectedDate == currentDate,
+                deleteTask = {
+                    hideActionSheet()
+                    item.apply {
+                        if (isRecurring()) {
+                            showDialog {
+                                ChecklistDialog(
+                                    variant = ChecklistDialogVariant.DeleteTaskConfirmation(
+                                        handleSingleInstanceSave = {
+                                            checklistViewModel.delete(this.id)
+                                            focusManager.clearFocus()
+                                        },
+                                        handleAllInstancesSave = {
+                                            checklistViewModel.delete(
+                                                this.id,
+                                                includeAllFutureInstances = true
+                                            )
+                                            focusManager.clearFocus()
+                                        }
+                                    )
+                                )
+                            }
+                        } else {
+                            checklistViewModel.delete(this.id)
+                        }
+                    }
+                },
+                repeatTask = {
+                    hideActionSheet()
+                    checklistViewModel.setItemRecurrence(
+                        item.id,
+                        ItemFrequency.DAILY
+                    )
+                    SnackbarManager.show(context.getString(R.string.task_set_to_recur_daily))
+                },
+                stopRecurrence = {
+                    hideActionSheet()
+                    checklistViewModel.removeItemRecurrence(item.id)
+                    SnackbarManager.show(context.getString(R.string.cancelled_daily_recurrence))
+                },
+                dismiss = {
+                    hideActionSheet()
+                },
+            )
+        }
+    }) {
+        Icon(
+            Icons.Outlined.MoreHoriz,
+            stringResource(R.string.delete_item)
+        )
+    }
+}
+
+@Composable
+private fun TaskActionSheetContent(
+    canEditRecurrence: Boolean,
+    isTaskRecurring: Boolean,
+    deleteTask: () -> Unit,
+    repeatTask: () -> Unit,
+    stopRecurrence: () -> Unit,
+    dismiss: () -> Unit,
+) {
+
+    @Composable
+    fun RecurrenceButton() {
+        var label = stringResource(R.string.repeat_daily)
+        var onClick = repeatTask
+
+        if (isTaskRecurring) {
+            label = stringResource(R.string.stop_repeating)
+            onClick = stopRecurrence
+        }
+
+        Box(
+            modifier = Modifier.clip(
+                RoundedCornerShape(
+                    topStart = 8.dp,
+                    topEnd = 8.dp,
+                )
+            )
+        ) {
+            ListItem(
+                modifier = Modifier.clickable {
+                    onClick.invoke()
+                },
+                leadingContent = {
+                    Icon(
+                        painter = painterResource(id = R.drawable.repeat),
+                        contentDescription = stringResource(R.string.repeat_daily)
+                    )
+                },
+                headlineContent = {
+                    Text(
+                        text = label,
+                        style = typography(textVariant = TextVariant.Button)
+                    )
+                }
+            )
+        }
+    }
+
+    @Composable
+    fun DeleteButton() {
+        Box(
+            modifier = Modifier.clip(
+                RoundedCornerShape(
+                    bottomStart = 8.dp,
+                    bottomEnd = 8.dp,
+                )
+            )
+        ) {
+            ListItem(
+                modifier = Modifier.clickable {
+                    deleteTask()
+                },
+                leadingContent = {
+                    Icon(
+                        imageVector = Icons.Outlined.Delete,
+                        contentDescription = stringResource(R.string.repeat_daily),
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                },
+                headlineContent = {
+                    Text(
+                        text = stringResource(R.string.delete),
+                        style = typography(textVariant = TextVariant.Button)
+                            .copy(color = MaterialTheme.colorScheme.error)
+                    )
+                }
+            )
+        }
+    }
+
+    @Composable
+    fun DismissButton() {
+        Box(
+            modifier = Modifier.clip(
+                RoundedCornerShape(8.dp)
+            )
+        ) {
+            ListItem(
+                modifier = Modifier.clickable {
+                    dismiss()
+                },
+                headlineContent = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = stringResource(R.string.dismiss),
+                            style = typography(textVariant = TextVariant.Button)
+                        )
+                    }
+                }
+            )
+        }
+    }
+
+
+    Column(
+        modifier = Modifier
+            .padding(horizontal = 20.dp)
+            .padding(bottom = 20.dp)
+            .background(shape = RoundedCornerShape(20.dp), color = Color.Unspecified)
+    ) {
+        if (canEditRecurrence) {
+            RecurrenceButton()
+            HorizontalDivider()
+        }
+        DeleteButton()
+        Spacer(Modifier.padding(vertical = 12.dp))
+        DismissButton()
+        Spacer(Modifier.padding(bottom = 12.dp))
+    }
+}
+
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

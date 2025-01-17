@@ -16,7 +16,7 @@ fun DialogProvider() {
     when (val state = dialogState) {
         is DialogState.Content -> {
             Dialog(
-                onDismissRequest = { viewModel.dismissDialog() },
+                onDismissRequest = { viewModel.hide() },
             ) {
                 state.content()
             }
