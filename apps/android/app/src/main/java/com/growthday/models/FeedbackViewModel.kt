@@ -39,7 +39,7 @@ class FeedbackViewModel @Inject constructor(
         "Community", "Profile", "Notes", "Notifications", "Other issue"
     )
 
-    fun submitFeedback(context: Context, email: String, onSuccess: () -> Unit) {
+    fun submitFeedback(context: Context, email: String, type: String, onSuccess: () -> Unit) {
         isSubmitting = true
 
         viewModelScope.launch {
@@ -48,6 +48,7 @@ class FeedbackViewModel @Inject constructor(
                 UserBackService(context).submitFeedback(
                     subject = title,
                     description = description,
+                    type = type,
                     primaryCategory = primaryCategory,
                     secondaryCategory = secondaryCategory,
                     imageUri = imageUri,

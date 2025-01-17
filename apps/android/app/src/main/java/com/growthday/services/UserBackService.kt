@@ -24,6 +24,7 @@ class UserBackService(private val context: Context) {
     suspend fun submitFeedback(
         subject: String,
         description: String,
+        type: String,
         primaryCategory: String,
         secondaryCategory: String,
         imageUri: Uri?,
@@ -49,7 +50,7 @@ class UserBackService(private val context: Context) {
             "title" to subject,
             "description" to description,
             "attachment" to "data:image/jpg;base64,$encodedAttachment",
-            "categories" to listOf("Mobile", primaryCategory, secondaryCategory).filter { it.isNotEmpty() }.joinToString(","),
+            "categories" to listOf("Mobile", type,  primaryCategory, secondaryCategory).filter { it.isNotEmpty() }.joinToString(","),
             "window_x" to windowBounds.widthPixels.toString(),
             "window_y" to windowBounds.heightPixels.toString(),
             "user_agent" to userAgent,

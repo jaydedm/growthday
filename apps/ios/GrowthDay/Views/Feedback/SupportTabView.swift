@@ -42,6 +42,7 @@ struct SupportTabView: View {
         .onAppear{
             viewModel.email = authSession.user?.email
             viewModel.name = userProfileViewModel.userProfile?.displayName
+            viewModel.type = "Support"
         }
     }
 

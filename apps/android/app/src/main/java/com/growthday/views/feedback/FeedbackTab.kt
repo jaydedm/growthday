@@ -106,6 +106,7 @@ fun FeedbackTab(
                 viewModel.submitFeedback(
                     context = context,
                     email = authSessionModel.email.value.orEmpty(),
+                    type = "Suggestion"
                 ) {
                     focusManager.clearFocus()
                     scope.launch {

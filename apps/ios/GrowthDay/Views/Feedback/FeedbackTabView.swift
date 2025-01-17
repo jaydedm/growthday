@@ -44,6 +44,7 @@ struct FeedbackTabView: View {
             .onAppear{
                 viewModel.email = authSession.user?.email
                 viewModel.name = userProfileViewModel.userProfile?.displayName
+                viewModel.type = "Suggestion"
             }
         }
     }

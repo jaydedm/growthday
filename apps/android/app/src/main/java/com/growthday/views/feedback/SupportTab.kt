@@ -100,7 +100,8 @@ fun SupportTab(
             ) {
                 viewModel.submitFeedback(
                     context = context,
-                    email = authSessionModel.email.value.orEmpty()
+                    email = authSessionModel.email.value.orEmpty(),
+                    type = "Support"
                 ) {
                     focusManager.clearFocus()
                     isSuccessToastPresented = true

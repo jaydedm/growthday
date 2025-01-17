@@ -14,6 +14,7 @@ class FeedbackViewModel {
     var growthCoin: GrowthCoinTransaction?
     var name: String? = nil
     var email: String? = nil
+    var type: String = ""
 
     let feedbackFeatureCategories = [
          "Home", "Journal", "Life scores", "Checklist", "Challenges", "Learn",
@@ -33,6 +34,7 @@ class FeedbackViewModel {
                     description: description,
                     primaryCategory: primaryCategory,
                     secondaryCategory: secondaryCategory,
+                    type: type,
                     name: name,
                     email: email,
                     image: image

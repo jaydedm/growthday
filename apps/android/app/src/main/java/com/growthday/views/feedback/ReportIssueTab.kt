@@ -95,7 +95,8 @@ fun ReportIssueTab(
         ) {
             viewModel.submitFeedback(
                 context = context,
-                email = authSessionModel.email.value.orEmpty()
+                email = authSessionModel.email.value.orEmpty(),
+                type = "Bug"
             ) {
                 focusManager.clearFocus()
                 scope.launch {
