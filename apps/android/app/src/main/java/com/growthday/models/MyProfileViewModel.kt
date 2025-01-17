@@ -278,7 +278,7 @@ class MyProfileViewModel @Inject constructor(
         }
     }
 
-    fun onRemoveImage(type: EditSettingsBottomSheetType, cdnId: String) {
+    fun onRemoveImage(type: EditSettingsBottomSheetType, cdnId: String?) {
         when (type) {
             EditSettingsBottomSheetType.AVATAR -> onRemoveAvatarImage(cdnId)
             EditSettingsBottomSheetType.COVER -> onRemoveCoverImage(cdnId)
@@ -286,31 +286,31 @@ class MyProfileViewModel @Inject constructor(
         }
     }
 
-    private fun onRemoveCoverImage(cdnId: String) {
+    private fun onRemoveCoverImage(cdnId: String?) {
         viewModelScope.launch {
-            removeCdnImage(cdnId)?.let {
-                val profile = userProfile.value
-                val updatedProfile = profile?.copyOfBuilder()?.cover(null)?.build()
+            cdnId?.let { removeCdnImage(it) }
 
-                updatedProfile?.let {
-                    updateUserProfileUseCase.invoke(it).collect { state ->
-                        userResponse.value = state
-                    }
+            val profile = userProfile.value
+            val updatedProfile = profile?.copyOfBuilder()?.cover(null)?.build()
+
+            updatedProfile?.let {
+                updateUserProfileUseCase.invoke(it).collect { state ->
+                    userResponse.value = state
                 }
             }
         }
     }
 
-    private fun onRemoveAvatarImage(cdnId: String) {
+    private fun onRemoveAvatarImage(cdnId: String?) {
         viewModelScope.launch {
-            removeCdnImage(cdnId)?.let {
-                val profile = userProfile.value
-                val updatedProfile = profile?.copyOfBuilder()?.profileImage(null)?.build()
+            cdnId?.let { removeCdnImage(it) }
 
-                updatedProfile?.let {
-                    updateUserProfileUseCase.invoke(it).collect { state ->
-                        userResponse.value = state
-                    }
+            val profile = userProfile.value
+            val updatedProfile = profile?.copyOfBuilder()?.profileImage(null)?.build()
+
+            updatedProfile?.let {
+                updateUserProfileUseCase.invoke(it).collect { state ->
+                    userResponse.value = state
                 }
             }
         }

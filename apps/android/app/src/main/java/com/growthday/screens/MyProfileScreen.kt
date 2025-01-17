@@ -188,9 +188,7 @@ fun MyProfileScreen(
                     EditSettingsBottomSheetType.COVER -> cover?.cdnId
                     else -> null
                 }
-                id?.let {
-                    viewModel.onRemoveImage(type, id)
-                }
+                viewModel.onRemoveImage(type, id)
             },
             onCreateImage = {
                 viewModel.onImageCreated(type)
