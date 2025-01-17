@@ -1,12 +1,13 @@
 'use client';
 
-import { useGraphqlClient } from '@/libs/amplify/client';
+import { useGetEntity } from '@/api/entities/use-get-entity';
 import { Editor } from '@/libs/editor';
 import { setEditorContent } from '@/libs/editor/utils';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { chatStore } from '@/stores/chat-store';
 import { playerStore } from '@/stores/player-store';
 import { snackbarStore } from '@/stores/snackbar-store';
+import { isUserDev } from '@/utils/acl';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import CheckOutlinedIcon from '@mui/icons-material/CheckOutlined';
@@ -25,6 +26,7 @@ import {
   useTheme
 } from '@mui/material';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
+import { useQueryClient } from '@tanstack/react-query';
 import { VirtuosoMessageListMethods } from '@virtuoso.dev/message-list';
 import { RichTextEditorRef } from 'mui-tiptap';
 import { RefObject, useEffect, useRef, useState } from 'react';
@@ -42,10 +44,7 @@ import {
 } from '../event-chat-hooks/event-chat-async-hooks';
 import { useOnUpdateChatRoomSubscription } from '../event-chat-hooks/event-chat-subscription-hooks';
 import { EventChatMessage, PinnedState } from '../types';
-import { isUserDev } from '@/utils/acl';
 import { ChatDevTools } from './chat-dev-tools';
-import { useGetEntity } from '@/api/entities/use-get-entity';
-import { useQueryClient } from '@tanstack/react-query';
 
 interface ChatInputProps {
   slugId: string;
