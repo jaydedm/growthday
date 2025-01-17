@@ -119,10 +119,10 @@ struct LifeScoresAssessmentView<Content: View>: View {
             var _index = 0
             var emptyFound = false
             
-            while (!emptyFound) {
+            while !emptyFound && _index < assessmentPrompts.count {
                 if currentScores[assessmentPrompts[_index]] == nil {
                     withAnimation {
-                        selectedTab = assessmentPrompts[_index - 1]
+                        selectedTab = assessmentPrompts[max(0, _index - 1)]
                     }
                     emptyFound = true
                     break
