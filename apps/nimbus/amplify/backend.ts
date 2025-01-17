@@ -110,6 +110,10 @@ import {
   configureKajabiWebhookHandler,
   kajabiWebhookHandler
 } from './events/functions/kajabi-webhook-events/resource';
+import {
+  configureMeetupNotificationsHandler,
+  meetupNotificationsHandler
+} from './events/functions/meetup-notifications/resource';
 
 // Load .env file
 readEnv();
@@ -176,11 +180,12 @@ const backend = defineBackend({
 
   // Event handlers
   bodiEventHandler,
-  revenueCatToBrazeHandler,
-  stripeWebhookHandler,
   brazeEmailEventHandler,
   kajabiStripeWebhookHandler,
   kajabiWebhookHandler,
+  meetupNotificationsHandler,
+  revenueCatToBrazeHandler,
+  stripeWebhookHandler,
 
   createElrondUserHandler,
   dailyLifeScoreMigrationHandler,
@@ -258,14 +263,15 @@ const brazeEmailEventsConstruct = new BrazeEmailEventIntegrationConstruct(
 );
 
 configureBodiEventHandler(backend, partnerEventsConstruct);
+configureBrazeEmailEventWebhookHandler(backend, brazeEmailEventsConstruct);
+configureKajabiStripeWebhookHandler(backend, kajabiStripeWebhookConstruct);
+configureKajabiWebhookHandler(backend, kajabiWebhookConstruct);
+configureMeetupNotificationsHandler(backend);
 configureRevenueCatBrazeEvents(
   backend,
   brazeEventsConstruct.revenueCatToBrazeQueue
 );
 configureStripeWebhookHandler(backend, stripeWebhookConstruct);
-configureKajabiStripeWebhookHandler(backend, kajabiStripeWebhookConstruct);
-configureKajabiWebhookHandler(backend, kajabiWebhookConstruct);
-configureBrazeEmailEventWebhookHandler(backend, brazeEmailEventsConstruct);
 
 // Create a shared RudderStack role
 createRudderstackRole(eventsStack, [

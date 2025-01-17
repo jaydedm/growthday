@@ -86,6 +86,7 @@ import { userSchema } from './schema/user';
 import { userSubscriptionSchema } from './schema/user-subscription';
 import { kajabiStripeWebhookHandler } from '../events/functions/kajabi-stripe-webhook-events/resource';
 import { kajabiWebhookHandler } from '../events/functions/kajabi-webhook-events/resource';
+import { meetupNotificationsHandler } from '../events/functions/meetup-notifications/resource';
 
 const schema = a
   .schema({
@@ -142,10 +143,11 @@ const schema = a
     allow.resource(generateCourseCertificateHandler),
     // Event handlers
     allow.resource(bodiEventHandler),
-    allow.resource(revenueCatToBrazeHandler),
-    allow.resource(stripeWebhookHandler),
     allow.resource(kajabiStripeWebhookHandler),
     allow.resource(kajabiWebhookHandler),
+    allow.resource(meetupNotificationsHandler),
+    allow.resource(revenueCatToBrazeHandler),
+    allow.resource(stripeWebhookHandler),
 
     // Migration
     allow.resource(createElrondUserHandler),
