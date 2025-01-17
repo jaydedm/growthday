@@ -112,7 +112,14 @@ async function processBrazeEvent(
   }
 
   // 3. Send custom event to Braze
-  await sendCustomEvent(emailAddress, braze_id, event, payload, time, logger);
+  await sendCustomEvent(
+    emailAddress,
+    braze_id,
+    event,
+    payload ? payload : properties,
+    time,
+    logger
+  );
 
   logger.info('Successfully processed event', { emailAddress });
 }
