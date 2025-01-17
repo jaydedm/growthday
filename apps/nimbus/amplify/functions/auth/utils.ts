@@ -2,15 +2,12 @@ import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { UserType } from '@aws-sdk/client-cognito-identity-provider';
 import { Client } from 'aws-amplify/api';
-import { AxiosError } from 'axios';
 import { v4 as uuidv4 } from 'uuid';
 import type { Schema } from '../../data/resource';
+import { transformReferralCode } from '../../utils/referral-code';
 import { brazeAxios } from '../utils/braze';
 import { linkSocialAccount, updateUserAttributes } from '../utils/cognito';
-import {
-  createExternalIdentifierQuery,
-  upsertExternalIdentifier
-} from '../utils/external-identifiers';
+import { upsertExternalIdentifier } from '../utils/external-identifiers';
 import { firstPromoterAxios } from '../utils/first-promoter';
 import {
   CreateUserProfileInput,
@@ -465,10 +462,17 @@ export async function setupFirstpromoterAccount(
   } = input;
 
   logger.info(`Setting Firstpromoter account for email: ${email}`);
-  logger.debug('Firstpromoter account to be setup', { email, input });
 
   let firstPromoterUser: FirstpromoterUser | undefined;
   let shouldNeedUpdate = false;
+
+  const cleanReferralCode = transformReferralCode(referralCode);
+
+  logger.debug('Firstpromoter account to be setup', {
+    email,
+    input,
+    cleanReferralCode
+  });
 
   if (firstPromoterId) {
     try {
@@ -516,7 +520,7 @@ export async function setupFirstpromoterAccount(
           email,
           first_name: lastName,
           last_name: firstName,
-          ...(referralCode ? { ref_id: referralCode } : {}),
+          ...(cleanReferralCode ? { ref_id: cleanReferralCode } : {}),
           ...(paypalEmail ? { paypal_email: paypalEmail } : {})
         }
       );
@@ -535,7 +539,8 @@ export async function setupFirstpromoterAccount(
           firstName,
           lastName,
           customUuid,
-          email
+          email,
+          error
         });
       }
     }
@@ -565,8 +570,11 @@ export async function setupFirstpromoterAccount(
       attributesToUpdate['paypal_email'] = paypalEmail;
     }
 
-    if (referralCode && firstPromoterUser?.default_ref_id !== referralCode) {
-      attributesToUpdate['new_ref_id'] = referralCode;
+    if (
+      cleanReferralCode &&
+      firstPromoterUser?.default_ref_id !== cleanReferralCode
+    ) {
+      attributesToUpdate['new_ref_id'] = cleanReferralCode;
     }
 
     if (customUuid && firstPromoterUser?.cust_id !== customUuid) {
@@ -594,7 +602,8 @@ export async function setupFirstpromoterAccount(
           firstName,
           lastName,
           customUuid,
-          email
+          email,
+          error
         });
       }
     }

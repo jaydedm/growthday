@@ -28,11 +28,6 @@ export const handler: Schema['joinReferralProgram']['functionHandler'] = async (
 
     const { paypalEmail } = event.arguments;
 
-    if (!paypalEmail) {
-      logger.error('PayPal email is required');
-      throw new Error('PAYPAL_EMAIL_REQUIRED');
-    }
-
     const { username } = event.identity as AppSyncIdentityCognito;
 
     return upsertReferralProfile({ username, paypalEmail }, logger);

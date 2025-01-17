@@ -27,15 +27,6 @@ export const handler: Schema['updateReferralProfile']['functionHandler'] =
 
       const { paypalEmail, referralCode } = event.arguments;
 
-      if (!paypalEmail && !referralCode) {
-        logger.error(
-          `Missing parameters: ${!paypalEmail ? 'paypalEmail ' : ''}${
-            !referralCode ? 'referralCode' : ''
-          }`
-        );
-        throw new Error('MISSING_PARAMETERS');
-      }
-
       const { username } = event.identity as AppSyncIdentityCognito;
 
       return upsertReferralProfile(
