@@ -13,7 +13,7 @@ struct DeepLinkManager {
         YouStackDeepLinkManager()
     ]
 
-    func handleDeepLink(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, nestedTabRawValue: Binding<String>, player: MediaPlayerModel, publicProfileId: Binding<String>) async {
+    func handleDeepLink(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, nestedTabRawValue: Binding<String>, player: MediaPlayerModel, publicProfileId: Binding<String>) async -> Bool {
         // Convert the deep link URL to a relative path
         let relativePath = extractRelativePath(from: deepLink)
         
@@ -32,9 +32,11 @@ struct DeepLinkManager {
         // Pass the relative path to each handler
         for handler in features {
             if await handler.handle(deepLink: relativePath, navigationPath: navigationPath, selectedTab: selectedTab, nestedTabRawValue: nestedTabRawValue, player: player) {
-                return
+                return true
             }
         }
+        
+        return false
     }
     
     private func extractRelativePath(from urlString: String) -> String {
