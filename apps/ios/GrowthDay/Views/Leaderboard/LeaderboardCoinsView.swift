@@ -25,6 +25,8 @@ struct LeaderboardCoinsView: View {
         .refreshable {
             Task {
                 await leaderboards.getCoinsLeaderboard()
+                await leaderboards.getOwnerLeaderboard()
+                await userProfileViewModel.refetch()
             }
         }
         .background(.backgroundSecondary)
@@ -55,6 +57,9 @@ struct LeaderboardCoinsView: View {
                         }
                     }
                 }
+                .task{
+                    await leaderboards.getOwnerLeaderboard()
+                }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                 .background(.elevation1)
@@ -83,6 +88,9 @@ struct LeaderboardCoinsView: View {
                                 .typography(.heading4)
                         }
                     }
+                }
+                .task{
+                    await userProfileViewModel.refetch()
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
