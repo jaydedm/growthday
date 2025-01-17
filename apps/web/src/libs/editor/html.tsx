@@ -62,10 +62,16 @@ export function RenderHTML({
           '@supports (height: 1lh)': {
             'p:empty': {
               height: '1lh'
+            },
+            'div:empty': {
+              height: '1lh'
             }
           },
           '@supports not (height: 1lh)': {
             'p:empty::after': {
+              content: '"\\00A0"'
+            },
+            'div:empty::after': {
               content: '"\\00A0"'
             }
           }
