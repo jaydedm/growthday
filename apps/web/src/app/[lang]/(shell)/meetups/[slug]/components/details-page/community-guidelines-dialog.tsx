@@ -5,6 +5,7 @@ import {
   Box,
   Button,
   Checkbox,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
@@ -64,11 +65,15 @@ guidelines and you also agree to not encourage others to violate these guideline
 
 export type CommunityGuidelinesDialogProps = DialogProps & {
   onAccept?(): void | Promise<void>;
+  isAcceptingGuidelines?: boolean;
+  isSuccess?: boolean;
   reviewing?: boolean;
 };
 
 export function CommunityGuidelinesDialog({
   onAccept,
+  isAcceptingGuidelines,
+  isSuccess,
   reviewing,
   ...props
 }: CommunityGuidelinesDialogProps) {
@@ -81,11 +86,10 @@ export function CommunityGuidelinesDialog({
   const [loading, setLoading] = useState(false);
   const handleAccept = () => {
     if (isChecked && onAccept) {
-      try{
-        
+      try {
         setLoading(true);
         onAccept();
-      }finally{
+      } finally {
         setLoading(false);
       }
     }
@@ -99,7 +103,7 @@ export function CommunityGuidelinesDialog({
           <Box mt={2}>
             <FormControlLabel
               control={
-                <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
+                <Checkbox checked={isChecked} onChange={handleCheckboxChange} disabled={isAcceptingGuidelines} />
               }
               label={
                 <Trans id="meetup.details.communityGuidelines.conditions">
@@ -120,14 +124,21 @@ export function CommunityGuidelinesDialog({
             </Button>
             <LoadingButton
               onClick={handleAccept}
-              disabled={!isChecked}
+              disabled={!isChecked || isAcceptingGuidelines || isSuccess}
               color="primary"
               variant="contained"
               loading={loading}
             >
-              <Trans id="meetup.details.communityGuidelines.accept">
-                Accept
-              </Trans>
+              {isAcceptingGuidelines ? (
+                <CircularProgress
+                  size={20}
+                  sx={{color: 'white'}}
+                />
+              ) : (
+                <Trans id="meetup.details.communityGuidelines.accept">
+                  Accept
+                </Trans>
+              )}
             </LoadingButton>
           </>
         ) : (

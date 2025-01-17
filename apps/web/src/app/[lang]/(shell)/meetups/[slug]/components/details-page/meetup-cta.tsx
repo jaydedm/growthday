@@ -11,7 +11,7 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { ButtonProps } from '@mui/material';
+import { ButtonProps, CircularProgress } from '@mui/material';
 import dayjs from 'dayjs';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import urlJoin from 'proper-url-join';
@@ -186,12 +186,14 @@ function JoinButton({
 
   // Disable if not logged on, or if no room URL is present
   const disabled = !isLoggedIn || !meetup.roomUrl;
-  const { mutateAsync: updateAttributes } = useUpdateUserAttributes();
+  const { mutateAsync: updateAttributes, isPending: isAcceptingGuidelines, isSuccess } =
+    useUpdateUserAttributes();
 
   const handleUpdateAttributes = async (attributes: any) => {
     try {
       await updateAttributes(attributes, {
         onSuccess: () => {
+          communityGuidelinesDialogState.close();
           joinMeetup(
             {
               slugId: meetup.slugId
@@ -207,6 +209,7 @@ function JoinButton({
             }
           );
         },
+
         onError: (error) => {
           // Handle error here
           console.error('Failed to update attributes:', error);
@@ -220,6 +223,8 @@ function JoinButton({
   return (
     <>
       <CommunityGuidelinesDialog
+        isAcceptingGuidelines={isAcceptingGuidelines}
+        isSuccess={isSuccess}
         {...bindDialog(communityGuidelinesDialogState)}
         onAccept={() =>
           handleUpdateAttributes({
