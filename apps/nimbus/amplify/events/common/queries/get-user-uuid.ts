@@ -17,8 +17,8 @@ export const getUserUuidByUserIdQuery = /* GraphQL */ `
   query getUserUuidByUserIdQuery($owner: String!) {
     listUserExternalIdentifierByOwnerAndType(
       owner: $owner
-      filter: { type: { eq: UUID } }
       limit: 1000
+      type: {eq: "UUID"}
     ) {
       items {
         externalIdentifier
