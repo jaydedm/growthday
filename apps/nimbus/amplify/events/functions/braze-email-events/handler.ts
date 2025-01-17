@@ -69,10 +69,16 @@ async function processBrazeEvent(
 ): Promise<void> {
   const { detail, time } = parsedBody;
   const { properties } = detail;
-  const { event, payload } = properties;
+  const { payload, context } = properties;
 
+  let event = detail.event;
+  // If there is an event within the properties then use that one instead
+  if (properties?.event) {
+    event = properties.event;
+  }
+  //
   logger.info('Body attributes', { properties, time, event });
-  logger.debug('Event payload', { payload });
+  logger.debug('Event payload', { payload, context });
 
   // Extract email address this works with the form_submitted event
   let emailAddress = payload?.['Email Address']?.trim() ?? null;
