@@ -18,10 +18,16 @@ export type AddTeamMemberInput = {
     firstName?: string;
     lastName?: string;
   };
-  userResult: {
+  userResult?: {
     payload: {
       customUuid: string;
       sub: string;
+    };
+  };
+  checkUserResult: {
+    payload: {
+      userExists: boolean;
+      username?: string;
     };
   };
   owner: string;
@@ -40,11 +46,18 @@ export const handler: Handler<AddTeamMemberInput, AddTeamMemberOutput> = async (
   logger.addContext(context);
   const {
     user: { firstName, lastName, email },
-    userResult: {
-      payload: { sub: owner }
-    },
+    userResult: createUserResult,
+    checkUserResult,
     teamId
   } = event;
+
+  const owner =
+    createUserResult?.payload.sub ?? checkUserResult.payload.username;
+  logger.debug('Adding team member', { owner });
+
+  if (!owner) {
+    throw new Error('Owner not found');
+  }
 
   const input: CreateTeamMemberInput = {
     // constructing unique id for team member per team

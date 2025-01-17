@@ -11,7 +11,14 @@ export type GrantEntitlementInput = {
     firstName?: string;
     lastName?: string;
   };
-  userResult: {
+  checkUserResult: {
+    payload: {
+      userExists: boolean;
+      username?: string;
+      customUuid: string;
+    };
+  };
+  userResult?: {
     payload: {
       customUuid: string;
       sub: string | null | undefined;
@@ -39,14 +46,15 @@ export const handler: Handler<
   logger.addContext(context);
   logger.info('Received event', { event });
 
-  const { userResult, teamId, user } = event;
+  const { userResult: createUserResult, checkUserResult, teamId, user } = event;
 
-  if (!userResult.payload.customUuid || !teamId) {
-    logger.error('Missing customUuid or teamId');
+  const uuid =
+    createUserResult?.payload.customUuid ?? checkUserResult.payload.customUuid;
+
+  if (!uuid || !teamId) {
+    logger.error('Missing customUuid or teamId', { uuid, teamId });
     throw new Error('Missing customUuid or teamId');
   }
-
-  const uuid = userResult.payload.customUuid;
 
   // Fetch team details
   const team = await getTeam({ id: teamId }, logger);

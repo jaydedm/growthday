@@ -1,7 +1,7 @@
 import { Context, Handler } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { findUserByEmail } from '../../utils/cognito';
+import { findUserByEmail, getUserAttributesObject } from '../../utils/cognito';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 
 export interface CheckUserExistsInput {
@@ -53,9 +53,13 @@ export const handler: Handler<
 
   if (user?.Username) {
     logger.info('User found', { email });
+
+    const attributes = getUserAttributesObject(user.Attributes)
+
     return {
       userExists: true,
-      username: user.Username
+      username: user.Username,
+      customUuid: attributes['custom:uuid'] ?? ''
     };
   } else {
     logger.info('User not found', { email });
