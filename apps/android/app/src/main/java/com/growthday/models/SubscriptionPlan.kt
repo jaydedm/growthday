@@ -31,7 +31,6 @@ class SubscriptionPlan : UpdatedCustomerInfoListener, ViewModel() {
 
     init {
         Purchases.sharedInstance.updatedCustomerInfoListener = this
-        get()
     }
 
     override fun onReceived(newCustomerInfo: CustomerInfo) {
@@ -51,10 +50,6 @@ class SubscriptionPlan : UpdatedCustomerInfoListener, ViewModel() {
             refreshPlanDetails()
             syncSubscriptionAttributes()
         }
-    }
-
-    fun isExternallyManaged(): Boolean {
-        return customerInfo.value?.managementURL == null
     }
 
     private fun refreshSubscription() {
@@ -85,23 +80,25 @@ class SubscriptionPlan : UpdatedCustomerInfoListener, ViewModel() {
         }
     }
 
-    private fun refreshPlanDetails() {
-        val productId = currentSubscription?.value?.value?.productIdentifier
-        val planId =
-            currentSubscription?.value?.value?.productPlanIdentifier // needed for google subscriptions only
+    private suspend fun refreshPlanDetails() {
+        currentSubscription.value?.let { sub ->
+            val entitlementInfo = sub.value
+            val productId = entitlementInfo.productIdentifier
+            val planId = entitlementInfo.productPlanIdentifier
 
-        var id: String? = null
-
-        if (productId != null && planId != null) {
-            id = productId + ":" + planId
-        } else if (productId != null) {
-            id = productId
-        }
-
-        if (id != null) {
-            val product = SubscriptionProduct.values().firstOrNull { it.value == id }
-            if (product != null) {
-                name.value = product.displayName
+            if (planId != null) { // Google Subscription
+                SubscriptionProduct.byId("$productId:$planId")?.let {
+                    name.value = it.displayName
+                }
+            } else {
+                val product = RevenueCatService.productBy(productId)
+                if (product != null) { // Apple Subscription
+                    name.value = product.title
+                } else if (status.value == SubscriptionStatus.ACTIVE) { // Stripe Subscription
+                    Entitlement.fromValue(sub.key)?.let {
+                        name.value = it.displayName()
+                    }
+                }
             }
         }
     }

@@ -1,6 +1,6 @@
 package com.growthday.enums
 
-enum class SubscriptionProduct(val value: String) {
+enum class SubscriptionProduct(val id: String) {
     AUDIOBOOKS_UPGRADE_RECURRING("com.growthday.app.audiobooksupgrade.recurring"),
     GD_COURSES_RECURRING("com.growthday.app.gdcourses.recurring"),
     ALL_ACCESS_ANNUAL("com.growthday.app.allaccess.annual"),
@@ -34,6 +34,12 @@ enum class SubscriptionProduct(val value: String) {
     CONFIDENCE_MASTERCLASS_1("com.growthday.app.confidence_masterclass1"),
     STANDARD_MONTHLY("com.growthday.app.standard.monthly"),
     INFLUENCER_BUSINESS("com.growthday.app.Influencerbusiness");
+
+    companion object {
+        fun byId(id: String): SubscriptionProduct? {
+            return entries.firstOrNull { it.id == id }
+        }
+    }
 
     val displayName: String
         get() = when (this) {

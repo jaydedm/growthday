@@ -51,4 +51,13 @@ enum class Entitlement(val value: String) {
             )
         }
     }
+
+    fun displayName(): String {
+        return when (this) {
+            STARTER -> "Starter"
+            PRO -> "Pro"
+            MASTERY -> "Mastery"
+            else -> ""
+        }
+    }
 }

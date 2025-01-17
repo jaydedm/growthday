@@ -9,7 +9,6 @@ import com.revenuecat.purchases.LogLevel
 import com.revenuecat.purchases.Offering
 import com.revenuecat.purchases.Purchases
 import com.revenuecat.purchases.PurchasesConfiguration
-import com.revenuecat.purchases.PurchasesException
 import com.revenuecat.purchases.awaitCustomerInfo
 import com.revenuecat.purchases.awaitGetProducts
 import com.revenuecat.purchases.awaitLogIn
@@ -108,13 +107,12 @@ class RevenueCatService {
         }
 
         suspend fun productBy(id: String): StoreProduct? {
-            try {
-                return Purchases.sharedInstance.awaitGetProducts(listOf(id)).first()
-            } catch (e: PurchasesException) {
+            return try {
+                Purchases.sharedInstance.awaitGetProducts(listOf(id)).firstOrNull()
+            } catch (e: Exception) {
                 recordError(e)
+                null
             }
-
-            return null
         }
 
         suspend fun currentOffering(placement: OfferPlacement): Offering? {
