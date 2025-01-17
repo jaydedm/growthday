@@ -92,6 +92,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
           LOG_LEVEL: 'INFO',
           STATSIG_SERVER_SECRET_KEY:
             process.env.STATSIG_SERVER_SECRET_KEY ?? '',
+          ENVIRONMENT: process.env.ENVIRONMENT || 'prod',
           POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
           POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true'
         },
@@ -188,6 +189,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
           POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
           STATSIG_SERVER_SECRET_KEY:
             process.env.STATSIG_SERVER_SECRET_KEY ?? '',
+          ENVIRONMENT: process.env.ENVIRONMENT || 'prod',
           POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true'
         },
         timeout: cdk.Duration.seconds(20)
@@ -240,6 +242,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
           POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
           STATSIG_SERVER_SECRET_KEY:
             process.env.STATSIG_SERVER_SECRET_KEY ?? '',
+          ENVIRONMENT: process.env.ENVIRONMENT || 'prod',
           POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true'
         },
         timeout: cdk.Duration.seconds(20)
@@ -341,7 +344,9 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
           LOG_LEVEL: 'INFO',
           POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
           POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
-          STATSIG_SERVER_SECRET_KEY: process.env.STATSIG_SERVER_SECRET_KEY ?? ''
+          STATSIG_SERVER_SECRET_KEY:
+            process.env.STATSIG_SERVER_SECRET_KEY ?? '',
+          ENVIRONMENT: process.env.ENVIRONMENT || 'prod'
         },
         timeout: cdk.Duration.seconds(30)
       }

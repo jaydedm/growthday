@@ -156,6 +156,7 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
           LOG_LEVEL: 'INFO',
           STATSIG_SERVER_SECRET_KEY:
             process.env.STATSIG_SERVER_SECRET_KEY ?? '',
+          ENVIRONMENT: process.env.ENVIRONMENT || 'prod',
           POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
           POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
           USER_POOL_ID: this.backend.auth.resources.userPool.userPoolId
@@ -214,6 +215,7 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
           LOG_LEVEL: 'INFO',
           STATSIG_SERVER_SECRET_KEY:
             process.env.STATSIG_SERVER_SECRET_KEY ?? '',
+          ENVIRONMENT: process.env.ENVIRONMENT || 'prod',
           POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
           POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true'
         },

@@ -3,14 +3,14 @@ import Statsig from 'statsig-node-lite';
 const statsigSecretKey = process.env.STATSIG_SERVER_SECRET_KEY;
 
 let initialized = false;
-const env = process.env.ENVIRONMENT || 'dev';
+const env = process.env.ENVIRONMENT || 'prod';
 
 function getTier() {
-  if (env.toLowerCase().includes('prod')) {
-    return 'production';
+  if (env.toLowerCase().includes('dev')) {
+    return 'dev';
   }
 
-  return 'dev';
+  return 'production';
 }
 
 async function initializeStatsig() {
