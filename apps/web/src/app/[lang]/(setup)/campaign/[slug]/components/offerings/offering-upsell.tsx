@@ -15,7 +15,7 @@ import { OfferingGql } from '../../api/types';
 
 export type OfferingUpsellProps = AnalyticsProps & {
   offering: OfferingGql;
-  onNext?: (offeringId?: string, selectedProduct?: Product) => void;
+  onNext?: (offeringId: string, selectedProduct?: Product) => void;
   disabled?: boolean;
 };
 
@@ -102,7 +102,7 @@ export function OfferingUpsell({
     if (accept) {
       onNext?.(offering.id, selectedProduct);
     } else {
-      onNext?.();
+      onNext?.(offering.id);
     }
   };
 

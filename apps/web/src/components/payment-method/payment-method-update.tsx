@@ -150,7 +150,7 @@ function PaymentMethodForm({
               parent_id: analyticsParentId,
               context: {
                 ...analyticsContext,
-                last_4: stripeCard.card?.last4,
+                // last_4: stripeCard.card?.last4,
                 brand: stripeCard.card?.brand
               }
             });
@@ -165,7 +165,7 @@ function PaymentMethodForm({
               parent_id: analyticsParentId,
               context: {
                 ...analyticsContext,
-                last_4: stripeCard.card?.last4,
+                // last_4: stripeCard.card?.last4,
                 brand: stripeCard.card?.brand
               }
             });

@@ -1,14 +1,10 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import Stripe from 'stripe';
 import { Schema } from '../../data/resource';
-import {
-  EnumProductStore,
-  EnumProductSubscriptionGroup
-} from '../../strapi-data-sync/functions/sqs/strapi';
 import { getEnvVarBySuffix } from '../../utils/get-env-var-by-suffix';
 import { keyBy } from '../../utils/key-by';
 import { omitEmptyFields } from '../../utils/omit-empty-fields';
-import { listProductByStore } from '../payment/graphql/product';
+import { ProductByStore } from '../payment/graphql/product';
 import { getUserAttributes } from './cognito';
 import { getExternalIdentifierQuery } from './external-identifiers';
 import { stripeClient, StripeIntentType } from './stripe';
@@ -807,30 +803,17 @@ export async function createAndPayInvoice({
   return scaResult;
 }
 
-export async function findCurrentMembershipSubscription(
-  stripeCustomerId: string
+export function findCurrentMembershipSubscription(
+  stripeSubscriptions: Stripe.Subscription[],
+  dbProducts: ProductByStore[]
 ) {
-  logger.debug('Finding current membership subscription', { stripeCustomerId });
-
-  const stripe = await stripeClient();
-  const [stripeSubscriptions, dbProducts] = await Promise.all([
-    stripe.subscriptions.list({
-      customer: stripeCustomerId,
-      limit: 100
-    }),
-    listProductByStore(logger, {
-      store: EnumProductStore.STRIPE_GROWTHDAYINC,
-      subscriptionGroup: EnumProductSubscriptionGroup.MEMBERSHIP_PLANS
-    })
-  ]);
-
-  logger.debug('Retrieved stripe and db data', {
-    subscriptionCount: stripeSubscriptions.data.length,
-    productCount: dbProducts.length
+  logger.debug('Finding current membership subscription', {
+    stripeSubscriptions,
+    dbProducts
   });
 
   const productsByStripeId = keyBy(dbProducts, 'priceId');
-  const subscription = stripeSubscriptions.data.find((subscription) =>
+  const subscription = stripeSubscriptions.find((subscription) =>
     subscription.items.data.some((item) => productsByStripeId[item.price.id])
   );
 

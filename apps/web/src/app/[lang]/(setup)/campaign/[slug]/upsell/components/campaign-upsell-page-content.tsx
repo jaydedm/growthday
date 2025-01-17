@@ -234,7 +234,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
 
   const handleNext = (
     upsell: OfferingStackUpsell,
-    offeringId?: string,
+    offeringId: string,
     selectedProduct?: Product
   ) => {
     const nextUpsell = findNextUpsell(
@@ -266,6 +266,11 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         ...selectedOfferingProductsRef.current,
         { offeringId, product: selectedProduct }
       ];
+    } else if (offeringId) {
+      selectedOfferingProductsRef.current =
+        selectedOfferingProductsRef.current.filter(
+          (offeringProduct) => offeringProduct.offeringId !== offeringId
+        );
     }
 
     if (nextUpsell) {

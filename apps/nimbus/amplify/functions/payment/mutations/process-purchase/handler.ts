@@ -4,6 +4,10 @@ import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import { Stripe } from 'stripe';
 import type { Schema } from '../../../../data/resource';
 import { Logger } from '@aws-lambda-powertools/logger';
+import {
+  EnumProductStore,
+  EnumProductSubscriptionGroup
+} from '../../../../strapi-data-sync/functions/sqs/strapi';
 import { Nullable } from '../../../../types';
 import { grantEntitlement } from '../../../utils/revenue-cat';
 import { stripeClient } from '../../../utils/stripe';
@@ -20,6 +24,7 @@ import {
   verifyPaymentIntent
 } from '../../../utils/stripe-api';
 import { assertAuthValidation } from '../../../utils/validations';
+import { listProductByStore } from '../../graphql/product';
 import { listOfferingDetails, OfferingDetails } from './graphql';
 import {
   assertStripeExistingPurchasesValidation,
@@ -353,7 +358,7 @@ async function verifyPaymentIntents(
   }
 }
 
-function fetchStripeUserData({
+async function fetchStripeUserData({
   retrieveInvoices,
   retrieveSubscriptions,
   membershipPriceId,
@@ -372,28 +377,49 @@ function fetchStripeUserData({
     userInfo
   });
 
-  return Promise.all([
-    retrieveInvoices
-      ? stripe.invoices
-          .list({
-            customer: userInfo.stripeCustomerId,
-            limit: 100,
-            status: 'paid'
+  const [userInvoices, userSubscriptions, dbProducts, membershipStripePrice] =
+    await Promise.all([
+      retrieveInvoices
+        ? stripe.invoices
+            .list({
+              customer: userInfo.stripeCustomerId,
+              limit: 100,
+              status: 'paid'
+            })
+            .then((invoices) => invoices.data)
+        : Promise.resolve([]),
+
+      retrieveSubscriptions || membershipPriceId
+        ? stripe.subscriptions
+            .list({ customer: userInfo.stripeCustomerId, limit: 100 })
+            .then((subscriptions) =>
+              subscriptions.data.filter((subscription) =>
+                ['active', 'trialing', 'past_due'].includes(subscription.status)
+              )
+            )
+        : Promise.resolve([]),
+
+      membershipPriceId
+        ? listProductByStore(logger, {
+            store: EnumProductStore.STRIPE_GROWTHDAYINC,
+            subscriptionGroup: EnumProductSubscriptionGroup.MEMBERSHIP_PLANS
           })
-          .then((invoices) => invoices.data)
-      : Promise.resolve([]),
+        : [],
 
-    retrieveSubscriptions
-      ? stripe.subscriptions
-          .list({ customer: userInfo.stripeCustomerId, limit: 100 })
-          .then((subscriptions) => subscriptions.data)
-      : Promise.resolve([]),
+      membershipPriceId ? stripe.prices.retrieve(membershipPriceId) : null
+    ] as const);
 
-    membershipPriceId ? stripe.prices.retrieve(membershipPriceId) : null,
-    membershipPriceId
-      ? findCurrentMembershipSubscription(userInfo.stripeCustomerId)
-      : null
-  ] as const);
+  const existingMembershipSubscription = membershipPriceId
+    ? findCurrentMembershipSubscription(userSubscriptions, dbProducts)
+    : null;
+
+  return {
+    userInvoices,
+    userSubscriptions,
+    dbProducts,
+    membershipStripePrice,
+    existingMembershipSubscription
+  };
 }
 
 function getEpochTime(days: number): number {
@@ -459,12 +485,12 @@ async function processPurchases({
 
   const stripe = await stripeClient();
 
-  const [
+  const {
     userInvoices,
     userSubscriptions,
     membershipStripePrice,
     existingMembershipSubscription
-  ] = await fetchStripeUserData({
+  } = await fetchStripeUserData({
     stripe,
     userInfo,
     retrieveInvoices: !!offers?.length,
