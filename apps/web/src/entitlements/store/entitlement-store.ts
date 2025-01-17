@@ -5,6 +5,7 @@ type EntitlementStore = {
   // Dev only store values
   devEntitlements: string[];
   devOverride: boolean;
+  devOpen: boolean;
   entity: EntityItem | null;
 
   // User store values
@@ -15,12 +16,14 @@ type EntitlementStore = {
 export const entitlementsStore = createStore('entitlements')<EntitlementStore>({
   devEntitlements: [],
   devOverride: false,
+  devOpen: false,
   entity: null,
   upsellOfferingModalId: '',
   isRefreshingEntitlements: false
 }).extendActions((set) => ({
   resetState: () => {
     set.devOverride(false);
+    set.devOpen(false);
     set.devEntitlements([]);
     set.entity(null);
   }

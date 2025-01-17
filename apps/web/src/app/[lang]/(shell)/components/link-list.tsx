@@ -6,11 +6,15 @@ import { JournalIcon } from '@/assets/icons/menu/journal-icon';
 import { LearnIcon } from '@/assets/icons/menu/learn-icon';
 import { CommunityIcon } from '@/assets/icons/menu/community-icon';
 import { LifeScoresIcon } from '@/assets/icons/menu/life-scores-icon';
+import { entitlementsStore } from '@/entitlements/store/entitlement-store';
+import BugReportOutlinedIcon from '@mui/icons-material/BugReportOutlined';
 import { NoteIcon } from '@/assets/icons/menu/note-icon';
 import { PlanIcon } from '@/assets/icons/menu/plan-icon';
 import { SettingsIcon } from '@/assets/icons/menu/settings-icon';
 import { getPathLocale } from '@/i18n/utils/get-path-locale';
 import { useAppStore } from '@/stores/app-store-provider';
+import { useAuthStore } from '@/stores/auth-store-provider';
+import { isUserDev } from '@/utils/acl';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { listItemButtonClasses, SvgIconProps } from '@mui/material';
@@ -49,6 +53,10 @@ export function LinkList(props: ListProps) {
   const { i18n } = useLingui();
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.only('sm'));
+
+  const authStore = useAuthStore();
+  const user = authStore.useTracked.user();
+  const isDev = isUserDev(user);
 
   const topMenuItems: MenuItem[] = [
     {
@@ -103,6 +111,17 @@ export function LinkList(props: ListProps) {
   ];
 
   const bottomMenuItems: MenuItem[] = [
+    ...(isDev
+      ? [
+        {
+          id: 'nav-devtools',
+          Icon: BugReportOutlinedIcon,
+          title: <Trans id="left-nav.dev-tools">DevTools</Trans>,
+          ariaLabel: i18n.t('left-nav.dev-tools'),
+          onClick: () => entitlementsStore.set.devOpen(true)
+        }
+      ]
+      : []),
     {
       id: 'nav-feedback',
       Icon: FeedbackIcon,

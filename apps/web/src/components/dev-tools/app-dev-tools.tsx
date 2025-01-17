@@ -2,9 +2,10 @@
 
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { isUserDev } from '@/utils/acl';
-import Paper from '@mui/material/Paper';
+import Drawer from '@mui/material/Drawer';
 import Typography from '@mui/material/Typography';
 import dynamic from 'next/dynamic';
+import { entitlementsStore } from '@/entitlements/store/entitlement-store';
 
 const SelectUserEntitlements = dynamic(
   () =>
@@ -17,16 +18,23 @@ const SelectUserEntitlements = dynamic(
 export function AppDevTools() {
   const authStore = useAuthStore();
   const user = authStore.useTracked.user();
+  const devOpen = entitlementsStore.useTracked.devOpen();
 
   if (!isUserDev(user)) return null;
 
   return (
-    <Paper sx={{ p: 3, m: 3 }}>
+    <Drawer
+      open={devOpen}
+      onClose={() => entitlementsStore.set.devOpen(false)}
+      variant="temporary"
+      anchor="bottom"
+      PaperProps={{ sx: { p: 2 } }}
+    >
       <Typography gutterBottom variant="h6" component="div">
         Developer Tools
       </Typography>
       <SelectUserEntitlements />
       <div id="chat-dev-tools"></div>
-    </Paper>
+    </Drawer>
   );
 }
