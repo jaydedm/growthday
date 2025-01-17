@@ -1,4 +1,22 @@
+/**
+ * Braze Integration Best Practices:
+ *
+ * 1. Use the Braze "users/track" endpoint to create anonymous profiles with the email attribute (success response is asynchronous).
+ * 2. Verify the user has been created successfully in Braze.
+ * 3. Send the custom event ("email_opt-in") separately using the "users/track" endpoint, referencing the user_alias.
+ *    - Do not include this event when creating the anonymous profile to avoid potential race conditions.
+ *
+ * Problem Context:
+ * When a user signs up with their email:
+ * - An anonymous user is created with a user_alias but no email attached. This causes the user to qualify for campaigns but not receive emails.
+ * - A separate "known" user is created with an external_id and email but does not trigger the campaign.
+ *
+ * Solution:
+ * Follow the steps above to ensure proper creation and event tracking.
+ */
+
 import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { SQSEvent, SQSHandler, SQSRecord } from 'aws-lambda';
 import {
   BrazeExportUserRequest,
@@ -9,91 +27,27 @@ import {
 } from '../../../functions/utils/braze';
 
 export const logger = new Logger({
-  logLevel: 'INFO',
+  logLevel: (process.env.LOG_LEVEL || 'INFO') as LogLevel,
   serviceName: 'BrazeEmailEventHandler'
 });
 
 // Rewrite incoming events to the better names.
 const eventNameMapping: Record<string, string> = {
-  'form_submission.created': 'form_submitted'
-  // Add more mappings here as needed
+  'form_submission.created': 'form_submitted',
+  'Email Opt-In': 'email_opt-in'
 };
 
 export const handler: SQSHandler = async (event: SQSEvent): Promise<void> => {
-  logger.info('Received SQS event', { event });
+  logger.debug('Received SQS event', { event });
 
   for (const record of event.Records) {
     try {
-      logger.info('processing record', { record });
+      logger.info('Processing message Id', { messageId: record.messageId });
+      logger.debug('Processing record', { record });
+
       const parsedBody = parseSQSMessage(record);
-      logger.info('parsedBody', { parsedBody });
-      const { detail, time } = parsedBody;
-      const { properties } = detail;
-      const { event, payload } = properties;
-
-      logger.info('body attributes', { properties, time, event, payload });
-
-      // Extract email address and form_title
-      const emailAddress = payload?.['Email Address']?.trim() ?? null;
-      const formTitle = payload?.['form_title']?.trim() ?? null;
-
-      if (!emailAddress) {
-        logger.error('Missing Email Address in payload', { payload });
-        continue;
-      }
-
-      if (!formTitle) {
-        logger.warn('Missing form_title in payload', { payload });
-      }
-
-      // 1. Look up user in Braze using email address
-      const brazeExportRequest: BrazeExportUserRequest = {
-        email_address: emailAddress,
-        fields_to_export: ['external_id', 'braze_id', 'email', 'phone']
-      };
-
-      logger.info('Looking up Braze user', { brazeExportRequest });
-
-      const exportResponse = await brazeExportUsers(brazeExportRequest, logger);
-
-      const brazeUser = extractBrazeUser(exportResponse.data);
-      let braze_id = undefined;
-      let external_id = undefined;
-      if (brazeUser) {
-        braze_id = brazeUser.braze_id;
-        external_id = brazeUser.external_id;
-      }
-
-      // 2. Transform event into the required format
-      const trackRequest: BrazeTrackRequest = {
-        attributes: [
-          {
-            email: braze_id ? undefined : emailAddress,
-            braze_id,
-            _update_existing_only: false,
-            user_alias: {
-              alias_name: emailAddress,
-              alias_label: 'email'
-            }
-          }
-        ],
-        events: [
-          brazeTransformEvent({
-            name: eventNameMapping[event] || event,
-            braze_id,
-            email: emailAddress,
-            time: time,
-            properties: payload
-          })
-        ]
-      };
-
-      logger.info('Sending transformed event to Braze', { trackRequest });
-
-      // 3. Send transformed event to Braze
-      await brazeTrackUsers(trackRequest, logger);
-
-      logger.info('Successfully processed event', { emailAddress });
+      logger.debug('Parsed body', { parsedBody });
+      await processBrazeEvent(parsedBody, logger);
     } catch (error: any) {
       logger.error('Error processing SQS record', {
         record,
@@ -105,13 +59,141 @@ export const handler: SQSHandler = async (event: SQSEvent): Promise<void> => {
 };
 
 /**
+ * Processes a single Braze event.
+ * @param parsedBody - Parsed body of the SQS message
+ * @param logger - Logger instance
+ */
+async function processBrazeEvent(
+  parsedBody: any,
+  logger: Logger
+): Promise<void> {
+  const { detail, time } = parsedBody;
+  const { properties } = detail;
+  const { event, payload } = properties;
+
+  logger.info('Body attributes', { properties, time, event });
+  logger.debug('Event payload', { payload });
+
+  // Extract email address this works with the form_submitted event
+  let emailAddress = payload?.['Email Address']?.trim() ?? null;
+  if (!emailAddress) {
+    // Try other places in the events to find the email address
+    emailAddress = properties.context.email;
+  }
+  if (!emailAddress) {
+    emailAddress = properties.email;
+  }
+
+  logger.debug('Email Address found', { emailAddress });
+  if (!emailAddress) {
+    logger.error('Missing Email Address in payload', { payload });
+    return;
+  }
+
+  // 1. Look up user in Braze using email address
+  const brazeUser = await lookupBrazeUser(emailAddress, logger);
+  let braze_id = brazeUser?.braze_id;
+
+  // 2. Create anonymous profile with email attribute if the users doesn't exist
+  if (!braze_id) {
+    await createAnonymousProfile(emailAddress, logger);
+
+    // Lookup the users again in Braze
+    const newBrazeUser = await lookupBrazeUser(emailAddress, logger);
+    braze_id = newBrazeUser?.braze_id;
+  }
+
+  // 3. Send custom event to Braze
+  await sendCustomEvent(emailAddress, braze_id, event, payload, time, logger);
+
+  logger.info('Successfully processed event', { emailAddress });
+}
+
+/**
+ * Looks up a Braze user by email.
+ * @param emailAddress - Email address to look up
+ * @param logger - Logger instance
+ * @returns Braze user information
+ */
+async function lookupBrazeUser(emailAddress: string, logger: Logger) {
+  const brazeExportRequest: BrazeExportUserRequest = {
+    email_address: emailAddress,
+    fields_to_export: ['external_id', 'braze_id', 'email', 'phone']
+  };
+
+  logger.info('Looking up Braze user', { brazeExportRequest });
+
+  const exportResponse = await brazeExportUsers(brazeExportRequest, logger);
+  return extractBrazeUser(exportResponse.data);
+}
+
+/**
+ * Creates an anonymous profile in Braze with the given email address.
+ * @param emailAddress - Email address to associate with the profile
+ * @param logger - Logger instance
+ */
+async function createAnonymousProfile(emailAddress: string, logger: Logger) {
+  const createAnonymousProfileRequest: BrazeTrackRequest = {
+    attributes: [
+      {
+        email: emailAddress,
+        user_alias: {
+          alias_name: emailAddress,
+          alias_label: 'email'
+        }
+      }
+    ]
+  };
+
+  logger.info('Creating anonymous profile in Braze', {
+    createAnonymousProfileRequest
+  });
+  await brazeTrackUsers(createAnonymousProfileRequest, logger);
+}
+
+/**
+ * Sends a custom event to Braze.
+ * @param emailAddress - Email address of the user
+ * @param event - Event name
+ * @param payload - Event payload
+ * @param time - Event time
+ * @param logger - Logger instance
+ */
+async function sendCustomEvent(
+  emailAddress: string,
+  braze_id: string | undefined,
+  event: string,
+  payload: any,
+  time: string,
+  logger: Logger
+) {
+  const trackEventRequest: BrazeTrackRequest = {
+    events: [
+      brazeTransformEvent({
+        name: eventNameMapping[event] || event,
+        user_alias: {
+          alias_name: emailAddress,
+          alias_label: 'email'
+        },
+        braze_id,
+        time: time,
+        properties: payload
+      })
+    ]
+  };
+
+  logger.info('Sending custom event to Braze', { trackEventRequest });
+  await brazeTrackUsers(trackEventRequest, logger);
+}
+
+/**
  * Parses an SQS record body safely.
  * @param record - Single SQS message record
  * @returns Parsed SQS message body
  */
 function parseSQSMessage(record: SQSRecord): any {
   try {
-    logger.info('body', { body: record.body });
+    logger.info('Body', { body: record.body });
     return JSON.parse(record.body);
   } catch (error) {
     throw new Error(`Invalid SQS message format: ${error}`);
