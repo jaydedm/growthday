@@ -92,6 +92,7 @@ async function processBrazeEvent(
 
   // 1. Look up user in Braze using email address
   const brazeUser = await lookupBrazeUser(emailAddress, logger);
+  logger.debug('lookupBrazeUser(1):', { brazeUser });
   let braze_id = brazeUser?.braze_id;
 
   // 2. Create anonymous profile with email attribute if the users doesn't exist
@@ -100,6 +101,7 @@ async function processBrazeEvent(
 
     // Lookup the users again in Braze
     const newBrazeUser = await lookupBrazeUser(emailAddress, logger);
+    logger.debug('lookupBrazeUser(2):', { newBrazeUser });
     braze_id = newBrazeUser?.braze_id;
   }
 
@@ -133,6 +135,7 @@ async function lookupBrazeUser(emailAddress: string, logger: Logger) {
  * @param logger - Logger instance
  */
 async function createAnonymousProfile(emailAddress: string, logger: Logger) {
+  logger.debug('Creating AnonymousProfile', { emailAddress });
   const createAnonymousProfileRequest: BrazeTrackRequest = {
     attributes: [
       {
@@ -148,7 +151,8 @@ async function createAnonymousProfile(emailAddress: string, logger: Logger) {
   logger.info('Creating anonymous profile in Braze', {
     createAnonymousProfileRequest
   });
-  await brazeTrackUsers(createAnonymousProfileRequest, logger);
+  const response = await brazeTrackUsers(createAnonymousProfileRequest, logger);
+  logger.debug('Create annoymous response', { response });
 }
 
 /**
@@ -167,6 +171,7 @@ async function sendCustomEvent(
   time: string,
   logger: Logger
 ) {
+  logger.info('sendCustomEvent', { emailAddress, braze_id, event, payload });
   const trackEventRequest: BrazeTrackRequest = {
     events: [
       brazeTransformEvent({
