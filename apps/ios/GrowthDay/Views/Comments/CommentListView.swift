@@ -53,8 +53,12 @@ struct CommentListView: View {
                             focusedField?.wrappedValue = .none
                         }
                     }else{
-                        NavigationStack{
+                        if openReplyInSheet{
                             CommentItems(proxy: proxy)
+                        }else{
+                            NavigationStack{
+                                CommentItems(proxy: proxy)
+                            }
                         }
                     }
                 }

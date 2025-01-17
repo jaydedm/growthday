@@ -117,6 +117,11 @@ struct AuthenticatedStack: View {
                 handleDeeplink(validURL)
             }
         }
+        .environment(\.openURL, OpenURLAction { url in
+            handleDeeplink(url)
+            return .handled
+        })
+
     }
     private func tabSelection() -> Binding<AuthenticatedStackTab> {
           Binding {
@@ -174,7 +179,7 @@ struct AuthenticatedStack: View {
         guard let url = newValue else { return }
 
         Task {
-            await deepLinkManager.handleDeepLink(
+            let handled = await deepLinkManager.handleDeepLink(
                 deepLink: url.absoluteString.lowercased(),
                 navigationPath: $navigationPath,
                 selectedTab: $mainTabNavigator.selectedTab,
@@ -183,6 +188,14 @@ struct AuthenticatedStack: View {
                 publicProfileId: $publicProfileId
             )
             BranchService.url = nil
+
+            if !handled {
+                if UIApplication.shared.canOpenURL(url) {
+                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                } else {
+                    print("Invalid or unsupported URL")
+                }
+            }
         }
     }
 }
