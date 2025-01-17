@@ -29,8 +29,6 @@ class RevenueCatService {
             try {
                 val customerInfo = Purchases.sharedInstance.awaitCustomerInfo()
                 return checkEntitlements(customerInfo, entitlements)
-            } catch (e: UninitializedPropertyAccessException) {
-                recordError(e)
             } catch (e: Exception) {
                 recordError(e)
             }
@@ -41,9 +39,6 @@ class RevenueCatService {
             return try {
                 val customerInfo = Purchases.sharedInstance.awaitCustomerInfo()
                 customerInfo.entitlements.active.keys.mapNotNull { Entitlement.fromValue(it) }
-            } catch (e: UninitializedPropertyAccessException) {
-                recordError(e)
-                return emptyList()
             } catch (e: Exception) {
                 recordError(e)
                 return emptyList()
@@ -63,20 +58,25 @@ class RevenueCatService {
 
         suspend fun signOut() {
             try {
-                Purchases.sharedInstance.awaitLogOut()
-            } catch (e: UninitializedPropertyAccessException) {
+                Purchases.sharedInstance.apply {
+                    if (isAnonymous.not()) {
+                        awaitLogOut()
+                    }
+                }
+            } catch (e: Exception) {
                 recordError(e)
             }
         }
 
         fun setAttributes(attributes: Map<String, String>) {
-
             try {
-                Purchases.sharedInstance.setAttributes(attributes)
-                Purchases.sharedInstance.syncAttributesAndOfferingsIfNeededWith({
-                    print("Error syncing customer attributes: $it")
-                }) {}
-            } catch (e: UninitializedPropertyAccessException) {
+                Purchases.sharedInstance.apply {
+                    setAttributes(attributes)
+                    syncAttributesAndOfferingsIfNeededWith({
+                        print("Error syncing customer attributes: $it")
+                    }) {}
+                }
+            } catch (e: Exception) {
                 recordError(e)
             }
         }
@@ -119,8 +119,6 @@ class RevenueCatService {
             try {
                 val offering = Purchases.sharedInstance.awaitOfferings()
                 return offering.getCurrentOfferingForPlacement(placementId = placement.value)
-            } catch (e: UninitializedPropertyAccessException) {
-                recordError(e)
             } catch (e: Exception) {
                 recordError(e)
             }
