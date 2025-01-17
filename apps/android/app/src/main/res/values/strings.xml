@@ -54,6 +54,7 @@
   <string name="error_invalid_password">Choose a password with at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols.</string>
   <string name="error_passwords_do_not_match">Passwords do not match</string>
   <string name="error_required">Required</string>
+  <string name="evening_reflection">Evening Reflection</string>
   <string name="featured_video_thumbnail_image">Featured Video Thumbnail Image</string>
   <string name="feedback">Feedback</string>
   <string name="feedback_label">Feedback</string>

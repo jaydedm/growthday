@@ -147,6 +147,7 @@
   <string name="error_invalid_zip_code">Should be a valid postcode</string>
   <string name="error_passwords_do_not_match">Passwords do not match</string>
   <string name="error_required">Required</string>
+  <string name="evening_reflection">Evening Reflection</string>
   <string name="event_detail_label">Event Details</string>
   <string name="event_has_ended">Event has ended</string>
   <string name="expired">Expired</string>

@@ -1,5 +1,5 @@
 {
-  "name": "nimbus",
+  "name": "android",
   "version": "1.0.0",
   "private": true,
   "description": "Npm project for generating Nimbus outputs/artifacts",

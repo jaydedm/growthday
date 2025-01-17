@@ -114,7 +114,6 @@
   <string name="dismiss">Dismiss</string>
   <string name="download">Download</string>
   <string name="downloading_file">Downloading file…</string>
-  <string name="downloading_file">Downloading file…</string>
   <string name="draft">Draft</string>
   <string name="earn_25_percent_first_order_commission">You’ll earn 25%% first order commissions on these referred member levels:</string>
   <string name="earn_25_percent_recurring_commission">You’ll earn 25%% recurring commission on these referred member levels:</string>
@@ -149,11 +148,11 @@
   <string name="error_invalid_zip_code">Should be a valid zip code</string>
   <string name="error_passwords_do_not_match">Passwords do not match</string>
   <string name="error_required">Required</string>
+  <string name="evening_reflection">Evening Reflection</string>
   <string name="event_detail_label">Event Details</string>
   <string name="event_has_ended">Event has ended</string>
   <string name="expired">Expired</string>
   <string name="explore">Explore</string>
-  <string name="failed_to_download_file">Failed to download file</string>
   <string name="failed_to_download_file">Failed to download file</string>
   <string name="family">Family</string>
   <string name="feature_request_for">Feature Request for</string>
@@ -445,8 +444,6 @@
   <string name="rsvp_going">%1$d Going</string>
   <string name="save">Save</string>
   <string name="score_your_day">Score Your Day</string>
-  <string name="score_your_day">Score Your Day</string>
-  <string name="score_your_day_capture_gratitude">Capture gratitude and score your habits</string>
   <string name="score_your_day_capture_gratitude">Capture gratitude and score your habits</string>
   <string name="search_label">Search</string>
   <string name="search_topics_or_teachers">Search Topics or Teachers</string>
