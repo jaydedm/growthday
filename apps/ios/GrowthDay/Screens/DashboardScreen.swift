@@ -129,7 +129,8 @@ struct DashboardScreen: View {
                 if growthLoop.isShowingCompletionAlert {
                     Task {
                         streaks.addOptimisticStreak()
-                        await streaks.updateStreaks()  
+                        await streaks.updateStreaks()
+                        streaks.updateWeeklyStreakStatus()
                         await GrowthCoinModel.createTransaction(
                             coinsAdded: 5,
                             source: .dashboard,

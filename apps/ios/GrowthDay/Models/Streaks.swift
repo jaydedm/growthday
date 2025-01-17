@@ -74,10 +74,17 @@ class Streaks {
     @MainActor
     func addOptimisticStreak() {
         activeCount += 1
+        let calendar = Calendar.current
+        let today = Date()
+        var startDateString = calendar.startOfDay(for: today).formatted(as: "yyyy-MM-dd")
+        
+        guard let start = try? Temporal.Date(iso8601String: startDateString) else {
+            return
+        }
         streaks.append(
             DashboardStreak(
-                startDate: Temporal.Date.now(),
-                lastActiveDate: Temporal.Date.now(),
+                startDate: start,
+                lastActiveDate: start,
                 count: 0,
                 owner: ""
             )
