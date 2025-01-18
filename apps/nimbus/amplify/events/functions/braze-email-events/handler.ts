@@ -100,6 +100,7 @@ async function processBrazeEvent(
   const brazeUser = await lookupBrazeUser(emailAddress, logger);
   logger.debug('lookupBrazeUser(1):', { brazeUser });
   let braze_id = brazeUser?.braze_id;
+  let external_id = brazeUser?.external_id;
 
   // 2. Create anonymous profile with email attribute if the users doesn't exist
   if (!braze_id) {
@@ -114,6 +115,7 @@ async function processBrazeEvent(
   // 3. Send custom event to Braze
   await sendCustomEvent(
     emailAddress,
+    external_id,
     braze_id,
     event,
     payload ? payload : properties,
@@ -178,6 +180,7 @@ async function createAnonymousProfile(emailAddress: string, logger: Logger) {
  */
 async function sendCustomEvent(
   emailAddress: string,
+  external_id: string | undefined,
   braze_id: string | undefined,
   event: string,
   payload: any,
@@ -189,11 +192,12 @@ async function sendCustomEvent(
     events: [
       brazeTransformEvent({
         name: eventNameMapping[event] || event,
-        user_alias: {
-          alias_name: emailAddress,
-          alias_label: 'email'
-        },
-        braze_id,
+        //user_alias: {
+        //  alias_name: emailAddress,
+        //  alias_label: 'email'
+        //},
+        external_id,
+        braze_id: external_id ? undefined : braze_id,
         time: time,
         properties: payload
       })
