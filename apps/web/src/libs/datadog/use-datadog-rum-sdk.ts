@@ -50,7 +50,7 @@ export function useDatadogRumSdk() {
           service: 'elrond-web',
           env: APP_ENV,
           sessionSampleRate: 100,
-          sessionReplaySampleRate: 20,
+          sessionReplaySampleRate: 100,
           trackUserInteractions: true,
           trackResources: true,
           trackLongTasks: true,
