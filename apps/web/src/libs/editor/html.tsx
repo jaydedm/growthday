@@ -3,6 +3,7 @@
 import Box, { BoxProps } from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import parse, {
+  attributesToProps,
   DOMNode,
   domToReact,
   HTMLReactParserOptions
@@ -22,23 +23,24 @@ const options: HTMLReactParserOptions = {
   replace: (domNode) => {
     if (!('name' in domNode)) return;
     const { name, attribs, children } = domNode as Element;
+    const props = attributesToProps(attribs);
     switch (name) {
       case 'a':
         return (
-          <Link {...attribs}>{domToReact(children as DOMNode[], options)}</Link>
+          <Link {...props}>{domToReact(children as DOMNode[], options)}</Link>
         );
       case 'button':
         return (
-          <Button {...attribs}>
+          <Button {...props}>
             {domToReact(children as DOMNode[], options)}
           </Button>
         );
       case 'p':
         return (
-          <Typography component="div" {...attribs}>
+          <Typography component="div" {...props}>
             {domToReact(children as DOMNode[], options)}
           </Typography>
-        )
+        );
       default:
         return;
     }
