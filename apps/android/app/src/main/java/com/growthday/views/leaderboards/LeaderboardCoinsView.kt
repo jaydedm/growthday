@@ -106,15 +106,16 @@ private fun CoinsThisMonthCard() {
     val state by viewModel.state.collectAsState()
     val leaderboardState = (state as? LeaderboardState.Data)?.leaderboards
     val ownerLeaderboard = (leaderboardState as? Leaderboards.Data)?.ownerLeaderboard
+    val data = ownerLeaderboard as? SyncLeaderboardsState.Data
 
-    (ownerLeaderboard as? SyncLeaderboardsState.Data)?.items?.firstOrNull()?.let {
-        val sdf = SimpleDateFormat("MMM yyyy", Locale.getDefault())
-        CoinCard(
-            title = stringResource(R.string.this_month),
-            subtitle = sdf.format(Date()),
-            coinCount = it.totalCoinsCount
-        )
-    }
+    val totalCoins = data?.items?.firstOrNull()?.totalCoinsCount ?: 0
+    val sdf = SimpleDateFormat("MMM yyyy", Locale.getDefault())
+
+    CoinCard(
+        title = stringResource(R.string.this_month),
+        subtitle = sdf.format(Date()),
+        coinCount = totalCoins
+    )
 }
 
 @Composable
