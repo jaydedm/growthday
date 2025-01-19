@@ -41,7 +41,7 @@ platform :ios do
     launch_year = 2025
     current_year = Date.today.year
     year = current_year - launch_year + starting_version
-    current_week = Date.today.strftime('%W').to_i
+    current_week = Date.today.strftime('%U').to_i
 
     new_version = "#{year}.#{current_week}"
 
