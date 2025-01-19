@@ -50,7 +50,7 @@ jobs:
       - name: List Xcode installations
         run: sudo ls -1 /Applications | grep "Xcode"
       - name: Install Amplify CLI
-        run: npm install -g @aws-amplify/backend-cli @aws-sdk/crc64-nvme-crt
+        run: npm install -g @aws-amplify/backend-cli@12.14.0
       - name: Assume DEV Bootstrap Role
         uses: aws-actions/configure-aws-credentials@v4
         with:
