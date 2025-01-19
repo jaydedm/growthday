@@ -28,9 +28,9 @@ class Leaderboards {
     
     @MainActor
     func getOwnerLeaderboard() async {
-        if let response = await GrowthDayAPI.query(request: .listOwnerLeaderboard(for: selectedMonth.formatted(as: "yyyy-MM"))) {
+        if let response = await GrowthDayAPI.query(request: .getOwnerLeaderboard(for: selectedMonth.formatted(as: "yyyy-MM"))) {
             withAnimation {
-                ownerLeaderboard = response.items.first
+                ownerLeaderboard = response
             }
         }
     }

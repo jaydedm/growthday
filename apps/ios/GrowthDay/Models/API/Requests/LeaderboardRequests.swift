@@ -38,38 +38,36 @@ extension GraphQLRequest {
         )
     }
     
-    static func listOwnerLeaderboard(for month: String) async -> GraphQLRequest<Items<SyncLeaderboard>> {
+    static func getOwnerLeaderboard(for month: String) async -> GraphQLRequest<SyncLeaderboard> {
         let owner = await AuthSessionModel.getCurrentUser()?.userId
         let document = """
-            query listOwnerLeaderboard($month: String!, $owner: String) {
-              listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount(month: $month, filter: {owner: {eq: $owner}}) {
-                items {
+            query MyQuery($owner: String!, $month: String!) {
+              getLeaderboard(month: $month, owner: $owner) {
+                owner
+                userProfileId
+                updatedAt
+                totalStreaksCount
+                totalLeadsCount
+                totalReferralsCount
+                totalCoinsCount
+                ranking
+                month
+                highestStreakCountAndTotalCoinsCount
+                highestStreakCount
+                profile {
                   owner
-                  userProfileId
-                  updatedAt
-                  totalStreaksCount
-                  totalLeadsCount
-                  totalReferralsCount
-                  totalCoinsCount
-                  ranking
-                  month
-                  highestStreakCountAndTotalCoinsCount
-                  highestStreakCount
-                  profile {
-                    owner
-                    displayName
-                    publicProfileId
-                  }
+                  displayName
+                  publicProfileId
                 }
               }
             }
         """
         
-        return GraphQLRequest<Items<SyncLeaderboard>>(
+        return GraphQLRequest<SyncLeaderboard>(
             document: document,
             variables: ["month": month, "owner": owner as Any],
-            responseType: Items<SyncLeaderboard>.self,
-            decodePath: "listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount",
+            responseType: SyncLeaderboard.self,
+            decodePath: "getLeaderboard",
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
