@@ -14,15 +14,13 @@ class LeaderboardRepositoryImpl @Inject constructor() : LeaderboardRepository {
     private var streaksNextToken: String? = null
     private var referralsNextToken: String? = null
 
-    override suspend fun getOwnerLeaderboard(date: Date): Flow<Response<List<SyncLeaderboard>>> =
+    override suspend fun getOwnerLeaderboard(date: Date): Flow<Response<SyncLeaderboard>> =
         flow {
             emit(Response.Loading)
             try {
-                val syncLeaderboards = LeaderboardRequests.listOwnerLeaderboardsFor(date)
-                if (syncLeaderboards.data.items.isNotEmpty()) {
-                    emit(Response.Success(syncLeaderboards.data.items))
-                } else {
-                    emit(Response.Error(Exception("No leaderboard found")))
+                val syncLeaderboard = LeaderboardRequests.getOwnerLeaderboardsFor(date)
+                syncLeaderboard?.let {
+                    emit(Response.Success(syncLeaderboard))
                 }
             } catch (e: Exception) {
                 emit(Response.Error(e))

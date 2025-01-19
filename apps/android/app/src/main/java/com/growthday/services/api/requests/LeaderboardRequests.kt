@@ -12,15 +12,14 @@ import com.growthday.utils.formattedAsYYYYMM
 import java.util.Date
 
 object LeaderboardRequests {
-    suspend fun listOwnerLeaderboardsFor(
+    suspend fun getOwnerLeaderboardsFor(
         date: Date,
-    ): SyncLeaderboardResponse {
+    ): SyncLeaderboard? {
         val owner = Amplify.Auth.getCurrentUser().userId
         val month = date.formattedAsYYYYMM()
         val document = """
-            query listOwnerLeaderboard(${'$'}month: String!, ${'$'}owner: String) {
-              data: listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount(month: ${'$'}month, filter: {owner: {eq: ${'$'}owner}}) {
-                items {
+            query getOwnerLeaderboard(${'$'}month: String!, ${'$'}owner: String) {
+              getLeaderboard(month: ${'$'}month, owner: ${'$'}owner) {
                   owner
                   userProfileId
                   updatedAt
@@ -37,7 +36,6 @@ object LeaderboardRequests {
                     displayName
                     publicProfileId
                   }
-                }
               }
             }
         """.trimIndent()
@@ -47,14 +45,14 @@ object LeaderboardRequests {
             "owner" to owner
         )
 
-        val request = SimpleGraphQLRequest<SyncLeaderboardResponse>(
+        val request = SimpleGraphQLRequest<SyncLeaderboard>(
             document,
             variables,
-            object : TypeToken<SyncLeaderboardResponse>() {}.type,
+            object : TypeToken<SyncLeaderboard>() {}.type,
             GsonVariablesSerializer()
         )
 
-        return GrowthDayAPI.query(request) ?: SyncLeaderboardResponse()
+        return GrowthDayAPI.query(request)
     }
 
     suspend fun listLeaderboardStreaksFor(

@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.Flow
 import java.util.Date
 
 interface LeaderboardRepository {
-    suspend fun getOwnerLeaderboard(date: Date): Flow<Response<List<SyncLeaderboard>>>
+    suspend fun getOwnerLeaderboard(date: Date): Flow<Response<SyncLeaderboard>>
     suspend fun getStreaksLeaderboard(date: Date): Flow<Response<List<SyncLeaderboard>>>
     suspend fun getCoinsLeaderboard(date: Date): Flow<Response<List<SyncLeaderboard>>>
     suspend fun getReferralsLeaderboard(date: Date): Flow<Response<List<SyncLeaderboard>>>
