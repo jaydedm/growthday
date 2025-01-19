@@ -3,7 +3,7 @@ import {
   QueryKey,
   UseSuspenseInfiniteQueryOptions
 } from '@tanstack/react-query';
-import { compact } from 'lodash-es';
+import { compact, uniqBy } from 'lodash-es';
 import { listRecentlyPlayedQueryKey } from './query-options';
 import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
 
@@ -65,7 +65,10 @@ export function listRecentlyPlayed(
       }
 
       return {
-        data: compact(data) as unknown as RecentlyPlayedItem[],
+        data: uniqBy(
+          compact(data),
+          'entityId'
+        ) as unknown as RecentlyPlayedItem[],
         nextToken
       };
     },

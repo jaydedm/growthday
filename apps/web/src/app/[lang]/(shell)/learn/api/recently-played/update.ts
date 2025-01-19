@@ -13,7 +13,6 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { keyBy } from 'lodash-es';
 import round from 'lodash-es/round';
-import { useGetRecentlyPlayed } from './get';
 import { isMediaComplete } from '../../utils/is-media-complete';
 
 type UpdateRecentlyPlayedInput = {
@@ -53,7 +52,9 @@ function calculateParentPlaybackProgress(
     }
 
     if (id === entityId) {
-      const completeTime = child.completeTime ?? (isMediaComplete(playbackPercentage) ? lastPlayedAt : null);
+      const completeTime =
+        child.completeTime ??
+        (isMediaComplete(playbackPercentage) ? lastPlayedAt : null);
       return {
         ...child,
         playbackPercentage,
@@ -74,9 +75,15 @@ function calculateParentPlaybackProgress(
     2
   );
 
-  const isParentCompleted = updatedChildren.reduce((allChildrenCompleted, item) => {
-    return allChildrenCompleted && (!!item.completeTime || isMediaComplete(item?.playbackPercentage));
-  }, true);
+  const isParentCompleted = updatedChildren.reduce(
+    (allChildrenCompleted, item) => {
+      return (
+        allChildrenCompleted &&
+        (!!item.completeTime || isMediaComplete(item?.playbackPercentage))
+      );
+    },
+    true
+  );
 
   return {
     averagePlaybackPercentage,
@@ -102,11 +109,12 @@ export function useUpdateRecentlyPlayed({
   };
   const variables = getRecentlyPlayedVariables(filterInput);
   const queryKey = getRecentlyPlayedQueryKey(filterInput);
-  const { data: recentPlayed } = useGetRecentlyPlayed(filterInput);
 
   return useMutation({
     async mutationFn(playbackPercentage: number) {
       if (!owner) return null;
+      const recentPlayed =
+        queryClient.getQueryData<RecentlyPlayedItem>(queryKey);
 
       const lastPlayedAt = new Date().toISOString();
 
@@ -121,18 +129,20 @@ export function useUpdateRecentlyPlayed({
         | typeof graphqlClient.models.RecentlyPlayed.create
       >[0];
 
-      
       if (parentEntityId) {
-        const { updatedChildren, averagePlaybackPercentage, isParentCompleted } =
-          calculateParentPlaybackProgress(
-            playbackPercentage,
-            recentPlayed,
-            lastPlayedAt,
-            {
-              childrenEntityIds,
-              entityId
-            }
-          );
+        const {
+          updatedChildren,
+          averagePlaybackPercentage,
+          isParentCompleted
+        } = calculateParentPlaybackProgress(
+          playbackPercentage,
+          recentPlayed,
+          lastPlayedAt,
+          {
+            childrenEntityIds,
+            entityId
+          }
+        );
         input.playbackPercentage = averagePlaybackPercentage;
         input.children = updatedChildren as any;
 
