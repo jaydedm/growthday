@@ -24,8 +24,5 @@
     "@aws-amplify/backend-cli": "^1.4.5",
     "@aws-sdk/client-translate": "^3.716.0",
     "typescript": "^5.7.2"
-  },
-  "dependencies": {
-    "@aws-sdk/crc64-nvme-crt": "^3.731.0"
   }
 }
