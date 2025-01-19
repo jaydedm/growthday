@@ -71,7 +71,6 @@ jobs:
         run: |
           OUT_DIR="$RUNNER_TEMP/dev"
           mkdir -p $OUT_DIR
-          cd apps/ios
           npx ampx generate outputs --app-id ${{vars.DEV_AMPLIFY_APP_ID}} --branch main --out-dir $OUT_DIR
           echo "DEV_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
       - name: Assume PROD Bootstrap Role
@@ -99,7 +98,6 @@ jobs:
         run: |
           OUT_DIR="$RUNNER_TEMP/prod"
           mkdir -p $OUT_DIR
-          cd apps/ios
           npx ampx generate outputs --app-id ${{vars.AMPLIFY_APP_ID}} --branch main --out-dir $OUT_DIR
           echo "PROD_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
       - name: Put Amplify Outputs Files in Correct Place
