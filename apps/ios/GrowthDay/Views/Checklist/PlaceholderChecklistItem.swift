@@ -15,6 +15,7 @@ struct PlaceholderCheckListItem: View {
     var body: some View {
         HStack {
             Checkbox
+                .padding(.trailing, 8)
             PlacholderTitle
             
             Spacer()

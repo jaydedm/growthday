@@ -226,6 +226,7 @@ struct ChecklistItemView: View {
                         .foregroundColor(.white)
                 }
             }
+            .contentShape(Rectangle())
             .onTapGesture {
                 complete.toggle()
                 checklistModel.setItemCompleted(
