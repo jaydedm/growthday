@@ -41,8 +41,8 @@ import com.growthday.screens.CheckListItem
 import com.growthday.screens.ChecklistItemStyles
 import com.growthday.screens.LocalCheckListViewModelProvider
 import com.growthday.screens.PlaceholderCheckListItem
-import com.growthday.utils.KeyboardListener
 import com.growthday.utils.getCurrentLocalDate
+import com.growthday.utils.rememberKeyboardOpen
 import com.growthday.views.SkeletonView
 import kotlinx.datetime.LocalDate
 
@@ -135,13 +135,14 @@ private fun ChecklistCardContent(
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
     val checkListViewModel = LocalCheckListViewModelProvider.current
     val focusManager = LocalFocusManager.current
+    val isKeyboardOpen = rememberKeyboardOpen()
 
-    KeyboardListener(
-        onClosed = {
+    LaunchedEffect(isKeyboardOpen) {
+        if (!isKeyboardOpen) {
             checkListViewModel.unfocusChecklistItem()
             focusManager.clearFocus()
         }
-    )
+    }
 
     val checklistState by checkListViewModel.state.collectAsState()
     when (checklistState) {

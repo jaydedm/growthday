@@ -10,7 +10,7 @@ import androidx.compose.foundation.gestures.AnchoredDraggableState
 import androidx.compose.foundation.gestures.DraggableAnchors
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.anchoredDraggable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -70,6 +70,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -99,8 +100,8 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.ClearFocusOnTap
 import com.growthday.utils.HideMiniPlayerByKeyboard
-import com.growthday.utils.KeyboardListener
 import com.growthday.utils.getCurrentLocalDate
+import com.growthday.utils.rememberKeyboardOpen
 import com.growthday.views.LocalBottomSheetModelProvider
 import com.growthday.views.LocalDialogModelProvider
 import com.growthday.views.LocalPaywallProviderModel
@@ -133,26 +134,22 @@ fun CheckListScreen(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val selectedWeek by calendarViewModel.selectedWeek.collectAsState()
     val monthFormatter = remember { DateTimeFormatter.ofPattern("MMM, yyyy", Locale.getDefault()) }
-    var isKeyboardOpen by remember { mutableStateOf(false) }
+    val isKeyboardOpen = rememberKeyboardOpen()
 
     HideMiniPlayerByKeyboard(isKeyboardOpen)
+
+    LaunchedEffect(isKeyboardOpen) {
+        if (!isKeyboardOpen) {
+            checkListViewModel.unfocusChecklistItem()
+            focusManager.clearFocus()
+        }
+    }
 
     LaunchedEffect(selectedDate) {
         if (selectedDate != currentChecklistDate) {
             checkListViewModel.setDate(selectedDate)
         }
     }
-
-    KeyboardListener(
-        onClosed = {
-            checkListViewModel.unfocusChecklistItem()
-            focusManager.clearFocus()
-            isKeyboardOpen = false
-        },
-        onOpened = {
-            isKeyboardOpen = true
-        }
-    )
 
     CompositionLocalProvider(
         LocalCalendarViewModelProvider provides calendarViewModel,
@@ -183,10 +180,11 @@ fun CheckListScreen(
                 modifier = Modifier
                     .padding(top = innerPadding.calculateTopPadding())
                     .fillMaxSize()
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) { focusManager.clearFocus() }
+                    .pointerInput(Unit) {
+                        detectTapGestures(
+                            onTap = { focusManager.clearFocus() }
+                        )
+                    }
             ) {
                 WeeklyCalendarView(futureDatesEnabled = futureDatesEnabled)
                 CheckListContent(
@@ -409,7 +407,7 @@ fun CheckListItem(
                     }
                     Spacer(modifier = Modifier.padding(2.dp))
                     if (isEditing) {
-                        SaveTaskButton(enabled = editedTaskName.text.isNotEmpty()) {
+                        SaveTaskButton(enabled = editedTaskName.text.trim().isNotEmpty()) {
                             if (checklistItem.item.frequency == ItemFrequency.NONE || selectedDate < currentDate) {
                                 scope.launch {
                                     checklistViewModel.changeTaskTitle(
@@ -553,12 +551,14 @@ fun PlaceholderCheckListItem(
                     } else {
                         isEditing = isFocused
                         if (!isFocused) {
-                            if (taskName.text.isNotEmpty()) {
+                            if (taskName.text.trim().isNotEmpty()) {
                                 checklistViewModel.add(
                                     itemId = item.item.id,
                                     taskName = taskName.text,
                                     growthLoopStepId = growthLoopStepId
                                 )
+                                taskName = TextFieldValue("")
+                            } else {
                                 taskName = TextFieldValue("")
                             }
                         }

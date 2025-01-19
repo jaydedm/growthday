@@ -1,6 +1,7 @@
 package com.growthday.views.dashboard
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +21,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -66,6 +68,9 @@ fun DashboardCardScaffold(
     headerIcon: (@Composable () -> Unit)? = null,
     centerContent: (@Composable () -> Unit)? = null,
 ) {
+    val density = LocalDensity.current
+    val focusManager = LocalFocusManager.current
+
     val gradientColors = if (modifyToDarkMode) {
         Brush.horizontalGradient(
             colors = listOf(Neutral100_Dark, Neutral50_Dark),
@@ -89,16 +94,22 @@ fun DashboardCardScaffold(
         backgroundColor
     }
 
-    val density = LocalDensity.current
     val cornerRadius = with(density) { 12.dp.toPx() }
 
-    val focusManager = LocalFocusManager.current
     Surface(
         shadowElevation = shadowElevation,
         color = bgColor,
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 115.dp)
+            .pointerInput(Unit) {
+                detectTapGestures(
+                    onTap = {
+                        focusManager.clearFocus()
+                        onClick()
+                    }
+                )
+            }
             .then(
                 gradientColors?.let {
                     Modifier.drawWithCache {
@@ -112,10 +123,6 @@ fun DashboardCardScaffold(
                 } ?: Modifier
             ),
         shape = RoundedCornerShape(12.dp),
-        onClick = {
-            focusManager.clearFocus()
-            onClick()
-        },
     ) {
         Box(
             contentAlignment = Alignment.Center
