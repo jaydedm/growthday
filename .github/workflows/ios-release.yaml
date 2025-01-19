@@ -68,7 +68,7 @@ jobs:
           role-to-assume: ${{steps.get-dev-amplify-pipeline-role.outputs.match-pipeline-role}}
           aws-region: us-east-1
       - name: Generate DEV Amplify outputs
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v3.0.0
         with:
           timeout_minutes: 15
           retry_wait_seconds: 60
@@ -101,7 +101,7 @@ jobs:
           role-to-assume: ${{steps.get-prod-amplify-pipeline-role.outputs.match-pipeline-role}}
           aws-region: us-east-1
       - name: Generate PROD Amplify outputs
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v3.0.0
         with:
           timeout_minutes: 15
           retry_wait_seconds: 60
