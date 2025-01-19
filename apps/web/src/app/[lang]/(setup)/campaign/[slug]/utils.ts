@@ -1,8 +1,8 @@
 import { User } from '@/types';
-import { getRedirectCookie, setRedirectCookie } from '@/utils/redirect';
 import jsCookie from 'js-cookie';
 import urlJoin from 'proper-url-join';
 import { Offering, OfferingGql } from './api/types';
+import { getCallbackRedirectUrl } from '@/utils/redirect';
 
 export function isFreeOffering(offering?: Offering | OfferingGql | null) {
   // TODO: Add more conditions to free offerings
@@ -25,15 +25,7 @@ export function campaignRedirectUrl(
       })
     : '';
 
-  if (!isProfileComplete) {
-    if (redirectUrl) {
-      setRedirectCookie(redirectUrl);
-    }
-
-    return '/profile/complete';
-  }
-
-  return redirectUrl || getRedirectCookie();
+  return redirectUrl || getCallbackRedirectUrl().toString();
 }
 
 export function getMarketingReferralCookie(): string | null {

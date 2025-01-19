@@ -13,6 +13,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { EMAIL_REGEX } from '@/utils/regex';
+import { useSearchParams } from 'next/navigation';
 
 type SendCodeFormProps = {
   onFinish?: (email: string) => void;
@@ -61,6 +62,8 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
     );
     onFinish?.(data.email);
   };
+
+  const search = useSearchParams();
 
   return (
     <>
@@ -114,7 +117,7 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
               variant="text"
               size="large"
               fullWidth
-              href="/sign-in"
+              href={search.size ? `/sign-in?${search.toString()}` : `/sign-in`}
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'forgot-password-back-button',

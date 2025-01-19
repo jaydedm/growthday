@@ -21,6 +21,7 @@ import {
 } from 'react-hook-form-mui';
 import Stack from '@mui/material/Stack';
 import * as yup from 'yup';
+import { getCallbackRedirectUrl } from '@/utils/redirect';
 
 function validationSchemaResolver(i18n: I18n, hasSocialIdentity: boolean) {
   // @ts-ignore
@@ -98,6 +99,11 @@ export function ProfileForm() {
         type: 'FORM',
         parent_id: 'Complete Profile Page'
       });
+
+      // Multiple redirects/router refresh flow before profile complete
+      // Causes routing errors
+      const redirectUrl = getCallbackRedirectUrl();
+      window.location.href = redirectUrl.toString();
     } catch (error: any) {
       const message = getAuthErrorMessage({
         error,

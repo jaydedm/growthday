@@ -5,7 +5,7 @@ import { useChangeLocale, useCurrentLocale } from '@/i18n';
 import { i18nConfig, localeNameMap } from '@/i18n/config';
 import { useAppStore } from '@/stores/app-store-provider';
 import { useAuthStore } from '@/stores/auth-store-provider';
-import { setRedirectCookie } from '@/utils/redirect';
+import { useSetCallbackUrlAndRedirect } from '@/utils/redirect';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import {
@@ -95,6 +95,8 @@ function LanguageMenu({ popupState }: SubMenuProps) {
     changeLocale(locale);
     popupState.close();
   };
+
+  const redirect = useSetCallbackUrlAndRedirect();
 
   return (
     <StyledMenu
@@ -251,6 +253,7 @@ export function NavbarPopoverMenu() {
       : theme.palette.common.white;
 
   const selectedLocaleName = localeNameMap[locale];
+  const redirect = useSetCallbackUrlAndRedirect();
 
   return (
     <>
@@ -351,8 +354,9 @@ export function NavbarPopoverMenu() {
               id: 'user-profile-menu.signIn',
               message: 'Sign in'
             })}
-            onClick={() => {
-              setRedirectCookie();
+            onClick={(e) => {
+              e.preventDefault()
+              redirect('/sign-in');
               handleClick('nav-sign-in');
               popupState.close();
             }}
@@ -431,13 +435,14 @@ export function NavbarPopoverMenu() {
               key="sign-out-button"
               data-testid="nav-user-profile-menu-sign-out"
               component={Link}
-              href="/sign-out"
+              href='/sign-out'
               aria-label={i18n.t({
                 id: 'user-profile-menu.logout',
                 message: 'Log out'
               })}
-              onClick={() => {
-                setRedirectCookie();
+              onClick={(e) => {
+                e.preventDefault();
+                redirect('/sign-out');
                 handleClick('nav-logout');
                 popupState.close();
               }}
@@ -461,10 +466,11 @@ export function NavbarPopoverMenu() {
             }}
             id="nav-user-profile-menu-sign-up"
             data-testid="nav-user-profile-menu-sign-up"
-            href="/sign-up"
+            href='/sign-up'
             aria-label={i18n.t('user-profile-menu.sign-up')}
-            onClick={() => {
-              setRedirectCookie();
+            onClick={(e) => {
+              e.preventDefault();
+              redirect('/sign-up');
               handleClick('nav-sign-up');
             }}
           >

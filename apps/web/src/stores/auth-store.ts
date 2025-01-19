@@ -4,10 +4,11 @@ import { trackSignup } from '@/libs/firstpromoter';
 import { journalStore } from '@/stores/journal-store';
 import { playerStore } from '@/stores/player-store';
 import { AnalyticsProps } from '@/types';
-import { getRedirectCookie } from '@/utils/redirect';
+import { getCallbackRedirectUrl } from '@/utils/redirect';
 import { CredentialsAndIdentityId } from '@aws-amplify/core';
 import { Session } from 'next-auth';
 import { signIn, signOut, getSession } from 'next-auth/react';
+import { URLSearchParams } from 'next/dist/compiled/@edge-runtime/primitives/url';
 import { createStore } from 'zustand-x';
 
 /**
@@ -166,9 +167,8 @@ export function createAuthStore(session: Session | null) {
         const session = await getSession();
         set.session(session);
         if (!skipRedirect) {
-          const redirectUrl = getRedirectCookie();
-          window.location.search = '';
-          window.location.pathname = redirectUrl;
+          const redirectUrl = getCallbackRedirectUrl();
+          window.location.href = redirectUrl.toString();
         }
         return session;
       },
@@ -194,9 +194,8 @@ export function createAuthStore(session: Session | null) {
         const session = await getSession();
         set.session(session);
         if (!skipRedirect) {
-          const redirectUrl = getRedirectCookie();
-          window.location.search = '';
-          window.location.pathname = redirectUrl;
+          const redirectUrl = getCallbackRedirectUrl();
+          window.location.href = redirectUrl.toString();
         }
         return session;
       },
@@ -225,8 +224,15 @@ export function createAuthStore(session: Session | null) {
         journalStore.set.reset();
         playerStore.set.reset();
         if (!skipRedirect) {
-          window.location.search = '';
-          window.location.pathname = '/sign-in';
+          const currentUrl = new URL(window.location.href);
+          const redirectUrl = new URL('/sign-in', window.location.origin);
+          const callbackUrl = currentUrl.searchParams.get('callbackUrl');
+
+          if (callbackUrl) {
+            redirectUrl.searchParams.set('callbackUrl', callbackUrl);
+          }
+
+          window.location.href = redirectUrl.toString();
         }
       }
     }));

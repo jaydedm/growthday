@@ -1,7 +1,6 @@
 import { analyticsIdentify } from '@/libs/rudderstack';
-import { RedirectProvider } from '@/providers/redirect-provider';
 import { AuthStoreProvider, useAuthStore } from '@/stores/auth-store-provider';
-import { setRedirectCookie } from '@/utils/redirect';
+import { useSetCallbackUrlAndRedirect } from '@/utils/redirect';
 import dayjs from 'dayjs';
 import { Session } from 'next-auth';
 import { SessionProvider, useSession } from 'next-auth/react';
@@ -15,12 +14,15 @@ function AuthProviderListener() {
   const expiry = session?.expires;
   const error = session?.error;
 
+  const redirect = useSetCallbackUrlAndRedirect();
+
   useEffect(() => {
-    if (error === 'RefreshAccessTokenError') {
-      setRedirectCookie();
-      void authStore.set.signOut();
-    }
-  }, [authStore.set, error]);
+    (async function () {
+      if (error === 'RefreshAccessTokenError') {
+        redirect('/sign-out');
+      }
+    })();
+  }, [error, redirect]);
 
   useEffect(() => {
     if (expiry && !requestInFlight.current) {
@@ -74,7 +76,6 @@ export function AuthProvider({ session, children }: AuthProviderProps) {
     >
       <AuthStoreProvider session={session}>
         <AuthProviderListener />
-        <RedirectProvider />
         {children}
       </AuthStoreProvider>
     </SessionProvider>

@@ -1,7 +1,6 @@
 'use client';
 
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
-import { setRedirectCookie } from '@/utils/redirect';
 import dynamic from 'next/dynamic';
 import { useLingui } from '@lingui/react';
 import { SearchBar } from '../search/components/search-bar';
@@ -22,6 +21,9 @@ import { Trans } from '@lingui/macro';
 import { LinkList } from './link-list';
 import { APP_HEADER_HEIGHT } from './constants';
 import { Entitlement } from '@/entitlements/enums';
+import {
+  useSetCallbackUrlAndRedirect
+} from '@/utils/redirect';
 
 const NavbarPopoverMenu = dynamic(
   () => import('./navbar-popover-menu').then((mod) => mod.NavbarPopoverMenu),
@@ -47,6 +49,8 @@ export function AppHeader() {
       type: 'BUTTON'
     });
   };
+
+  const redirect = useSetCallbackUrlAndRedirect();
 
   return (
     <>
@@ -169,9 +173,10 @@ export function AppHeader() {
                 id="nav-sign-up"
                 data-testid="nav-sign-up"
                 color="inherit"
-                href="/sign-up"
-                onClick={() => {
-                  setRedirectCookie();
+                href='/sign-up'
+                onClick={(e) => {
+                  e.preventDefault();
+                  redirect('/sign-up');
                   handleClick('nav-sign-up');
                 }}
                 aria-label={i18n.t('app-header.sign-up')}

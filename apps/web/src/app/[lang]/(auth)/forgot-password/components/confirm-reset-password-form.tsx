@@ -2,7 +2,7 @@
 
 import { SignInCredentialsInput } from '@/stores/auth-store';
 import { useAuthStore } from '@/stores/auth-store-provider';
-import { getRedirectCookie } from '@/utils/redirect';
+import { useRedirectToCallbackUrl } from '@/utils/redirect';
 import { PASSWORD_REGEX } from '@/utils/regex';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -59,7 +59,6 @@ export function ConfirmResetPasswordForm({
   onReset
 }: ConfirmResetPasswordFormProps) {
   const authStore = useAuthStore();
-  const router = useRouter();
   const { i18n } = useLingui();
   const formContext = useForm<ConfirmResetPasswordFormInput>({
     defaultValues: {
@@ -69,6 +68,8 @@ export function ConfirmResetPasswordForm({
     },
     resolver: validationSchemaResolver(i18n)
   });
+
+  const redirectToCallbackUrl = useRedirectToCallbackUrl();
 
   const handleResendCode = async () => {
     try {
@@ -105,13 +106,12 @@ export function ConfirmResetPasswordForm({
         password: data.newPassword
       };
       await authStore.set.signIn(credentialsInput, true);
-
-      const redirectUrl = getRedirectCookie();
-      router.replace(redirectUrl);
       snackbarStore.set.create(
         'success',
         i18n.t('forgot-password.password-reset-message')
       );
+
+      redirectToCallbackUrl();
     } catch (e) {
       console.log('error: ', e);
       snackbarStore.set.create(

@@ -16,6 +16,7 @@ import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import PasswordElement from '../../components/password-element';
 import { SignInCredentialsInput } from '@/stores/auth-store';
 import { useAuthStore } from '@/stores/auth-store-provider';
+import { useSearchParams } from 'next/navigation';
 
 export type SignInFormProps = {
   ForgotPasswordProps?: LinkProps;
@@ -87,6 +88,8 @@ export function SignInForm({
     }
   };
 
+  const search = useSearchParams();
+
   return (
     <FormContainer formContext={formContext} onSuccess={handleSignIn}>
       <Stack spacing={{ xs: 1.5, sm: 2, md: 3 }} direction="column">
@@ -127,7 +130,11 @@ export function SignInForm({
           variant="body2"
           color="text.secondary"
           underline="always"
-          href="/forgot-password"
+          href={
+            search.size
+              ? `/forgot-password?${search.toString()}`
+              : `/forgot-password`
+          }
           {...ForgotPasswordProps}
           onClick={(event) => {
             analytics.track('Click', {
