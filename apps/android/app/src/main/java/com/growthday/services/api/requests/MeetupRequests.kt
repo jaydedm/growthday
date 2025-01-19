@@ -11,9 +11,13 @@ import com.growthday.models.Meetup
 import com.growthday.services.api.GrowthDayAPI
 
 suspend fun searchMeetups(): List<Meetup> {
+    val operationName = "searchMeetups"
     val document = """
         query SearchMeetups {
-            searchMeetups {
+            $operationName(
+                sortDirection: desc,
+                sortField: "createdAt"
+            ) {
                 agenda
                 createdAt
                 duration
@@ -210,4 +214,4 @@ fun meetupSubscription(slugId: String): SimpleGraphQLRequest<MeetupSubscriptionR
 data class MeetupSubscriptionResponse(
     val liveState: MeetupLiveState?,
     val rsvpCount: Int?,
-): Model
+) : Model
