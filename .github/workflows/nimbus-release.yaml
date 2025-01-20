@@ -23,16 +23,16 @@ jobs:
       amplify-app-id: ${{vars.DEV_NIMBUS_APP_ID}}
       webhook-url: ${{vars.NIMBUS_DEV_WEBHOOK_URL}}
     secrets: inherit
-  # nimbus-deploy-prod:
-  #   name: Prod Nimbus Deploy
-  #   needs: [nimbus-deploy-dev]
-  #   concurrency:
-  #     group: prod-nimbus-deploy
-  #     cancel-in-progress: false
-  #   uses: ./.github/workflows/amplify-gen2-deploy.yaml
-  #   with:
-  #     project-path: apps/nimbus
-  #     environment: prod
-  #     amplify-app-id: ${{vars.PROD_NIMBUS_APP_ID}}
-  #     webhook-url: ${{vars.NIMBUS_PROD_WEBHOOK_URL}}
-  #   secrets: inherit
+  nimbus-deploy-prod:
+    name: Prod Nimbus Deploy
+    needs: [nimbus-deploy-dev]
+    concurrency:
+      group: prod-nimbus-deploy
+      cancel-in-progress: false
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/nimbus
+      environment: prod
+      amplify-app-id: ${{vars.PROD_NIMBUS_APP_ID}}
+      webhook-url: ${{vars.NIMBUS_PROD_WEBHOOK_URL}}
+    secrets: inherit
