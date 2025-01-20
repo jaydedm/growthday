@@ -12,6 +12,10 @@ export type VideoBrickedProps = {
 export function VideoBricked({ showUpsell, entityRequiresUltra, entityRequiresCHPC }: VideoBrickedProps) {
 
   const handleClickUpgrade = () => {
+    analytics.track('Click', {
+      element_id: 'show-upsell-button',
+      type: 'BUTTON'
+    });
     if (entityRequiresUltra) {
       upsellRedirectDialogStore.set.entitlement(Entitlement.ULTRA);
       upsellRedirectDialogStore.set.isOpen(true);
@@ -27,6 +31,7 @@ export function VideoBricked({ showUpsell, entityRequiresUltra, entityRequiresCH
 
   return (
     <Box
+      id="bricked-overlay"
       className="bricked-overlay"
       sx={{
         position: 'absolute',
@@ -85,7 +90,7 @@ export function VideoBricked({ showUpsell, entityRequiresUltra, entityRequiresCH
             sx={{ mt: 4 }}
             onClick={handleClickUpgrade}
           >
-            <Button>
+            <Button onClick={handleClickUpgrade}>
               <Trans id="common.upgrade-your-plan">
                 Upgrade Your Plan
               </Trans>

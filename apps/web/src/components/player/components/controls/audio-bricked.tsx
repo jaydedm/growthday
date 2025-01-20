@@ -6,8 +6,18 @@ export type AudioBrickedProps = {
 }
 
 export function AudioBricked({ showUpsell }: AudioBrickedProps) {
+  
+  const handleClickUpgrade = () => {
+    analytics.track('Click', {
+      element_id: 'show-upsell-button',
+      type: 'BUTTON'
+    });
+    showUpsell(true);
+  }
+  
   return (
     <Box
+      id="bricked-overlay"
       sx={{
         position: 'absolute',
         display: 'flex',
@@ -20,7 +30,7 @@ export function AudioBricked({ showUpsell }: AudioBrickedProps) {
       }}
     >
       <Button
-        onClick={() => showUpsell(true)}
+        onClick={handleClickUpgrade}
       >
         <Trans id="common.upgrade-your-plan">
           Upgrade Your Plan

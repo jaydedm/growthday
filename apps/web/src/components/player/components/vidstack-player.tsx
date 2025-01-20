@@ -149,7 +149,7 @@ export function VidstackPlayer({
   const player = playerStore.use.playerInstance(entityId || '')?.ref.current;
   const { startHeartbeat, stopHeartbeat } = useSendHeartbeat(entityId);
 
-  const { isEntitled, showUpsell, entityRequiresUltra, entityRequiresCHPC } = useUpsellOffering({
+  const { isEntitled, showUpsell, entityRequiresUltra, entityRequiresCHPC, missingEntitlements } = useUpsellOffering({
     requiredEntitlements,
     entityId: parentEntityId || entityId
   });
@@ -442,6 +442,22 @@ export function VidstackPlayer({
   }, [isEntitled, requiredEntitlements]);
 
   useEffect(handleUnmount, [stopHeartbeat]);
+
+  useEffect(() => {
+    if (isBricked && entityId && entityLiveState && entityType && missingEntitlements) {
+      analytics.track('Element Visible', {
+        element_id: 'bricked-overlay',
+        type: 'BRICKED_OVERLAY',
+        parent_id: 'Media Player',
+        context: {
+          entityId,
+          entityType,
+          entityLiveState,
+          missingEntitlements
+        }
+      });
+    }
+  }, [isBricked, entityId, entityLiveState, entityType, missingEntitlements]);
 
   return (
     <Box
