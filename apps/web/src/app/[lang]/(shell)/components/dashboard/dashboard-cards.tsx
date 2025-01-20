@@ -1,7 +1,13 @@
 'use client';
 
+import {
+  ChecklistCardSkeleton,
+  EntityCardSkeleton,
+  JournalCardSkeleton,
+  LifescoreCardSkeleton
+} from './dashboard-cards-skeleton';
 import sortBy from 'lodash-es/sortBy';
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { DashboardCardItemType } from '@/__generated__/API';
 import {
   getDashboardCardQuery,
@@ -34,6 +40,13 @@ const cardComponentMap: Record<
   [DashboardCardItemType.JOURNAL]: JournalCard,
   [DashboardCardItemType.CHECKLIST]: ChecklistCard,
   [DashboardCardItemType.LIFESCORE]: LifescoreCard
+};
+
+const skeletonComponentMap: Record<DashboardCardItemType, ComponentType> = {
+  [DashboardCardItemType.ENTITY]: EntityCardSkeleton,
+  [DashboardCardItemType.JOURNAL]: JournalCardSkeleton,
+  [DashboardCardItemType.CHECKLIST]: ChecklistCardSkeleton,
+  [DashboardCardItemType.LIFESCORE]: LifescoreCardSkeleton
 };
 
 export type DashboardCardsProps = {
@@ -111,14 +124,17 @@ export function DashboardCards({ date }: DashboardCardsProps) {
       <Timeline sx={{ px: 0, mt: 0, ml: { xs: 0, lg: -4 } }}>
         {cards?.map((card) => {
           const Component = cardComponentMap[card.type!];
+          const Skeleton = skeletonComponentMap[card.type!];
           const isComplete = !!progressMap[card.id]?.completeTime;
           return (
             <DashboardTimelineItem checked={isComplete} key={card.id}>
-              <Component
-                card={card}
-                isComplete={isComplete}
-                onComplete={() => !isComplete && onComplete(card.id)}
-              />
+              <Suspense fallback={<Skeleton />}>
+                <Component
+                  card={card}
+                  isComplete={isComplete}
+                  onComplete={() => !isComplete && onComplete(card.id)}
+                />
+              </Suspense>
             </DashboardTimelineItem>
           );
         })}
