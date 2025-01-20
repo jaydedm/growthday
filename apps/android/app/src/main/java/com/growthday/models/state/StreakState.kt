@@ -9,6 +9,7 @@ sealed interface StreakState {
     data class Data(
         val streaks: List<DashboardStreak> = emptyList(),
         val activeCount: Int = 0,
+        val highestMonthlyCount: Int = 0,
         val weeklyStreakStatus: List<DailyStreakStatus> = emptyList()
     ) : StreakState
 }

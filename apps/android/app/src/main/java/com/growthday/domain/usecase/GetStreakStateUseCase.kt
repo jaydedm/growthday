@@ -7,6 +7,7 @@ import com.growthday.domain.repository.StreaksRepository
 import com.growthday.models.room.dao.GrowthLoopDao
 import com.growthday.models.state.StreakState
 import com.growthday.services.api.requests.DashboardRequests
+import com.growthday.services.api.requests.LeaderboardRequests
 import com.growthday.services.api.response.Response
 import com.growthday.utils.formattedAsYYYYMMDD
 import kotlinx.coroutines.Dispatchers
@@ -46,7 +47,7 @@ import javax.inject.Inject
  */
 class GetStreakStateUseCase @Inject constructor(
     private val growthLoopDao: GrowthLoopDao,
-    private val streakRepository: StreaksRepository
+    private val streakRepository: StreaksRepository,
 ) {
     fun invoke(): Flow<Response<StreakState>> = flow {
         emit(Response.Loading)
@@ -55,6 +56,8 @@ class GetStreakStateUseCase @Inject constructor(
             val owner = Amplify.Auth.getCurrentUser().userId
             val today = LocalDate.now(ZoneId.of(("UTC")))
             var streakData = DashboardRequests.listDashboardStreaks(owner)
+            val syncLeaderboard = LeaderboardRequests.getOwnerLeaderboardsFor(Date())
+            val highestStreak = syncLeaderboard?.highestStreakCount ?: 0
 
             withContext(Dispatchers.IO) {
                 val growthLoopProgress =
@@ -82,7 +85,7 @@ class GetStreakStateUseCase @Inject constructor(
                 }
             }
 
-            emit(Response.Success(streakRepository.buildStreakState(streakData)))
+            emit(Response.Success(streakRepository.buildStreakState(streakData, highestStreak)))
         } catch (e: Exception) {
             emit(Response.Error(e))
         }

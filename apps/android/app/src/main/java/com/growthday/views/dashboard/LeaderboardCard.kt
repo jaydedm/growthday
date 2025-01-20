@@ -16,21 +16,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.R
-import com.growthday.models.LeaderboardViewModel
-import com.growthday.models.state.LeaderboardState
-import com.growthday.models.state.Leaderboards
 import com.growthday.models.state.StreakState
-import com.growthday.models.state.SyncLeaderboardsState
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
@@ -38,36 +31,23 @@ import com.growthday.styles.typography
 fun LeaderboardCard(
     streakState: StreakState.Data,
     onClick: () -> Unit = {},
-    viewModel: LeaderboardViewModel = hiltViewModel()
 ) {
-    val state by viewModel.state.collectAsState()
 
     Row(
         modifier = Modifier
             .padding(horizontal = 16.dp)
             .padding(bottom = 16.dp)
     ) {
-        when (state) {
-            is LeaderboardState.Data -> {
-
-                DashboardCardScaffold(
-                    backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
-                    titleResId = R.string.streaks_and_leaderboard,
-                    headerIcon = { CardHeaderIcon() },
-                    onClick = { onClick() }
-                ) {
-                    Content(
-                        leaderboardState = (state as LeaderboardState.Data),
-                        streakState.activeCount
-                    )
-                }
-            }
-
-            is LeaderboardState.Loading -> {
-
-            }
-
-            else -> {}
+        DashboardCardScaffold(
+            backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
+            titleResId = R.string.streaks_and_leaderboard,
+            headerIcon = { CardHeaderIcon() },
+            onClick = { onClick() }
+        ) {
+            Content(
+                highestStreakCount = streakState.highestMonthlyCount,
+                activeStreakCount = streakState.activeCount
+            )
         }
     }
 }
@@ -84,21 +64,15 @@ private fun CardHeaderIcon() {
 
 @Composable
 private fun Content(
-    leaderboardState: LeaderboardState.Data,
+    highestStreakCount: Int,
     activeStreakCount: Int
 ) {
-    val leaderboards = leaderboardState.leaderboards as? Leaderboards.Data
-    val ownerLeaderboard =
-        (leaderboards?.ownerLeaderboard as? SyncLeaderboardsState.Data)?.items?.firstOrNull()
 
-    val streakCount = ownerLeaderboard?.let {
-        val highestStreakCount = it.highestStreakCount
-        if (activeStreakCount > highestStreakCount) {
-            activeStreakCount
-        } else {
-            highestStreakCount
-        }
-    } ?: activeStreakCount
+    val streakCount = if (activeStreakCount > highestStreakCount) {
+        activeStreakCount
+    } else {
+        highestStreakCount
+    }
 
     Spacer(modifier = Modifier.padding(top = 10.dp))
     Row(

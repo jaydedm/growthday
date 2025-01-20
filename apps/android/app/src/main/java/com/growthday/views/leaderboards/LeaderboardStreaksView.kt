@@ -54,7 +54,7 @@ fun LeaderboardStreaksView() {
             (streakState as? StreakState.Data)?.let {
                 item {
                     Spacer(modifier = Modifier.padding(vertical = 14.dp))
-                    StreakCard(it.activeCount)
+                    StreakCard(it.activeCount, it.highestMonthlyCount)
                     Spacer(modifier = Modifier.padding(vertical = 14.dp))
                 }
             }
@@ -94,8 +94,15 @@ fun LeaderboardStreaksView() {
 
 @Composable
 private fun StreakCard(
-    streakCount: Int,
+    activeCount: Int,
+    highestCount: Int
 ) {
+    val count = if (activeCount > highestCount) {
+        activeCount
+    } else {
+        highestCount
+    }
+
     Surface(
         color = MaterialTheme.colorScheme.background,
         shadowElevation = 8.dp,
@@ -116,7 +123,7 @@ private fun StreakCard(
                 style = typography(TextVariant.Heading4)
             )
             ActiveStreakCounter(
-                activeCount = streakCount,
+                activeCount = count,
                 countTextVariant = TextVariant.Heading3,
                 modifier = Modifier
                     .height(50.dp)

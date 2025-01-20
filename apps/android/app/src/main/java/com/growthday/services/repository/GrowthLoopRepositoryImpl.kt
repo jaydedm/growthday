@@ -128,15 +128,17 @@ class GrowthLoopRepositoryImpl @Inject constructor(
             )
         }
 
-        DashboardRequests.createDashboardProgress(
-            DashboardProgressInput(
-                date = Date().formattedAsYYYYMMDD(),
-                owner = owner,
-                children = dashboardSteps,
-                completeTime = null
-            )
-        )?.let {
-            storeProgress(it)
+        if (dashboardSteps.isEmpty().not()) {
+            DashboardRequests.createDashboardProgress(
+                DashboardProgressInput(
+                    date = Date().formattedAsYYYYMMDD(),
+                    owner = owner,
+                    children = dashboardSteps,
+                    completeTime = null
+                )
+            )?.let {
+                storeProgress(it)
+            }
         }
     }
 

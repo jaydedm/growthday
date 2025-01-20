@@ -18,8 +18,8 @@ object LeaderboardRequests {
         val owner = Amplify.Auth.getCurrentUser().userId
         val month = date.formattedAsYYYYMM()
         val document = """
-            query getOwnerLeaderboard(${'$'}month: String!, ${'$'}owner: String) {
-              getLeaderboard(month: ${'$'}month, owner: ${'$'}owner) {
+            query getOwnerLeaderboard(${'$'}month: String!, ${'$'}owner: String!) {
+              data: getLeaderboard(month: ${'$'}month, owner: ${'$'}owner) {
                   owner
                   userProfileId
                   updatedAt
@@ -45,20 +45,20 @@ object LeaderboardRequests {
             "owner" to owner
         )
 
-        val request = SimpleGraphQLRequest<SyncLeaderboard>(
+        val request = SimpleGraphQLRequest<SyncLeaderboardResponse>(
             document,
             variables,
-            object : TypeToken<SyncLeaderboard>() {}.type,
+            object : TypeToken<SyncLeaderboardResponse>() {}.type,
             GsonVariablesSerializer()
         )
 
-        return GrowthDayAPI.query(request)
+        return GrowthDayAPI.query(request)?.data
     }
 
     suspend fun listLeaderboardStreaksFor(
         date: Date,
         nextToken: String? = null
-    ): SyncLeaderboardResponse {
+    ): ListSyncLeaderboardResponse {
         val month = date.formattedAsYYYYMM()
         val document = """
             query ListLeaderboardStreaks(${'$'}month: String!, ${'$'}nextToken: String = null) {
@@ -90,20 +90,20 @@ object LeaderboardRequests {
             "nextToken" to nextToken
         )
 
-        val request = SimpleGraphQLRequest<SyncLeaderboardResponse>(
+        val request = SimpleGraphQLRequest<ListSyncLeaderboardResponse>(
             document,
             variables,
-            object : TypeToken<SyncLeaderboardResponse>() {}.type,
+            object : TypeToken<ListSyncLeaderboardResponse>() {}.type,
             GsonVariablesSerializer()
         )
 
-        return GrowthDayAPI.query(request) ?: SyncLeaderboardResponse()
+        return GrowthDayAPI.query(request) ?: ListSyncLeaderboardResponse()
     }
 
     suspend fun listLeaderboardCoinsFor(
         date: Date,
         nextToken: String? = null
-    ): SyncLeaderboardResponse {
+    ): ListSyncLeaderboardResponse {
         val month = date.formattedAsYYYYMM()
         val document = """
             query ListLeaderboardCoins(${'$'}month: String!, ${'$'}nextToken: String = null) {
@@ -137,20 +137,20 @@ object LeaderboardRequests {
             "nextToken" to nextToken
         )
 
-        val request = SimpleGraphQLRequest<SyncLeaderboardResponse>(
+        val request = SimpleGraphQLRequest<ListSyncLeaderboardResponse>(
             document,
             variables,
-            object : TypeToken<SyncLeaderboardResponse>() {}.type,
+            object : TypeToken<ListSyncLeaderboardResponse>() {}.type,
             GsonVariablesSerializer()
         )
 
-        return GrowthDayAPI.query(request) ?: SyncLeaderboardResponse()
+        return GrowthDayAPI.query(request) ?: ListSyncLeaderboardResponse()
     }
 
     suspend fun listLeaderboardReferralsFor(
         date: Date,
         nextToken: String? = null
-    ): SyncLeaderboardResponse {
+    ): ListSyncLeaderboardResponse {
         val month = date.formattedAsYYYYMM()
         val document = """
             query ListLeaderboardReferrals(${'$'}month: String!, ${'$'}nextToken: String = null) {
@@ -182,14 +182,14 @@ object LeaderboardRequests {
             "nextToken" to nextToken
         )
 
-        val request = SimpleGraphQLRequest<SyncLeaderboardResponse>(
+        val request = SimpleGraphQLRequest<ListSyncLeaderboardResponse>(
             document,
             variables,
-            object : TypeToken<SyncLeaderboardResponse>() {}.type,
+            object : TypeToken<ListSyncLeaderboardResponse>() {}.type,
             GsonVariablesSerializer()
         )
 
-        return GrowthDayAPI.query(request) ?: SyncLeaderboardResponse()
+        return GrowthDayAPI.query(request) ?: ListSyncLeaderboardResponse()
     }
 
     suspend fun getReferralInfo(): ReferralInfoResponse {
@@ -227,16 +227,15 @@ object LeaderboardRequests {
     }
 }
 
-//data class SyncLeaderboardResponse(
-//    val items: List<SyncLeaderboard> = emptyList(),
-//    val nextToken: String? = null
-//)
-
 data class SyncLeaderboardResponse(
-    val data: SyncLeaderboardData = SyncLeaderboardData()
+    val data: SyncLeaderboard? = null
 )
 
-data class SyncLeaderboardData(
+data class ListSyncLeaderboardResponse(
+    val data: ListSyncLeaderboardData = ListSyncLeaderboardData()
+)
+
+data class ListSyncLeaderboardData(
     val items: List<SyncLeaderboard> = emptyList(),
     val nextToken: String? = null
 )

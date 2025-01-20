@@ -34,6 +34,7 @@ class StreaksRepositoryImpl @Inject constructor(
     override suspend fun updateStreakState(streakState: StreakState.Data): StreakState.Data {
         val owner = Amplify.Auth.getCurrentUser().userId
         val streaks = streakState.streaks.toMutableList()
+        val highestStreak = streakState.highestMonthlyCount
         var activeCount: Int = streaks.firstOrNull()?.let { getActiveStreakCount(it) } ?: 0
         val timezoneOffsetSeconds = OffsetDateTime.now().offset.totalSeconds
         val date = Temporal.Date(
@@ -54,7 +55,7 @@ class StreaksRepositoryImpl @Inject constructor(
                 .build()
         )
         val dailyStreakStatus = getWeeklyStreakStatus(streaks)
-        return StreakState.Data(streaks, activeCount, dailyStreakStatus)
+        return StreakState.Data(streaks, activeCount, highestStreak, dailyStreakStatus)
     }
 
     /**
@@ -87,7 +88,7 @@ class StreaksRepositoryImpl @Inject constructor(
             .atZone(ZoneId.of("UTC"))
             .toLocalDate()
             .atStartOfDay()
-        
+
         val isRecentlyActive = lastActive.equals(today) || lastActive.equals(today.minusDays(1))
         var activeCount: Int = 0
 
@@ -194,12 +195,15 @@ class StreaksRepositoryImpl @Inject constructor(
         }.toSet()
     }
 
-    override fun buildStreakState(streaks: List<DashboardStreak>): StreakState {
+    override fun buildStreakState(
+        streaks: List<DashboardStreak>,
+        highestMonthlyCount: Int
+    ): StreakState {
         var activeCount: Int = 0
         streaks.firstOrNull()?.let {
             activeCount = getActiveStreakCount(it)
         }
         val dailyStreakStatus = getWeeklyStreakStatus(streaks)
-        return StreakState.Data(streaks, activeCount, dailyStreakStatus)
+        return StreakState.Data(streaks, activeCount, highestMonthlyCount, dailyStreakStatus)
     }
 }
