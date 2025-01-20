@@ -117,6 +117,9 @@ NEXT_PUBLIC_STATSIG_PROXY_URL=
 # Firstrpomoter public key and domain for referral tracking
 NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_KEY=
 NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_DOMAIN=
+
+# Clarity key for campaign session recording
+NEXT_PUBLIC_CLARITY_KEY=
 ```
 
 ## 🔧 Available Commands
