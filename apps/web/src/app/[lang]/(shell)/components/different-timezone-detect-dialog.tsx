@@ -49,7 +49,7 @@ export function DifferentTimezoneDetectDialog() {
   const isDifferentTimezone = useMemo(() => {
     return !!(
       guessedTimezone &&
-      (!userTimezone || userTimezone.abbrev !== guessedTimezone?.abbrev)
+      (!userTimezone || userTimezone.offset !== guessedTimezone.offset)
     );
   }, [guessedTimezone, userTimezone]);
 
