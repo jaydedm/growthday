@@ -26,26 +26,19 @@ export function AddToCalendarButton({
   const authStore = useAuthStore();
   const user = authStore.useTracked.user();
 
-  const localStartDatetime = dayjs.utc((entity || meetup)?.startTime).tz();
-
-  const localEndDatetime = entity
-    ? entity.duration
-      ? localStartDatetime.add(entity.duration, 'seconds')
-      : localStartDatetime.add(1, 'hour')
-    : meetup
-      ? meetup.duration
-        ? localStartDatetime.add(meetup.duration, 'minutes')
-        : localStartDatetime.add(1, 'hour')
-      : undefined;
-
-  const startDate = localStartDatetime.format('YYYY-MM-DD');
-  const startTime = localStartDatetime.format('HH:mm');
-  const endTime = localEndDatetime?.format('HH:mm');
   const location = entity
     ? `${process.env.NEXT_PUBLIC_APP_URL}/learn/events/${entity.id}`
     : meetup
       ? `${process.env.NEXT_PUBLIC_APP_URL}/meetups/${meetup?.slugId}`
       : undefined;
+
+  const event = entity || meetup;
+  const startDatetime = dayjs.utc(event?.startTime).tz();
+  const endDatetime = startDatetime.add(event?.duration || 60, 'minutes');
+  const calendarStartDate = startDatetime.format('YYYY-MM-DD');
+  const calendarStartTime = startDatetime.format('HH:mm');
+  const calendarEndDate = endDatetime.format('YYYY-MM-DD');
+  const calendarEndTime = endDatetime.format('HH:mm');
 
   return (
     <Box sx={{ mt: '-3px' }}>
@@ -54,9 +47,10 @@ export function AddToCalendarButton({
         name={(entity || meetup)?.title}
         location={location}
         timeZone={user?.zoneinfo}
-        startDate={startDate}
-        startTime={startTime}
-        endTime={endTime}
+        startDate={calendarStartDate}
+        startTime={calendarStartTime}
+        endDate={calendarEndDate}
+        endTime={calendarEndTime}
         options={['Apple', 'Google', 'Yahoo', 'iCal']}
         styleLight="
           --btn-background: #0077F7;
