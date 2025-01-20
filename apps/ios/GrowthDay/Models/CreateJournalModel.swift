@@ -49,8 +49,10 @@ class CreateJournalModel {
         }
     }
 
-    func initializeQuestionsAndResponses() {
-        if selectedJournalType == .growthPrompt {
+    func initializeQuestionsAndResponses(question: String? = nil) {
+        if let question {
+            questions = [question]
+        } else if selectedJournalType == .growthPrompt {
             if let promptQuestions = journalPromptQuestions[selectedJournalType] {
                 questions = [promptQuestions.randomElement() ?? ""]
             }
@@ -70,7 +72,7 @@ class CreateJournalModel {
         let owner = await AuthSessionModel.getCurrentUser()?.userId
         var customPrompts: [String] = []
 
-        if selectedJournalType == .growthPrompt {
+        if selectedJournalType == .growthPrompt || selectedJournalType == .custom  {
             if let firstQuestion = questions.first {
                 customPrompts.append(firstQuestion)
             }

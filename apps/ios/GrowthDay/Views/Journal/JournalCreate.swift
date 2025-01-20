@@ -116,7 +116,7 @@ struct JournalCreate: View {
     private func loadFromLocalStorage() {
         if isPromptSelectable == false {
             model.selectedJournalType = .custom
-            model.initializeQuestionsAndResponses()
+            model.initializeQuestionsAndResponses(question: label)
             return
         }
 

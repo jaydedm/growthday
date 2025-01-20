@@ -28,7 +28,13 @@ struct JournalCard: View {
                     .padding(.vertical, 8)
             }
             
-            JournalResponseListView(questions: questions, responses: journal.responses?.compactMap { $0 } ?? [], lineLimit: 4, hideEmpty: true)
+            JournalResponseListView(
+                questions: questions,
+                responses: journal.responses?.compactMap { $0
+                } ?? [],
+                lineLimit: 4,
+                hideEmpty: true,
+                showQuestion: label == nil)
             JournalImageGalleryView(journal: $journal, enableFullScreen: false, showAddImage: false)
         }
         .padding()
@@ -115,11 +121,13 @@ struct JournalResponseListView: View {
     var lineLimit: Int? = nil
     var hideEmpty: Bool = false
     var onResponseTap: () -> Void = {}
+    var showQuestion: Bool = true
+    
     var body: some View {
         ForEach(questions.indices, id: \.self) { index in
             if !(hideEmpty && (responses[safe: index] ?? "").isEmpty) {
                 VStack(alignment: .leading, spacing: 5) {
-                    if !questions[index].isEmpty {
+                    if showQuestion && !questions[index].isEmpty {
                         Text(questions[index])
                             .typography(.subHeading2)
                             .padding(.bottom, 2)
