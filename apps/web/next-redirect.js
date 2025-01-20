@@ -162,6 +162,11 @@ const profileRedirects = [
     permanent: false
   },
   {
+    source: '/gift',
+    destination: '/settings/gift',
+    permanent: false
+  },
+  {
     source: '/profile/gift',
     destination: '/settings/gift',
     permanent: false
