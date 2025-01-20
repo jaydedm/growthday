@@ -90,9 +90,7 @@ export function FeedbackModal(props: Partial<DialogProps>) {
             Support request sent successfully!
           </Trans>
         ) : type === 'bug' ? (
-          <Trans id="feedback.message.bug">
-            Bug reported sent successfully!
-          </Trans>
+          <Trans id="feedback.message.bug">Bug report sent successfully!</Trans>
         ) : (
           <Trans id="feedback.message.feedback">
             Feedback sent successfully!
