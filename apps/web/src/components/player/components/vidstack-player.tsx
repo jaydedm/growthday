@@ -20,9 +20,11 @@ import {
   MediaPlayingEvent,
   MediaProvider,
   MediaProviderAdapter,
+  MediaRateChangeEvent,
   MediaSeekedEvent,
   MediaSeekingEvent,
   MediaStalledEvent,
+  MediaVolumeChange,
   MediaWaitingEvent,
   Poster,
   Track,
@@ -199,10 +201,27 @@ export function VidstackPlayer({
     }
   };
 
+  const handleVolumeChange = ({ volume }: MediaVolumeChange) => {
+    const settings = playerStore.get.settings();
+    const updatedSettings = {...settings, volume};
+    playerStore.set.settings(updatedSettings);
+  }
+
+  const handleRateChange = (playbackRate: MediaRateChangeEvent) => {
+    const settings = playerStore.get.settings();
+    const updatedSettings = {...settings, playbackRate: playbackRate as unknown as number};
+    playerStore.set.settings(updatedSettings);
+  }
+
   /**
    * This event is fired when buffering ends and playback starts/resumes.
    */
   const handlePlaying = (event: MediaPlayingEvent) => {
+    if (player) {
+      const settings = playerStore.get.settings();
+      player.volume = settings.volume;
+      player.playbackRate = Number(settings.playbackRate);
+    }
     if (isLive) {
       player?.seekToLiveEdge();
     }
@@ -501,6 +520,9 @@ export function VidstackPlayer({
           {...props}
           ref={playerRef}
           onPlay={handlePlay}
+          // TODO: Determine correct typing for event handler
+          onVolumeChange={handleVolumeChange as any}
+          onRateChange={handleRateChange as any}
           onPause={handlePause}
           onWaiting={handleWaiting}
           onPlaying={handlePlaying}

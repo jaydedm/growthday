@@ -28,7 +28,13 @@ export type PlayerStore = {
   playerInstancesMap: Record<string, PlayerInstance>;
   miniPlayerEntityId: string | undefined;
   miniPlayerPosition: ControlPosition | undefined;
+  settings: PlayerSettings
 };
+
+export type PlayerSettings = {
+  volume: number;
+  playbackRate: number;
+}
 
 /**
  * Zustand store for managing player instances and their states.
@@ -38,13 +44,17 @@ export const playerStore = createStore('player')<PlayerStore>(
   {
     playerInstancesMap: {},
     miniPlayerEntityId: undefined,
-    miniPlayerPosition: undefined
+    miniPlayerPosition: undefined,
+    settings: {
+      volume: 0,
+      playbackRate: 1
+    }
   },
   {
     persist: {
       enabled: true,
       partialize: (state) =>
-        ({ miniPlayerPosition: state.miniPlayerPosition }) as PlayerStore
+        ({ miniPlayerPosition: state.miniPlayerPosition, settings: state.settings }) as PlayerStore
     }
   }
 )
