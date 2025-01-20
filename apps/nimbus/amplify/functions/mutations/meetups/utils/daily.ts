@@ -87,7 +87,9 @@ export async function createDailyRoom(
       enable_hand_raising: false,
       enable_live_captions_ui: true,
       enable_network_ui: false,
-      enable_knocking: false
+      enable_knocking: false,
+      start_video_off: true,
+      start_audio_off: true,
     }
   };
 
