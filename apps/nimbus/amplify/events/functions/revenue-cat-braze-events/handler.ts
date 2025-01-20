@@ -1,6 +1,6 @@
 import {
   RevenueCatEvent,
-  RudderStackEvent
+  RevenueCatEventBridgeEvent
 } from '../../common/types/types-revenue-cat';
 import {
   BrazeCustomEvent,
@@ -46,13 +46,12 @@ export const handler = async (sqsEvent: SQSEvent) => {
   }
 
   try {
-    const rudderStackEvents: RudderStackEvent[] = sqsEvent.Records.map((it) =>
-      JSON.parse(it.body)
-    ).filter((it) => !!it);
+    const rcEventBridgeEvents: RevenueCatEventBridgeEvent[] =
+      sqsEvent.Records.map((it) => JSON.parse(it.body)).filter((it) => !!it);
 
     const brazeTrackEvents: BrazeTrackEvent[] = (
       await Promise.all(
-        rudderStackEvents.map((it) => {
+        rcEventBridgeEvents.map((it) => {
           const rcEvent = toRevenueCatEvent(it);
 
           logger.info('RevenueCat event', {
@@ -61,10 +60,10 @@ export const handler = async (sqsEvent: SQSEvent) => {
 
           return rcEvent !== null
             ? mapToBrazeTrackEvent(rcEvent)
-            : Promise.resolve(null);
+            : Promise.resolve([]);
         })
       )
-    ).filter((it) => it !== null) as BrazeTrackEvent[];
+    ).flat() as BrazeTrackEvent[];
 
     const brazeRequest: BrazeTrackRequest = {
       attributes: brazeTrackEvents
@@ -97,9 +96,9 @@ export const handler = async (sqsEvent: SQSEvent) => {
 };
 
 function toRevenueCatEvent(
-  rudderStackEvent: RudderStackEvent
+  rcEventBridgeEvent: RevenueCatEventBridgeEvent
 ): RevenueCatEvent | null {
-  const event = rudderStackEvent?.detail;
+  const event = rcEventBridgeEvent?.detail;
   if (!event) {
     logger.error('Empty RevenueCat event');
     return null;

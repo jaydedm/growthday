@@ -1,0 +1,58 @@
+{
+  "context": {
+    "integration": {
+      "name": "RevenueCat"
+    },
+    "library": {
+      "name": "unknown",
+      "version": "unknown"
+    }
+  },
+  "event": "TRANSFER",
+  "integrations": {
+    "RevenueCat": false
+  },
+  "messageId": "8D2956E2-C5C5-4F10-957F-0F0C6E7EED86",
+  "originalTimestamp": "2025-01-16T13:27:05.513Z",
+  "properties": {
+    "appId": "app5022f22f04",
+    "environment": "PRODUCTION",
+    "eventTimestampMs": 1737034025513,
+    "id": "8D2956E2-C5C5-4F10-957F-0F0C6E7EED86",
+    "store": "APP_STORE",
+    "subscriberAttributes": {
+      "$displayName": {
+        "updated_at_ms": 1729599772620,
+        "value": "Alice Doe"
+      },
+      "$email": {
+        "updated_at_ms": 1729599772620,
+        "value": "alice.doe@growthday.com"
+      },
+      "$phoneNumber": {
+        "updated_at_ms": 1737034021745,
+        "value": "+123456789"
+      },
+      "active_sub_plan": {
+        "updated_at_ms": 1736791454611,
+        "value": "Annual Pro Subscription"
+      }
+    },
+    "transferredFrom": [
+      "$RCAnonymousID:10001",
+      "4c6a8c7d-825f-4c19-b783-de13d1af28e8"
+    ],
+    "transferredTo": [
+      "$RCAnonymousID:10002",
+      "225bcb77-fa3b-4a9b-b158-d6724a181d12"
+    ],
+    "type": "TRANSFER"
+  },
+  "receivedAt": "2025-01-16T13:27:05.603Z",
+  "request_ip": "52.203.254.240",
+  "rudderId": "ee43605a-81c3-414a-bc65-edcd2232436b",
+  "sentAt": "2025-01-16T13:27:05.513Z",
+  "timestamp": "2025-01-16T13:27:05.603Z",
+  "type": "track",
+  "userId": ""
+}

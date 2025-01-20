@@ -218,7 +218,10 @@ describe('mapToBrazeAttribute', () => {
       rcEvent.properties.store = store;
       rcEvent.properties.subscriberAttributes = subscriberAttributes;
 
-      const userAttributes = await mapToBrazeAttribute(rcEvent, eventName);
+      const userAttributes = await mapToBrazeAttribute(
+        rcEvent.properties,
+        eventName
+      );
 
       expect(userAttributes).toEqual({
         external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',

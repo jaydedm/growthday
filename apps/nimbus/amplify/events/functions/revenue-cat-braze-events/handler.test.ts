@@ -1,11 +1,11 @@
-import { SQSEvent } from 'aws-lambda';
-import {
-  RevenueCatEvent,
-  RudderStackEvent
-} from '../../common/types/types-revenue-cat';
+import { RevenueCatEvent } from '../../common/types/types-revenue-cat';
 import { handler } from './handler';
 import { postBrazeUserTrack } from '../../common/client/braze-client';
-import { jsonFromFile } from '../../common/test/test-utils';
+import { deepCopy, jsonFromFile } from '../../common/test/test-utils';
+import {
+  AWS_EVENT_BRIDGE_EVENT,
+  SQS_EVENT
+} from '../../common/test/test-payloads';
 
 jest.mock('axios');
 
@@ -109,7 +109,7 @@ describe('handler', () => {
   ])(
     'should handle $rcEventType events as purchases',
     async ({ rcEventType, expectedType }) => {
-      const sqsEvent = mockSqsEvent(rcEventType);
+      const sqsEvent = mockSqsRcEvent(rcEventType);
 
       const response = await handler(sqsEvent);
 
@@ -193,7 +193,7 @@ describe('handler', () => {
   ])(
     'should handle $rcEventType events as custom events',
     async ({ rcEventType, periodType, expectedType }) => {
-      const sqsEvent = mockSqsEvent(rcEventType, periodType);
+      const sqsEvent = mockSqsRcEvent(rcEventType, periodType);
 
       const response = await handler(sqsEvent);
 
@@ -220,8 +220,33 @@ describe('handler', () => {
     }
   );
 
+  it('should handle TRANSFER for both from and to users', async () => {
+    const sqsEvent = mockSqsRcTransformEvent();
+
+    const response = await handler(sqsEvent);
+
+    expect(postBrazeUserTrack).toHaveBeenCalledWith({
+      attributes: [
+        {
+          active_entitlement_ids: ['entitlement-01', 'entitlement-02'],
+          external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
+          gd_membership_status: 'active'
+        },
+        {
+          active_entitlement_ids: ['entitlement-01', 'entitlement-02'],
+          external_id: '225bcb77-fa3b-4a9b-b158-d6724a181d12',
+          gd_membership_status: 'active'
+        }
+      ],
+      events: [],
+      purchases: []
+    });
+
+    expect(response.statusCode).toBe(200);
+  });
+
   it('should not send custom or purchase events for PROMOTIONAL', async () => {
-    const sqsEvent = mockSqsEvent(
+    const sqsEvent = mockSqsRcEvent(
       'NON_RENEWING_PURCHASE',
       'PROMOTIONAL',
       'PROMOTIONAL'
@@ -241,26 +266,30 @@ describe('handler', () => {
   });
 });
 
-function mockSqsEvent(
+function mockSqsRcEvent(
   rcEventType: string,
   periodType: string = 'NORMAL',
   store: string = 'APP_STORE'
 ): any {
-  const revenueCatEvent: RevenueCatEvent = jsonFromFile(
-    'revenue-cat-event.json'
-  );
-  const rudderStackEvent: RudderStackEvent = jsonFromFile(
-    'rudder-stack-event.json'
-  );
+  const rcEvent: RevenueCatEvent = jsonFromFile('rc-event.json');
+  rcEvent.event = rcEventType;
+  rcEvent.properties.periodType = periodType;
+  rcEvent.properties.store = store;
 
-  const sqsEvent: SQSEvent = jsonFromFile('sqs-event.json');
+  return mockSqsEvent(rcEvent);
+}
 
-  revenueCatEvent.event = rcEventType;
-  revenueCatEvent.properties.periodType = periodType;
-  revenueCatEvent.properties.store = store;
+function mockSqsRcTransformEvent(): any {
+  const rcEvent: RevenueCatEvent = jsonFromFile('rc-transform-event.json');
+  return mockSqsEvent(rcEvent);
+}
 
-  rudderStackEvent.detail = revenueCatEvent;
-  sqsEvent.Records[0].body = JSON.stringify(rudderStackEvent);
+function mockSqsEvent(rcEvent: RevenueCatEvent): any {
+  const sqsEvent = deepCopy(SQS_EVENT);
+  const awsEventBridgeEvent = deepCopy(AWS_EVENT_BRIDGE_EVENT);
+
+  awsEventBridgeEvent.detail = rcEvent;
+  sqsEvent.Records[0].body = JSON.stringify(awsEventBridgeEvent);
 
   return sqsEvent;
 }

@@ -2,7 +2,7 @@ import path from 'path';
 import fs from 'fs';
 import { RevenueCatEvent } from '../types/types-revenue-cat';
 
-export const RC_EVENT: RevenueCatEvent = jsonFromFile('revenue-cat-event.json');
+export const RC_EVENT: RevenueCatEvent = jsonFromFile('rc-event.json');
 
 export function jsonFromFile<T>(fileName: string): T {
   const dataPath = path.join(__dirname, 'data', fileName);

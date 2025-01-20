@@ -1,4 +1,4 @@
-import { RudderEvent } from './types-rudder';
+import { RudderAwsEventBridgeEvent, RudderEvent } from './types-rudder';
 
 /**
  * An enum representing a set of RevenueCat webhook event types.
@@ -67,12 +67,12 @@ export enum MembershipStatus {
   UNKNOWN = 'unknown'
 }
 
-export interface RudderStackEvent {
-  'detail-type': string;
-  detail: RevenueCatEvent;
-  source: string;
-  time: string;
-}
+export interface RevenueCatEventBridgeEvent
+  extends RudderAwsEventBridgeEvent<
+    RevenueCatContext,
+    RcWebhookEventType | string,
+    RevenueCatProperties
+  > {}
 
 export interface RevenueCatEvent
   extends RudderEvent<
@@ -118,7 +118,7 @@ export interface RevenueCatProperties {
   price?: number;
   priceId?: string | null;
   priceInPurchasedCurrency?: number;
-  productId: string;
+  productId?: string;
   purchasedAtMs?: number;
   quantity?: number;
   renewalNumber?: number;
@@ -127,5 +127,7 @@ export interface RevenueCatProperties {
   takehomePercentage?: number;
   taxPercentage?: null | number;
   transactionId?: string;
+  transferredFrom?: string[];
+  transferredTo?: string[];
   type?: RcWebhookEventType;
 }

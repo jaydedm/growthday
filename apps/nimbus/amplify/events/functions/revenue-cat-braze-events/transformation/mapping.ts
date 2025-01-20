@@ -1,6 +1,7 @@
 import {
   RcWebhookEventType,
-  RevenueCatEvent
+  RevenueCatEvent,
+  RevenueCatProperties
 } from '../../../common/types/types-revenue-cat';
 import {
   BrazeCustomEvent,
@@ -19,6 +20,7 @@ import {
 } from '../../../common/client/nimbus-client';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { validate as isUUID } from 'uuid';
 
 /**
  * A set of event types that represent a purchase in Braze.
@@ -63,11 +65,24 @@ const PROPERTIES_TO_EXCLUDE = [
   'subscriber_attributes'
 ];
 
+/**
+ * Maps RevenueCat (RC) webhook event to Braze track event.
+ *
+ * Note: RC TRANSFER events maps to 2 (or multiple) Braze events, because
+ * customer attributes must be updated for both sending and receiving user.
+ * Due to this fact, the function returns a list of Braze events.
+ */
 export async function mapToBrazeTrackEvent(
   event: RevenueCatEvent
-): Promise<BrazeTrackEvent> {
+): Promise<BrazeTrackEvent[]> {
   const props = event.properties;
   const brazeEventName = toBrazeEventName(event);
+
+  // TRANSFER events must update customer attributes for both:
+  // source and receiver users (`transfer_from`, `transfer_to`)
+  if (event.event === RcWebhookEventType.TRANSFER) {
+    return mapToTransferEvents(event, brazeEventName);
+  }
 
   if (!props.productId) {
     throw new Error('Product ID is missing');
@@ -86,11 +101,13 @@ export async function mapToBrazeTrackEvent(
       userId: props.appUserId
     });
 
-    return {
-      attributes: await mapToBrazeAttribute(event, brazeEventName),
-      event: null,
-      purchase: null
-    };
+    return [
+      {
+        attributes: await mapToBrazeAttribute(event.properties, brazeEventName),
+        event: null,
+        purchase: null
+      }
+    ];
   }
 
   // We don't define products with store `PROMOTIONAL` in Strapi
@@ -100,23 +117,28 @@ export async function mapToBrazeTrackEvent(
     props.priceId
   );
 
-  const attributes = await mapToBrazeAttribute(event, brazeEventName);
+  const attributes = await mapToBrazeAttribute(
+    event.properties,
+    brazeEventName
+  );
 
-  return {
-    attributes,
-    event: mapToBrazeCustomEvent(
-      event,
-      brazeEventName,
-      attributes.email,
-      product
-    ),
-    purchase: mapToBrazePurchase(
-      event,
-      brazeEventName,
-      attributes.email,
-      product
-    )
-  };
+  return [
+    {
+      attributes,
+      event: mapToBrazeCustomEvent(
+        event,
+        brazeEventName,
+        attributes.email,
+        product
+      ),
+      purchase: mapToBrazePurchase(
+        event,
+        brazeEventName,
+        attributes.email,
+        product
+      )
+    }
+  ];
 }
 
 /**
@@ -149,9 +171,47 @@ export function toBrazeEventName(
       return store === 'PROMOTIONAL'
         ? BrazeEventName.PROMO_GRANTED
         : BrazeEventName.NON_SUBSCRIPTION_PURCHASE;
+    case RcWebhookEventType.TRANSFER:
+      return BrazeEventName.PRODUCT_CHANGE;
     default:
       return eventType?.toLowerCase();
   }
+}
+
+async function mapToTransferEvents(
+  event: RevenueCatEvent,
+  eventName: BrazeEventName | string
+): Promise<BrazeTrackEvent[]> {
+  const props = event.properties;
+
+  const userUuids: string[] = [
+    props.transferredFrom?.filter((it) => isUUID(it)),
+    props.transferredTo?.filter((it) => isUUID(it))
+  ]
+    .flat()
+    .filter((it) => !!it) as string[];
+
+  const attributes: BrazeUserAttributes[] = await Promise.all(
+    userUuids
+      .filter((it) => it)
+      .map(async (userUuid) => {
+        return await mapToBrazeAttribute(
+          {
+            aliases: props.aliases,
+            appId: props.appId,
+            appUserId: userUuid,
+            id: props.id
+          },
+          eventName
+        );
+      })
+  );
+
+  return attributes.map((it) => ({
+    attributes: it,
+    event: null,
+    purchase: null
+  }));
 }
 
 /**
@@ -163,16 +223,14 @@ export function toBrazeEventName(
  * For the full list of default user attributes (user profile fields) refer to
  * @see {@link https://www.braze.com/docs/api/objects_filters/user_attributes_object#braze-user-profile-fields}
  *
- * @param {RevenueCatEvent} event - RevenueCat input event
+ * @param {RevenueCatProperties} props - RevenueCat input event properties
  * @param {BrazeEventName | string} eventName - mapped Braze event type
  * @return {BrazeUserAttributes} Braze user attributes derived from the event
  */
 export async function mapToBrazeAttribute(
-  event: RevenueCatEvent,
+  props: RevenueCatProperties,
   eventName: BrazeEventName | string
 ): Promise<BrazeUserAttributes> {
-  const props = event.properties;
-
   const attributes: { [key: string]: any } = {};
 
   for (const key in props.subscriberAttributes) {
@@ -226,8 +284,7 @@ export async function mapToBrazeAttribute(
     //TODO:
     // At the moment, they won't be synced. We haven't agreed on a solution for this.
     const isPromotionalAndNotExpiration =
-      event.properties.store === 'PROMOTIONAL' &&
-      eventName !== BrazeEventName.EXPIRATION;
+      props.store === 'PROMOTIONAL' && eventName !== BrazeEventName.EXPIRATION;
 
     if (!isPromotionalAndNotExpiration) {
       const membershipStatus = getMembershipStatusV2(customer.subscriptions);
@@ -287,7 +344,7 @@ export function mapToBrazePurchase(
       price_in_purchased_currency: props.priceInPurchasedCurrency,
       renewal_number: props.renewalNumber,
       source_price_id: product.priceId,
-      source_product_id: props.productId,
+      source_product_id: product.productId,
       store: props.store as BrazeStore,
       transaction_id: props.transactionId,
       tax_percentage: props.taxPercentage,
