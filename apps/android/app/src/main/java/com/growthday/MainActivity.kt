@@ -15,6 +15,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.lifecycle.lifecycleScope
 import com.growthday.domain.usecase.InitializeMediaControllerUseCase
 import com.growthday.models.AuthSessionModel
@@ -56,7 +58,11 @@ class MainActivity : AppCompatActivity() {
                         CompositionLocalProvider(
                             LocalAuthSession provides authSession,
                             LocalExoPlayerViewModel provides exoPlayerViewModel,
-                            LocalCastPlayerViewModel provides castPlayerViewModel
+                            LocalCastPlayerViewModel provides castPlayerViewModel,
+                            LocalDensity provides Density(
+                                density = LocalDensity.current.density,
+                                fontScale = 1.0f
+                            )
                         ) {
                             AppNavigator()
                         }
