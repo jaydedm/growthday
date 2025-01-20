@@ -10,7 +10,7 @@ import { ChallengeProgress } from './types';
 export function useGetChallengeProgress(id?: string) {
   const authStore = useAuthStore();
   const userId = authStore.useTracked.userId();
-  const queryKey = getChallengeProgressQueryKey(id ?? '');
+  const queryKey = getChallengeProgressQueryKey(userId ?? '', id ?? '');
   const graphqlClient = useGraphqlClient();
 
   return useQuery({

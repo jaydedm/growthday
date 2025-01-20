@@ -45,7 +45,7 @@ export function useCreateNote() {
         return response.data as Note;
       },
       onMutate: async (input: CreateNoteInputWithoutOwner) => {
-        const queryKey = getNoteQueryKey({
+        const queryKey = getNoteQueryKey(userId ?? '', {
           entityId: input.entityId,
           parentId: input.parentId
         });
@@ -83,7 +83,7 @@ export function useCreateNote() {
       onSettled: (data, error, input, context: MutationContext | undefined) => {
         if (!error && data) {
           // Ensure query cache is up-to-date after mutation
-          const queryKey = getNoteQueryKey({
+          const queryKey = getNoteQueryKey(userId ?? '', {
             entityId: input.entityId,
             parentId: input.parentId
           });

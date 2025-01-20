@@ -19,12 +19,12 @@ import {
 
 export function useCreateChecklist() {
   const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
   const selectedDate = checklistStore.use.selectedDate();
-  const queryKey = getChecklistQueryKey(selectedDate);
+  const queryKey = getChecklistQueryKey(userId ?? '', selectedDate);
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
   const { i18n } = useLingui();
-  const user = authStore.useTracked.user();
 
   return useMutation({
     mutationFn: async ({
@@ -34,7 +34,7 @@ export function useCreateChecklist() {
       input: PopulatedChecklist;
       updates: CombinedChecklistItem[];
     }) => {
-      if (!user) return null;
+      if (!userId) return null;
       const newChecklist = await createChecklist(graphqlClient, input, updates);
       return newChecklist;
     },
@@ -46,7 +46,7 @@ export function useCreateChecklist() {
       }
       const previousDailyChecklistItemData = queryClient.getQueriesData<
         ChecklistItem[]
-      >({ queryKey: listDailyRecurringChecklistItemsQueryKey() });
+      >({ queryKey: listDailyRecurringChecklistItemsQueryKey(userId ?? '') });
 
       // update the cache
       // if a recurring checklist item from a previous date is marked as having an end date,

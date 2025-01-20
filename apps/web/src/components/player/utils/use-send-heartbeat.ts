@@ -24,10 +24,6 @@ export function useSendHeartbeat(entityId?: string) {
             entityId
           });
 
-        if (errors?.length) {
-          console.log(authStore.get.session());
-        }
-
         return data;
       }
     },

@@ -9,6 +9,7 @@ import { ReadMore } from '@/components/read-more';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { RenderHTML } from '@/libs/editor/html';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { CardHeader } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -36,6 +37,8 @@ export function EntityCard({
   const onStableComplete = useStableCallback(onComplete);
   const lastMediaCompleteRef = useRef(isComplete);
   const queryClient = useQueryClient();
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
 
   const { ref, isIntersecting } = useIntersectionObserver({
     initialIsIntersecting: false,
@@ -52,12 +55,14 @@ export function EntityCard({
       if (detail.currentTime <= 0.05 && entity?.id && entity?.entityType) {
         const isCompleted = dashboardCardItemCompleted(
           queryClient,
+          userId ?? '',
           'ENTITY',
           entity.id
         );
         if (!isCompleted) {
           sendBrazeDashboardTaskStartedEvent(
             queryClient,
+            userId ?? '',
             'ENTITY',
             entity.entityType as EntityType,
             entity.id
@@ -65,7 +70,7 @@ export function EntityCard({
         }
       }
     },
-    [entity, queryClient]
+    [entity?.entityType, entity?.id, queryClient, userId]
   );
 
   const onTimeUpdate = useCallback(

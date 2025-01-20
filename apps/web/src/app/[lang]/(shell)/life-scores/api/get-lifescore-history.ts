@@ -19,7 +19,11 @@ export function getLifescoreHistory(
   Lifescores | null,
   QueryKey
 > {
-  const queryKey = getLifescoreHistoryQueryKey(lifescoreType, dayRangeFilter);
+  const queryKey = getLifescoreHistoryQueryKey(
+    ownerId ?? '',
+    lifescoreType,
+    dayRangeFilter
+  );
   const composedOwnerId = ownerId ? `${ownerId}::${ownerId}` : '';
 
   return {

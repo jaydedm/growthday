@@ -69,7 +69,7 @@ export function useListChallengeProgress(
 ) {
   const authStore = useAuthStore();
   const userId = authStore.useTracked.userId();
-  const queryKey = listChallengeProgressQueryKey(filterInput);
+  const queryKey = listChallengeProgressQueryKey(userId ?? '', filterInput);
   const variables = listChallengeProgressVariables(filterInput);
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
@@ -105,11 +105,11 @@ export function useListChallengeProgress(
   useEffect(() => {
     result.data?.forEach((progress) => {
       queryClient.setQueryData(
-        getChallengeProgressQueryKey(progress.id),
+        getChallengeProgressQueryKey(userId ?? '', progress.id),
         progress
       );
     });
-  }, [queryClient, result.data]);
+  }, [userId, queryClient, result.data]);
 
   return result;
 }

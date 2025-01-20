@@ -15,14 +15,14 @@ export function getChecklistQuery(
   userId: string,
   date: string
 ) {
-  const queryKey = getChecklistQueryKey(date);
+  const queryKey = getChecklistQueryKey(userId, date);
   return {
     queryKey,
     queryFn: async () => {
       if (!userId) return null;
       return await getChecklist(graphqlClient, userId, date);
     }
-  }
+  };
 }
 
 /**
@@ -33,12 +33,12 @@ export function listDailyRecurringChecklistItemsQuery(
   graphqlClient: GraphqlClient,
   userId: string
 ) {
-  const queryKey = listDailyRecurringChecklistItemsQueryKey();
+  const queryKey = listDailyRecurringChecklistItemsQueryKey(userId);
   return {
     queryKey,
     queryFn: async () => {
       if (!userId) return [];
       return await listDailyRecurringChecklistItems(graphqlClient, userId);
-    },
-  }
+    }
+  };
 }

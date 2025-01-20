@@ -13,7 +13,7 @@ import { generateClient } from 'aws-amplify/data';
 import { cache } from 'react';
 import { ServerCache } from '@/utils/server-cache';
 
-export async function getServerGraphqlClient() {
+export const getServerGraphqlClient = cache(async () => {
   const session = await getSessionServer();
   const accessToken = session?.accessToken;
 
@@ -21,35 +21,37 @@ export async function getServerGraphqlClient() {
     authMode: accessToken ? 'userPool' : 'apiKey',
     authToken: accessToken
   });
-}
+});
 
 // This method caches the aws credentials for the user logged in for next 55 minutes
-async function getCachedCredentialsAndIdentityId(
-  options: GetCredentialsOptions
-): Promise<CredentialsAndIdentityId | undefined> {
-  const email = options.tokens?.idToken?.payload?.email;
-  const cacheKey = `credentials-identity-${email ? email : 'guest'}`;
-  const cache = ServerCache.getInstance();
-  return cache.get(
-    cacheKey,
-    async () => {
-      console.log(
-        `[Credentials] Generating Credentials for ${email ? `user: ${email}` : 'guest'}`
-      );
-      try {
-        const credentials = await getCredentialsAndIdentityId(options);
-        console.log(`[Credentials] Credentials generated successfully`);
-        return credentials;
-      } catch (e) {
-        console.log(`[Credentials] Error generating credentials`);
-        throw e;
-      }
-    },
-    55 * 60
-  );
-}
+const getCachedCredentialsAndIdentityId = cache(
+  async (
+    options: GetCredentialsOptions
+  ): Promise<CredentialsAndIdentityId | undefined> => {
+    const email = options.tokens?.idToken?.payload?.email;
+    const cacheKey = `credentials-identity-${email ? email : 'guest'}`;
+    const cache = ServerCache.getInstance();
+    return cache.get(
+      cacheKey,
+      async () => {
+        console.log(
+          `[Credentials] Generating Credentials for ${email ? `user: ${email}` : 'guest'}`
+        );
+        try {
+          const credentials = await getCredentialsAndIdentityId(options);
+          console.log(`[Credentials] Credentials generated successfully`);
+          return credentials;
+        } catch (e) {
+          console.log(`[Credentials] Error generating credentials`);
+          throw e;
+        }
+      },
+      55 * 60
+    );
+  }
+);
 
-export function configureAmplifyServer() {
+export const configureAmplifyServer = cache(() => {
   Amplify.configure(outputs, {
     ssr: true,
     Auth: {
@@ -64,9 +66,9 @@ export function configureAmplifyServer() {
         }
       },
       credentialsProvider: {
-        getCredentialsAndIdentityId: cache(getCachedCredentialsAndIdentityId),
+        getCredentialsAndIdentityId: getCachedCredentialsAndIdentityId,
         clearCredentialsAndIdentityId() {}
       }
     }
   });
-}
+});

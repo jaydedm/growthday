@@ -1,10 +1,6 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { streamEventRsvp } from '@/api/events/rsvp/read-server';
-import { MeetupSidebar } from '@/app/[lang]/(shell)/meetups/[slug]/components/meetup-sidebar';
-import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { getServerQueryClient } from '@/libs/react-query/server';
-import { auth } from '@/auth';
-import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { PageProps } from '@/types';
 import dayjs from 'dayjs';
 import type { Metadata } from 'next';

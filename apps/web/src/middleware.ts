@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-restricted-imports
 import { auth } from '@/auth';
 import { i18nConfig } from '@/i18n/config';
 import { i18nRouter } from 'next-i18n-router';

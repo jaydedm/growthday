@@ -27,9 +27,13 @@ export function useStreamTeamOffering() {
 }
 
 export function useStreamTeamMembers(teamId: string | null | undefined) {
+  const authStore = useAuthStore();
+  const owner = authStore.useTracked.userId();
   const graphqlClient = useGraphqlClient();
 
-  return useSuspenseInfiniteQuery(listTeamMembersQuery(graphqlClient, teamId));
+  return useSuspenseInfiniteQuery(
+    listTeamMembersQuery(graphqlClient, owner ?? '', teamId)
+  );
 }
 
 export function useGetTeamProratedPrice(

@@ -1,5 +1,6 @@
 'use client';
 
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Plural } from '@lingui/macro';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
@@ -29,8 +30,11 @@ export function LifescoreHistoryCard({
   lifescoreType,
   ...props
 }: LifescoreHistoryCardProps) {
+  const authStore = useAuthStore();
+  const userId = authStore.get.userId();
   const isFetching = useIsFetching({
     queryKey: getLifescoreHistoryQueryKey(
+      userId ?? '',
       lifescoreType,
       lifescoreDayRanges[lifescoreType]
     )

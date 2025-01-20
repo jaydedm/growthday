@@ -98,10 +98,11 @@ export function DashboardCards({ date }: DashboardCardsProps) {
       }
 
       if (cards) {
-        sendBrazeDashboardCompleteEvents(queryClient, itemId, date);
+        sendBrazeDashboardCompleteEvents(queryClient, userId, itemId, date);
       }
     },
     [
+      userId,
       isPending,
       progress,
       createProgress,

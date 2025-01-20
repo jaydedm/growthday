@@ -41,10 +41,12 @@ export function listChallengeProgressVariables({
 }
 
 export function listChallengeProgressQueryKey(
+  owner: string,
   filterInput: ListChallengeProgressFilterInput
 ) {
   return [
     'ListChallengeProgress',
+    owner,
     listChallengeProgressVariables(filterInput)
   ] as const;
 }
@@ -53,8 +55,8 @@ export type ListChallengeProgressQueryKey = ReturnType<
   typeof listChallengeProgressQueryKey
 >;
 
-export function getChallengeProgressQueryKey(id: string) {
-  return ['GetChallengeProgress', { id }] as const;
+export function getChallengeProgressQueryKey(owner: string, id: string) {
+  return ['GetChallengeProgress', owner, { id }] as const;
 }
 
 export type GetChallengeProgressQueryKey = ReturnType<

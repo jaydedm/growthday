@@ -108,7 +108,7 @@ export function useUpdateRecentlyPlayed({
     entityId
   };
   const variables = getRecentlyPlayedVariables(filterInput);
-  const queryKey = getRecentlyPlayedQueryKey(filterInput);
+  const queryKey = getRecentlyPlayedQueryKey(owner ?? '', filterInput);
 
   return useMutation({
     async mutationFn(playbackPercentage: number) {

@@ -63,10 +63,9 @@ export function getGiftSubscriptionOfferingsQuery(
   };
 }
 
-export const ListGiftRecipientQueryKey = [
-  'gift-subscriptions',
-  'recipient-list'
-] as const;
+export function getListGiftRecipientQueryKey(owner: string) {
+  return ['gift-subscriptions', owner, 'recipient-list'] as const;
+}
 
 export const giftRecipientSelectionSet = [
   'id',
@@ -95,12 +94,12 @@ export function listGiftRecipientsQuery(
   unknown,
   GiftRecipient[],
   ListGiftRecipientPage,
-  typeof ListGiftRecipientQueryKey,
+  ReturnType<typeof getListGiftRecipientQueryKey>,
   string | null
 > {
   return {
     initialPageParam: null,
-    queryKey: ListGiftRecipientQueryKey,
+    queryKey: getListGiftRecipientQueryKey(owner ?? ''),
     async queryFn({ pageParam }) {
       if (!owner) {
         return {

@@ -1,5 +1,6 @@
 import { TeamSubscriptionState } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import {
   useMutation,
   useQueryClient,
@@ -17,6 +18,8 @@ import type { Schema } from '@/schema';
 export function useCancelTeamMemberRenewals() {
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
 
   return useMutation({
     async mutationFn(input: Schema['cancelTeamMemberRenewals']['args']) {
@@ -29,12 +32,14 @@ export function useCancelTeamMemberRenewals() {
     },
     onMutate: async (input) => {
       // Cancel any outgoing refetches
-      await queryClient.cancelQueries({ queryKey: listTeamMembersQueryKey() });
+      await queryClient.cancelQueries({
+        queryKey: listTeamMembersQueryKey(userId ?? '')
+      });
 
       // Snapshot the previous value
       const previousTeamMembers = queryClient.getQueryData<
         InfiniteData<ListTeamMemberPage>
-      >(listTeamMembersQueryKey());
+      >(listTeamMembersQueryKey(userId ?? ''));
 
       input.ids?.map((id) => {
         if (!id) {
@@ -42,7 +47,7 @@ export function useCancelTeamMemberRenewals() {
         }
         // Optimistically update to the new value
         queryClient.setQueryData<InfiniteData<ListTeamMemberPage>>(
-          listTeamMembersQueryKey(),
+          listTeamMembersQueryKey(userId ?? ''),
           (old) => {
             if (!old) {
               return old;
@@ -68,7 +73,7 @@ export function useCancelTeamMemberRenewals() {
     onError: (_, __, context) => {
       // If the mutation fails, use the context returned from onMutate to roll back
       queryClient.setQueryData<InfiniteData<ListTeamMemberPage>>(
-        listTeamMembersQueryKey(),
+        listTeamMembersQueryKey(userId ?? ''),
         context?.previousTeamMembers
       );
     }
@@ -80,6 +85,8 @@ export type PurchaseTeamMutationInput = Schema['purchaseTeamSeats']['args'];
 export function usePurchaseTeamSeats() {
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
 
   return useMutation({
     async mutationFn(input: PurchaseTeamMutationInput) {
@@ -93,15 +100,18 @@ export function usePurchaseTeamSeats() {
       return data;
     },
     onSuccess(_, input) {
-      queryClient.setQueryData<Team | undefined>(getTeamQueryKey(), (old) => {
-        if (!old) {
-          return old;
-        }
+      queryClient.setQueryData<Team | undefined>(
+        getTeamQueryKey(userId ?? ''),
+        (old) => {
+          if (!old) {
+            return old;
+          }
 
-        return produce(old, (draft) => {
-          draft.totalSeats = input.totalSeats;
-        });
-      });
+          return produce(old, (draft) => {
+            draft.totalSeats = input.totalSeats;
+          });
+        }
+      );
     }
   });
 }

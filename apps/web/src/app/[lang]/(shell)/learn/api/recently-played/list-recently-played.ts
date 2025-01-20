@@ -3,7 +3,7 @@ import {
   QueryKey,
   UseSuspenseInfiniteQueryOptions
 } from '@tanstack/react-query';
-import { compact, uniqBy } from 'lodash-es';
+import { compact } from 'lodash-es';
 import { listRecentlyPlayedQueryKey } from './query-options';
 import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
 
@@ -26,7 +26,7 @@ export function listRecentlyPlayed(
 > {
   return {
     initialPageParam: null,
-    queryKey: listRecentlyPlayedQueryKey(),
+    queryKey: listRecentlyPlayedQueryKey(owner),
     queryFn: async ({ pageParam }) => {
       if (!owner) {
         return {
@@ -65,10 +65,7 @@ export function listRecentlyPlayed(
       }
 
       return {
-        data: uniqBy(
-          compact(data),
-          'entityId'
-        ) as unknown as RecentlyPlayedItem[],
+        data: compact(data) as unknown as RecentlyPlayedItem[],
         nextToken
       };
     },

@@ -51,7 +51,6 @@ function RsvpButton({
       );
     },
     onSuccess() {
-      console.log('Creating RSVP');
       onRsvp?.();
     }
   });
@@ -186,8 +185,11 @@ function JoinButton({
 
   // Disable if not logged on, or if no room URL is present
   const disabled = !isLoggedIn || !meetup.roomUrl;
-  const { mutateAsync: updateAttributes, isPending: isAcceptingGuidelines, isSuccess } =
-    useUpdateUserAttributes();
+  const {
+    mutateAsync: updateAttributes,
+    isPending: isAcceptingGuidelines,
+    isSuccess
+  } = useUpdateUserAttributes();
 
   const handleUpdateAttributes = async (attributes: any) => {
     try {

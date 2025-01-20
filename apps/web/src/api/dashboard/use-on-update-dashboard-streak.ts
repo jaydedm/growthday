@@ -15,7 +15,7 @@ export function useOnUpdateDashboardStreak(
   callback?: (item: DashboardStreak) => void
 ) {
   const queryClient = useQueryClient();
-  const queryKey = getDashboardStreakQueryKey(lastActiveDate);
+  const queryKey = getDashboardStreakQueryKey(owner, lastActiveDate);
   const graphqlClient = useGraphqlClient();
   const stableCallback = useStableCallback(callback);
 

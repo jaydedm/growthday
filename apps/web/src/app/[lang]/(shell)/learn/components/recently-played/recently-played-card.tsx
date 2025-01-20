@@ -1,5 +1,6 @@
 'use client';
 
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useLingui } from '@lingui/react';
 import { linearProgressClasses } from '@mui/material';
 import Box from '@mui/material/Box';
@@ -46,6 +47,8 @@ const StyledBox = styled(Box)(({ theme }) => ({
 export function RecentlyPlayedCard({ item, index }: RecentlyPlayedCardProps) {
   const queryClient = useQueryClient();
   const { i18n } = useLingui();
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
 
   const childEntity = useMemo(
     () =>
@@ -62,7 +65,7 @@ export function RecentlyPlayedCard({ item, index }: RecentlyPlayedCardProps) {
   // Cache data into the queryClient for future requests
   useEffect(() => {
     if (item) {
-      const queryKey = getRecentlyPlayedQueryKey({
+      const queryKey = getRecentlyPlayedQueryKey(userId ?? '', {
         entityId: item.entityId
       });
       queryClient.setQueryData<RecentlyPlayedItem>(
@@ -70,7 +73,7 @@ export function RecentlyPlayedCard({ item, index }: RecentlyPlayedCardProps) {
         item as RecentlyPlayedItem
       );
     }
-  }, [queryClient, item]);
+  }, [userId, queryClient, item]);
 
   return (
     <EntityCard

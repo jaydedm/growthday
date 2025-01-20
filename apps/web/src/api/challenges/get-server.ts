@@ -11,7 +11,7 @@ export async function getChallengeProgress(id: string) {
 
   if (!id || !user) return;
 
-  const queryKey = getChallengeProgressQueryKey(id);
+  const queryKey = getChallengeProgressQueryKey(user?.id ?? '', id);
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 

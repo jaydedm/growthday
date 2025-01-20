@@ -17,7 +17,7 @@ export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
   const userId = authStore.useTracked.userId();
   const graphqlClient = useGraphqlClient();
   const variables = getRecentlyPlayedVariables(filterInput);
-  const queryKey = getRecentlyPlayedQueryKey(filterInput);
+  const queryKey = getRecentlyPlayedQueryKey(userId ?? '', filterInput);
 
   const result = useQuery({
     queryKey,

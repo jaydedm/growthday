@@ -16,7 +16,7 @@ export function useListJournals(
 ) {
   const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
-  const queryKey = listJournalsQueryKey(filterInput);
+  const queryKey = listJournalsQueryKey(owner ?? '', filterInput);
   const { journalType, query, size } = listJournalsVariables(filterInput);
   const graphqlClient = useGraphqlClient();
 
@@ -60,7 +60,7 @@ export function useListJournalsByParentId(
 ) {
   const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
-  const queryKey = listJournalsQueryKey(filterInput);
+  const queryKey = listJournalsQueryKey(owner ?? '', filterInput);
   const { size } = listJournalsVariables(filterInput);
   const graphqlClient = useGraphqlClient();
 

@@ -12,20 +12,20 @@ import {
 import { Amplify } from 'aws-amplify';
 import { generateClient } from 'aws-amplify/data';
 import dayjs from 'dayjs';
-import memoize from 'lodash-es/memoize';
+import { useMemo } from 'react';
 
-const makeGraphqlClient = memoize(function (accessToken?: string) {
+const makeGraphqlClient = function (accessToken?: string) {
   return generateClient<Schema>({
     authMode: accessToken ? 'userPool' : 'apiKey',
     authToken: accessToken
   });
-});
+};
 
 export function useGraphqlClient() {
   const authStore = useAuthStore();
   const session = authStore.useTracked.session();
   const accessToken = session?.accessToken;
-  return makeGraphqlClient(accessToken);
+  return useMemo(() => makeGraphqlClient(accessToken), [accessToken]);
 }
 
 let cachedPromise: Promise<CredentialsAndIdentityId | undefined> | null = null;

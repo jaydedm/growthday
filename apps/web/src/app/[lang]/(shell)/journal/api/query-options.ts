@@ -22,9 +22,14 @@ export function listJournalsVariables({
 }
 
 export function listJournalsQueryKey(
+  owner: string,
   variablesInput: ListJournalsFilterInput = {}
 ) {
-  return ['ListJournals', listJournalsVariables(variablesInput)] as const;
+  return [
+    'ListJournals',
+    owner,
+    listJournalsVariables(variablesInput)
+  ] as const;
 }
 
 export type ListJournalQueryKey = ReturnType<typeof listJournalsQueryKey>;

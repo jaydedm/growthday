@@ -16,6 +16,7 @@ import {
   NavigationState
 } from '@/components/carousel';
 import useStableCallback from '@/hooks/use-stable-callback';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { lifescoresStore } from '@/stores/lifescore-store';
 import { Trans } from '@lingui/macro';
 import { Box, CardContent, CardHeader, Typography } from '@mui/material';
@@ -52,6 +53,8 @@ function LifescoreCreateCard({
   card,
   onNavStateChanged
 }: LifescoreCreateCardProps) {
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
   const queryClient = useQueryClient();
@@ -83,9 +86,17 @@ function LifescoreCreateCard({
     const newIndex = swiperClass.activeIndex;
     const newStep = newIndex + 1;
     if (newStep === 2) {
-      const isComplete = dashboardCardItemCompleted(queryClient, 'LIFESCORE');
+      const isComplete = dashboardCardItemCompleted(
+        queryClient,
+        userId ?? '',
+        'LIFESCORE'
+      );
       if (!isComplete) {
-        sendBrazeDashboardTaskStartedEvent(queryClient, 'LIFESCORE');
+        sendBrazeDashboardTaskStartedEvent(
+          queryClient,
+          userId ?? '',
+          'LIFESCORE'
+        );
       }
     }
     if (newStep !== currentStep) {
@@ -148,9 +159,7 @@ export function LifescoreCard({
     parentId,
     isIntersecting
   );
-  const journalParentId = lifescore
-    ? `dashboard#${card.date}#${card.id}`
-    : '';
+  const journalParentId = lifescore ? `dashboard#${card.date}#${card.id}` : '';
 
   const { data: journalList } = useListJournalsByParentId(
     {

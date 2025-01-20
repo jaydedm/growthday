@@ -1,4 +1,19 @@
+import {
+  PurchaseTeamMutationVariables,
+  TeamSubscriptionState
+} from '@/__generated__/API';
 import { processPaymentIntent } from '@/api/purchase/stripe/intent';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import { useStripeSdk } from '@/libs/stripe/stripe-provider';
+import type { Schema } from '@/schema';
+import { useAuthStore } from '@/stores/auth-store-provider';
+import {
+  InfiniteData,
+  useMutation,
+  useQueryClient
+} from '@tanstack/react-query';
+import { produce } from 'immer';
+import { v4 } from 'uuid';
 import {
   getTeamQueryKey,
   ListTeamMemberPage,
@@ -6,22 +21,10 @@ import {
   Team,
   TeamMember
 } from './read/query-options';
-import { useStripeSdk } from '@/libs/stripe/stripe-provider';
-import {
-  InfiniteData,
-  useMutation,
-  useQueryClient
-} from '@tanstack/react-query';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import {
-  PurchaseTeamMutationVariables,
-  TeamSubscriptionState
-} from '@/__generated__/API';
-import type { Schema } from '@/schema';
-import { produce } from 'immer';
-import { v4 } from 'uuid';
 
 export function usePurchaseTeam() {
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
   const { data: stripe } = useStripeSdk();
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
@@ -68,13 +71,17 @@ export function usePurchaseTeam() {
 
       return data;
     },
-    async onSuccess(response) {
-      await queryClient.invalidateQueries({ queryKey: getTeamQueryKey() });
+    async onSuccess(response, variables) {
+      await queryClient.invalidateQueries({
+        queryKey: getTeamQueryKey(userId ?? '')
+      });
     }
   });
 }
 
 export function useInviteTeamMembers() {
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
 
@@ -90,25 +97,30 @@ export function useInviteTeamMembers() {
     },
     onMutate(input) {
       // Store the previous state
-      const previousTeam = queryClient.getQueryData<Team>(getTeamQueryKey());
+      const previousTeam = queryClient.getQueryData<Team>(
+        getTeamQueryKey(userId ?? '')
+      );
       const previousMembers = queryClient.getQueryData<
         InfiniteData<ListTeamMemberPage, string | null>
-      >(listTeamMembersQueryKey());
+      >(listTeamMembersQueryKey(userId ?? ''));
 
-      queryClient.setQueryData<Team | undefined>(getTeamQueryKey(), (old) => {
-        if (!old) {
-          return old;
+      queryClient.setQueryData<Team | undefined>(
+        getTeamQueryKey(userId ?? ''),
+        (old) => {
+          if (!old) {
+            return old;
+          }
+
+          return produce(old, (draft) => {
+            draft.usedSeats =
+              (draft.usedSeats ?? 0) + (input.emails?.length ?? 0);
+          });
         }
-
-        return produce(old, (draft) => {
-          draft.usedSeats =
-            (draft.usedSeats ?? 0) + (input.emails?.length ?? 0);
-        });
-      });
+      );
 
       queryClient.setQueryData<
         InfiniteData<ListTeamMemberPage, string | null> | undefined
-      >(listTeamMembersQueryKey(), (old) => {
+      >(listTeamMembersQueryKey(userId ?? ''), (old) => {
         if (!old) {
           return old;
         }
@@ -140,11 +152,14 @@ export function useInviteTeamMembers() {
     onError(_, __, context) {
       // If there's an error, revert the optimistic update
       if (context?.previousTeam) {
-        queryClient.setQueryData(getTeamQueryKey(), context.previousTeam);
+        queryClient.setQueryData(
+          getTeamQueryKey(userId ?? ''),
+          context.previousTeam
+        );
       }
       if (context?.previousMembers) {
         queryClient.setQueryData(
-          listTeamMembersQueryKey(),
+          listTeamMembersQueryKey(userId ?? ''),
           context.previousMembers
         );
       }

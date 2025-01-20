@@ -1,10 +1,10 @@
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import {
   getGiftSubscriptionOfferingsQuery,
   listGiftRecipientsQuery
 } from './query-options';
-import { auth } from '@/auth';
 
 export async function streamGiftSubscriptionOfferings() {
   const graphqlClient = await getServerGraphqlClient();
@@ -16,8 +16,8 @@ export async function streamGiftSubscriptionOfferings() {
 export async function streamListGiftRecipients() {
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
-  const session = await auth();
-  const owner = session?.user.sub;
+  const user = await getCurrentUserServer();
+  const owner = user?.id;
 
   queryClient.prefetchInfiniteQuery(
     listGiftRecipientsQuery(graphqlClient, owner)

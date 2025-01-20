@@ -15,7 +15,7 @@ export async function listJournals(filterInput: ListJournalsFilterInput = {}) {
 
   if (!user) return;
 
-  const queryKey = listJournalsQueryKey(filterInput);
+  const queryKey = listJournalsQueryKey(user.id, filterInput);
   const { size } = listJournalsVariables(filterInput);
   const graphqlClient = await getServerGraphqlClient();
 

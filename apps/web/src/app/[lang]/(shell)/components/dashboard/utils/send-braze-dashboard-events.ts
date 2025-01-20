@@ -46,11 +46,12 @@ type DashboardStreakPayload = {
  */
 export function sendBrazeDashboardCompleteEvents(
   queryClient: QueryClient,
+  owner: string,
   itemId: string,
   date: string
 ) {
-  const progress = getProgressFromCache(queryClient, date);
-  const streakCount = getStreakCountFromCache(queryClient, date);
+  const progress = getProgressFromCache(queryClient, owner, date);
+  const streakCount = getStreakCountFromCache(queryClient, owner, date);
   const dashboardCard = getDashboardCardFromCache(queryClient, date);
   const cards = sortBy(dashboardCard?.children, 'order').filter(
     (card) => card.type
@@ -86,7 +87,7 @@ export function sendBrazeDashboardCompleteEvents(
   }
 
   // on all tasks complete
-  const dashboardCompleted = dashboardCardCompleted(queryClient);
+  const dashboardCompleted = dashboardCardCompleted(queryClient, owner);
   if (tasksCompleted === 5 && dashboardCompleted) {
     const payload: DashboardStreakPayload = {
       streak_count: streakCount
@@ -100,15 +101,16 @@ export function sendBrazeDashboardCompleteEvents(
  */
 export function sendBrazeDashboardTaskStartedEvent(
   queryClient: QueryClient,
+  owner: string,
   type: DashboardCardItem['type'],
   entityType?: EntityType,
   entityId?: string
 ) {
   const date =
     dashboardDevToolStore.get.date() || dayjs.tz().format('YYYY-MM-DD');
-  const progress = getProgressFromCache(queryClient, date);
+  const progress = getProgressFromCache(queryClient, owner, date);
   const dashboardCard = getDashboardCardFromCache(queryClient, date);
-  const streakCount = getStreakCountFromCache(queryClient, date);
+  const streakCount = getStreakCountFromCache(queryClient, owner, date);
   const cards = sortBy(dashboardCard?.children, 'order').filter(
     (card) => card.type
   );
@@ -147,10 +149,14 @@ export function getEntityFromCache(
 /** Get the streak count from cache. */
 export function getStreakCountFromCache(
   queryClient: QueryClient,
+  owner: string,
   date: string
 ) {
   const startOfWeek = dayjs.tz(date).startOf('week').format('YYYY-MM-DD');
-  const dashboardStreakQueryKey = getDashboardStreakQueryKey(startOfWeek);
+  const dashboardStreakQueryKey = getDashboardStreakQueryKey(
+    owner,
+    startOfWeek
+  );
   const streakData = queryClient.getQueryData<DashboardStreak>(
     dashboardStreakQueryKey
   );
@@ -159,8 +165,12 @@ export function getStreakCountFromCache(
 }
 
 /** Get the dashboard progress from cache. */
-export function getProgressFromCache(queryClient: QueryClient, date: string) {
-  const progressQueryKey = getDashboardProgressQueryKey(date);
+export function getProgressFromCache(
+  queryClient: QueryClient,
+  owner: string,
+  date: string
+) {
+  const progressQueryKey = getDashboardProgressQueryKey(owner, date);
   const progressData =
     queryClient.getQueryData<DashboardProgress>(progressQueryKey);
   return progressData;
@@ -198,22 +208,26 @@ export function getDashboardCardItemFromCache(
 }
 
 /** Returns whether or not the dashboard card has been completed. */
-export function dashboardCardCompleted(queryClient: QueryClient) {
+export function dashboardCardCompleted(
+  queryClient: QueryClient,
+  owner: string
+) {
   const date =
     dashboardDevToolStore.get.date() || dayjs.tz().format('YYYY-MM-DD');
-  const progress = getProgressFromCache(queryClient, date);
+  const progress = getProgressFromCache(queryClient, owner, date);
   return !!progress?.completeTime;
 }
 
 /** Returns whether or not the dashboard card item has been completed.  */
 export function dashboardCardItemCompleted(
   queryClient: QueryClient,
+  owner: string,
   type: DashboardCardItem['type'],
   entityId?: string
 ) {
   const date =
     dashboardDevToolStore.get.date() || dayjs.tz().format('YYYY-MM-DD');
-  const progress = getProgressFromCache(queryClient, date);
+  const progress = getProgressFromCache(queryClient, owner, date);
   if (!progress || !progress.children) return false;
 
   const dashboardCardItem = getDashboardCardItemFromCache(

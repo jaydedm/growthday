@@ -48,7 +48,7 @@ export function getDashboardProgressQuery(
   DashboardProgress | null,
   GetDashboardProgressQueryKey
 > {
-  const queryKey = getDashboardProgressQueryKey(date);
+  const queryKey = getDashboardProgressQueryKey(owner, date);
   return {
     queryKey,
     queryFn: async () => {

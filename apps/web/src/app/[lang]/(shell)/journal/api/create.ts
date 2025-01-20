@@ -9,6 +9,7 @@ import {
   useCreateGrowthCoinTransactionMutation
 } from '@/api/growth-coin-transactions/create';
 import type { Schema } from '@/schema';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useLingui } from '@lingui/react';
@@ -30,7 +31,7 @@ const addJournalToQueryData = (
   newJournal: JournalItem
 ) => {
   previousJournals.forEach(([queryKey, previousJournalData]) => {
-    const [, filters] = queryKey;
+    const [, , filters] = queryKey;
     if (
       previousJournalData &&
       // Do not add to search query
@@ -75,8 +76,10 @@ export type CreateJournalOptions = {
 
 export function useCreateJournal(options: CreateJournalOptions = {}) {
   const queryClient = useQueryClient();
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
   const graphqlClient = useGraphqlClient();
-  const queryKey = listJournalsQueryKey().slice(0, -1);
+  const queryKey = listJournalsQueryKey(userId ?? '').slice(0, -1);
   const { i18n } = useLingui();
   const { mutate: createGrowthCoinTransaction } =
     useCreateGrowthCoinTransactionMutation();

@@ -36,7 +36,7 @@ export async function getDashboardCard(date: string) {
 export async function getDashboardProgress(owner: string, date: string) {
   if (!owner) return;
 
-  const queryKey = getDashboardProgressQueryKey(date);
+  const queryKey = getDashboardProgressQueryKey(owner, date);
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 

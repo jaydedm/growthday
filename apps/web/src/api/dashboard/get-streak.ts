@@ -17,7 +17,7 @@ export function getDashboardStreakQuery(
   DashboardStreak[],
   GetDashboardStreakQueryKey
 > {
-  const queryKey = getDashboardStreakQueryKey(lastActiveDate);
+  const queryKey = getDashboardStreakQueryKey(owner, lastActiveDate);
   return {
     queryKey,
     queryFn: async () => {

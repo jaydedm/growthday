@@ -6,16 +6,19 @@ export type GetDashboardCardQueryKey = ReturnType<
   typeof getDashboardCardQueryKey
 >;
 
-export function getDashboardProgressQueryKey(date: string) {
-  return ['GetDashboardProgress', { date }] as const;
+export function getDashboardProgressQueryKey(owner: string, date: string) {
+  return ['GetDashboardProgress', owner, { date }] as const;
 }
 
 export type GetDashboardProgressQueryKey = ReturnType<
   typeof getDashboardProgressQueryKey
 >;
 
-export function getDashboardStreakQueryKey(lastActiveDate: string) {
-  return ['GetDashboardStreak', { lastActiveDate }] as const;
+export function getDashboardStreakQueryKey(
+  owner: string,
+  lastActiveDate: string
+) {
+  return ['GetDashboardStreak', owner, { lastActiveDate }] as const;
 }
 
 export type GetDashboardStreakQueryKey = ReturnType<

@@ -1,4 +1,4 @@
-'use server'
+'use server';
 
 import { GraphqlClient } from '@/libs/amplify/types';
 import { getServerQueryClient } from '@/libs/react-query/server';
@@ -16,9 +16,7 @@ export async function prefetchChecklist(
   date: string
 ) {
   const queryClient = getServerQueryClient();
-  return await queryClient.prefetchQuery(
-    getChecklistQuery(graphqlClient, userId, date)
-  );
+  queryClient.prefetchQuery(getChecklistQuery(graphqlClient, userId, date));
 }
 
 /**
@@ -29,7 +27,7 @@ export async function prefetchDailyRecurringChecklistItems(
   userId: string
 ) {
   const queryClient = getServerQueryClient();
-  return await queryClient.prefetchQuery(
+  queryClient.prefetchQuery(
     listDailyRecurringChecklistItemsQuery(graphqlClient, userId)
   );
 }

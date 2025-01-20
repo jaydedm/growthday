@@ -2,12 +2,15 @@
 
 import { getChallengeProgressQueryKey } from '@/api/challenges/query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ChallengeProgress } from './types';
 
 export function useUpdateChallengeProgressMutation() {
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
 
   return useMutation({
     mutationFn: async (
@@ -22,7 +25,10 @@ export function useUpdateChallengeProgressMutation() {
       return data as ChallengeProgress;
     },
     onSuccess: (data, variables, context) => {
-      queryClient.setQueryData(getChallengeProgressQueryKey(data.id), data);
+      queryClient.setQueryData(
+        getChallengeProgressQueryKey(userId ?? '', data.id),
+        data
+      );
     }
   });
 }

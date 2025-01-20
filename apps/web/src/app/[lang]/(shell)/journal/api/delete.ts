@@ -1,5 +1,6 @@
 'use client';
 
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import { JournalsInfiniteData } from '../types';
@@ -9,10 +10,12 @@ import { listJournalsQueryKey } from './query-options';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export function useDeleteJournal() {
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
   const { i18n } = useLingui();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = listJournalsQueryKey().slice(0, -1);
+  const queryKey = listJournalsQueryKey(userId ?? '').slice(0, -1);
 
   return useMutation({
     async mutationFn(

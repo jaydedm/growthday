@@ -32,7 +32,6 @@ import { snackbarStore } from '@/stores/snackbar-store';
 
 export type UserProfileEditSocialLinkProps = {
   onCancel?(): void;
-  onSubmit(newValue: string): void;
   currentValue: string;
   urlPrefix?: string;
   label?: string;
@@ -207,7 +206,6 @@ export function UserProfileDisplaySocialLink({
           type={type}
           urlPrefix={urlPrefix}
           onCancel={onEditCancel}
-          onSubmit={console.log}
           currentValue={value || ''}
           label={editLabel}
           placeholder={editPlaceholder}

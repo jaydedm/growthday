@@ -19,8 +19,8 @@ export type Team = SelectionSet<
   typeof teamSelectionSet
 >;
 
-export function getTeamQueryKey() {
-  return ['teams', 'details'];
+export function getTeamQueryKey(owner: string) {
+  return ['teams', owner, 'details'];
 }
 
 export function getTeamQuery(
@@ -28,7 +28,7 @@ export function getTeamQuery(
   owner: string | null | undefined
 ) {
   return {
-    queryKey: getTeamQueryKey(),
+    queryKey: getTeamQueryKey(owner ?? ''),
     async queryFn() {
       const { data, errors } = await graphql.models.Team.listTeamByOwner(
         {
@@ -106,8 +106,8 @@ export type TeamMember = SelectionSet<
   isProcessing?: boolean;
 };
 
-export function listTeamMembersQueryKey() {
-  return ['teams', 'members'];
+export function listTeamMembersQueryKey(owner: string) {
+  return ['teams', owner, 'members'];
 }
 
 export type ListTeamMemberPage = {
@@ -119,6 +119,7 @@ export const TeamMemberPageSize = 10;
 
 export function listTeamMembersQuery(
   graphqlClient: GraphqlClient,
+  owner: string,
   teamId: string | null | undefined
 ): UseSuspenseInfiniteQueryOptions<
   ListTeamMemberPage,
@@ -130,7 +131,7 @@ export function listTeamMembersQuery(
 > {
   return {
     initialPageParam: null,
-    queryKey: listTeamMembersQueryKey(),
+    queryKey: listTeamMembersQueryKey(owner),
     async queryFn({ pageParam }) {
       if (!teamId) {
         return { data: [], nextToken: null };

@@ -14,7 +14,7 @@ import {
 export function useSearchJournals(filterInput: ListJournalsFilterInput = {}) {
   const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
-  const queryKey = listJournalsQueryKey(filterInput);
+  const queryKey = listJournalsQueryKey(owner ?? '', filterInput);
   const { journalType, query, size } = listJournalsVariables(filterInput);
   const graphqlClient = useGraphqlClient();
 

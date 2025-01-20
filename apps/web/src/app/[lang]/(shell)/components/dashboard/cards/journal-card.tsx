@@ -4,6 +4,7 @@ import { JournalCardSkeleton } from '@/app/[lang]/(shell)/components/dashboard/d
 import { useListJournalsByParentId } from '@/app/[lang]/(shell)/journal/api/list';
 import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
 import useStableCallback from '@/hooks/use-stable-callback';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { CardContent, CardHeader, Typography } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import { useEffect } from 'react';
@@ -22,6 +23,8 @@ import { Entitlement } from '@/entitlements/enums';
 
 export function JournalCard({ card, onComplete }: DashboardCardProps) {
   const queryClient = useQueryClient();
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
   const parentId = `dashboard#${card.date}#${card.id}`;
   const title = (
     <Typography variant="h6" fontWeight={600}>
@@ -79,10 +82,15 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
               } else {
                 const isComplete = dashboardCardItemCompleted(
                   queryClient,
+                  userId ?? '',
                   'JOURNAL'
                 );
                 if (!isComplete) {
-                  sendBrazeDashboardTaskStartedEvent(queryClient, 'JOURNAL');
+                  sendBrazeDashboardTaskStartedEvent(
+                    queryClient,
+                    userId ?? '',
+                    'JOURNAL'
+                  );
                 }
               }
             }}

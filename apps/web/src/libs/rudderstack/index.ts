@@ -142,7 +142,6 @@ export const RudderStackScript = `
           };
           rudderanalytics.load("${RUDDERSTACK_WRITE_KEY}", "${RUDDERSTACK_DATA_PLANE_URL}", loadOptions);
           rudderanalytics.ready(() => {
-            console.log('rudderstack analytics initialized');
             rudderanalytics.page();
           });
         `

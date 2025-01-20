@@ -4,9 +4,8 @@ import {
   defaultShouldDehydrateQuery,
   QueryClient
 } from '@tanstack/react-query';
-import memoize from 'lodash-es/memoize';
 
-export const getQueryClient = memoize(function () {
+export function getQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
@@ -25,4 +24,4 @@ export const getQueryClient = memoize(function () {
       }
     }
   });
-});
+}

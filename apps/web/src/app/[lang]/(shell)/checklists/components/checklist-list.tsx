@@ -68,10 +68,10 @@ export function ChecklistList({
   todayDate
 }: ChecklistListProps) {
   const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
   const [isClient, setIsClient] = useState(false);
   const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(0);
   const graphqlClient = useGraphqlClient();
-  const userId = authStore.useTracked.userId();
   const selectedDate = todayDate || checklistStore.use.selectedDate();
   const minPlaceholderCount = checklistStore.use.minPlaceholderCount();
   const onCompleteRef = useUpdatedValue(onComplete);
@@ -81,7 +81,10 @@ export function ChecklistList({
     getChecklistQuery(graphqlClient, userId || '', selectedDate)
   );
 
-  const { data: dailyRecurringChecklistItems, isLoading: recurringItemsLoading } = useSuspenseQuery(
+  const {
+    data: dailyRecurringChecklistItems,
+    isLoading: recurringItemsLoading
+  } = useSuspenseQuery(
     listDailyRecurringChecklistItemsQuery(graphqlClient, userId || '')
   );
 
@@ -109,10 +112,15 @@ export function ChecklistList({
         await createChecklist({ input: newChecklist, updates: [] });
         const isCompleted = dashboardCardItemCompleted(
           queryClient,
+          userId ?? '',
           'CHECKLIST'
         );
         if (!isCompleted) {
-          sendBrazeDashboardTaskStartedEvent(queryClient, 'CHECKLIST');
+          sendBrazeDashboardTaskStartedEvent(
+            queryClient,
+            userId ?? '',
+            'CHECKLIST'
+          );
         }
       } else {
         const updatedChecklistItems = [...checklist.items, newChildItem];
@@ -186,8 +194,8 @@ export function ChecklistList({
       const isFrequency = checklistItem.frequency === ItemFrequency.DAILY;
       const validEndRange = checklistItem.endDate
         ? dayjs
-          .tz(selectedDate)
-          .isBefore(dayjs.tz(checklistItem.endDate), 'day')
+            .tz(selectedDate)
+            .isBefore(dayjs.tz(checklistItem.endDate), 'day')
         : true;
       return isFrequency && validEndRange;
     }) || [];
@@ -230,8 +238,8 @@ export function ChecklistList({
             .isSameOrAfter(dayjs.tz(checklistItem.date), 'day');
           const validEndRange = checklistItem.endDate
             ? dayjs
-              .tz(selectedDate)
-              .isBefore(dayjs.tz(checklistItem.endDate), 'day')
+                .tz(selectedDate)
+                .isBefore(dayjs.tz(checklistItem.endDate), 'day')
             : true;
           const isOnCreatedDate = checklistItem.date === selectedDate;
           return (
@@ -480,17 +488,17 @@ export function ChecklistList({
 
   const newRecurringChecklistItems = isClient
     ? newRecurringChecklistItemData.map((checklistItem, i) => {
-      return (
-        <ChecklistNewRecurringItem
-          key={`checklist-item-${checklistItem.id}`}
-          item={checklistItem}
-          onChange={handleChange}
-          onAdd={addChecklistItemReference}
-          onEditNew={handleEditNewRecurringItem}
-          onDelete={handleDeleteRecurringItem}
-        />
-      );
-    })
+        return (
+          <ChecklistNewRecurringItem
+            key={`checklist-item-${checklistItem.id}`}
+            item={checklistItem}
+            onChange={handleChange}
+            onAdd={addChecklistItemReference}
+            onEditNew={handleEditNewRecurringItem}
+            onDelete={handleDeleteRecurringItem}
+          />
+        );
+      })
     : [];
 
   const nonRecurringChecklistItems = nonRecurringChecklistItemData.map(
@@ -548,7 +556,11 @@ export function ChecklistList({
 
   useEffect(() => setIsClient(true), [isClient]);
 
-  const { isEntitled, showUpsell, isLoading: entitlementsLoading } = useUpsellOffering({
+  const {
+    isEntitled,
+    showUpsell,
+    isLoading: entitlementsLoading
+  } = useUpsellOffering({
     requiredEntitlements: [
       Entitlement.MASTERY,
       Entitlement.PRO,
@@ -556,10 +568,11 @@ export function ChecklistList({
     ]
   });
 
-  const isLoading = checklistLoading || recurringItemsLoading || entitlementsLoading;
+  const isLoading =
+    checklistLoading || recurringItemsLoading || entitlementsLoading;
 
   if (isLoading) {
-    return <ChecklistLoading />
+    return <ChecklistLoading />;
   }
 
   return (

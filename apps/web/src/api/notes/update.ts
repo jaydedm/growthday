@@ -1,4 +1,5 @@
 import { Note, UpdateNoteInput } from '@/__generated__/API';
+import { searchNotesQueryKey } from '@/api/notes/query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { noteStore } from '@/stores/note-store';
@@ -8,7 +9,6 @@ import { produce } from 'immer';
 import assign from 'lodash-es/assign';
 import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getNoteQueryKey } from './get';
-import { useSearchNotesQueryKey } from './search';
 import { NotesInfiniteData, NoteItem } from './types';
 
 export type UpdateNoteInputWithoutOwner = Omit<UpdateNoteInput, 'owner'>;
@@ -43,7 +43,12 @@ export function useUpdateNote() {
   const query = noteStore.use.query();
   const entityType = noteStore.use.filter();
   const isPinned = noteStore.use.pinned();
-  const listQueryKey = useSearchNotesQueryKey(query, entityType, isPinned);
+  const listQueryKey = searchNotesQueryKey(
+    query,
+    userId ?? '',
+    entityType,
+    isPinned
+  );
 
   return useMutation<
     NoteItem,
@@ -72,7 +77,7 @@ export function useUpdateNote() {
       return response.data as NoteItem;
     },
     onMutate: async (variables: UpdateNoteInputWithoutOwner) => {
-      const getQueryKey = getNoteQueryKey({
+      const getQueryKey = getNoteQueryKey(userId ?? '', {
         entityId: variables.entityId,
         parentId: variables.parentId
       });
@@ -148,7 +153,7 @@ export function useUpdateNote() {
       context: MutationContext | undefined
     ) => {
       // Ensure query cache is up-to-date after mutation
-      const getQueryKey = getNoteQueryKey({
+      const getQueryKey = getNoteQueryKey(userId ?? '', {
         entityId: variables.entityId,
         parentId: variables.parentId
       });

@@ -1,7 +1,5 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
-import { auth } from '@/auth';
 import dayjs from 'dayjs';
-import { Session } from 'next-auth';
 
 export async function updateDayjsServer(locale: string) {
   const user = await getCurrentUserServer();

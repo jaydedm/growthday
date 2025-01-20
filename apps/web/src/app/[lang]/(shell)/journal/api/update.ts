@@ -1,5 +1,6 @@
 'use client';
 
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import { JournalItem, JournalsInfiniteData } from '../types';
@@ -45,7 +46,9 @@ const updateJournalInQueryData = (
 export function useUpdateJournal() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = listJournalsQueryKey().slice(0, -1);
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
+  const queryKey = listJournalsQueryKey(userId ?? '').slice(0, -1);
   const { i18n } = useLingui();
 
   return useMutation({

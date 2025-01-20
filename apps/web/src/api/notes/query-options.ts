@@ -30,9 +30,10 @@ export function searchNotesQueryVariables(
  */
 export function searchNotesQueryKey(
   query: string,
+  owner: string,
   filter: NoteFilterType | undefined,
   pinned: boolean
 ) {
   const queryVariables = searchNotesQueryVariables(query, filter, pinned);
-  return ['SearchNotes', queryVariables] as const;
+  return ['SearchNotes', owner, queryVariables] as const;
 }

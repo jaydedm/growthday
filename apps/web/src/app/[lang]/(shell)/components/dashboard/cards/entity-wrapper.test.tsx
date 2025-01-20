@@ -5,7 +5,7 @@ import {
 import type { EntityItem } from '@/api/entities/types';
 import { commentCreateSubscription } from '@/app/[lang]/(shell)/learn/api/comments/graphql';
 import { listCommentsSelectionSet } from '@/app/[lang]/(shell)/learn/api/comments/read';
-import { act, render, screen, waitFor } from '@/jest/test-utils';
+import { act, render, screen, testQueryClient, waitFor } from '@/jest/test-utils';
 import { EditorProps } from '@/libs/editor/types';
 import { getQueryClient } from '@/libs/react-query/client';
 import { User } from '@/types';
@@ -152,7 +152,7 @@ async function renderUI({ children }: RenderUIProps = {}) {
 describe('Entity Wrapper Card', () => {
   let queryClient: QueryClient;
   beforeEach(() => {
-    queryClient = getQueryClient();
+    queryClient = testQueryClient;
     (useCurrentLocale as jest.Mock).mockReturnValue('en');
   });
 

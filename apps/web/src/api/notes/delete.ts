@@ -1,4 +1,5 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { noteStore } from '@/stores/note-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
@@ -17,13 +18,23 @@ type CustomDeleteNoteMutationVariables = {
  * A hook that returns a react query useMutation hook for deleting a Note.
  */
 export function useDeleteNote() {
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
 
   return useMutation({
-    mutationFn: async ({ owner, entityId, parentId }: CustomDeleteNoteMutationVariables) => {
-      const response = await graphqlClient.models.Note.delete({ owner, entityId, parentId });
+    mutationFn: async ({
+      owner,
+      entityId,
+      parentId
+    }: CustomDeleteNoteMutationVariables) => {
+      const response = await graphqlClient.models.Note.delete({
+        owner,
+        entityId,
+        parentId
+      });
       if (response.errors) {
         throw response.errors;
       }
@@ -34,7 +45,12 @@ export function useDeleteNote() {
       const filter = noteStore.get.filter();
       const pinned = noteStore.get.pinned();
 
-      const searchQueryKey = searchNotesQueryKey(query, filter, pinned);
+      const searchQueryKey = searchNotesQueryKey(
+        query,
+        userId ?? '',
+        filter,
+        pinned
+      );
 
       await queryClient.cancelQueries({ queryKey: searchQueryKey });
 
@@ -49,7 +65,9 @@ export function useDeleteNote() {
             produce(searchData as unknown as NotesInfiniteData, (draft) => {
               draft?.pages.forEach((page) => {
                 if (page.notes) {
-                  page.notes = page.notes.filter((note) => note?.entityId !== entityId);
+                  page.notes = page.notes.filter(
+                    (note) => note?.entityId !== entityId
+                  );
                 }
               });
             })

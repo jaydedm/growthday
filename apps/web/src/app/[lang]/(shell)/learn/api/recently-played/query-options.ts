@@ -15,14 +15,16 @@ export function getRecentlyPlayedVariables({
 }
 
 export function getRecentlyPlayedQueryKey(
+  owner: string,
   variablesInput: RecentlyPlayedFilterInput
 ) {
   return [
     'GetRecentlyPlayed',
+    owner,
     getRecentlyPlayedVariables(variablesInput)
   ] as QueryKey;
 }
 
-export function listRecentlyPlayedQueryKey() {
-  return ['ListRecentlyPlayed'] as QueryKey;
+export function listRecentlyPlayedQueryKey(owner: string) {
+  return ['ListRecentlyPlayed', owner] as QueryKey;
 }

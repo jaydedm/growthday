@@ -12,11 +12,15 @@ type UseGetNoteVariables = Pick<GetNoteQueryVariables, 'entityId' | 'parentId'>;
 /**
  * Generates a unique query key for fetching a note based on entityId and parentId.
  *
+ * @param owner - Logged in user id
  * @param variables - The entity and parent identifiers for the note.
  * @returns A query key for the note query.
  */
-export function getNoteQueryKey(variables: UseGetNoteVariables): QueryKey {
-  return ['GetNote', variables.entityId, variables.parentId] as QueryKey;
+export function getNoteQueryKey(
+  owner: string,
+  variables: UseGetNoteVariables
+): QueryKey {
+  return ['GetNote', owner, variables.entityId, variables.parentId] as QueryKey;
 }
 
 /**
@@ -28,9 +32,9 @@ export function getNoteQueryKey(variables: UseGetNoteVariables): QueryKey {
  */
 export function useGetNote(variables: UseGetNoteVariables) {
   const authStore = useAuthStore();
-  const queryKey = getNoteQueryKey(variables);
-  const graphqlClient = useGraphqlClient();
   const userId = authStore.useTracked.userId();
+  const queryKey = getNoteQueryKey(userId ?? '', variables);
+  const graphqlClient = useGraphqlClient();
 
   return useQuery({
     queryKey,

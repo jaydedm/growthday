@@ -12,11 +12,11 @@ import { ChecklistItem, PopulatedChecklist } from './types';
 
 export function useDeleteChecklist() {
   const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
   const selectedDate = checklistStore.use.selectedDate();
-  const queryKey = getChecklistQueryKey(selectedDate);
+  const queryKey = getChecklistQueryKey(userId ?? '', selectedDate);
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
-  const userId = authStore.useTracked.userId();
   const { i18n } = useLingui();
 
   return useMutation({

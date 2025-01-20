@@ -1,4 +1,4 @@
-import { auth } from '@/auth';
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import {
@@ -9,10 +9,10 @@ import {
 
 export async function getTeam() {
   const graphqlClient = await getServerGraphqlClient();
-  const session = await auth();
+  const user = await getCurrentUserServer();
   const queryClient = getServerQueryClient();
 
-  return queryClient.fetchQuery(getTeamQuery(graphqlClient, session?.user.sub));
+  return queryClient.fetchQuery(getTeamQuery(graphqlClient, user?.id));
 }
 
 export async function streamTeamOffering() {
@@ -22,13 +22,14 @@ export async function streamTeamOffering() {
   queryClient.prefetchQuery(getTeamOfferingQuery(graphqlClient));
 }
 
-export async function streamTeamMembers(
-  teamId: string | null | undefined,
-) {
+export async function streamTeamMembers(teamId: string | null | undefined) {
+  const user = await getCurrentUserServer();
+  if (!user) return;
+
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 
   queryClient.prefetchInfiniteQuery(
-    listTeamMembersQuery(graphqlClient, teamId)
+    listTeamMembersQuery(graphqlClient, user.id, teamId)
   );
 }

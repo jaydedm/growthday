@@ -23,7 +23,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ReactQueryStreamedHydration } from '@tanstack/react-query-next-experimental';
 import { Session } from 'next-auth';
 import dynamic from 'next/dynamic';
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 import { StatsigProvider } from '@/providers/statsig-provider';
 import { ConfirmNavigationProvider } from '@/providers/confirm-navigation-provider';
 
@@ -88,7 +88,7 @@ export function Providers({
   session
 }: ProvidersProps) {
   const renderCount = useRenderCount();
-  const queryClient = getQueryClient();
+  const [queryClient] = useState(getQueryClient());
 
   if (renderCount() > 1 && process.env.NODE_ENV !== 'production') {
     console.warn(

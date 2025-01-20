@@ -1,4 +1,5 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ChallengeProgress } from '@/api/challenges/types';
 import { produce } from 'immer';
@@ -73,6 +74,8 @@ export function useCompleteChallengeTask() {
   const queryClient = useQueryClient();
   const { mutate: createGrowthCoinTransaction } =
     useCreateGrowthCoinTransactionMutation();
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
 
   return useMutation({
     mutationFn: async ({
@@ -97,7 +100,7 @@ export function useCompleteChallengeTask() {
       return { ...response.data, coinsDelta };
     },
     onMutate: async ({ progress, dayId, taskId }) => {
-      const queryKey = getChallengeProgressQueryKey(progress.id);
+      const queryKey = getChallengeProgressQueryKey(userId ?? '', progress.id);
       await queryClient.cancelQueries({ queryKey });
 
       const previousProgress =
@@ -117,11 +120,17 @@ export function useCompleteChallengeTask() {
       return { previousProgress };
     },
     onError: (_, variables, context) => {
-      const queryKey = getChallengeProgressQueryKey(variables.progress.id);
+      const queryKey = getChallengeProgressQueryKey(
+        userId ?? '',
+        variables.progress.id
+      );
       queryClient.setQueryData(queryKey, context?.previousProgress);
     },
     onSuccess: (data, variables) => {
-      const queryKey = getChallengeProgressQueryKey(variables.progress.id);
+      const queryKey = getChallengeProgressQueryKey(
+        userId ?? '',
+        variables.progress.id
+      );
       queryClient.setQueryData<ChallengeProgress>(
         queryKey,
         data as ChallengeProgress
@@ -144,6 +153,8 @@ export function useCompleteChallengeTask() {
 export function useUncompleteChallengeTask() {
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId();
 
   return useMutation({
     mutationFn: async ({
@@ -166,7 +177,7 @@ export function useUncompleteChallengeTask() {
       return response.data;
     },
     onMutate: async ({ progress, dayId, taskId }) => {
-      const queryKey = getChallengeProgressQueryKey(progress.id);
+      const queryKey = getChallengeProgressQueryKey(userId ?? '', progress.id);
       await queryClient.cancelQueries({ queryKey });
 
       const previousProgress =
@@ -186,11 +197,17 @@ export function useUncompleteChallengeTask() {
       return { previousProgress };
     },
     onError: (_, variables, context) => {
-      const queryKey = getChallengeProgressQueryKey(variables.progress.id);
+      const queryKey = getChallengeProgressQueryKey(
+        userId ?? '',
+        variables.progress.id
+      );
       queryClient.setQueryData(queryKey, context?.previousProgress);
     },
     onSuccess: (data, variables) => {
-      const queryKey = getChallengeProgressQueryKey(variables.progress.id);
+      const queryKey = getChallengeProgressQueryKey(
+        userId ?? '',
+        variables.progress.id
+      );
       queryClient.setQueryData<ChallengeProgress>(
         queryKey,
         data as ChallengeProgress

@@ -25,7 +25,11 @@ export const useLifescoreHistory = (
   const owner = userId ? `${userId}::${userId}` : '';
 
   return useSuspenseQuery({
-    queryKey: getLifescoreHistoryQueryKey(lifescoreType, dayRangeFilter),
+    queryKey: getLifescoreHistoryQueryKey(
+      userId ?? '',
+      lifescoreType,
+      dayRangeFilter
+    ),
     queryFn: async () => {
       if (!owner) {
         return [];
@@ -96,8 +100,8 @@ export function useGetLifescoreByParentId<
   T extends LifescoreType = LifescoreType
 >(lifescoreType: T, parentId: string, enabled?: boolean) {
   const authStore = useAuthStore();
+  const userId = authStore.get.userId();
   const graphqlClient = useGraphqlClient();
-  const userId = authStore.get.user()?.sub;
 
   return useQuery({
     queryKey: getLifescoreByParentIdQueryKey(lifescoreType, parentId),

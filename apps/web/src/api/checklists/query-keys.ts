@@ -1,13 +1,13 @@
 /**
  * React Query query key for the get checklist query.
  */
-export function getChecklistQueryKey(date: string) {
-  return ['GetChecklist', { date }];
+export function getChecklistQueryKey(owner: string, date: string) {
+  return ['GetChecklist', owner, { date }];
 }
 
 /**
  * React Query query key for the get checklist query.
  */
-export function listDailyRecurringChecklistItemsQueryKey() {
-  return ['ListDailyRecurringChecklistItems', {}];
+export function listDailyRecurringChecklistItemsQueryKey(owner: string) {
+  return ['ListDailyRecurringChecklistItems', owner, {}];
 }

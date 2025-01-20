@@ -42,7 +42,7 @@ export async function listChallenges(
           publishAt: variables.publishAt as any
         },
         {
-          limit: variables.limit, 
+          limit: variables.limit,
           nextToken: pageParam,
           sortDirection: variables.sortDirection,
           selectionSet: listChallengeSelectionSet
@@ -69,7 +69,7 @@ export async function listChallengeProgress(
 
   if (!user) return [];
 
-  const queryKey = listChallengeProgressQueryKey(filterInput);
+  const queryKey = listChallengeProgressQueryKey(user?.id ?? '', filterInput);
   const variables = listChallengeProgressVariables(filterInput);
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
@@ -102,7 +102,7 @@ export async function listChallengeProgress(
 
   data.forEach((progress) => {
     queryClient.setQueryData(
-      getChallengeProgressQueryKey(progress.id),
+      getChallengeProgressQueryKey(user?.id ?? '', progress.id),
       progress
     );
   });
