@@ -37,7 +37,8 @@ export const journalSchema = {
       index('parentId')
         .sortKeys(['datetime'])
         .name('byParentId')
-        .queryField('listJournalByParentId')
+        .queryField('listJournalByParentId'),
+      index('owner').sortKeys(['parentId', 'datetime'])
     ])
     .authorization((allow) => [allow.owner()]),
   searchJournals: a
