@@ -5,6 +5,7 @@ import com.growthday.models.SyncLeaderboard
 import com.growthday.services.api.requests.LeaderboardRequests
 import com.growthday.services.api.response.Response
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
 import java.util.Date
 import javax.inject.Inject
@@ -14,17 +15,15 @@ class LeaderboardRepositoryImpl @Inject constructor() : LeaderboardRepository {
     private var streaksNextToken: String? = null
     private var referralsNextToken: String? = null
 
-    override suspend fun getOwnerLeaderboard(date: Date): Flow<Response<SyncLeaderboard>> =
+    override suspend fun getOwnerLeaderboard(date: Date): Flow<Response<List<SyncLeaderboard>>> =
         flow {
             emit(Response.Loading)
-            try {
-                val syncLeaderboard = LeaderboardRequests.getOwnerLeaderboardsFor(date)
-                syncLeaderboard?.let {
-                    emit(Response.Success(syncLeaderboard))
-                }
-            } catch (e: Exception) {
-                emit(Response.Error(e))
+            val syncLeaderboard = LeaderboardRequests.getOwnerLeaderboardsFor(date)
+            syncLeaderboard?.let {
+                emit(Response.Success(listOf(it)))
             }
+        }.catch { e ->
+            emit(Response.Error(e))
         }
 
     override suspend fun getStreaksLeaderboard(date: Date): Flow<Response<List<SyncLeaderboard>>> =
