@@ -17,6 +17,15 @@ export function isCustomChallengeTask(task: CustomChallengeTaskProps['task']) {
   return task.entityType !== EntityType.CHALLENGE_TASK_ITEM;
 }
 
+export function canMarkChallengeTaskComplete(
+  task: CustomChallengeTaskProps['task']
+) {
+  return (
+    task.entityType === EntityType.CHALLENGE_TASK_ITEM ||
+    task.entityType === EntityType.CHALLENGE_TASK_SHARE
+  );
+}
+
 export function CustomChallengeTask({
   task,
   challengeProgress,

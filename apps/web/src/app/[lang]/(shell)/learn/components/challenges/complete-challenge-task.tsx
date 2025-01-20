@@ -4,7 +4,7 @@ import {
 } from '@/api/challenges/complete';
 import { ChallengeProgress } from '@/api/challenges/types';
 import { ChallengeTaskProps } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task';
-import { isCustomChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/custom-challenge-task';
+import { canMarkChallengeTaskComplete } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/custom-challenge-task';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { Trans } from '@lingui/macro';
@@ -26,7 +26,7 @@ export function CompleteChallengeTask({
   day,
   disabled
 }: CompleteChallengeTaskProps) {
-  const isCustomTask = isCustomChallengeTask(task);
+  const canMarkComplete = canMarkChallengeTaskComplete(task);
 
   const {
     mutate: complete,
@@ -50,7 +50,7 @@ export function CompleteChallengeTask({
   }, [completeError, lingui, uncompleteError]);
 
   const isLoading = isCompleting || isUncompleting;
-  const isDisabled = isCustomTask || !!disabled;
+  const isDisabled = !canMarkComplete || !!disabled;
 
   const handleCompleteClick = useStableCallback(() => {
     if (isLoading || isDisabled) {
