@@ -1,11 +1,30 @@
 import { Box, Button, Typography } from '@mui/material';
 import { Trans } from '@lingui/macro';
+import { Entitlement } from '@/entitlements/enums';
+import { upsellRedirectDialogStore } from '@/stores/upsell-redirect-dialog-store';
 
 export type VideoBrickedProps = {
   showUpsell: (forced: boolean) => void;
+  entityRequiresUltra: boolean;
+  entityRequiresCHPC: boolean;
 }
 
-export function VideoBricked({ showUpsell }: VideoBrickedProps) {
+export function VideoBricked({ showUpsell, entityRequiresUltra, entityRequiresCHPC }: VideoBrickedProps) {
+
+  const handleClickUpgrade = () => {
+    if (entityRequiresUltra) {
+      upsellRedirectDialogStore.set.entitlement(Entitlement.ULTRA);
+      upsellRedirectDialogStore.set.isOpen(true);
+      return;
+    } else if (entityRequiresCHPC) {
+      upsellRedirectDialogStore.set.entitlement(Entitlement.CHPC_NEW);
+      upsellRedirectDialogStore.set.isOpen(true);
+      return;
+    } else {
+      showUpsell(true);
+    }
+  }
+
   return (
     <Box
       className="bricked-overlay"
@@ -64,7 +83,7 @@ export function VideoBricked({ showUpsell }: VideoBrickedProps) {
             flexGrow={1}
             justifyContent="center"
             sx={{ mt: 4 }}
-            onClick={() => showUpsell(true)}
+            onClick={handleClickUpgrade}
           >
             <Button>
               <Trans id="common.upgrade-your-plan">

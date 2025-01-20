@@ -147,7 +147,7 @@ export function VidstackPlayer({
   const player = playerStore.use.playerInstance(entityId || '')?.ref.current;
   const { startHeartbeat, stopHeartbeat } = useSendHeartbeat(entityId);
 
-  const { isEntitled, showUpsell } = useUpsellOffering({
+  const { isEntitled, showUpsell, entityRequiresUltra, entityRequiresCHPC } = useUpsellOffering({
     requiredEntitlements,
     entityId: parentEntityId || entityId
   });
@@ -547,7 +547,13 @@ export function VidstackPlayer({
           >
             <>
               <SharedLayoutChildren />
-              {isBricked && <VideoBricked showUpsell={showUpsell} />}
+              {isBricked && (
+                <VideoBricked
+                  showUpsell={showUpsell}
+                  entityRequiresUltra={entityRequiresUltra}
+                  entityRequiresCHPC={entityRequiresCHPC}
+                />
+              )}
             </>
           </DefaultVideoLayout>
           <DefaultAudioLayout
