@@ -21,7 +21,6 @@ import { JournalCard } from './cards/journal-card';
 import { ChecklistCard } from './cards/checklist-card';
 import { LifescoreCard } from './cards/lifescore-card';
 import { DashboardCardProps } from './cards/types';
-import { useCreateDashboardProgress } from '@/api/dashboard/create-progress';
 import { useUpdateDashboardProgress } from '@/api/dashboard/update-progress';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { keyBy } from 'lodash-es';
@@ -74,13 +73,11 @@ export function DashboardCards({ date }: DashboardCardsProps) {
     getDashboardProgressQuery(graphqlClient, userId, date)
   );
 
-  const { mutateAsync: createProgress, isPending: createPending } =
-    useCreateDashboardProgress(userId, date, cards);
-
-  const { mutateAsync: updateProgress, isPending: updatePending } =
-    useUpdateDashboardProgress(date);
-
-  const isPending = createPending || updatePending;
+  const { mutateAsync: updateProgress } = useUpdateDashboardProgress(
+    userId,
+    date,
+    cards
+  );
 
   const progressMap = useMemo(
     () => keyBy(progress?.children, 'parentId'),
@@ -89,28 +86,13 @@ export function DashboardCards({ date }: DashboardCardsProps) {
 
   const onComplete = useCallback(
     async (itemId: string) => {
-      if (isPending) return;
-
-      if (progress) {
-        await updateProgress(itemId);
-      } else {
-        await createProgress(itemId);
-      }
+      await updateProgress(itemId);
 
       if (cards) {
         sendBrazeDashboardCompleteEvents(queryClient, userId, itemId, date);
       }
     },
-    [
-      userId,
-      isPending,
-      progress,
-      createProgress,
-      updateProgress,
-      queryClient,
-      cards,
-      date
-    ]
+    [userId, updateProgress, queryClient, cards, date]
   );
 
   useEffect(() => {

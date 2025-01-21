@@ -3,25 +3,57 @@ import {
   GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
 import type { useCreateGrowthCoinTransactionMutation } from '@/api/growth-coin-transactions/create';
-import { DashboardProgress } from './types';
+import { keyBy } from 'lodash-es';
+import {
+  DashboardCardItem,
+  DashboardProgress,
+  DashboardProgressItem
+} from './types';
 import dayjs from 'dayjs';
 
-export function markAsCompleted(draft: DashboardProgress, itemId: string) {
-  if (draft.children?.length) {
-    const now = dayjs().toISOString();
-    const item = draft.children.find((item) => item.parentId === itemId);
-    if (item) {
-      item.completeTime = now;
+export function getNewOrUpdatedProgress({
+  previousProgress,
+  itemId,
+  cards,
+  date,
+  owner
+}: {
+  previousProgress: DashboardProgress | null | undefined;
+  itemId: string;
+  cards: DashboardCardItem[];
+  date: string;
+  owner: string;
+}) {
+  const now = dayjs().toISOString();
+  const progressMap = keyBy(previousProgress?.children, 'parentId');
+
+  const children: DashboardProgressItem[] = cards.map((item) => {
+    const progressItem: DashboardProgressItem = {
+      parentId: item.id,
+      completeTime: progressMap[item.id]?.completeTime || null
+    };
+
+    if (progressItem.parentId === itemId) {
+      progressItem.completeTime = now;
     }
 
-    // Check if all items are completed
-    const allItemsCompleted = draft.children.every(
-      (item) => item?.completeTime
-    );
-    if (allItemsCompleted) {
-      draft.completeTime = now;
-    }
+    return progressItem;
+  });
+
+  const updatedProgress = {
+    date,
+    owner,
+    completeTime: previousProgress?.completeTime || null,
+    children
+  } as DashboardProgress;
+
+  const allItemsCompleted = children.every((item) => item.completeTime);
+
+  if (allItemsCompleted) {
+    updatedProgress.completeTime = now;
   }
+
+  return updatedProgress;
 }
 
 export const GROWTH_COINS_DASHBOARD_STREAK = 5;
