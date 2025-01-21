@@ -50,11 +50,16 @@ const options: HTMLReactParserOptions = {
 export function RenderHTML({
   children,
   sx,
+  enablePrivacy,
   ...props
-}: Omit<BoxProps<'div'>, 'children'> & { children?: string | null }) {
+}: Omit<BoxProps<'div'>, 'children'> & {
+  children?: string | null;
+  enablePrivacy?: boolean;
+}) {
   return (
     <Box
       {...props}
+      {...(enablePrivacy && { ['data-dd-privacy']: 'mask' })}
       sx={[
         getEditorStyles,
         {

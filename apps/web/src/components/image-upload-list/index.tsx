@@ -25,6 +25,7 @@ export type ImageUploadListProps = {
   maxFiles?: number;
   children?: ReactNode;
   addDisabled?: boolean;
+  enablePrivacy?: boolean;
 };
 
 export function ImageUploadList({
@@ -35,7 +36,8 @@ export function ImageUploadList({
   skipDelete,
   maxFiles,
   children,
-  addDisabled
+  addDisabled,
+  enablePrivacy
 }: ImageUploadListProps) {
   const {
     value: isLightBoxOpen,
@@ -94,6 +96,7 @@ export function ImageUploadList({
           <Box display="flex" gap={1.5} flexWrap="wrap">
             {value.map((image, index) => (
               <ImageItem
+                enablePrivacy={enablePrivacy}
                 onClick={() => {
                   setImageIndex(index);
                   openLightbox();
@@ -105,6 +108,7 @@ export function ImageUploadList({
             ))}
             {imageFiles.map((imageFile) => (
               <ImageUploadItem
+                enablePrivacy={enablePrivacy}
                 feature={feature}
                 access={access}
                 key={imageFile.id}
@@ -116,6 +120,7 @@ export function ImageUploadList({
           </Box>
           {value.length > 0 && isLightBoxOpen && (
             <ImageLightbox
+              enablePrivacy={enablePrivacy}
               images={value}
               open={isLightBoxOpen}
               close={closeLightBox}

@@ -57,6 +57,7 @@ export function RenderJournal({
               </Typography>
             )}
             <RenderHTML
+              enablePrivacy
               onClick={onClick}
               sx={[
                 {
@@ -78,7 +79,11 @@ export function RenderJournal({
           </Box>
         ) : null
       )}
-      <ImageUploadList feature="journal" value={compact(journal.images)} />
+      <ImageUploadList
+        enablePrivacy
+        feature="journal"
+        value={compact(journal.images)}
+      />
     </Stack>
   );
 }

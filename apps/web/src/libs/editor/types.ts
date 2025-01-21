@@ -32,6 +32,7 @@ export type EditorProps = Partial<RichTextEditorProps> &
     noBorder?: boolean;
     maxRows?: number;
     minRows?: number;
+    enablePrivacy?: boolean;
   };
 
 export type EditorRef = RichTextEditorRef;

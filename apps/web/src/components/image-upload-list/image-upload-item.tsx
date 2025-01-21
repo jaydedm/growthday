@@ -38,6 +38,7 @@ export type ImageUploadProps = {
   ) => void | Promise<void>;
   onUploadError?(): void;
   onRemove?: () => void;
+  enablePrivacy?: boolean;
 };
 
 export function ImageUpload({
@@ -134,11 +135,19 @@ export function ImageUpload({
 
 export type ImageUploadItemProps = Omit<ImageUploadProps, 'children'>;
 
-export function ImageUploadItem({ imageFile, ...rest }: ImageUploadItemProps) {
+export function ImageUploadItem({
+  imageFile,
+  enablePrivacy,
+  ...rest
+}: ImageUploadItemProps) {
   return (
     <ImageUpload imageFile={imageFile} {...rest}>
       {({ uploadTask, remove, retry, progress }) => (
-        <ImageItem onRemove={remove} src={imageFile.url}>
+        <ImageItem
+          onRemove={remove}
+          src={imageFile.url}
+          enablePrivacy={enablePrivacy}
+        >
           <Backdrop
             open
             sx={{

@@ -51,6 +51,7 @@ export function InitializeEditor({
   onImageAdd,
   maxRows,
   minRows = 0,
+  enablePrivacy,
   ...props
 }: EditorProps & { onImageAdd?(): void }) {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -214,31 +215,35 @@ export function InitializeEditor({
 
   return (
     <>
-      <Box 
+      <Box
         component="div"
         position="relative"
         minHeight={calculateEditorHeight(minRows, props.autoExpandToolbar)}
         maxHeight={calculateEditorHeight(maxRows)}
-        sx={[(theme) => ({
-          transition: theme.transitions.create(['min-height', 'max-height'], {
-            duration: theme.transitions.duration.shortest
-          })
-        }),
-        minRows
-          ? {
-              '& .tiptap.ProseMirror': {
-                minHeight: minRows * LINE_HEIGHT
+        sx={[
+          (theme) => ({
+            transition: theme.transitions.create(['min-height', 'max-height'], {
+              duration: theme.transitions.duration.shortest
+            })
+          }),
+          minRows
+            ? {
+                '& .tiptap.ProseMirror': {
+                  minHeight: minRows * LINE_HEIGHT
+                }
               }
-            }
-          : {}]}
-          >
-
+            : {}
+        ]}
+      >
         <RichTextEditorStyled
           ref={editorRef}
           extensions={extensionsWithProps}
           renderControls={renderControls}
           editorProps={{
-            attributes: { 'data-testid': 'rich-text-editor-input' }
+            attributes: {
+              'data-testid': 'rich-text-editor-input',
+              ...(enablePrivacy && { ['data-dd-privacy']: 'mask' })
+            }
           }}
           {...props}
           immediatelyRender={false}

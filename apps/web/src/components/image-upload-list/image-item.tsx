@@ -11,6 +11,7 @@ export type ImageItemProps = {
   children?: ReactNode;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   ratio?: [number, number];
+  enablePrivacy?: boolean;
 };
 
 const DEFAULT_HEIGHT = 80;
@@ -21,7 +22,8 @@ export function ImageItem({
   src,
   s3Key,
   onClick,
-  ratio = [1, 1]
+  ratio = [1, 1],
+  enablePrivacy
 }: ImageItemProps) {
   return (
     <ButtonBase
@@ -35,7 +37,12 @@ export function ImageItem({
         boxShadow: 2
       }}
     >
-      <S3Image src={src} s3Key={s3Key} fill />
+      <S3Image
+        {...(enablePrivacy && { ['data-dd-privacy']: 'mask' })}
+        src={src}
+        s3Key={s3Key}
+        fill
+      />
       {children}
       {onRemove && (
         <IconButton

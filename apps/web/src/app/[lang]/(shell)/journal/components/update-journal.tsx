@@ -192,6 +192,7 @@ export function UpdateJournal({
         actions
       ) : (
         <ImageUploadList
+          enablePrivacy
           skipDelete
           feature="journal"
           value={images}

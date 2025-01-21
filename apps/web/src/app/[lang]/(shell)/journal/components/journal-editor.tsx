@@ -24,6 +24,7 @@ export function JournalEditor({
         id: 'journal.editorPlaceholder',
         message: 'Write your thoughts...'
       })}
+      enablePrivacy
       {...editorProps}
     />
   );

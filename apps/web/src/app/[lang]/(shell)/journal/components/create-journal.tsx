@@ -272,8 +272,8 @@ export function CreateJournal({
                 data-testid={`journal-tab-${id}`}
                 sx={{
                   '&.Mui-selected': {
-                    cursor: 'default',
-                  },
+                    cursor: 'default'
+                  }
                 }}
                 label={
                   <>
@@ -403,6 +403,7 @@ export function CreateJournal({
             </Box>
           ) : (
             <ImageUploadList
+              enablePrivacy
               feature="journal"
               value={images}
               onChange={handleImageChange}

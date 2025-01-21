@@ -12,9 +12,14 @@ import 'yet-another-react-lightbox/styles.css';
 
 export type ImageLightboxProps = Omit<LightboxExternalProps, 'slides'> & {
   images: UploadedImage[];
+  enablePrivacy?: boolean;
 };
 
-export function ImageLightbox({ images, ...props }: ImageLightboxProps) {
+export function ImageLightbox({
+  images,
+  enablePrivacy,
+  ...props
+}: ImageLightboxProps) {
   const result = useS3Images(...images.map((images) => images.s3Key));
   const slides = useMemo(() => {
     return images.map(
@@ -36,15 +41,19 @@ export function ImageLightbox({ images, ...props }: ImageLightboxProps) {
         closeOnBackdropClick: true,
         aria: true
       }}
-      carousel={{
-        imageProps: {
-          style: {
-            borderRadius: 6
-          }
-        }
-      }}
       plugins={[Fullscreen]}
       {...props}
+      carousel={{
+        ...props.carousel,
+        imageProps: {
+          ...props.carousel?.imageProps,
+          style: {
+            ...props.carousel?.imageProps?.style,
+            borderRadius: 6
+          },
+          ...(enablePrivacy && { ['data-dd-privacy']: 'mask' })
+        }
+      }}
       slides={slides}
     />
   );

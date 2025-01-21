@@ -1,21 +1,17 @@
-'use client'
+'use client';
 import { useEffect, useRef } from 'react';
 import { Trans } from '@lingui/macro';
 import { useDebounceCallback } from 'usehooks-ts';
 import {
   NotePinnedState,
   EntityType,
-  NoteParentType,
+  NoteParentType
 } from '@/__generated__/API';
 import { NoteItem } from '@/api/notes/types';
 import { EditorRef } from '@/libs/editor/types';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {
-  Box,
-  Button,
-  Typography
-} from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import { NoteEditor } from './note-editor';
 import { NoteHeader } from './note-header';
 import { ReadMore } from '@/components/read-more';
@@ -30,7 +26,7 @@ dayjs.extend(timezone);
 
 export type NoteListItemProps = {
   note: NoteItem;
-}
+};
 
 export function NoteListItem({ note }: NoteListItemProps) {
   const theme = useTheme();
@@ -101,7 +97,9 @@ export function NoteListItem({ note }: NoteListItemProps) {
           data-testid="note-preview-container"
           onClick={() => noteStore.set.selected(note)}
         >
-          <RenderHTML sx={{ minHeight: '50px' }}>{note.content}</RenderHTML>
+          <RenderHTML enablePrivacy sx={{ minHeight: '50px' }}>
+            {note.content}
+          </RenderHTML>
         </ReadMore>
       )}
       {isSmall && (
@@ -115,5 +113,5 @@ export function NoteListItem({ note }: NoteListItemProps) {
         </Box>
       )}
     </Box>
-  )
+  );
 }

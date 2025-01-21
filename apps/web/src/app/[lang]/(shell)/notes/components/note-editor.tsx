@@ -33,25 +33,28 @@ export function NoteEditor({
   return (
     <>
       <Editor
+        enablePrivacy
         ContainerProps={{
-          ...(fill ? {
-            sx: {
-              minHeight,
-              '> div': {
-                minHeight,
-                '> div': {
-                  borderRadius: '0',
-                  height: 200
+          ...(fill
+            ? {
+                sx: {
+                  minHeight,
+                  '> div': {
+                    minHeight,
+                    '> div': {
+                      borderRadius: '0',
+                      height: 200
+                    }
+                  }
                 }
               }
-            }
-          } : {}),
+            : {})
         }}
         sx={
           fill
             ? {
-              backgroundColor: 'background.paper'
-            }
+                backgroundColor: 'background.paper'
+              }
             : {}
         }
         ref={editorRef}
