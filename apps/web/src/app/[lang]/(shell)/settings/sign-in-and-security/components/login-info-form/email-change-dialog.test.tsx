@@ -1,10 +1,8 @@
-import { authStoreRef } from '@/stores/auth-store-provider';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { Session } from 'next-auth';
 import { EmailChangeDialog } from './email-change-dialog';
-import { useSession } from 'next-auth/react';
 import { render, testQueryClient } from '@/jest/test-utils';
 import { User } from '@/types';
 import english from '@/locales/en.json';
@@ -62,17 +60,6 @@ describe('EmailChangeDialog', () => {
     }));
     (updateUserAttributes as jest.Mock).mockResolvedValue({});
     (confirmUserAttribute as jest.Mock).mockResolvedValue({});
-    (useSession as jest.Mock).mockReturnValue({
-      data: {
-        idToken: 'mock-user-id-token',
-        accessToken: 'mock-user-access-token'
-      },
-      update: jest.fn((attributes: Partial<User>) => {
-        authStoreRef.current?.set.session(
-          createSessionFromUser({ ...user, ...attributes })
-        );
-      })
-    });
   });
 
   afterEach(() => {

@@ -1,19 +1,15 @@
 import { analyticsIdentify } from '@/libs/rudderstack';
 import { AuthStoreProvider, useAuthStore } from '@/stores/auth-store-provider';
 import { useSetCallbackUrlAndRedirect } from '@/utils/redirect';
-import dayjs from 'dayjs';
 import { Session } from 'next-auth';
+// eslint-disable-next-line no-restricted-imports
 import { SessionProvider, useSession } from 'next-auth/react';
-import { ReactNode, useEffect, useRef } from 'react';
+import { ReactNode, useEffect } from 'react';
 
 function AuthProviderListener() {
-  const requestInFlight = useRef(false);
-  const { status, data: session, update } = useSession();
+  const { status, data: session } = useSession();
   const authStore = useAuthStore();
-
-  const expiry = session?.expires;
   const error = session?.error;
-
   const redirect = useSetCallbackUrlAndRedirect();
 
   useEffect(() => {
@@ -25,21 +21,8 @@ function AuthProviderListener() {
   }, [error, redirect]);
 
   useEffect(() => {
-    if (expiry && !requestInFlight.current) {
-      const diff = dayjs(expiry).diff(dayjs(), 'milliseconds');
-
-      // We'll refresh the token 5 minutes before the expiry
-      const refreshInterval = diff - 5 * 60 * 1000; // in milliseconds
-
-      const timeout = setTimeout(async () => {
-        requestInFlight.current = true;
-        await update();
-        requestInFlight.current = false;
-      }, refreshInterval);
-
-      return () => clearTimeout(timeout);
-    }
-  }, [expiry, update]);
+    authStore.set.session(session);
+  }, [session, authStore]);
 
   useEffect(() => {
     switch (status) {

@@ -1,7 +1,6 @@
-import type { RudderAnalytics } from '@rudderstack/analytics-js';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { renderHook, act } from '@testing-library/react';
 import { useUpdateUserAttributes } from './update';
-import { useSession } from 'next-auth/react';
 import { useMutation } from '@tanstack/react-query';
 import { updateUserAttributes } from '@aws-amplify/auth';
 import {
@@ -10,15 +9,12 @@ import {
 } from '@/libs/braze/set-user-attributes';
 import { useRouter } from '@/hooks/use-router';
 
-const analytics = { identify: jest.fn() } as unknown as RudderAnalytics;
-global.window.analytics = analytics;
+jest.mock('@/stores/auth-store-provider', () => ({
+  useAuthStore: jest.fn()
+}));
 
 jest.mock('@/hooks/use-router', () => ({
   useRouter: jest.fn()
-}));
-
-jest.mock('next-auth/react', () => ({
-  useSession: jest.fn()
 }));
 
 jest.mock('@aws-amplify/auth', () => ({
@@ -51,9 +47,13 @@ describe('useUpdateUserAttributes', () => {
       replace: mockReplace,
       refresh: mockRefresh
     }));
-    (useSession as jest.Mock).mockReturnValue({
-      update: mockUpdateSession,
-      data: defaultSession
+    (useAuthStore as jest.Mock).mockReturnValue({
+      get: {
+        user: () => defaultSession.user
+      },
+      set: {
+        refreshSession: mockUpdateSession
+      }
     });
   });
 
@@ -112,12 +112,7 @@ describe('useUpdateUserAttributes', () => {
       },
       defaultSession.user
     );
-    expect(mockUpdateSession).toHaveBeenCalledWith(
-      expect.objectContaining({
-        phone_number: '0987654321',
-        address: { formatted: '123 Main St' }
-      })
-    );
+    expect(mockUpdateSession).toHaveBeenCalled();
   });
 
   it('should not call setBrazeUserAttributes if phone number is unchanged', async () => {
@@ -149,11 +144,6 @@ describe('useUpdateUserAttributes', () => {
       defaultSession.user
     );
     expect(setBrazeUserAttributes).not.toHaveBeenCalled();
-    expect(mockUpdateSession).toHaveBeenCalledWith(
-      expect.objectContaining({
-        phone_number: '1234567890',
-        address: { formatted: '123 Main St' }
-      })
-    );
+    expect(mockUpdateSession).toHaveBeenCalled();
   });
 });

@@ -1,14 +1,17 @@
 'use client';
 
+import { getCredentialsAndIdentityId } from '@/libs/amplify/get-credentials-and-identity-id';
 import { trackSignup } from '@/libs/firstpromoter';
 import { journalStore } from '@/stores/journal-store';
 import { playerStore } from '@/stores/player-store';
 import { AnalyticsProps } from '@/types';
 import { getCallbackRedirectUrl } from '@/utils/redirect';
-import { CredentialsAndIdentityId } from '@aws-amplify/core';
+import {
+  CredentialsAndIdentityId,
+  GetCredentialsOptions
+} from '@aws-amplify/core';
 import { Session } from 'next-auth';
-import { signIn, signOut, getSession } from 'next-auth/react';
-import { URLSearchParams } from 'next/dist/compiled/@edge-runtime/primitives/url';
+import { signIn, signOut, getSession, UpdateSession } from 'next-auth/react';
 import { createStore } from 'zustand-x';
 
 /**
@@ -50,6 +53,12 @@ function isTokensInput(input: SignInInput): input is SignInTokensInput {
   );
 }
 
+let cachedCredentialsPromise: Promise<
+  CredentialsAndIdentityId | undefined
+> | null = null;
+
+let cachedSessionPromise: Promise<Session | null> | null = null;
+
 /**
  * Defines `authStore` for managing authentication state across the application.
  * This store incorporates AWS Amplify's authentication functionalities to handle user
@@ -84,7 +93,10 @@ function isTokensInput(input: SignInInput): input is SignInTokensInput {
  * - Using `authStore.use.user()` might lead to excessive re-renders due to state changes that are irrelevant to the consuming component.
  *
  */
-export function createAuthStore(session: Session | null) {
+export function createAuthStore(
+  session: Session | null,
+  refreshSession: UpdateSession
+) {
   return createStore('auth')<AuthStore>({
     session,
     credentials: null
@@ -117,11 +129,57 @@ export function createAuthStore(session: Session | null) {
     }))
     .extendActions((set) => ({
       /**
+       * Refreshes the session
+       */
+      refreshSession: async () => {
+        if (!cachedSessionPromise) {
+          cachedSessionPromise = refreshSession();
+        }
+        const newSession = await cachedSessionPromise;
+        cachedSessionPromise = null;
+
+        if (newSession) {
+          set.session(newSession);
+        }
+        return newSession;
+      },
+      /**
+       * Refreshes the credentials
+       */
+      refreshCredentials: async (input: GetCredentialsOptions) => {
+        if (!cachedCredentialsPromise) {
+          cachedCredentialsPromise = getCredentialsAndIdentityId(input);
+        }
+        const newCredentials = await cachedCredentialsPromise;
+        cachedCredentialsPromise = null;
+
+        if (newCredentials) {
+          set.credentials(newCredentials);
+        }
+        return newCredentials;
+      },
+      /**
+       * Resets the session state.
+       */
+      resetSession() {
+        cachedSessionPromise = null;
+        set.session(null);
+      },
+      /**
+       * Resets the credentials state.
+       */
+      resetCredentials() {
+        cachedCredentialsPromise = null;
+        set.credentials(null);
+      }
+    }))
+    .extendActions((set) => ({
+      /**
        * Resets the authentication state.
        */
       reset() {
-        set.session(null);
-        set.credentials(null);
+        set.resetSession();
+        set.resetCredentials();
       }
     }))
     .extendActions((set) => ({
@@ -166,6 +224,7 @@ export function createAuthStore(session: Session | null) {
 
         const session = await getSession();
         set.session(session);
+        set.resetCredentials();
         if (!skipRedirect) {
           const redirectUrl = getCallbackRedirectUrl();
           window.location.href = redirectUrl.toString();
@@ -193,6 +252,7 @@ export function createAuthStore(session: Session | null) {
         }
         const session = await getSession();
         set.session(session);
+        set.resetCredentials();
         if (!skipRedirect) {
           const redirectUrl = getCallbackRedirectUrl();
           window.location.href = redirectUrl.toString();

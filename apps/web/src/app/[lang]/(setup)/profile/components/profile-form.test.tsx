@@ -1,9 +1,7 @@
 import { render, screen, waitFor, within } from '@/jest/test-utils';
 import userEvent from '@testing-library/user-event';
 import { ProfileForm } from './profile-form';
-import { useSession } from 'next-auth/react';
 import english from '@/locales/en.json';
-import { authStoreRef } from '@/stores/auth-store-provider';
 import { User } from '@/types';
 
 const mockCompleteProfile = jest.fn().mockResolvedValue({
@@ -23,7 +21,6 @@ jest.mock('@/libs/amplify/client', () => ({
   })
 }));
 
-jest.mock('next-auth/react');
 jest.mock('@/hooks/use-router');
 
 describe('ProfileForm', () => {
@@ -37,21 +34,10 @@ describe('ProfileForm', () => {
       name: 'Test User',
       zoneinfo: 'Asia/Kolkata'
     };
-    authStoreRef.current?.set.session({
-      user,
-      idToken: '',
-      accessToken: '',
-      expires: ''
-    });
   });
 
   it('updates user display name after form submission', async () => {
     const user = userEvent.setup();
-
-    const mockUpdateSession = jest.fn();
-    (useSession as jest.Mock).mockReturnValue({
-      update: mockUpdateSession
-    });
 
     render(<ProfileForm />, { catalog: english });
 
@@ -80,14 +66,6 @@ describe('ProfileForm', () => {
         family_name: 'Doe',
         phone_number: '+12345678900',
         password: 'Password123!'
-      });
-
-      expect(mockUpdateSession).toHaveBeenCalledWith({
-        given_name: 'John',
-        family_name: 'Doe',
-        name: 'John Doe',
-        phone_number: '+12345678900',
-        'custom:profile_completed': 'true'
       });
     });
   });

@@ -1,11 +1,9 @@
-import { authStoreRef } from '@/stores/auth-store-provider';
 import { User } from '@/types';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { Session } from 'next-auth';
 import { PasswordChangeDialog } from './password-change-dialog';
-import { useSession } from 'next-auth/react';
 import { render, testQueryClient } from '@/jest/test-utils';
 import english from '@/locales/en.json';
 import { updatePassword, UpdatePasswordInput } from '@aws-amplify/auth';
@@ -52,18 +50,6 @@ describe('PasswordChangeDialog', () => {
       replace: mockReplace,
       refresh: mockRefresh
     }));
-    (useSession as jest.Mock).mockReturnValue({
-      data: {
-        idToken: 'mock-user-id-token',
-        accessToken: 'mock-user-access-token',
-        user
-      },
-      update: jest.fn((attributes: Partial<User>) => {
-        authStoreRef.current?.set.session(
-          createSessionFromUser({ ...user, ...attributes })
-        );
-      })
-    });
     (updatePassword as jest.Mock).mockResolvedValue({});
   });
 

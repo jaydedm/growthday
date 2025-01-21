@@ -5,7 +5,8 @@ import 'jest-localstorage-mock';
 const mockAnalytics = jest.fn();
 mockAnalytics.mockReturnValue({
   track: jest.fn(),
-  page: jest.fn()
+  page: jest.fn(),
+  identify: jest.fn()
 });
 (global as any).analytics = mockAnalytics() as any;
 analytics = window.analytics = mockAnalytics() as any;

@@ -1,12 +1,12 @@
 import { renderHook, act } from '@testing-library/react';
 import { useConfirmUserEmailChange } from './confirm';
-import { useSession } from 'next-auth/react';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useMutation } from '@tanstack/react-query';
 import { confirmUserAttribute } from '@aws-amplify/auth';
 import { setBrazeUserAttributes } from '@/libs/braze/set-user-attributes';
 
-jest.mock('next-auth/react', () => ({
-  useSession: jest.fn()
+jest.mock('@/stores/auth-store-provider', () => ({
+  useAuthStore: jest.fn()
 }));
 
 jest.mock('@aws-amplify/auth', () => ({
@@ -26,8 +26,10 @@ describe('useConfirmUserEmailChange', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    (useSession as jest.Mock).mockReturnValue({
-      update: mockUpdateSession
+    (useAuthStore as jest.Mock).mockReturnValue({
+      set: {
+        refreshSession: mockUpdateSession
+      }
     });
   });
 
@@ -79,8 +81,6 @@ describe('useConfirmUserEmailChange', () => {
     expect(setBrazeUserAttributes).toHaveBeenCalledWith({
       email: 'newemail@example.com'
     });
-    expect(mockUpdateSession).toHaveBeenCalledWith({
-      email: 'newemail@example.com'
-    });
+    expect(mockUpdateSession).toHaveBeenCalled();
   });
 });

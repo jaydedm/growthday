@@ -5,7 +5,6 @@ import { screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { UserInfoForm } from './user-info-form';
 import { render, testQueryClient } from '@/jest/test-utils';
-import { useSession } from 'next-auth/react';
 import english from '@/locales/en.json';
 import '@/libs/dayjs';
 import { User } from '@/types';
@@ -20,8 +19,6 @@ import { useRouter } from '@/hooks/use-router';
 jest.mock('@/hooks/use-router', () => ({
   useRouter: jest.fn()
 }));
-
-jest.mock('next-auth/react');
 
 jest.mock('@aws-amplify/auth', () => ({
   updateUserAttributes: jest.fn()
@@ -106,20 +103,6 @@ describe('UserInfoForm', () => {
   });
 
   describe('User with existing attributes', () => {
-    beforeEach(() => {
-      (useSession as jest.Mock).mockReturnValue({
-        data: {
-          idToken: 'mock-user-id-token',
-          accessToken: 'mock-user-access-token'
-        },
-        update: jest.fn((attributes: Partial<User>) => {
-          authStoreRef.current?.set.session(
-            createSessionFromUser({ ...user, ...attributes })
-          );
-        })
-      });
-    });
-
     it('renders the form with correct initial values', async () => {
       await renderUI(createSessionFromUser(user));
       expect(screen.getByLabelText('First Name *')).toHaveValue('Test');
@@ -140,20 +123,6 @@ describe('UserInfoForm', () => {
   });
 
   describe('User with empty attributes', () => {
-    beforeEach(() => {
-      (useSession as jest.Mock).mockReturnValue({
-        data: {
-          idToken: 'mock-user-id-token',
-          accessToken: 'mock-user-access-token'
-        },
-        update: jest.fn((attributes: Partial<User>) => {
-          authStoreRef.current?.set.session(
-            createSessionFromUser({ ...user, ...attributes })
-          );
-        })
-      });
-    });
-
     it('shows validation errors for required fields', async () => {
       const user = userEvent.setup();
       await renderUI();

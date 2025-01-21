@@ -1,6 +1,6 @@
-import { authStoreRef } from '@/stores/auth-store-provider';
 import { Session } from 'next-auth';
 import React from 'react';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { DifferentTimezoneDetectDialog } from './different-timezone-detect-dialog';
 import { screen } from '@testing-library/react';
 import dayjs from 'dayjs';
@@ -8,7 +8,6 @@ import '@/libs/dayjs';
 import { User } from '@/types';
 import { render, testQueryClient } from '@/jest/test-utils';
 import userEvent from '@testing-library/user-event';
-import { useSession } from 'next-auth/react';
 import english from '@/locales/en.json';
 import {
   updateUserAttributes,
@@ -59,17 +58,6 @@ describe('DifferentTimezoneDetectDialog', () => {
       .fn()
       .mockReturnValue('Pacific/Honolulu'); // Use Pacific/Honolulu timezone
     (updateUserAttributes as jest.Mock).mockResolvedValue({});
-    (useSession as jest.Mock).mockReturnValue({
-      data: {
-        idToken: 'mock-user-id-token',
-        accessToken: 'mock-user-access-token'
-      },
-      update: jest.fn((attributes: Partial<User>) => {
-        authStoreRef.current?.set.session(
-          createSessionFromUser({ ...user, ...attributes })
-        );
-      })
-    });
   });
 
   afterEach(() => {

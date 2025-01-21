@@ -1,42 +1,59 @@
 'use client';
 
 import outputs from '@/__generated__/amplify_outputs.json';
-import { getCredentialsAndIdentityId } from '@/libs/amplify/get-credentials-and-identity-id';
+import { GraphqlClient } from './types';
 import type { Schema } from '@/schema';
-import { authStoreRef, useAuthStore } from '@/stores/auth-store-provider';
 import {
-  CredentialsAndIdentityId,
-  decodeJWT,
-  LibraryOptions
-} from '@aws-amplify/core';
+  AuthStoreApi,
+  authStoreRef,
+  useAuthStore
+} from '@/stores/auth-store-provider';
+import { decodeJWT, LibraryOptions } from '@aws-amplify/core';
 import { Amplify } from 'aws-amplify';
 import { generateClient } from 'aws-amplify/data';
-import dayjs from 'dayjs';
 import { useMemo } from 'react';
+import { getIdTokenExpiry } from '../cognito/session-to-token';
+import { isNearExpiry } from '@/utils/is-near-expiry';
 
-const makeGraphqlClient = function (accessToken?: string) {
-  return generateClient<Schema>({
-    authMode: accessToken ? 'userPool' : 'apiKey',
-    authToken: accessToken
+function makeProxyGraphqlClient(authStore: AuthStoreApi) {
+  return new Proxy({} as GraphqlClient, {
+    get(_target, prop) {
+      const isSignedIn = authStore.get.isSignedIn();
+      const client = generateClient<Schema>({
+        authMode: isSignedIn ? 'userPool' : 'apiKey'
+      });
+      const value = Reflect.get(client, prop);
+      if (typeof value === 'function') {
+        return (...args: unknown[]) => Reflect.apply(value, client, args);
+      }
+      return value;
+    }
   });
-};
+}
 
 export function useGraphqlClient() {
   const authStore = useAuthStore();
-  const session = authStore.useTracked.session();
-  const accessToken = session?.accessToken;
-  return useMemo(() => makeGraphqlClient(accessToken), [accessToken]);
+  return useMemo(() => makeProxyGraphqlClient(authStore), [authStore]);
 }
-
-let cachedPromise: Promise<CredentialsAndIdentityId | undefined> | null = null;
 
 const libraryOptionsClient: LibraryOptions = {
   ssr: true,
   Auth: {
     tokenProvider: {
-      async getTokens() {
-        const session = authStoreRef.current?.get.session();
+      async getTokens({ forceRefresh } = {}) {
+        let session = authStoreRef.current?.get.session();
         if (!session) return null;
+
+        // We'll refresh the token 5 minutes before the expiry
+        const tokenExpiry = getIdTokenExpiry(session.idToken);
+        const sessionExpired = isNearExpiry(tokenExpiry);
+
+        if (sessionExpired || forceRefresh) {
+          session = await authStoreRef.current?.set.refreshSession();
+        }
+
+        if (!session) return null;
+
         return {
           idToken: decodeJWT(session.idToken),
           accessToken: decodeJWT(session.accessToken)
@@ -45,24 +62,13 @@ const libraryOptionsClient: LibraryOptions = {
     },
     credentialsProvider: {
       async getCredentialsAndIdentityId(input) {
-        const existingCredentials = authStoreRef.current?.get.credentials();
+        let credentials = authStoreRef.current?.get.credentials();
 
-        if (
-          existingCredentials &&
-          dayjs(existingCredentials.credentials.expiration).isAfter(dayjs())
-        ) {
-          return existingCredentials;
+        if (!credentials || isNearExpiry(credentials.credentials.expiration)) {
+          credentials =
+            await authStoreRef.current?.set.refreshCredentials(input);
         }
 
-        if (!cachedPromise) {
-          cachedPromise = getCredentialsAndIdentityId(input);
-        }
-
-        const credentials = await cachedPromise;
-        cachedPromise = null;
-        if (authStoreRef.current) {
-          authStoreRef.current.set.credentials(credentials || null);
-        }
         return credentials;
       },
       clearCredentialsAndIdentityId() {}

@@ -2,6 +2,7 @@
 
 import { setBrazeUserAttributesFromSession } from '@/libs/braze/set-user-attributes';
 import { analyticsIdentify } from '@/libs/rudderstack';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useMutation } from '@tanstack/react-query';
 import {
   updateUserAttributes,
@@ -9,7 +10,6 @@ import {
 } from '@aws-amplify/auth';
 import { User } from '@/types';
 import { produce } from 'immer';
-import { useSession } from 'next-auth/react';
 import { useRouter } from '@/hooks/use-router';
 
 /**
@@ -17,7 +17,7 @@ import { useRouter } from '@/hooks/use-router';
  * @returns A mutation result object from React Query's useMutation hook.
  */
 export function useUpdateUserAttributes() {
-  const { update: updateSession, data: existingSession } = useSession();
+  const authStore = useAuthStore();
   const router = useRouter();
 
   return useMutation({
@@ -32,14 +32,14 @@ export function useUpdateUserAttributes() {
         }
       });
 
-      const existingUser = existingSession?.user;
+      const existingUser = authStore.get.user();
 
       if (existingUser) {
         setBrazeUserAttributesFromSession(updatedUser, existingUser);
         analyticsIdentify({ ...existingUser, ...updatedUser });
       }
 
-      await updateSession(updatedUser);
+      await authStore.set.refreshSession();
       router.refresh();
     }
   });

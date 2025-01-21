@@ -31,6 +31,11 @@
             "name": "@/auth",
             "importNames": ["auth"],
             "message": "Importing auth() from @/auth is not allowed. Import getCurrentUserServer() from @/actions/get-current-user-server."
+          },
+          {
+            "name": "next-auth/react",
+            "importNames": ["useSession"],
+            "message": "Importing useSession() from next-auth/react is not allowed. Import useAuthStore() from @/stores/auth-store."
           }
         ]
       }

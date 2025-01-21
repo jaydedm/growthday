@@ -15,11 +15,9 @@ import { ServerCache } from '@/utils/server-cache';
 
 export const getServerGraphqlClient = cache(async () => {
   const session = await getSessionServer();
-  const accessToken = session?.accessToken;
 
   return generateClient<Schema>({
-    authMode: accessToken ? 'userPool' : 'apiKey',
-    authToken: accessToken
+    authMode: !!session ? 'userPool' : 'apiKey'
   });
 });
 

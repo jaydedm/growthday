@@ -1,11 +1,7 @@
-import type { RudderAnalytics } from '@rudderstack/analytics-js';
 import { renderHook } from '@testing-library/react';
 import { useAnalyticsPageView } from './use-analytics-page-view';
 import { usePathname } from 'next/navigation';
 import capitalize from 'lodash-es/capitalize';
-
-const analytics = { page: jest.fn() } as unknown as RudderAnalytics;
-global.window.analytics = analytics;
 
 jest.mock('next/navigation', () => ({
   usePathname: jest.fn()

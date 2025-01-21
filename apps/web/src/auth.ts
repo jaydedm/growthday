@@ -11,6 +11,7 @@ import {
   sessionToToken
 } from '@/libs/cognito/session-to-token';
 import { User } from '@/types';
+import { isNearExpiry } from '@/utils/is-near-expiry';
 import { CredentialsSignin } from '@auth/core/errors';
 import { JWT } from '@auth/core/jwt';
 import { OIDCConfig } from '@auth/core/providers';
@@ -214,8 +215,7 @@ export const { handlers, auth } = NextAuth({
 
       // We'll refresh the token 5 minutes before the expiry
       const tokenExpiry = getIdTokenExpiry(token.idToken);
-      const minutesUntilExpiry = dayjs(tokenExpiry).diff(dayjs(), 'minutes');
-      const sessionExpired = minutesUntilExpiry < 5;
+      const sessionExpired = isNearExpiry(tokenExpiry);
 
       if (!forcedRefresh && !sessionExpired) {
         // Subsequent logins, if the `idToken` is still valid and user didn't request for session update, return the JWT

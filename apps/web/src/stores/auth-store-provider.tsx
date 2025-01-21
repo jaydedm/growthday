@@ -1,5 +1,7 @@
 'use client';
 
+// eslint-disable-next-line no-restricted-imports
+import { useSession } from 'next-auth/react';
 import { createAuthStore } from './auth-store';
 import { Session } from 'next-auth';
 import {
@@ -25,10 +27,11 @@ export function AuthStoreProvider({
   session
 }: AuthStoreProviderProps) {
   const storeRef = useRef<AuthStoreApi>();
+  const { update } = useSession();
 
   // Initialize the ref if it hasn't been initialized yet
   if (!storeRef.current) {
-    storeRef.current = createAuthStore(session);
+    storeRef.current = createAuthStore(session, update);
     // Using Object.assign to set the current property
     Object.assign(authStoreRef, { current: storeRef.current });
   }

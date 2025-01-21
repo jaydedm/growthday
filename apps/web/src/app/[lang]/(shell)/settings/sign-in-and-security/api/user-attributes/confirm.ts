@@ -1,6 +1,6 @@
 import { setBrazeUserAttributes } from '@/libs/braze/set-user-attributes';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useMutation } from '@tanstack/react-query';
-import { useSession } from 'next-auth/react';
 import { confirmUserAttribute } from '@aws-amplify/auth';
 
 export type ConfirmUserEmailChangeInput = {
@@ -15,7 +15,7 @@ export type ConfirmUserEmailChangeInput = {
  * @returns A mutation result object from React Query's useMutation hook.
  */
 export function useConfirmUserEmailChange() {
-  const { update: updateSession } = useSession();
+  const authStore = useAuthStore();
 
   return useMutation({
     mutationFn(input: ConfirmUserEmailChangeInput) {
@@ -27,7 +27,7 @@ export function useConfirmUserEmailChange() {
 
     async onSuccess(_, { newEmail }) {
       setBrazeUserAttributes({ email: newEmail });
-      await updateSession({ email: newEmail });
+      await authStore.set.refreshSession();
     }
   });
 }
