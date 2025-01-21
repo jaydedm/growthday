@@ -28,8 +28,8 @@ platform :ios do
     xcode_select("/Applications/Xcode_#{ENV['XCODE_VERSION']}.app") if ENV["CI"]
     xcclean
     setup_ci if ENV["CI"]
-    set_version_number
     increment_build_number(xcodeproj: "GrowthDay.xcodeproj")
+    set_version_number
     match(type: "appstore")
     build_app(scheme: "GrowthDay", xcargs: "-allowProvisioningUpdates")
     upload_to_testflight(skip_waiting_for_build_processing: true)
@@ -42,8 +42,8 @@ platform :ios do
     current_year = Date.today.year
     year = current_year - launch_year + starting_version
     current_week = Date.today.strftime('%U').to_i
-
-    new_version = "#{year}.#{current_week}"
+    build_number = get_build_number(xcodeproj: "GrowthDay.xcodeproj")
+    new_version = "#{year}.#{current_week}.#{build_number}"
 
     update_xcodeproj(
       xcodeproj: 'GrowthDay.xcodeproj',
