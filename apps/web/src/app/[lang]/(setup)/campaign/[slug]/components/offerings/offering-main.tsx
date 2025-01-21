@@ -171,39 +171,9 @@ export function OfferingMain({
     return true;
   };
 
-  const ctaButton = (
-    <LoadingButton
-      id="main-offering-submit"
-      size="large"
-      form={formId}
-      type="submit"
-      loading={loading}
-      onClick={handleClick}
-    >
-      {offering.cta}
-    </LoadingButton>
-  );
-
-  return (
+  const formElement = (
     <>
-      <OfferingMedia
-        id={offering.id}
-        image={offering.image}
-        heading={offering.heading}
-        media={offering.media}
-      />
-      <CampaignForm
-        analyticsParentId={analyticsParentId}
-        analyticsContext={analyticsContext}
-        email={userEmail}
-        skipPaymentMethod={!isOptedIn || isFree}
-        onSubmit={handleSubmit}
-        afterSubmit={(stripePaymentMethodId) =>
-          afterSubmit?.(stripePaymentMethodId, offering.id, selectedProduct)
-        }
-        formId={formId}
-      />
-      {filteredProducts.length > 1 && (
+      {(isOptedIn || isFree) && filteredProducts.length > 1 && (
         <Stack direction="column">
           {filteredProducts.map((offeringProduct) => (
             <StyledRadio
@@ -217,19 +187,59 @@ export function OfferingMain({
           ))}
         </Stack>
       )}
-      {isFree && ctaButton}
-      {(offering.description || children) && (
-        <Collapse in={isOptedIn || isFree} mountOnEnter unmountOnExit>
-          {offering.description && (
-            <Box
-              display="flex"
-              flexDirection="column"
-              gap={{ xs: 1.5, sm: 2, md: 3 }}
-            >
-              <RenderHTML>{offering.description}</RenderHTML>
-              {children}
-            </Box>
-          )}
+      <CampaignForm
+        hideSocialSignup={!isFree && isOptedIn}
+        analyticsParentId={analyticsParentId}
+        analyticsContext={analyticsContext}
+        email={userEmail}
+        skipPaymentMethod={!isOptedIn || isFree}
+        onSubmit={handleSubmit}
+        afterSubmit={(stripePaymentMethodId) =>
+          afterSubmit?.(stripePaymentMethodId, offering.id, selectedProduct)
+        }
+        formId={formId}
+      />
+    </>
+  );
+
+  const ctaButton = (
+    <LoadingButton
+      id="main-offering-submit"
+      size="large"
+      form={formId}
+      type="submit"
+      loading={loading}
+      onClick={handleClick}
+    >
+      {offering.cta}
+    </LoadingButton>
+  );
+
+  const expanded = isOptedIn || isFree;
+
+  return (
+    <>
+      <OfferingMedia
+        id={offering.id}
+        image={offering.image}
+        heading={offering.heading}
+        media={offering.media}
+      />
+      {isFree && (
+        <>
+          {formElement}
+          {ctaButton}
+        </>
+      )}
+      {offering.description && (
+        <Collapse in={expanded} mountOnEnter unmountOnExit>
+          <RenderHTML>{offering.description}</RenderHTML>
+        </Collapse>
+      )}
+      {!isFree && formElement}
+      {children && (
+        <Collapse in={expanded} mountOnEnter unmountOnExit>
+          {children}
         </Collapse>
       )}
       {!isFree && ctaButton}

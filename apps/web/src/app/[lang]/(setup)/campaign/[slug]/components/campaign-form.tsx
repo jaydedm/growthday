@@ -48,6 +48,7 @@ export type CampaignFormProps = AnalyticsProps & {
   ) => void | boolean | Promise<boolean | void>;
   afterSubmit?: (stripePaymentMethodId: string) => void | Promise<void>;
   skipPaymentMethod?: boolean;
+  hideSocialSignup?: boolean;
   email?: string;
 };
 
@@ -65,6 +66,7 @@ export function CampaignForm({
   formId,
   afterSubmit,
   skipPaymentMethod,
+  hideSocialSignup,
   onSubmit,
   email,
   analyticsParentId,
@@ -216,7 +218,7 @@ export function CampaignForm({
           {...bindDialog(popupState)}
         />
       )}
-      {!user && (
+      {!hideSocialSignup && !user && (
         <SocialSignup
           analyticsContext={analyticsContext}
           analyticsParentId={analyticsParentId}
