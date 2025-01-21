@@ -53,7 +53,7 @@ class ListJournalModel {
         isLoadingMore = true
 
         if let parentId {
-            let response = await GrowthDayAPI.query(request: .listJournalByParentId(parentId: parentId, sortDirection: "DESC", limit: pageSize, nextToken: self.nextToken))
+            let response = await GrowthDayAPI.query(request: .listJournalByOwnerAndParentId(parentId: parentId, sortDirection: "DESC", limit: pageSize, nextToken: self.nextToken))
 
             await MainActor.run {
                 if let response {

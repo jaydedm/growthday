@@ -105,7 +105,7 @@ extension GraphQLRequest {
     }
 
 
-    static func listJournalByParentId(
+    static func listJournalByOwnerAndParentId(
            parentId: String,
            sortDirection: String? = "DESC",
            limit: Int? = 1000,
@@ -113,10 +113,12 @@ extension GraphQLRequest {
        ) async -> GraphQLRequest<Items<Journal>> {
            let user = await AuthSessionModel.getCurrentUser()
 
-           let operationName = "listJournalByParentId"
+           let operationName = "listJournalByOwnerAndParentId"
            let document = """
-           query \(operationName)($parentId: String!, $sortDirection: ModelSortDirection, $limit: Int, $nextToken: String) {
+           query \(operationName)($owner: String!, $parentId: ModelStringKeyConditionInput, $sortDirection: ModelSortDirection, $limit: Int, $nextToken: String) {
              \(operationName)(
+               owner: $owner
+               parentId: $parentId
                parentId: $parentId
                sortDirection: $sortDirection
                limit: $limit
@@ -143,7 +145,10 @@ extension GraphQLRequest {
            """
 
            let variables: [String: Any] = [
-               "parentId": parentId,
+               "owner":  "\(user?.userId ?? "")" as Any,
+               "parentId": [
+                "eq": parentId
+               ],
                "sortDirection": sortDirection as Any,
                "limit": limit as Any,
                "nextToken": nextToken as Any
