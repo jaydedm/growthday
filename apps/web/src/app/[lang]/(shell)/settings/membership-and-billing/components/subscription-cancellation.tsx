@@ -56,7 +56,7 @@ function MembershipCancellationModal({
         }
         cancelText={
           <Trans id="settings.membership-and-billing.membershipCancelSkipButtonText">
-            Nevermind, In&apos;ll stay!
+            Nevermind, I&apos;ll stay!
           </Trans>
         }
         description={
