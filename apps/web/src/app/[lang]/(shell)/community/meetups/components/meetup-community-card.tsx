@@ -120,7 +120,11 @@ export function MeetupCommunityCard({
           <Grid item xs={12} md={meetup.thumbnail?.url ? 9 : 12}>
             <MeetupCommunityCardDate meetup={meetup} />
             <Typography variant="h6" component="h4" sx={{ mt: 1, mb: 2 }}>
-              {meetup?.liveState === MeetupLiveState.CANCELED ? <s>{meetup.title}</s> : meetup.title}
+              {meetup?.liveState === MeetupLiveState.CANCELED ? (
+                <s>{meetup.title}</s>
+              ) : (
+                meetup.title
+              )}
             </Typography>
             <Grid
               container
@@ -133,7 +137,6 @@ export function MeetupCommunityCard({
                   <ProfileAvatar
                     profileImage={meetup.author?.profileImage}
                     displayName={meetup.author?.displayName}
-                    size={24}
                   />
                   {meetup.author?.displayName}
                 </Box>

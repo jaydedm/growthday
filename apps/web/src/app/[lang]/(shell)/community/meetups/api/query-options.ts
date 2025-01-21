@@ -8,8 +8,77 @@ import {
 import { GraphqlClient } from '@/libs/amplify/types';
 import { compact } from 'lodash-es';
 import { MeetupSelectedSet } from '../../../meetups/api/get/query-options';
-import { searchMeetups } from '@/__generated__/queries';
 import dayjs from 'dayjs';
+import { GraphQLResult } from 'aws-amplify/api';
+
+// Auto generated query has missing nested fields
+export const searchMeetups = /* GraphQL */ `
+  query SearchMeetups(
+    $from: Int
+    $hosting: Boolean
+    $liveState: [String]
+    $query: String
+    $size: Int
+    $sortDirection: SearchMeetupsSortDirection
+    $sortField: String
+    $visibility: [String]
+  ) {
+    searchMeetups(
+      from: $from
+      hosting: $hosting
+      liveState: $liveState
+      query: $query
+      size: $size
+      sortDirection: $sortDirection
+      sortField: $sortField
+      visibility: $visibility
+    ) {
+      agenda
+      author {
+        bio
+        createdAt
+        displayName
+        owner
+        publicProfileId
+        totalCoinsCount
+        profileImage {
+          cdnId
+          height
+          url
+          width
+        }
+        updatedAt
+        __typename
+      }
+      chatRoomId
+      createdAt
+      duration
+      endTime
+      hostReferralId
+      liveState
+      owner
+      roomUrl
+      rsvpCount
+      rsvps {
+        nextToken
+        __typename
+      }
+      slugId
+      startTime
+      thumbnail {
+        height
+        url
+        width
+        __typename
+      }
+      title
+      updatedAt
+      version
+      visibility
+      __typename
+    }
+  }
+`;
 
 export const ExploreMeetupsQueryKey = [
   'Community',
@@ -28,20 +97,17 @@ export function searchExploreMeetupsQuery(graphqlClient: GraphqlClient) {
     queryKey: ExploreMeetupsQueryKey,
     async queryFn({ pageParam = 0 }) {
       const pageSize = 10;
-      const { errors, data } = await graphqlClient.graphql({
+      const { errors, data } = (await graphqlClient.graphql({
         query: searchMeetups,
         variables: {
-          liveState: [
-            MeetupLiveState.UPCOMING,
-            MeetupLiveState.LIVE
-          ],
+          liveState: [MeetupLiveState.UPCOMING, MeetupLiveState.LIVE],
           visibility: [EntityVisibility.PUBLIC],
           from: pageParam || undefined,
           size: pageSize,
           sortField: 'startTime',
           sortDirection: SearchMeetupsSortDirection.asc
         }
-      });
+      })) as GraphQLResult<{ searchMeetups: MeetupSelectedSet[] }>;
 
       if (errors && errors.length) {
         throw errors;
@@ -73,7 +139,7 @@ export function searchHostingMeetupsQuery(graphqlClient: GraphqlClient) {
     queryKey: HostingMeetupsQueryKey,
     async queryFn({ pageParam = 0 }) {
       const pageSize = 10;
-      const { errors, data } = await graphqlClient.graphql({
+      const { errors, data } = (await graphqlClient.graphql({
         query: searchMeetups,
         variables: {
           liveState: [
@@ -89,7 +155,7 @@ export function searchHostingMeetupsQuery(graphqlClient: GraphqlClient) {
           sortDirection: SearchMeetupsSortDirection.asc,
           hosting: true
         }
-      });
+      })) as GraphQLResult<{ searchMeetups: MeetupSelectedSet[] }>;
 
       if (errors && errors.length) {
         throw errors;
