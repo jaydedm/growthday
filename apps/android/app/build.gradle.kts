@@ -11,6 +11,7 @@ plugins {
   id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.14.0"
   id("com.google.dagger.hilt.android") version "2.54"
   id("com.google.devtools.ksp") version "2.1.0-1.0.29"
+  id("com.google.firebase.crashlytics")
 }
 
 val statsigPropertiesFile = rootProject.file("statsig.properties")
@@ -106,6 +107,7 @@ dependencies {
   implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
   implementation("com.google.firebase:firebase-analytics")
   implementation("com.google.firebase:firebase-messaging")
+  implementation("com.google.firebase:firebase-crashlytics")
 
   // Room
   implementation("androidx.room:room-runtime:$roomVersion")

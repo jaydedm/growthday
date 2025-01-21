@@ -3,6 +3,9 @@ package com.growthday
 import android.app.Application
 import android.util.Log
 import com.braze.BrazeActivityLifecycleCallbackListener
+import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
+import com.google.firebase.crashlytics.crashlytics
 import com.growthday.enums.ParameterStoreKey
 import com.growthday.services.BranchService
 import com.growthday.services.BrazeService
@@ -26,21 +29,28 @@ class MainApplication : Application() {
         }
         AmplifyConfig.initialize(this)
         BranchService.load(this)
+        FirebaseApp.initializeApp(this)
 
-        CoroutineScope(Dispatchers.Default).launch {
-            async {
-                StatsigService.configure(
-                    application = this@MainApplication
+        try {
+            CoroutineScope(Dispatchers.Default).launch {
+                async {
+                    StatsigService.configure(
+                        application = this@MainApplication
+                    )
+                }.await()
+                RevenueCatService.configure(
+                    context = this@MainApplication.applicationContext,
+                    apiKey = StatsigService.getString(ParameterStoreKey.REVENUECAT_API_KEY)
                 )
-            }.await()
-            RevenueCatService.configure(
-                context = this@MainApplication.applicationContext,
-                apiKey = StatsigService.getString(ParameterStoreKey.REVENUECAT_API_KEY)
-            )
-            AnalyticsService.configure(application = this@MainApplication)
-            DataDogService.configure(application = this@MainApplication)
-            BrazeService.configure(application = this@MainApplication)
-            registerActivityLifecycleCallbacks(BrazeActivityLifecycleCallbackListener())
+                AnalyticsService.configure(application = this@MainApplication)
+                DataDogService.configure(application = this@MainApplication)
+                BrazeService.configure(application = this@MainApplication)
+                registerActivityLifecycleCallbacks(BrazeActivityLifecycleCallbackListener())
+            }
+        } catch (e: Exception) {
+            Firebase.crashlytics.log("Initialization process failed")
+            Firebase.crashlytics.log("Details: ${e.message}")
+            Firebase.crashlytics.recordException(e)
         }
     }
 }
