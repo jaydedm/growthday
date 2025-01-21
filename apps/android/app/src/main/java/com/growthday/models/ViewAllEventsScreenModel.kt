@@ -60,7 +60,7 @@ class ViewAllEventsScreenModel : ViewModel() {
         viewModelScope.launch {
             val response = createEventRsvp(
                 createdAt = Temporal.DateTime(Instant.now().toString()).format(),
-                parentType = EventRsvpParentType.MEETUP.name,
+                parentType = EventRsvpParentType.EVENT.name,
                 socialProofId = event.id,
                 parentId = event.id,
                 eventStartTime = event.startTime?.format().orEmpty()

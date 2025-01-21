@@ -176,7 +176,7 @@ class MeetupDetailsViewModel @Inject constructor(
             createEventRsvp(
                 createdAt = Temporal.DateTime(Instant.now().toString()).format(),
                 parentType = EventRsvpParentType.MEETUP.name,
-                socialProofId = id,
+                meetupId = id,
                 parentId = id,
                 eventStartTime = meetup?.startTime?.format().orEmpty()
             )?.let {

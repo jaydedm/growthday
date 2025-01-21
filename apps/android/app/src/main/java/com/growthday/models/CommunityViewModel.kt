@@ -89,9 +89,9 @@ class CommunityViewModel @Inject constructor(
             createEventRsvp(
                 createdAt = Temporal.DateTime(Instant.now().toString()).format(),
                 parentType = EventRsvpParentType.MEETUP.name,
-                socialProofId = meetup.slugId,
                 parentId = meetup.slugId,
-                eventStartTime = meetup.startTime?.format().orEmpty()
+                eventStartTime = meetup.startTime?.format().orEmpty(),
+                meetupId = meetup.slugId
             )?.let {
                 val index = meetupsState.value.indexOfFirst { it.meetup.slugId == meetup.slugId }
                 if (index != -1) {
