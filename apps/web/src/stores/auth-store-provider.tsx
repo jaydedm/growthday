@@ -1,5 +1,6 @@
 'use client';
 
+import useStableCallback from '@/hooks/use-stable-callback';
 // eslint-disable-next-line no-restricted-imports
 import { useSession } from 'next-auth/react';
 import { createAuthStore } from './auth-store';
@@ -28,10 +29,11 @@ export function AuthStoreProvider({
 }: AuthStoreProviderProps) {
   const storeRef = useRef<AuthStoreApi>();
   const { update } = useSession();
+  const updateSession = useStableCallback(update);
 
   // Initialize the ref if it hasn't been initialized yet
   if (!storeRef.current) {
-    storeRef.current = createAuthStore(session, update);
+    storeRef.current = createAuthStore(session, updateSession);
     // Using Object.assign to set the current property
     Object.assign(authStoreRef, { current: storeRef.current });
   }

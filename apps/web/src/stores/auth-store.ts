@@ -133,7 +133,7 @@ export function createAuthStore(
        */
       refreshSession: async () => {
         if (!cachedSessionPromise) {
-          cachedSessionPromise = refreshSession();
+          cachedSessionPromise = refreshSession({});
         }
         const newSession = await cachedSessionPromise;
         cachedSessionPromise = null;
