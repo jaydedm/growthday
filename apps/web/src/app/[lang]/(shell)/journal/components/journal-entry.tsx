@@ -1,18 +1,15 @@
 'use client';
 
 import { journalStore } from '@/stores/journal-store';
-import Link from '@mui/material/Link';
 import { RenderJournal } from './render-journal';
 import { JournalItem } from '../types';
 import { journalPrompts } from '../constants/journal-prompts';
-import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Divider from '@mui/material/Divider';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import dayjs from 'dayjs';
 import { useMemo } from 'react';
 import { useBoolean } from 'usehooks-ts';
@@ -22,7 +19,7 @@ import { SxProps } from '@mui/material/styles';
 import { JournalActions } from './journal-actions';
 import { Entitlement } from '@/entitlements/enums';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
-import { Box } from '@mui/material';
+import Box from '@mui/material/Box';
 
 export type JournalEntryProps = {
   journal: JournalItem;
@@ -48,14 +45,23 @@ export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
     ]
   });
 
+  const actions = !updateMode && (
+    <JournalActions
+      journalId={journal.id}
+      onUpdate={() => setUpdateMode(true)}
+    />
+  );
+
   return (
     <Card sx={cardProps}>
-      <CardContent>
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-          <Stack
-            spacing={0}
-            direction={{ xs: 'row', md: 'column' }}
-            width={{ xs: '100%', md: 90 }}
+      <CardContent sx={{ position: 'relative' }}>
+        <Box display="flex" flexDirection={{ xs: 'column', md: 'row' }} gap={2}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'row', md: 'column' },
+              width: { xs: '100%', md: 90 }
+            }}
           >
             <Typography color="text.secondary" variant="body2">
               {dayjs.tz(journal.datetime).format('dddd')} &nbsp;
@@ -63,7 +69,7 @@ export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
             <Typography color="text.secondary" variant="body2">
               {dayjs.tz(journal.datetime).format('MMM DD, YY')}
             </Typography>
-          </Stack>
+          </Box>
           <Divider
             sx={{ display: { xs: 'none', md: 'flex' } }}
             orientation="vertical"
@@ -74,68 +80,27 @@ export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
             orientation="horizontal"
             flexItem
           />
-          <Stack flex={1} spacing={2} direction="column">
-            {prompt && (
-              <Stack alignItems="center" justifyContent="space-between">
-                {!prompt.isHidden ? (
-                  <StyledTab
-                    sx={{
-                      opacity: 1,
-                      boxShadow: 'none',
-                      padding: 0,
-                      pointerEvents: 'none'
-                    }}
-                    icon={<prompt.icon />}
-                    iconPosition="start"
-                    label={i18n.t(prompt.title)}
-                  />
-                ) : (
-                  // Empty spacer
-                  <Box />
-                )}
-                <Stack alignItems="center" justifyContent="space-between">
-                  {!updateMode && draftResponses && (
-                    <Link
-                      color="text.secondary"
-                      fontSize="small"
-                      onClick={() => {
-                        if (isEntitled) {
-                          setUpdateMode(true);
-                        } else {
-                          showUpsell();
-                        }
-                      }}
-                    >
-                      <EditOutlinedIcon
-                        color="inherit"
-                        sx={{
-                          verticalAlign: 'text-bottom',
-                          fontSize: 16,
-                          mr: 0.25
-                        }}
-                      />
-                      <Trans id="journal.action.draft">Draft</Trans>
-                    </Link>
-                  )}
-                  <Box
-                    sx={[!isEntitled && { cursor: 'pointer' }]}
-                    onClick={(e) => {
-                      if (!isEntitled) {
-                        e.stopPropagation();
-                        e.preventDefault();
-                        showUpsell();
-                      }
-                    }}
-                  >
-                    <JournalActions
-                      journalId={journal.id}
-                      onUpdate={() => setUpdateMode(true)}
-                      disabled={!isEntitled}
-                    />
-                  </Box>
-                </Stack>
-              </Stack>
+          <Box display="flex" flex={1} flexDirection="column" gap={2}>
+            {prompt && !prompt.isHidden && (
+              <div>
+                <StyledTab
+                  sx={{
+                    opacity: 1,
+                    boxShadow: 'none',
+                    padding: 0,
+                    pointerEvents: 'none'
+                  }}
+                  icon={<prompt.icon />}
+                  iconPosition="start"
+                  label={i18n.t(prompt.title)}
+                />
+              </div>
             )}
+            <JournalActions
+              hideDraft={updateMode}
+              journalId={journal.id}
+              onUpdate={() => setUpdateMode(true)}
+            />
             {updateMode ? (
               <UpdateJournal
                 onCancelOrFinish={() => setUpdateMode(false)}
@@ -153,8 +118,8 @@ export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
                 journal={journal}
               />
             )}
-          </Stack>
-        </Stack>
+          </Box>
+        </Box>
       </CardContent>
     </Card>
   );

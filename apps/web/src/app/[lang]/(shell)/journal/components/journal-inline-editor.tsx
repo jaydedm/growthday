@@ -63,7 +63,7 @@ export function JournalInlineEditor({
   });
 
   return (
-    <Stack direction="column" spacing={2}>
+    <Stack direction="column" spacing={2} position="relative">
       {!hideJournalCustomPrompt && customPrompt && (
         <Box
           sx={{
@@ -156,24 +156,13 @@ export function JournalInlineEditor({
                 }
               />
               <JournalActions
-                sx={[
-                  {
-                    position: 'absolute',
-                    right: 8,
-                    transform: 'rotate(90deg)',
-                    zIndex: 1
-                  },
-                  disableContentContainerStyles ? { top: -8 } : { bottom: 8 }
-                ]}
+                sx={
+                  disableContentContainerStyles
+                    ? { top: -16, right: 0 }
+                    : { bottom: 8, top: 'unset' }
+                }
                 journalId={journal.id}
                 onUpdate={() => setUpdateMode(true)}
-                onClickCapture={(e) => {
-                  if (!isEntitled) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    showUpsell();
-                  }
-                }}
               />
             </>
           )}
