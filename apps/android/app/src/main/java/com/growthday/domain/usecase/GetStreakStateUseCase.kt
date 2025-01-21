@@ -54,7 +54,7 @@ class GetStreakStateUseCase @Inject constructor(
         try {
 
             val owner = Amplify.Auth.getCurrentUser().userId
-            val today = LocalDate.now(ZoneId.of(("UTC")))
+            val today = LocalDate.now(ZoneId.systemDefault())
             var streakData = DashboardRequests.listDashboardStreaks(owner)
             val syncLeaderboard = LeaderboardRequests.getOwnerLeaderboardsFor(Date())
             val highestStreak = syncLeaderboard?.highestStreakCount ?: 0
