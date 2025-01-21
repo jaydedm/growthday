@@ -27,6 +27,11 @@ const campaignRedirects = [
     permanent: false
   },
   {
+    source: '/campaign/all-access-annual',
+    destination: '/campaign/annual',
+    permanent: false
+  },
+  {
     source: '/signup/campaign/mastery-monthly',
     destination: '/campaign/monthly',
     permanent: false
