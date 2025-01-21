@@ -27,6 +27,15 @@ export function overrideAuthResources(backend: Backend) {
     userPool
   } = backend.auth.resources;
 
+  cfnUserPoolClient.accessTokenValidity = 12;
+  cfnUserPoolClient.idTokenValidity = 12;
+  cfnUserPoolClient.refreshTokenValidity = 30;
+  cfnUserPoolClient.tokenValidityUnits = {
+    accessToken: 'hours',
+    idToken: 'hours',
+    refreshToken: 'days'
+  };
+
   cfnUserPoolClient.explicitAuthFlows = [
     'ALLOW_CUSTOM_AUTH',
     'ALLOW_REFRESH_TOKEN_AUTH',
