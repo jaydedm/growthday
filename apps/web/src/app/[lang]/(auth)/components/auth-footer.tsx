@@ -9,7 +9,7 @@ export function AuthFooter() {
     <Stack alignItems="center" justifyContent="space-between">
       <Typography variant="caption" color="text.secondary">
         <Trans id="sign-in.copyright">
-          &copy; 2024 GrowthDay. All Rights Reserved.
+          &copy; 2025 GrowthDay. All Rights Reserved.
         </Trans>
       </Typography>
       <LanguageSwitcher />
