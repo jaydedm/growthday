@@ -70,7 +70,7 @@ export function useDeleteRsvp() {
 
       if (isMeetup) {
         const result = await updateMeetup(parentId, (old) => {
-          old.rsvpCount = (old?.rsvpCount ?? 0) + 1;
+          old.rsvpCount = (old?.rsvpCount ?? 0) - 1;
         });
         onMeetupUpdateError = result.onError;
       } else {
