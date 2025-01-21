@@ -81,7 +81,7 @@ class StreaksRepositoryImpl @Inject constructor(
      *         - 0 if an error occurs during processing
      */
     override fun getActiveStreakCount(streak: DashboardStreak): Int {
-        val today = LocalDate.now(ZoneId.of("UTC"))
+        val today = LocalDate.now(ZoneId.systemDefault())
             .atStartOfDay()
 
         val lastActive = streak.lastActiveDate.toDate().toInstant()
