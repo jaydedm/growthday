@@ -108,6 +108,7 @@ dependencies {
   implementation("com.google.firebase:firebase-analytics")
   implementation("com.google.firebase:firebase-messaging")
   implementation("com.google.firebase:firebase-crashlytics")
+  implementation("androidx.startup:startup-runtime:1.2.0")
 
   // Room
   implementation("androidx.room:room-runtime:$roomVersion")
