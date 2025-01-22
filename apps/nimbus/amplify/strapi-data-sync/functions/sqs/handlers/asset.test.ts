@@ -32,6 +32,22 @@ describe('AssetHandler', () => {
     jest.clearAllMocks();
   });
 
+  it('should correctly transform entry with VIDEO_URL type', () => {
+    const result = handler.transform({
+      url: 'https://fast.wistia.com/embed/medias/ogillb4d9f.m3u8',
+      parentId: 'secrets-to-happiness-285',
+      type: 'VIDEO_URL'
+    });
+
+    expect(result).toEqual({
+      assetType: 'VIDEO_URL',
+      description: '',
+      id: '95149ab1-2018-5191-919d-5a8ae0e75e90',
+      locator: 'https://fast.wistia.com/embed/medias/ogillb4d9f.m3u8',
+      title: 'ogillb4d9f.m3u8'
+    });
+  });
+
   it('should correctly transform entry with URL, title, and description', () => {
     const result = handler.transform({
       url: EXAMPLE_VIDEO_URL,

@@ -206,7 +206,7 @@ export class ImprovementRecommendationHandler extends SyncHandler {
         assets.push({
           url: hlsUrl,
           parentId: entityId,
-          entryType: 'VIDEO_URL'
+          type: 'VIDEO_URL'
         });
       }
     }
