@@ -110,12 +110,13 @@ import Amplify
 
             if let onCreateSubscription {
                 for try await subscriptionEvent in onCreateSubscription {
-                    handleCreationEvent(subscriptionEvent)
+                    await handleCreationEvent(subscriptionEvent)
                 }
             }
         }
     }
 
+    @MainActor
     func create(content: String, commentType: CommentType, imageInputs: [ImageInput] ) {
         guard threadId != nil else { return }
         guard parentId != nil else { return }
@@ -131,7 +132,8 @@ import Amplify
 
         }
     }
-
+    
+    @MainActor
     func delete(_ comment: CommentItem) {
         guard let index = list.firstIndex(where: { $0.id == comment.id }) else { return }
         Task {
@@ -143,6 +145,7 @@ import Amplify
         }
     }
 
+    @MainActor
     func deleteImage(_ comment: CommentItem) {
         guard let index = list.firstIndex(where: { $0.id == comment.id }) else { return }
         Task {
@@ -155,6 +158,7 @@ import Amplify
         }
     }
 
+    @MainActor
     func edit(comment: CommentItem) async {
         if let response = await GrowthDayAPI.mutate(
             request: .updateComment(id: comment.id, content: comment.content, imageInputs: comment.images )
@@ -168,7 +172,8 @@ import Amplify
             }
         }
     }
-
+    
+    @MainActor
     func like(comment: CommentItem) async -> CommentLike? {
 
         if let response = await GrowthDayAPI.mutate(
@@ -182,6 +187,7 @@ import Amplify
         return nil
     }
 
+    @MainActor
     func unlike(id: String, comment: CommentItem) async {
 
         if let response = await GrowthDayAPI.mutate(
@@ -194,6 +200,7 @@ import Amplify
     }
 
 
+    @MainActor
     func handleCreationEvent(_ event: GraphQLSubscriptionEvent<CommentItem>) {
         switch event {
         case .connection(let connectionState):
@@ -212,7 +219,6 @@ import Amplify
         }
     }
 
-    @MainActor
     func subscribeToCommentUpdateEvents() {
         guard let parentId else { return }
 
@@ -225,12 +231,13 @@ import Amplify
 
             if let onCommentUpdateSubscription {
                 for try await subscriptionEvent in onCommentUpdateSubscription {
-                    handleCommentUpdationEvent(subscriptionEvent)
+                    await handleCommentUpdationEvent(subscriptionEvent)
                 }
             }
         }
     }
 
+    @MainActor
     private func handleCommentUpdationEvent(_ event: GraphQLSubscriptionEvent<CommentItem>) {
         switch event {
         case .data(let result):
@@ -263,12 +270,13 @@ import Amplify
 
             if let onCommentDeleteSubscription {
                 for try await subscriptionEvent in onCommentDeleteSubscription {
-                    handleCommentDeletionEvent(subscriptionEvent)
+                    await handleCommentDeletionEvent(subscriptionEvent)
                 }
             }
         }
     }
-
+    
+    @MainActor
     private func handleCommentDeletionEvent(_ event: GraphQLSubscriptionEvent<CommentItem>) {
         switch event {
         case .data(let result):
