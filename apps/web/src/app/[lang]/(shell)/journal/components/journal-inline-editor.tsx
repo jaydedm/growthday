@@ -32,6 +32,7 @@ export type JournalInlineEditorProps = {
   customPromptImage?: Partial<CdnImage> | null;
   onCreate?(): void;
   onBeforeCreate?(): Promise<Partial<CreateJournalInput> | void | false>;
+  requiredEntitlements?: Entitlement[]
 };
 
 export function JournalInlineEditor({
@@ -45,6 +46,11 @@ export function JournalInlineEditor({
   parentId,
   customPrompt,
   customPromptImage,
+  requiredEntitlements = [
+    Entitlement.MASTERY,
+    Entitlement.PRO,
+    Entitlement.STARTER
+  ],
   onCreate,
   onBeforeCreate
 }: JournalInlineEditorProps) {
@@ -55,11 +61,7 @@ export function JournalInlineEditor({
   const journal = list?.[0];
 
   const { isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: [
-      Entitlement.MASTERY,
-      Entitlement.PRO,
-      Entitlement.STARTER
-    ]
+    requiredEntitlements
   });
 
   return (
@@ -166,6 +168,7 @@ export function JournalInlineEditor({
                 }
                 journalId={journal.id}
                 onUpdate={() => setUpdateMode(true)}
+                requiredEntitlements={requiredEntitlements}
               />
             </>
           )}
@@ -182,6 +185,7 @@ export function JournalInlineEditor({
           disableAutofocus
           hideJournalPrompts={hideJournalPrompts}
           hideImageUpload={hideImageUpload}
+          requiredEntitlements={requiredEntitlements}
         />
       )}
     </Stack>

@@ -47,6 +47,7 @@ type CreateJournalProps = {
   onBeforeCreate?(): Promise<Partial<CreateJournalInput> | void | false>;
   readOnly?: boolean;
   customPrompt?: string | null;
+  requiredEntitlements?: Entitlement[];
 };
 
 export function CreateJournal({
@@ -62,6 +63,11 @@ export function CreateJournal({
   // Make editor readonly and disable submit
   readOnly,
   customPrompt,
+  requiredEntitlements = [
+    Entitlement.STARTER,
+    Entitlement.PRO,
+    Entitlement.MASTERY
+  ],
   onBeforeCreate
 }: CreateJournalProps) {
   const authStore = useAuthStore();
@@ -82,11 +88,7 @@ export function CreateJournal({
   });
 
   const { isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: [
-      Entitlement.MASTERY,
-      Entitlement.PRO,
-      Entitlement.STARTER
-    ]
+    requiredEntitlements
   });
 
   const isPending = isLoading || isPendingMutation;

@@ -25,6 +25,7 @@ export type JournalActionsProps = IconButtonProps & {
   journalId: string;
   onUpdate?: () => void;
   hideDraft?: boolean;
+  requiredEntitlements?: Entitlement[]
 };
 
 export function JournalActions({
@@ -32,15 +33,14 @@ export function JournalActions({
   onUpdate,
   hideDraft,
   sx,
+  requiredEntitlements = [
+    Entitlement.MASTERY,
+    Entitlement.PRO,
+    Entitlement.STARTER
+  ],
   ...props
 }: JournalActionsProps) {
-  const { isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: [
-      Entitlement.MASTERY,
-      Entitlement.PRO,
-      Entitlement.STARTER
-    ]
-  });
+  const { isEntitled, showUpsell } = useUpsellOffering({ requiredEntitlements });
   const draftResponses = journalStore.useTracked.update()[journalId];
   const { mutateAsync: deleteJournal } = useDeleteJournal();
   const popupState = usePopupState({

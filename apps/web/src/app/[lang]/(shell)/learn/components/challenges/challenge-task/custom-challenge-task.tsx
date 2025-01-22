@@ -7,6 +7,7 @@ import { useLingui } from '@lingui/react';
 import { useEffect } from 'react';
 import { ChallengeTaskProps } from './challenge-task';
 import { ShareChallengeTask } from './share-challenge-task';
+import { Entitlement } from '@/entitlements/enums';
 
 export type CustomChallengeTaskProps = Pick<
   ChallengeTaskProps,
@@ -79,6 +80,7 @@ export function CustomChallengeTask({
           readOnly={isChallengeReadOnly}
           parentId={parentId}
           onCreate={onComplete}
+          requiredEntitlements={(challenge.requiredEntitlements || []) as Entitlement[]}
         />
       );
     case EntityType.CHALLENGE_TASK_SHARE:
