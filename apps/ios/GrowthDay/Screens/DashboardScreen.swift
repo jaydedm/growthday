@@ -15,10 +15,8 @@ struct DashboardScreen: View {
     @State var dashboardScreenModel = DashboardScreenModel()
     @State private var isShowingSearch = false
     @State private var isShowingBrendonAI = false
-    @State private var isRefetching = false
     @State private var backgroundOpacity: Double = 1
     @State private var scrollViewProxy: ScrollViewProxy?
-    @Environment(\.scenePhase) var scenePhase
     
     let columns = [
         GridItem(.fixed(20), spacing: 16),
@@ -32,13 +30,10 @@ struct DashboardScreen: View {
             ScrollView {
                 LazyVStack {
                     Spacer(minLength: proxy.safeAreaInsets.top + 24)
-                    if isRefetching {
-                        ProgressView()
-                    }
+                    
                     ScrollViewReader { _scrollViewProxy in
                         HeroCarousel()
                         Spacer(minLength: 24)
-                            .id("spacer")
                         
                         VStack(alignment: .leading) {
                             HStack {
@@ -135,7 +130,6 @@ struct DashboardScreen: View {
                     Task {
                         streaks.addOptimisticStreak()
                         await streaks.updateStreaks()
-                        streaks.updateWeeklyStreakStatus()
                         await GrowthCoinModel.createTransaction(
                             coinsAdded: 5,
                             source: .dashboard,
@@ -158,18 +152,6 @@ struct DashboardScreen: View {
                     await growthLoop.configure(modelContext, player: player)
                 }
             }
-            .onChange(of: scenePhase) { newPhase in
-                if newPhase == .active {
-                    scrollViewProxy?.scrollTo("spacer", anchor: .center)
-                    syncDashboard(force: true)
-                }
-            }
-            .refreshable {
-                syncDashboard(force: true)
-            }
-            .onAppear {
-                syncDashboard()
-            }
             .onOpenURL(perform: handleDeepLink)
             .track("Dashboard")
         }
@@ -187,30 +169,6 @@ struct DashboardScreen: View {
             }
         }
     }
-    
-    private func syncDashboard(force: Bool = false)  {
-        Task{
-            isRefetching = true
-            defer { isRefetching = false }
-            
-            let today = Date()
-            guard let cardCurrentDate = dashboardCards.first?.createdAt else { return }
-            
-            if !Calendar.current.isDate(today, equalTo: cardCurrentDate, toGranularity: .day) {
-                await growthLoop.syncDashboardCards()
-                await growthLoop.syncDashboardProgress()
-                await streaks.updateStreaks()
-                streaks.updateWeeklyStreakStatus()
-                return
-            }
-            if force{
-                await growthLoop.syncDashboardProgress()
-                await streaks.updateStreaks()
-                streaks.updateWeeklyStreakStatus()
-            }
-        }
-    }
-    
 }
 
 #Preview {
