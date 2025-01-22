@@ -31,6 +31,8 @@ export const logger = new Logger({
   serviceName: 'BrazeEmailEventHandler'
 });
 
+const RETRY_PERIOD_MS = Number(process.env.RETRY_PERIOD_MS) || 1000;
+
 // Rewrite incoming events to the better names.
 const eventNameMapping: Record<string, string> = {
   'form_submission.created': 'form_submitted',
@@ -112,7 +114,7 @@ async function processBrazeEvent(
       logger.debug('lookupBrazeUser:', { attempts, brazeUser });
       braze_id = newBrazeUser?.braze_id;
       if (!braze_id) {
-        await new Promise((resolve) => setTimeout(resolve, 500));
+        await new Promise((resolve) => setTimeout(resolve, RETRY_PERIOD_MS));
       }
       attempts++;
     } while (!braze_id && attempts < 3);
@@ -177,7 +179,7 @@ async function createAnonymousProfile(emailAddress: string, logger: Logger) {
     createAnonymousProfileRequest
   });
   const response = await brazeTrackUsers(createAnonymousProfileRequest, logger);
-  logger.debug('Create annoymous response', { response });
+  logger.debug('Create annoymous response', { data: response.data });
 }
 
 /**
@@ -202,6 +204,7 @@ async function sendCustomEvent(
     events: [
       brazeTransformEvent({
         name: eventNameMapping[event] || event,
+        email: braze_id || emailAddress ? undefined : emailAddress,
         user_alias:
           braze_id || external_id
             ? undefined
