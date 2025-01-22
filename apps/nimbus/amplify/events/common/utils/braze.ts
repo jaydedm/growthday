@@ -18,8 +18,9 @@ export function createPurchaseEvent(
   invoice: Stripe.Invoice,
   eventType: BrazeEventName,
   product: NimbusProduct,
-  campaign_id: string | undefined,
-  store: BrazeStore
+  metadata: Stripe.Metadata | null,
+  store: BrazeStore,
+  timestamp: Date
 ): BrazePurchase {
   return {
     external_id: uuid,
@@ -28,11 +29,12 @@ export function createPurchaseEvent(
     currency: invoice.currency.toUpperCase(),
     price: invoice.amount_paid / 100,
     quantity: invoice.lines.data[0].quantity || 1,
-    time: new Date(invoice.created * 1000).toISOString(),
+    time: timestamp.toISOString(),
     properties: {
+      ...filterMetadata(metadata || {}),
+
       billing_interval: product.billingInterval,
       business_unit: product.businessUnit,
-      campaign_id,
       category: product.productCategory,
       period_type: 'NORMAL',
       price_in_purchased_currency: invoice.amount_paid / 100,
@@ -40,9 +42,7 @@ export function createPurchaseEvent(
       source_product_id: product.productId,
       store: store,
       transaction_id: invoice.id,
-      type: eventType,
-      product_name: invoice.lines.data[0].plan?.nickname,
-      product_interval: invoice.lines.data[0].plan?.interval
+      type: eventType
     }
   };
 }
@@ -52,21 +52,23 @@ export function createCustomEvent(
   email: string | undefined,
   eventType: BrazeEventName,
   product: NimbusProduct,
-  campaign_id: string | undefined,
-  store: BrazeStore
+  metadata: Stripe.Metadata | null,
+  store: BrazeStore,
+  timestamp: Date
 ): BrazeCustomEvent {
   return {
     external_id: uuid,
     name: eventType.toString().toLowerCase(),
     email,
-    time: new Date().toISOString(),
+    time: timestamp.toISOString(),
     properties: {
+      ...filterMetadata(metadata || {}),
+
       billing_interval: product.billingInterval,
       business_unit: product.businessUnit,
       category: product.productCategory,
-      campaign_id,
       environment: 'PRODUCTION',
-      event_timestamp_ms: Date.now(),
+      event_timestamp_ms: timestamp.getTime(),
       product_id: product.productNamespace,
       source_price_id: product.priceId,
       source_product_id: product.productId,
@@ -84,12 +86,30 @@ export function createBrazeAttributes(
   return {
     external_id: userProfile.uuid,
     email: userProfile.email,
-    first_name: userProfile.familyName,
-    last_name: userProfile.givenName,
+    first_name: userProfile.givenName,
+    last_name: userProfile.familyName,
     phone: userProfile.phoneNumber,
     active_entitlement_ids: activeEntitlements,
     ...(membershipStatus && { gd_membership_status: membershipStatus })
   };
+}
+
+/**
+ * The intention is to pass all `metadata` from original Stripe webhook event
+ * to Braze purchase and custom events, except of duplicating `user_uuid`.
+ *
+ * We can filter more keys if needed.
+ */
+function filterMetadata(metadata: Stripe.Metadata): Record<string, string> {
+  const filteredMetadata: Record<string, string> = {};
+
+  Object.keys(metadata).forEach((key) => {
+    if (key.toLowerCase() !== 'user_uuid') {
+      filteredMetadata[key] = metadata[key];
+    }
+  });
+
+  return filteredMetadata;
 }
 
 /**

@@ -14,7 +14,6 @@ import {
 } from '../../common/types/types-braze';
 import { MembershipStatus } from '../../common/types/types-revenue-cat';
 import { logger } from './handler';
-import { getSSMParameter } from '../../common/utils/ssm-utils';
 import {
   grantEntitlement,
   updateCustomerAttributes
@@ -31,14 +30,13 @@ import {
   mapInvoiceToProduct,
   mapSubscriptionToProduct
 } from '../../common/utils/stripe';
-
-const stripe = new Stripe(
-  await getSSMParameter('/config/growthday_prod/revenuecat.stripe.key')
-);
+import { stripeClient } from '../../common/client/stripe-client';
 
 export async function processStripeWebhook(webhookEvent: any): Promise<void> {
-  const type = webhookEvent.detail.properties.type;
-  const object = webhookEvent.detail.properties.data.object;
+  const props = webhookEvent.detail.properties;
+  const type = props.type;
+  const object = props.data.object;
+  const timestamp = new Date(props.created * 1000);
 
   // Get customer ID based on event type
   const customerId = object.customer;
@@ -48,7 +46,7 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
 
   // Get user profile first
   // If not found fetch from 3.0 Cognito
-  const stripeCustomer = (await stripe.customers.retrieve(
+  const stripeCustomer = (await stripeClient.customers.retrieve(
     customerId
   )) as Stripe.Customer;
 
@@ -78,7 +76,9 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
     case 'invoice.paid': {
       const invoice = object as Stripe.Invoice;
       const subscription = invoice.subscription
-        ? await stripe.subscriptions.retrieve(invoice.subscription as string)
+        ? await stripeClient.subscriptions.retrieve(
+            invoice.subscription as string
+          )
         : null;
 
       const giftReceiverEmail = getMetadata(
@@ -125,9 +125,12 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
         ? BrazeEventName.NON_SUBSCRIPTION_PURCHASE
         : determineStripeEventType(invoice, subscription);
 
-      if (eventType) {
-        const campaignId = getMetadata(subscription, 'campaign_id');
+      const metadata =
+        isManualInvoice && subscription
+          ? subscription.metadata
+          : invoice.metadata;
 
+      if (eventType) {
         // Purchase event only for:
         // INITIAL_PURCHASE, TRIAL_CONVERTED, NON_SUBSCRIPTION_PURCHASE
         if (!(eventType == BrazeEventName.TRIAL_STARTED && subscription)) {
@@ -138,8 +141,9 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
               invoice,
               eventType,
               product,
-              campaignId,
-              BrazeStore.STRIPE_GROWTHDAYINC
+              metadata,
+              BrazeStore.STRIPE_GROWTHDAYINC,
+              timestamp
             )
           );
         }
@@ -149,8 +153,9 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
             userProfile.email,
             eventType,
             product,
-            campaignId,
-            BrazeStore.STRIPE_GROWTHDAYINC
+            metadata,
+            BrazeStore.STRIPE_GROWTHDAYINC,
+            timestamp
           )
         );
       }
@@ -189,8 +194,9 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
             userProfile.email,
             eventType,
             product,
-            getMetadata(subscription, 'campaign_id'),
-            BrazeStore.STRIPE_GROWTHDAYINC
+            subscription.metadata,
+            BrazeStore.STRIPE_GROWTHDAYINC,
+            timestamp
           )
         );
       }

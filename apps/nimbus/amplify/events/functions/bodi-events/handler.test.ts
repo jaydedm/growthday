@@ -1,14 +1,7 @@
-import { SQSEvent } from 'aws-lambda';
 import {
   PartnerEvent,
   PartnerEventType
 } from '../../common/types/types-partner';
-import { RudderEvent } from '../../common/types/types-rudder';
-import {
-  AWS_EVENT_BRIDGE_EVENT,
-  RUDDER_SIMPLE_EVENT,
-  SQS_EVENT
-} from '../../common/test/test-payloads';
 import { handler } from './handler';
 import {
   grantEntitlement,
@@ -19,6 +12,7 @@ import {
   createUserSubscription,
   createUserTransaction
 } from '../../common/client/nimbus-client';
+import { mockSqsEvent } from '../../common/test/test-utils';
 
 jest.mock('axios');
 
@@ -250,19 +244,4 @@ function shiftDays(date: Date, days: number): Date {
   const newDate = new Date();
   newDate.setDate(date.getDate() + days);
   return newDate;
-}
-
-function mockSqsEvent(event: PartnerEvent): any {
-  const sqsEvent: SQSEvent = SQS_EVENT;
-  const eventBridgeEvent = AWS_EVENT_BRIDGE_EVENT;
-  const rudderEvent: RudderEvent<any, string, any> = RUDDER_SIMPLE_EVENT;
-
-  rudderEvent.event = event.event;
-  rudderEvent.properties = event;
-  rudderEvent.userId = USER_UUID;
-
-  eventBridgeEvent.detail = rudderEvent;
-  sqsEvent.Records[0].body = JSON.stringify(eventBridgeEvent);
-
-  return sqsEvent;
 }

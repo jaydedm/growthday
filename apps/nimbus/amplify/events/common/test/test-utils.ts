@@ -1,8 +1,16 @@
 import path from 'path';
 import fs from 'fs';
 import { RevenueCatEvent } from '../types/types-revenue-cat';
+import { SQSEvent } from 'aws-lambda';
+import {
+  AWS_EVENT_BRIDGE_EVENT,
+  RUDDER_SIMPLE_EVENT,
+  SQS_EVENT
+} from './test-payloads';
+import { RudderEvent } from '../types/types-rudder';
 
 export const RC_EVENT: RevenueCatEvent = jsonFromFile('rc-event.json');
+export const USER_UUID = 'user-uuid';
 
 export function jsonFromFile<T>(fileName: string): T {
   const dataPath = path.join(__dirname, 'data', fileName);
@@ -48,4 +56,19 @@ export function mockSSMProvider() {
       };
     })
   };
+}
+
+export function mockSqsEvent(event: any, userUuid: string = USER_UUID): any {
+  const sqsEvent: SQSEvent = SQS_EVENT;
+  const eventBridgeEvent = AWS_EVENT_BRIDGE_EVENT;
+  const rudderEvent: RudderEvent<any, string, any> = RUDDER_SIMPLE_EVENT;
+
+  rudderEvent.event = event.event;
+  rudderEvent.properties = event;
+  rudderEvent.userId = userUuid;
+
+  eventBridgeEvent.detail = rudderEvent;
+  sqsEvent.Records[0].body = JSON.stringify(eventBridgeEvent);
+
+  return sqsEvent;
 }
