@@ -125,10 +125,7 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
         ? BrazeEventName.NON_SUBSCRIPTION_PURCHASE
         : determineStripeEventType(invoice, subscription);
 
-      const metadata =
-        isManualInvoice && subscription
-          ? subscription.metadata
-          : invoice.metadata;
+      const metadata = subscription ? subscription.metadata : invoice.metadata;
 
       if (eventType) {
         // Purchase event only for:
@@ -136,8 +133,7 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
         if (!(eventType == BrazeEventName.TRIAL_STARTED && subscription)) {
           purchaseEvents.push(
             createPurchaseEvent(
-              userProfile.uuid,
-              userProfile.email,
+              userProfile,
               invoice,
               eventType,
               product,
@@ -149,8 +145,7 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
         }
         customEvents.push(
           createCustomEvent(
-            userProfile.uuid,
-            userProfile.email,
+            userProfile,
             eventType,
             product,
             metadata,
@@ -190,8 +185,7 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
       if (eventType) {
         customEvents.push(
           createCustomEvent(
-            userProfile.uuid,
-            userProfile.email,
+            userProfile,
             eventType,
             product,
             subscription.metadata,

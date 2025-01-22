@@ -13,8 +13,7 @@ import { UserProfile } from '../types/types-cognito';
 
 // Example of creating events:
 export function createPurchaseEvent(
-  uuid: string,
-  email: string | undefined,
+  userProfile: UserProfile,
   invoice: Stripe.Invoice,
   eventType: BrazeEventName,
   product: NimbusProduct,
@@ -23,8 +22,8 @@ export function createPurchaseEvent(
   timestamp: Date
 ): BrazePurchase {
   return {
-    external_id: uuid,
-    email,
+    external_id: userProfile.uuid,
+    email: userProfile.email,
     product_id: product.productNamespace,
     currency: invoice.currency.toUpperCase(),
     price: invoice.amount_paid / 100,
@@ -48,8 +47,7 @@ export function createPurchaseEvent(
 }
 
 export function createCustomEvent(
-  uuid: string,
-  email: string | undefined,
+  userProfile: UserProfile,
   eventType: BrazeEventName,
   product: NimbusProduct,
   metadata: Stripe.Metadata | null,
@@ -57,9 +55,9 @@ export function createCustomEvent(
   timestamp: Date
 ): BrazeCustomEvent {
   return {
-    external_id: uuid,
+    external_id: userProfile.uuid,
     name: eventType.toString().toLowerCase(),
-    email,
+    email: userProfile.email,
     time: timestamp.toISOString(),
     properties: {
       ...filterMetadata(metadata || {}),

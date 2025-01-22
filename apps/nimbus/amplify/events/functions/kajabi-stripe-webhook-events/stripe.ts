@@ -47,8 +47,10 @@ const stripe = new Stripe(
  * @param webhookEvent - The incoming webhook event from Stripe
  */
 export async function processKajabiStripeWebhook(webhookEvent: any) {
-  const type = webhookEvent.detail.properties.type;
-  const object = webhookEvent.detail.properties.data.object;
+  const props = webhookEvent.detail.properties;
+  const type = props.type;
+  const object = props.data.object;
+  const timestamp = new Date(props.created * 1000);
 
   const customerId = object.customer;
   if (!customerId) {
@@ -76,7 +78,8 @@ export async function processKajabiStripeWebhook(webhookEvent: any) {
     case 'invoice.paid': {
       const { purchaseEvents: pe, customEvents: ce } = await handlePaidInvoice(
         object,
-        userProfile
+        userProfile,
+        timestamp
       );
       purchaseEvents = pe;
       customEvents = ce;
@@ -93,7 +96,8 @@ export async function processKajabiStripeWebhook(webhookEvent: any) {
     case 'customer.subscription.deleted': {
       const { events, membershipStatus: ms } = await handleSubscriptionUpdate(
         object,
-        userProfile
+        userProfile,
+        timestamp
       );
       purchaseEvents = events.purchaseEvents;
       customEvents = events.customEvents;
@@ -146,7 +150,8 @@ async function getUserProfile(stripeCustomer: Stripe.Customer) {
 
 async function handlePaidInvoice(
   invoice: Stripe.Invoice,
-  userProfile: UserProfile
+  userProfile: UserProfile,
+  timestamp: Date
 ) {
   const subscription = invoice.subscription
     ? await stripe.subscriptions.retrieve(invoice.subscription as string)
@@ -180,7 +185,8 @@ async function handlePaidInvoice(
     subscription,
     isManualInvoice,
     product,
-    userProfile
+    userProfile,
+    timestamp
   );
 }
 
@@ -253,7 +259,8 @@ function generateEvents(
   subscription: Stripe.Subscription | null,
   isManualInvoice: boolean,
   product: NimbusProduct,
-  userProfile: UserProfile
+  userProfile: UserProfile,
+  timestamp: Date
 ) {
   const eventType = isManualInvoice
     ? BrazeEventName.NON_SUBSCRIPTION_PURCHASE
@@ -267,30 +274,30 @@ function generateEvents(
     customEvents: []
   };
 
-  if (eventType) {
-    const campaignId = getMetadata(subscription, 'campaign_id');
+  const metadata = subscription ? subscription.metadata : invoice.metadata;
 
+  if (eventType) {
     if (!(eventType === BrazeEventName.TRIAL_STARTED && subscription)) {
       events.purchaseEvents.push(
         createPurchaseEvent(
-          userProfile.uuid,
-          userProfile.email,
+          userProfile,
           invoice,
           eventType,
           product,
-          campaignId,
-          BrazeStore.STRIPE_GROWTHDAY
+          metadata,
+          BrazeStore.STRIPE_GROWTHDAY,
+          timestamp
         )
       );
     }
     events.customEvents.push(
       createCustomEvent(
-        userProfile.uuid,
-        userProfile.email,
+        userProfile,
         eventType,
         product,
-        campaignId,
-        BrazeStore.STRIPE_GROWTHDAY
+        metadata,
+        BrazeStore.STRIPE_GROWTHDAY,
+        timestamp
       )
     );
   }
@@ -300,7 +307,8 @@ function generateEvents(
 
 async function handleSubscriptionUpdate(
   subscription: Stripe.Subscription,
-  userProfile: UserProfile
+  userProfile: UserProfile,
+  timestamp: Date
 ) {
   const eventType =
     subscription.status === 'canceled'
@@ -325,12 +333,12 @@ async function handleSubscriptionUpdate(
   if (eventType) {
     events.customEvents.push(
       createCustomEvent(
-        userProfile.uuid,
-        userProfile.email,
+        userProfile,
         eventType,
         product,
-        getMetadata(subscription, 'campaign_id'),
-        BrazeStore.STRIPE_GROWTHDAY
+        subscription.metadata,
+        BrazeStore.STRIPE_GROWTHDAY,
+        timestamp
       )
     );
   }
