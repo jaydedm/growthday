@@ -106,10 +106,20 @@ async function processBrazeEvent(
   if (!braze_id) {
     await createAnonymousProfile(emailAddress, logger);
 
-    // Lookup the users again in Braze
-    const newBrazeUser = await lookupBrazeUser(emailAddress, logger);
-    logger.debug('lookupBrazeUser(2):', { newBrazeUser });
-    braze_id = newBrazeUser?.braze_id;
+    let attempts = 0;
+    do {
+      const newBrazeUser = await lookupBrazeUser(emailAddress, logger);
+      logger.debug('lookupBrazeUser:', { attempts, brazeUser });
+      braze_id = newBrazeUser?.braze_id;
+      if (!braze_id) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      }
+      attempts++;
+    } while (!braze_id && attempts < 3);
+
+    if (!braze_id) {
+      logger.warn('Failed to create anonymous profile in Braze');
+    }
   }
 
   // 3. Send custom event to Braze
@@ -192,10 +202,13 @@ async function sendCustomEvent(
     events: [
       brazeTransformEvent({
         name: eventNameMapping[event] || event,
-        //user_alias: {
-        //  alias_name: emailAddress,
-        //  alias_label: 'email'
-        //},
+        user_alias:
+          braze_id || external_id
+            ? undefined
+            : {
+                alias_name: emailAddress,
+                alias_label: 'email'
+              },
         external_id,
         braze_id: external_id ? undefined : braze_id,
         time: time,
