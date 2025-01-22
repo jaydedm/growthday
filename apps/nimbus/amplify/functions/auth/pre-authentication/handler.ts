@@ -1,4 +1,4 @@
-import { env } from '$amplify/env/pre-sign-up';
+import { env } from '$amplify/env/pre-authentication';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { PreAuthenticationTriggerHandler } from 'aws-lambda';

@@ -18,7 +18,7 @@ import {
   SetupCustomUuidInput,
   SetupFirstpromoterAccountInput,
   UpdateUserProfileResponse
-} from './pre-signup/types';
+} from './pre-sign-up/types';
 
 /**
  * Retrieves the profile picture URL from the given input.

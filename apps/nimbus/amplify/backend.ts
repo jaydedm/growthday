@@ -31,12 +31,13 @@ import { PartnerEventsConstruct } from './events/resources/partner-events-constr
 import { createRudderstackRole } from './events/resources/rudderstack-role';
 import { StripeWebhookConstruct } from './events/resources/stripe-webhook-construct';
 import { createAuthChallengeHandler } from './functions/auth/create-auth-challenge/resource';
+import { postAuthentication } from './functions/auth/post-authentication/resource';
 import { postSignupConfirmation } from './functions/auth/post-signup-confirmation/resource';
 import { overridePostSignUpWorker } from './functions/auth/post-signup-worker/overrides';
 import { postSignUpWorker } from './functions/auth/post-signup-worker/resource';
 import { preAuthentication } from './functions/auth/pre-authentication/resource';
-import { overridePreSignUpResource } from './functions/auth/pre-signup/overrides';
-import { preSignUp } from './functions/auth/pre-signup/resource';
+import { overridePreSignUpResource } from './functions/auth/pre-sign-up/overrides';
+import { preSignUp } from './functions/auth/pre-sign-up/resource';
 import { userMigration } from './functions/auth/user-migration/resource';
 import { createGiftSubscriptionWorkflow } from './functions/invite-users/gift-subscriptions/gift-subscription-workflow';
 import { createTeamInviteWorkflow } from './functions/invite-users/teams/teams-invite-workflow';
@@ -133,6 +134,7 @@ const backend = defineBackend({
   userMigration,
   postSignupConfirmation,
   createAuthChallengeHandler,
+  postAuthentication,
 
   // strapi data sync handler
   dataSyncSqsHandler,

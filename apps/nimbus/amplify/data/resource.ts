@@ -7,7 +7,7 @@ import { stripeWebhookHandler } from '../events/functions/stripe-webhook-events/
 import { completeProfileHandler } from '../functions/auth/complete-profile/resource';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { postSignUpWorker } from '../functions/auth/post-signup-worker/resource';
-import { preSignUp } from '../functions/auth/pre-signup/resource';
+import { preSignUp } from '../functions/auth/pre-sign-up/resource';
 import { addMessageHandler } from '../functions/mutations/add-message/resource';
 import { createGiftSubscriptionsHandler } from '../functions/mutations/create-gift-subscriptions/resource';
 import { generateCourseCertificateHandler } from '../functions/mutations/generate-course-certificate/resource';

@@ -4,10 +4,11 @@ import { stripeWebhookHandler } from '../events/functions/stripe-webhook-events/
 import { completeProfileHandler } from '../functions/auth/complete-profile/resource';
 import { createAuthChallengeHandler } from '../functions/auth/create-auth-challenge/resource';
 import { defineAuthChallengeHandler } from '../functions/auth/define-auth-challenge/resource';
+import { postAuthentication } from '../functions/auth/post-authentication/resource';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { postSignUpWorker } from '../functions/auth/post-signup-worker/resource';
 import { preAuthentication } from '../functions/auth/pre-authentication/resource';
-import { preSignUp } from '../functions/auth/pre-signup/resource';
+import { preSignUp } from '../functions/auth/pre-sign-up/resource';
 import { userMigration } from '../functions/auth/user-migration/resource';
 import { verifyAuthChallengeHandler } from '../functions/auth/verify-auth-challenge/resource';
 import { createGiftSubscriptionsHandler } from '../functions/mutations/create-gift-subscriptions/resource';
@@ -149,7 +150,8 @@ export const auth = defineAuth({
     defineAuthChallenge: defineAuthChallengeHandler,
     createAuthChallenge: createAuthChallengeHandler,
     verifyAuthChallengeResponse: verifyAuthChallengeHandler,
-    preAuthentication
+    preAuthentication,
+    postAuthentication
   },
   access: (allow) => [
     allow

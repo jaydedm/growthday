@@ -43,12 +43,12 @@ if (APP_URL) {
 
 const clientId = outputs.auth.user_pool_client_id;
 const userPoolId = outputs.auth.user_pool_id;
-const domain =
-  (outputs.auth.oauth as any).custom_domain || outputs.auth.oauth.domain;
+const oauth = outputs.auth.oauth;
+const domain = (oauth as any).custom_domain || oauth.domain;
 const region = outputs.auth.aws_region;
 const issuer = `https://cognito-idp.${region}.amazonaws.com/${userPoolId}`;
 
-const identityProviders = outputs.auth.oauth.identity_providers;
+const identityProviders = oauth.identity_providers;
 
 export const { handlers, auth } = NextAuth({
   // To generate a random string, you can use the Auth.js CLI: npx auth secret
@@ -76,7 +76,8 @@ export const { handlers, auth } = NextAuth({
             response_type: 'code',
             client_id: clientId,
             identity_provider: name,
-            redirect_uri: `${APP_URL}/api/auth/callback/${id}`
+            redirect_uri: `${APP_URL}/api/auth/callback/${id}`,
+            scope: oauth.scopes.join(' ')
           }
         },
         profile(_profile, tokens) {

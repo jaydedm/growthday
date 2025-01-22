@@ -4,8 +4,7 @@ import * as lambdaEventSources from 'aws-cdk-lib/aws-lambda-event-sources';
 import type { Backend } from '../../../backend';
 import { getResourceName } from '../../../utils/get-resource-name';
 
-export const postSignupWorkerQueueId = 'PostSignupWorkerQueue'
-
+export const postSignupWorkerQueueId = 'PostSignupWorkerQueue';
 
 function createSqsResource(backend: Backend) {
   const stack = backend.stack;
@@ -36,7 +35,11 @@ export function overridePostSignUpWorker(backend: Backend) {
     new lambdaEventSources.SqsEventSource(sqsQueue)
   );
 
-  [backend.preSignUp, backend.postSignupConfirmation].forEach((fn) => {
+  [
+    backend.preSignUp,
+    backend.postSignupConfirmation,
+    backend.postAuthentication
+  ].forEach((fn) => {
     fn.addEnvironment('SQS_QUEUE_URL', sqsQueue.queueUrl);
     sqsQueue.grantSendMessages(fn.resources.lambda);
   });
