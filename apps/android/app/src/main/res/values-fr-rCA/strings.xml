@@ -315,6 +315,7 @@
   <string name="mark_complete">Marquer comme Complété</string>
   <string name="masterclass_series">Série Masterclass</string>
   <string name="maybe_later">Peut-être plus tard</string>
+  <string name="media_player_service_description">Ce service est requis pour la fonctionnalité de lecture audio en arrière-plan, permettant aux utilisateurs de continuer à écouter du contenu multimédia lorsque l\'application est en arrière-plan.</string>
   <string name="meetup_call">Appel de Rencontre</string>
   <string name="meetup_detail_label">Détails de la rencontre</string>
   <string name="meetup_has_ended">Le Meetup est terminé</string>

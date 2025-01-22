@@ -648,5 +648,6 @@
   <string name="recurring_task_saved">Recurring task saved</string>
   <string name="task_saved">Task saved</string>
   <string name="awesome_effort_task_completed">Awesome effort! Task completed!</string>
+  <string name="media_player_service_description">This service is required for background audio playback functionality, allowing users to continue listening to media content when the app is in the background.</string>
   <string name="try_again">Try Again</string>
 </resources>

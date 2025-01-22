@@ -316,6 +316,7 @@
   <string name="mark_complete">Mark Complete</string>
   <string name="masterclass_series">Masterclass Series</string>
   <string name="maybe_later">Maybe later</string>
+  <string name="media_player_service_description">This service is required for background audio playback functionality, allowing users to continue listening to media content when the app is in the background.</string>
   <string name="meetup_call">Meetup Call</string>
   <string name="meetup_detail_label">Meetup Details</string>
   <string name="meetup_has_ended">Meetup has ended</string>

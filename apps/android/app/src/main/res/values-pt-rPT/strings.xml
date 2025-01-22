@@ -315,6 +315,7 @@
   <string name="mark_complete">Marcar como Concluído</string>
   <string name="masterclass_series">Série Masterclass</string>
   <string name="maybe_later">Talvez mais tarde</string>
+  <string name="media_player_service_description">Este serviço é necessário para a funcionalidade de reprodução de áudio em segundo plano, permitindo que os utilizadores continuem a ouvir conteúdos multimédia quando a aplicação está em segundo plano.</string>
   <string name="meetup_call">Chamada de Encontro</string>
   <string name="meetup_detail_label">Detalhes do encontro</string>
   <string name="meetup_has_ended">O Meetup terminou</string>
