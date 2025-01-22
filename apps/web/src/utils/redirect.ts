@@ -8,8 +8,8 @@ import { useRouter } from '@/hooks/use-router';
 
 export function getCallbackRedirectUrl() {
   const search = new URLSearchParams(window.location.search);
-  const callbackUrl = search.get('callbackUrl');
-  return new URL(callbackUrl ?? window.location.origin);
+  const callbackUrl = search.get('callbackUrl') || '/';
+  return new URL(callbackUrl, window.location.origin);
 }
 
 export function useRedirectToCallbackUrl() {
@@ -17,12 +17,8 @@ export function useRedirectToCallbackUrl() {
   const router = useRouter();
 
   return useStableCallback(() => {
-    const callbackUrl = search.get('callbackUrl');
-    if (callbackUrl) {
-      router.replace(callbackUrl);
-    } else {
-      router.replace('/');
-    }
+    const callbackUrl = search.get('callbackUrl') || '/';
+    router.replace(callbackUrl);
   });
 }
 
@@ -31,8 +27,11 @@ export function useSetCallbackUrlAndRedirect() {
   const router = useRouter();
 
   return useStableCallback((redirectPath: string) => {
+    const redirectUri =
+      window.location.pathname + window.location.search + window.location.hash;
+
     const url = new URL(redirectPath, window.location.origin);
-    url.searchParams.set('callbackUrl', window.location.href);
+    url.searchParams.set('callbackUrl', redirectUri);
 
     router.replace(url.toString());
   });

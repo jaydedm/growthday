@@ -34,10 +34,11 @@ function redirectWithCallbackUrl(
   request: NextRequest,
   redirectPathname: string
 ) {
-  const currentUrl = request.nextUrl.toString();
+  const redirectUri =
+    request.nextUrl.pathname + request.nextUrl.search + request.nextUrl.hash;
 
   const newUrl = new NextURL(redirectPathname, request.nextUrl.origin);
-  newUrl.searchParams.set('callbackUrl', currentUrl);
+  newUrl.searchParams.set('callbackUrl', redirectUri);
 
   return NextResponse.redirect(newUrl);
 }
@@ -45,12 +46,11 @@ function redirectWithCallbackUrl(
 // Redirects to the callback URL parameter
 function handleRedirectToCallbackUrl(request: NextRequest) {
   const url = request.nextUrl.clone();
-  const callbackUrl = url.searchParams.get('callbackUrl');
+  const callbackUrl = url.searchParams.get('callbackUrl') || '/';
 
-  if (callbackUrl) {
-    return NextResponse.redirect(callbackUrl);
-  }
-  return NextResponse.redirect(request.nextUrl.origin);
+  return NextResponse.redirect(
+    new NextURL(callbackUrl, request.nextUrl.origin)
+  );
 }
 
 function handleUnauthenticatedUser(request: NextRequest) {
@@ -61,7 +61,7 @@ function handleUnauthenticatedUser(request: NextRequest) {
   if (isRouteMatch(pathname, [MEETUPS_ROUTE])) {
     // /meetups/[slug] => /signup/meetups/[slug]
     const url = new NextURL(request.nextUrl.origin);
-    url.pathname = pathname.replace('/meetups', '/signup/meetups');
+    url.pathname = pathname.replace('/meetups/', '/signup/meetups/');
     const referralId = request.nextUrl.searchParams.get('via');
     if (referralId) {
       url.searchParams.set('via', referralId);
@@ -72,7 +72,7 @@ function handleUnauthenticatedUser(request: NextRequest) {
   if (isRouteMatch(pathname, [EVENTS_ROUTE])) {
     // /learn/events/[slug] => /signup/events/[slug]
     const url = new NextURL(request.nextUrl.origin);
-    url.pathname = pathname.replace(/^\/learn/, '/signup');
+    url.pathname = pathname.replace('/learn/', '/signup/');
     const referralId = request.nextUrl.searchParams.get('via');
     if (referralId) {
       url.searchParams.set('via', referralId);
@@ -97,13 +97,17 @@ function handleAuthenticatedUser(request: NextRequest, user: User) {
   const pathname = request.nextUrl.pathname;
 
   if (isRouteMatch(request.nextUrl.pathname, AUTH_ROUTES)) {
-    return NextResponse.redirect(new NextURL('/', request.nextUrl.origin));
+    const url = request.nextUrl.clone();
+    const callbackUrl = url.searchParams.get('callbackUrl') || '/';
+    return NextResponse.redirect(
+      new NextURL(callbackUrl, request.nextUrl.origin)
+    );
   }
 
   if (isRouteMatch(pathname, [MEETUPS_SIGNUP_ROUTE])) {
     // /meetups/[slug] => /signup/meetups/[slug]
     const url = new NextURL(request.nextUrl.origin);
-    url.pathname = pathname.replace('/signup', '');
+    url.pathname = pathname.replace('/signup/', '/');
     url.searchParams.set('join', 'true');
     return NextResponse.redirect(url);
   }
@@ -111,7 +115,7 @@ function handleAuthenticatedUser(request: NextRequest, user: User) {
   if (isRouteMatch(pathname, [EVENTS_SIGNUP_ROUTE])) {
     // /learn/events/[slug] => /signup/events/[slug]
     const url = new NextURL(request.nextUrl.origin);
-    url.pathname = pathname.replace(/^\/signup/, '/learn');
+    url.pathname = pathname.replace('/signup/', '/learn/');
     url.searchParams.set('join', 'true');
     return NextResponse.redirect(url);
   }
