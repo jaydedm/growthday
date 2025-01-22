@@ -3,7 +3,7 @@ import SwiftUI
 struct EventLiveStateView: View {
     @Environment(MediaPlayerModel.self) private var player
     @Environment(MediaPlayerViewState.self) private var viewState
-    @Environment(\.scenePhase) var scenePhase
+    
     @State private var eventLiveStateViewModel = EventLiveStateViewModel()
     
     var body: some View {
@@ -28,13 +28,6 @@ struct EventLiveStateView: View {
         }.onChange(of: player.isPlaying){
             if  player.isPlaying && eventLiveStateViewModel.event?.liveState == .ended  {
                 player.pause()
-            }
-        }
-        .onChange(of: scenePhase) { newPhase in
-            if newPhase == .active {
-                Task{
-                    await eventLiveStateViewModel.refresh()
-                }
             }
         }
     }
