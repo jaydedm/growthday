@@ -42,7 +42,7 @@ export function DashboardTabs() {
 
   const graphqlClient = useGraphqlClient();
   const { data: recentlyPlayed } = useInfiniteQuery(
-    listRecentlyPlayed(graphqlClient, userId, 12)
+    listRecentlyPlayed(graphqlClient, userId, 50)
   );
 
   return (

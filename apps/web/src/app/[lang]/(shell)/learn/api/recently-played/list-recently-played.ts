@@ -3,7 +3,7 @@ import {
   QueryKey,
   UseSuspenseInfiniteQueryOptions
 } from '@tanstack/react-query';
-import { compact } from 'lodash-es';
+import { compact, uniqBy } from 'lodash-es';
 import { listRecentlyPlayedQueryKey } from './query-options';
 import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
 
@@ -72,6 +72,9 @@ export function listRecentlyPlayed(
     getNextPageParam(lastResult) {
       return lastResult.nextToken;
     },
-    select: (infiniteData) => infiniteData.pages.flatMap((page) => page.data)
+    select: (infiniteData) => {
+      const items = infiniteData.pages.flatMap((page) => page.data);
+      return uniqBy(items, 'entityId');
+    }
   };
 }

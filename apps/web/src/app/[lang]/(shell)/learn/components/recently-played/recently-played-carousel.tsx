@@ -28,7 +28,7 @@ export function RecentlyPlayedCarousel({
 
   const graphqlClient = useGraphqlClient();
   const { data, error } = useSuspenseInfiniteQuery(
-    listRecentlyPlayed(graphqlClient, userId, 12)
+    listRecentlyPlayed(graphqlClient, userId, 50)
   );
 
   if (error || !data?.length) {
