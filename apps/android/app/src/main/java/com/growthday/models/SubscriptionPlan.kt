@@ -1,6 +1,10 @@
 package com.growthday.models
 
 import androidx.lifecycle.ViewModel
+import com.google.firebase.Firebase
+import com.google.firebase.crashlytics.crashlytics
+import com.growthday.InitializationManager
+import com.growthday.InitializationState
 import com.growthday.enums.Entitlement
 import com.growthday.enums.SubscriptionProduct
 import com.growthday.services.RevenueCatService
@@ -30,7 +34,26 @@ class SubscriptionPlan : UpdatedCustomerInfoListener, ViewModel() {
     private val currentSubscription = _currentSubscription
 
     init {
-        Purchases.sharedInstance.updatedCustomerInfoListener = this
+        coroutineScope.launch {
+            InitializationManager.state.collect { state ->
+                when (state) {
+                    is InitializationState.Initialized -> {
+                        try {
+                            Purchases.sharedInstance.updatedCustomerInfoListener = this@SubscriptionPlan
+                        } catch (e: Exception) {
+                            Firebase.crashlytics.log("Error initializing SubscriptionPlan")
+                            Firebase.crashlytics.recordException(e)
+                        }
+                    }
+
+                    is InitializationState.Error -> {
+                        Firebase.crashlytics.log("Initialization error: ${state.error.message}")
+                    }
+
+                    else -> Unit
+                }
+            }
+        }
     }
 
     override fun onReceived(newCustomerInfo: CustomerInfo) {

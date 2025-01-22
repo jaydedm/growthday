@@ -83,7 +83,6 @@ class OnboardingViewModel @Inject constructor(
             ?.build()
 
         updatedProfile?.let {
-
             updateUserProfile(profile = it) {
                 val intentMap = intents.associate { intent ->
                     "intent_${intent.lowercase()}" to "true"

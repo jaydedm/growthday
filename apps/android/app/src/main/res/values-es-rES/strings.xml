@@ -629,4 +629,5 @@
     <item quantity="one">El evento comienza en %d minuto</item>
     <item quantity="other">El evento comienza en %d minutos</item>
   </plurals>
+  <string name="try_again">Tentar Novamente</string>
 </resources>

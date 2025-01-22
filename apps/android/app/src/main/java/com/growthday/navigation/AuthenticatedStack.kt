@@ -52,6 +52,8 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import com.datadog.android.compose.ExperimentalTrackingApi
 import com.datadog.android.compose.NavigationViewTrackingEffect
+import com.growthday.InitializationManager
+import com.growthday.MainApplication
 import com.growthday.R
 import com.growthday.enums.Entitlement
 import com.growthday.enums.LearnType
@@ -111,6 +113,7 @@ import com.growthday.views.journal.CreateJournal
 import com.growthday.views.journal.JournalDetail
 import com.growthday.views.journal.JournalUpdate
 import com.growthday.views.player.MediaPlayerView
+import com.revenuecat.purchases.Purchases
 import kotlinx.coroutines.launch
 
 /**
@@ -186,8 +189,12 @@ fun AuthenticatedStack(
     TrackScreenEvents(navController)
 
     LaunchedEffect(Unit) {
-        if (!RevenueCatService.hasValidEntitlement(Entitlement.baseSubscription)) {
-            paywallProvider.showPaywall()
+        if (Purchases.isConfigured) {
+            if (!RevenueCatService.hasValidEntitlement(Entitlement.baseSubscription)) {
+                paywallProvider.showPaywall()
+            }
+        } else {
+            InitializationManager.retryInitialization(MainApplication.getInstance())
         }
     }
 

@@ -2,6 +2,7 @@ package com.growthday.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import com.growthday.InitializationStateHandler
 import com.growthday.LocalAuthSession
 import com.growthday.models.AuthStatus
 import com.growthday.views.LogoLoadingAnimation
@@ -17,12 +18,14 @@ fun AppNavigator() {
         AuthStatus.INITIALIZING -> LogoLoadingAnimation()
 
         AuthStatus.SIGNED_IN -> {
-            if (hasUserOnboarded.value) {
-                NavigateToAuthenticatedStack()
-            } else {
-                PaywallProvider {
-                    OnboardingStack { (firstName, lastName, phone) ->
-                        authSession.completeProfile(firstName, lastName, phone)
+            InitializationStateHandler {
+                if (hasUserOnboarded.value) {
+                    NavigateToAuthenticatedStack()
+                } else {
+                    PaywallProvider {
+                        OnboardingStack { (firstName, lastName, phone) ->
+                            authSession.completeProfile(firstName, lastName, phone)
+                        }
                     }
                 }
             }
