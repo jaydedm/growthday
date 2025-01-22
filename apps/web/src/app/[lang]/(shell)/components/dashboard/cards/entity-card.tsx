@@ -6,15 +6,15 @@ import { EntityCardSkeleton } from '@/app/[lang]/(shell)/components/dashboard/da
 import { EntityPlayback } from '@/app/[lang]/(shell)/learn/components/playback/entity-playback';
 import { isMediaComplete } from '@/app/[lang]/(shell)/learn/utils/is-media-complete';
 import { ReadMore } from '@/components/read-more';
-import useStableCallback from '@/hooks/use-stable-callback';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { RenderHTML } from '@/libs/editor/html';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { CardHeader } from '@mui/material';
 import Typography from '@mui/material/Typography';
+import { useThrottleCallback } from '@react-hook/throttle';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { MediaEvent, MediaTimeUpdateEventDetail } from '@vidstack/react';
-import { useCallback, useRef } from 'react';
+import { useCallback } from 'react';
 import { useIntersectionObserver } from 'usehooks-ts';
 import { DashboardEntityWrapper } from './entity-wrapper';
 import { DashboardCardProps } from './types';
@@ -34,8 +34,11 @@ export function EntityCard({
 }: DashboardCardProps) {
   const graphqlClient = useGraphqlClient();
   const entityId = card.entityId ?? '';
-  const onStableComplete = useStableCallback(onComplete);
-  const lastMediaCompleteRef = useRef(isComplete);
+  const throttledCompleteCallback = useThrottleCallback(
+    onComplete,
+    0.5, // fps, called every 2 seconds
+    true
+  );
   const queryClient = useQueryClient();
   const authStore = useAuthStore();
   const userId = authStore.useTracked.userId();
@@ -94,12 +97,11 @@ export function EntityCard({
         );
       }
 
-      if (!lastMediaCompleteRef.current && mediaComplete) {
-        lastMediaCompleteRef.current = mediaComplete;
-        onStableComplete();
+      if (mediaComplete) {
+        throttledCompleteCallback();
       }
     },
-    [onStableComplete, checkForDashboardTaskStarted]
+    [throttledCompleteCallback, checkForDashboardTaskStarted]
   );
 
   const deepLinkId = useCallback(() => {

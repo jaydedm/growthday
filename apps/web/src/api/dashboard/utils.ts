@@ -64,7 +64,7 @@ export function grantCoinsOnCompletion(
   >['mutate'],
   cardId: string,
   currentProgress: DashboardProgress,
-  previousProgress?: DashboardProgress
+  previousProgress?: DashboardProgress | null
 ) {
   // Complete time should not exist before, but only exist in current progress
   if (!previousProgress?.completeTime && currentProgress?.completeTime) {

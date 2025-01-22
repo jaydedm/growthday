@@ -1,6 +1,7 @@
+import { getDashboardProgressQuery } from '@/api/dashboard/get-dashboard';
 import { useCreateGrowthCoinTransactionMutation } from '@/api/growth-coin-transactions/create';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { DashboardCardItem, DashboardProgress } from './types';
 import { getDashboardProgressQueryKey } from './query-options';
 import { getNewOrUpdatedProgress, grantCoinsOnCompletion } from './utils';
@@ -16,8 +17,9 @@ export function useUpdateDashboardProgress(
   const { mutate: createGrowthCoinTransaction } =
     useCreateGrowthCoinTransactionMutation();
 
-  const previousProgress =
-    queryClient.getQueryData<DashboardProgress>(queryKey);
+  let { data: previousProgress, refetch } = useQuery(
+    getDashboardProgressQuery(graphqlClient, owner, date)
+  );
 
   return useMutation({
     onMutate: async (itemId) => {
@@ -39,6 +41,10 @@ export function useUpdateDashboardProgress(
       return { previousProgress, updatedProgress };
     },
     mutationFn: async (itemId: string) => {
+      if (!previousProgress) {
+        previousProgress = (await refetch()).data;
+      }
+
       const updatedProgress = getNewOrUpdatedProgress({
         date,
         itemId,
@@ -57,8 +63,9 @@ export function useUpdateDashboardProgress(
 
       return data as DashboardProgress;
     },
-    onError: (_error, _variables, context) => {
+    onError: async (_error, _variables, context) => {
       queryClient.setQueryData(queryKey, context?.previousProgress);
+      await queryClient.invalidateQueries({ queryKey, refetchType: 'all' });
     },
     onSuccess: (data, variables, context) => {
       grantCoinsOnCompletion(
