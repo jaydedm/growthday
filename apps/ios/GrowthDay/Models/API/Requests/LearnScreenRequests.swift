@@ -29,11 +29,11 @@ extension GraphQLRequest {
           topPicks: \(getDocument(for: .topPicks))
           trending: \(getDocument(for: .trendingNow))
           popular: \(getDocument(for: .mostPopular))
-          masterClass: \(browseEntities(for: .course, tags: ["masterclass"]))
+          masterClass: \(browseEntities(for: .course, tags: ["masterclass"], userEntitlements: userEntitlements))
           challenges: \(browseEntities(for: .challenge, userEntitlements: userEntitlements))
-          chpc: \(browseEntities(for: .course, tags: ["chpc"]))
-          ultra: \(browseEntities(for: .course, tags: ["ultra"]))
-          ultraReplays: \(browseEntities(for: .replay, tags: ["ultra"], sortField: "startTime"))
+          chpc: \(browseEntities(for: .course, tags: ["chpc"], userEntitlements: userEntitlements))
+          ultra: \(browseEntities(for: .course, tags: ["ultra"], userEntitlements: userEntitlements))
+          ultraReplays: \(browseEntities(for: .replay, tags: ["ultra"], sortField: "startTime", userEntitlements: userEntitlements))
         }
         """
 
