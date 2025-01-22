@@ -14,6 +14,7 @@ export function VideoBricked({ showUpsell, entityRequiresUltra, entityRequiresCH
   const handleClickUpgrade = () => {
     analytics.track('Click', {
       element_id: 'show-upsell-button',
+      parent_id: 'Play & Brick',
       type: 'BUTTON'
     });
     if (entityRequiresUltra) {

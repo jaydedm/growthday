@@ -10,10 +10,11 @@ export function AudioBricked({ showUpsell }: AudioBrickedProps) {
   const handleClickUpgrade = () => {
     analytics.track('Click', {
       element_id: 'show-upsell-button',
+      parent_id: 'Play & Brick',
       type: 'BUTTON'
     });
     showUpsell(true);
-  }
+  };
   
   return (
     <Box
