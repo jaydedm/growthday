@@ -90,7 +90,7 @@ export function GiftRecipientsTable({
                       {dateLabel}
                     </Typography>
                     <br />
-                    {dayjs.tz(date).format('MMM DD, YYYY')}
+                    {dayjs.utc(date).tz().format('MMM DD, YYYY')}
                   </Typography>
                 </TableCell>
                 <TableCell>

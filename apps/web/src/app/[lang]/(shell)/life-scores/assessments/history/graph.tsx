@@ -62,7 +62,7 @@ export default function LifescoreHistoryGraph({
   const computeXYCoordinates = useCallback(
     (data: Lifescores, metric: string): LifescoreXY[] =>
       data.map((entry) => ({
-        x: dayjs.tz(entry.createdAt).startOf('day').toDate(),
+        x: dayjs.utc(entry.createdAt).tz().startOf('day').toDate(),
         y: getLifescoreMetric(entry, metric)
       })),
     [getLifescoreMetric]
@@ -109,7 +109,7 @@ export default function LifescoreHistoryGraph({
     if (value === null) return '';
     const currentDate = dailyHighCoordinates[dataIndex]?.x;
     if (!currentDate) return '';
-    const dateKey = dayjs.tz(currentDate).startOf('day').toISOString();
+    const dateKey = dayjs.utc(currentDate).tz().startOf('day').toISOString();
     const scores = dateToScoresMap[dateKey] || [];
 
     const label =

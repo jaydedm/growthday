@@ -110,7 +110,7 @@ function RenderSubscriptionInfo({ subscription }: RenderSubscriptionInfoProps) {
             {dateLabel}
           </Typography>
           <Typography variant="h5" fontWeight={600}>
-            {dayjs.tz(date).format('MMM DD, YYYY')}
+            {dayjs.utc(date).tz().format('MMM DD, YYYY')}
           </Typography>
         </Box>
       )}
@@ -167,7 +167,10 @@ function RenderExternalSubscriptionInfo({
             </Trans>
           </Typography>
           <Typography variant="h5" fontWeight={600}>
-            {dayjs.tz(externalSubscription.periodEnd).format('MMM DD, YYYY')}
+            {dayjs
+              .utc(externalSubscription.periodEnd)
+              .tz()
+              .format('MMM DD, YYYY')}
           </Typography>
         </Box>
       )}

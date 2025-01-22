@@ -1,11 +1,7 @@
 import { MouseEvent } from 'react';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {
-  IconButton,
-  Stack,
-  Typography
-} from '@mui/material';
+import { IconButton, Stack, Typography } from '@mui/material';
 import MenuIcon from '@mui/icons-material/MoreVert';
 import PushPinIcon from '@mui/icons-material/PushPin';
 import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined';
@@ -21,19 +17,23 @@ export type NoteHeaderMenuProps = {
   note: NoteItem;
   onPinnedClick: () => void;
   onMenuClick: (event: MouseEvent<HTMLElement>) => void;
-}
+};
 
-export function NoteHeaderMenu({ note, onPinnedClick, onMenuClick }: NoteHeaderMenuProps) {
+export function NoteHeaderMenu({
+  note,
+  onPinnedClick,
+  onMenuClick
+}: NoteHeaderMenuProps) {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
   const handlePinnedClick = () => {
     onPinnedClick();
-  }
+  };
 
   const handleMenuClick = (event: MouseEvent<HTMLElement>) => {
     onMenuClick(event);
-  }
+  };
 
   return (
     <Stack spacing={2}>
@@ -42,7 +42,10 @@ export function NoteHeaderMenu({ note, onPinnedClick, onMenuClick }: NoteHeaderM
           component="span"
           sx={{ fontSize: '12px', lineHeight: '16px' }}
         >
-          {dayjs.tz(note?.createdAt as any).format('MMMM D, YYYY')}
+          {dayjs
+            .utc(note?.createdAt as any)
+            .tz()
+            .format('MMMM D, YYYY')}
         </Typography>
       )}
       <IconButton
@@ -66,5 +69,5 @@ export function NoteHeaderMenu({ note, onPinnedClick, onMenuClick }: NoteHeaderM
         <MenuIcon sx={{ height: 20, width: 20 }} />
       </IconButton>
     </Stack>
-  )
+  );
 }

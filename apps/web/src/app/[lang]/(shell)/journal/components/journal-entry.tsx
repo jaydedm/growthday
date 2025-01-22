@@ -64,10 +64,10 @@ export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
             }}
           >
             <Typography color="text.secondary" variant="body2">
-              {dayjs.tz(journal.datetime).format('dddd')} &nbsp;
+              {dayjs.utc(journal.datetime).tz().format('dddd')} &nbsp;
             </Typography>
             <Typography color="text.secondary" variant="body2">
-              {dayjs.tz(journal.datetime).format('MMM DD, YY')}
+              {dayjs.utc(journal.datetime).tz().format('MMM DD, YYYY')}
             </Typography>
           </Box>
           <Divider

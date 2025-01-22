@@ -28,11 +28,13 @@ export function TrialTransparency({ subscription }: TrialTransparencyProps) {
   const swiper = useSwiper();
   const formatCurrency = useFormatCurrency();
   const trialDays = dayjs
-    .tz(subscription.trialEnd)
-    .diff(dayjs.tz(subscription.trialStart), 'days');
+    .utc(subscription.trialEnd)
+    .tz()
+    .diff(dayjs.utc(subscription.trialStart).tz(), 'days');
 
   const trialDaysLeft = dayjs
-    .tz(subscription.trialEnd)
+    .utc(subscription.trialEnd)
+    .tz()
     .startOf('day')
     .diff(dayjs.tz().startOf('day'), 'days');
 

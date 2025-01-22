@@ -1,7 +1,11 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { EntityLiveState, EventRsvpParentType, EntityType } from '@/__generated__/API';
+import {
+  EntityLiveState,
+  EventRsvpParentType,
+  EntityType
+} from '@/__generated__/API';
 import { EntityItem } from '@/api/entities/types';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { useOnUpdateEntity } from '@/api/entities/use-on-update-entity';
@@ -53,7 +57,10 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
   useOnUpdateEntity({ id: entity.id });
 
   const { isUltraOrCHPCUser, isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: entity.requiredEntitlements as string[] | null | undefined,
+    requiredEntitlements: entity.requiredEntitlements as
+      | string[]
+      | null
+      | undefined,
     entityId: entity.id,
     entityType: entity.entityType as EntityType
   });
@@ -69,8 +76,9 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
     analytics.track('Remove_RSVP', {
       event_name: entity.id,
       event_topic: 'unknown', // TODO: Determine mapping from entity
-      event_type: entity.liveState === EntityLiveState.LIVE ? 'live' : 'virtual',
-      event_start_date: dayjs.tz(entity.startTime).format('YYYYMMDD')
+      event_type:
+        entity.liveState === EntityLiveState.LIVE ? 'live' : 'virtual',
+      event_start_date: dayjs.utc(entity.startTime).tz().format('YYYYMMDD')
     });
     const deleteInput: DeleteRSVPInput = {
       parentId: entity.id
@@ -86,14 +94,15 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
         })
       );
     }
-  }
+  };
 
   const handleClickRSVP = async (event: MouseEvent<HTMLButtonElement>) => {
     analytics.track('RSVP', {
       event_name: entity.id,
       event_topic: 'unknown', // TODO: Determine mapping from entity
-      event_type: entity.liveState === EntityLiveState.LIVE ? 'live' : 'virtual',
-      event_start_date: dayjs.tz(entity.startTime).format('YYYYMMDD')
+      event_type:
+        entity.liveState === EntityLiveState.LIVE ? 'live' : 'virtual',
+      event_start_date: dayjs.utc(entity.startTime).tz().format('YYYYMMDD')
     });
     if (eventRSVP) {
       // RSVP exists
@@ -104,7 +113,10 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
       // Create RSVP and display snackbar on error
       try {
         // if the user has the correct entitlements
-        if (!(entity.requiredEntitlements || []).length || entitlementsRef.current.isEntitled) {
+        if (
+          !(entity.requiredEntitlements || []).length ||
+          entitlementsRef.current.isEntitled
+        ) {
           const createInput: CreateRSVPInput = {
             parentId: entity.id,
             parentType: EventRsvpParentType.EVENT,
@@ -134,7 +146,7 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
         );
       }
     }
-  }
+  };
 
   return (
     <>
@@ -163,14 +175,14 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
                         width: 14,
                         height: 14,
                         backgroundColor: 'white',
-                        borderRadius: '50%',
+                        borderRadius: '50%'
                       }}
                     >
                       <CheckCircleIcon
                         sx={{
                           position: 'absolute',
                           color: 'green',
-                          fontSize: 18,
+                          fontSize: 18
                         }}
                       />
                     </Box>
@@ -180,16 +192,12 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
                 {!eventRSVP ? (
                   <Trans id="common.rsvp">RSVP</Trans>
                 ) : (
-                  <Trans id="learn.event.rsvp.attending">
-                    You are going
-                  </Trans>
+                  <Trans id="learn.event.rsvp.attending">You are going</Trans>
                 )}
               </Button>
               <Menu {...bindMenu(popupState)}>
                 <MenuItem onClick={handleClickCancelRSVP}>
-                  <Trans id="learn.event.rsvp.cancel">
-                    Cancel RSVP
-                  </Trans>
+                  <Trans id="learn.event.rsvp.cancel">Cancel RSVP</Trans>
                 </MenuItem>
               </Menu>
             </>

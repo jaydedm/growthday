@@ -108,7 +108,10 @@ export function NoteListItem({ note }: NoteListItemProps) {
             component="span"
             sx={{ fontSize: '12px', lineHeight: '16px' }}
           >
-            {dayjs.tz(note.createdAt as any).format('MMMM D, YYYY')}
+            {dayjs
+              .utc(note.createdAt as any)
+              .tz()
+              .format('MMMM D, YYYY')}
           </Typography>
         </Box>
       )}

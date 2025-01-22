@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { useState, useCallback, MouseEvent, ReactNode } from 'react';
 import { useLingui } from '@lingui/react';
@@ -16,7 +16,11 @@ import {
   usePopupState
 } from 'material-ui-popup-state/hooks';
 import { EntityItem } from '@/api/entities/types';
-import { EntityLiveState, EventRsvpParentType, EntityType } from '@/__generated__/API';
+import {
+  EntityLiveState,
+  EventRsvpParentType,
+  EntityType
+} from '@/__generated__/API';
 import { CreateRSVPInput, useCreateRsvp } from '@/api/events/rsvp/create';
 import { DeleteRSVPInput, useDeleteRsvp } from '@/api/events/rsvp/delete';
 import { useGetEventRsvp } from '@/api/events/rsvp/read-client';
@@ -32,7 +36,7 @@ type RSVPButtonProps = {
   sx?: SxProps<Theme>;
   variant?: ButtonProps['variant'];
   startIcon?: ButtonProps['startIcon'];
-}
+};
 
 export function RSVPButton({
   entity,
@@ -49,7 +53,10 @@ export function RSVPButton({
   const { i18n } = useLingui();
 
   const { isUltraOrCHPCUser, isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: entity.requiredEntitlements as string[] | null | undefined,
+    requiredEntitlements: entity.requiredEntitlements as
+      | string[]
+      | null
+      | undefined,
     entityId: entity.id,
     entityType: entity.entityType as EntityType
   });
@@ -60,8 +67,9 @@ export function RSVPButton({
     analytics.track('RSVP', {
       event_name: entity.id,
       event_topic: 'unknown', // TODO: Determine mapping from entity
-      event_type: entity.liveState === EntityLiveState.LIVE ? 'live' : 'virtual',
-      event_start_date: dayjs.tz(entity.startTime).format('YYYYMMDD')
+      event_type:
+        entity.liveState === EntityLiveState.LIVE ? 'live' : 'virtual',
+      event_start_date: dayjs.utc(entity.startTime).tz().format('YYYYMMDD')
     });
     if (eventRSVP) {
       // RSVP exists
@@ -101,15 +109,16 @@ export function RSVPButton({
         );
       }
     }
-  }
+  };
 
   const handleClickCancelRSVP = async () => {
     popupState.close();
     analytics.track('Remove_RSVP', {
       event_name: entity.id,
       event_topic: 'unknown', // TODO: Determine mapping from entity
-      event_type: entity.liveState === EntityLiveState.LIVE ? 'live' : 'virtual',
-      event_start_date: dayjs.tz(entity.startTime).format('YYYYMMDD')
+      event_type:
+        entity.liveState === EntityLiveState.LIVE ? 'live' : 'virtual',
+      event_start_date: dayjs.utc(entity.startTime).tz().format('YYYYMMDD')
     });
     const deleteInput: DeleteRSVPInput = {
       parentId: entity.id
@@ -148,14 +157,14 @@ export function RSVPButton({
                 width: 14,
                 height: 14,
                 backgroundColor: 'white',
-                borderRadius: '50%',
+                borderRadius: '50%'
               }}
             >
               <CheckCircleIcon
                 sx={{
                   position: 'absolute',
                   color: 'green',
-                  fontSize: 18,
+                  fontSize: 18
                 }}
               />
             </Box>
@@ -164,24 +173,20 @@ export function RSVPButton({
         sx={sx}
       >
         {!eventRSVP ? (
-          <>
-            {rsvpLabel ? rsvpLabel : <Trans id="common.rsvp">RSVP</Trans>}
-          </>
+          <>{rsvpLabel ? rsvpLabel : <Trans id="common.rsvp">RSVP</Trans>}</>
         ) : (
           <>
-            {cancelLabel ? cancelLabel : (
-              <Trans id="learn.event.rsvp.attending">
-                You are going
-              </Trans>
+            {cancelLabel ? (
+              cancelLabel
+            ) : (
+              <Trans id="learn.event.rsvp.attending">You are going</Trans>
             )}
           </>
         )}
       </Button>
       <Menu {...bindMenu(popupState)}>
         <MenuItem onClick={handleClickCancelRSVP}>
-          <Trans id="learn.event.rsvp.cancel">
-            Cancel RSVP
-          </Trans>
+          <Trans id="learn.event.rsvp.cancel">Cancel RSVP</Trans>
         </MenuItem>
       </Menu>
       <RSVPDialog
@@ -190,5 +195,5 @@ export function RSVPButton({
         entity={entity}
       />
     </>
-  )
+  );
 }

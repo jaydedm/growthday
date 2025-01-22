@@ -121,7 +121,10 @@ export function JournalInlineEditor({
               fontWeight={500}
               color="text.disabled"
             >
-              {dayjs.tz(journal.datetime).format('MMM DD, YYYY [at] hh:mma')}
+              {dayjs
+                .utc(journal.datetime)
+                .tz()
+                .format('MMM DD, YYYY [at] hh:mma')}
             </Typography>
           )}
           {updateMode ? (

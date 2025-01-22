@@ -57,7 +57,7 @@ export function MyPurchases() {
                     variant="caption"
                     fontStyle="italic"
                   >
-                    {dayjs.tz(date).format('MMM DD, YYYY')}
+                    {dayjs.utc(date).tz().format('MMM DD, YYYY')}
                   </Typography>
                 </div>
                 <div>
