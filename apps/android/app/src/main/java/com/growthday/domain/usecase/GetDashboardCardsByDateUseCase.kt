@@ -10,6 +10,9 @@ import javax.inject.Inject
 class GetDashboardCardsByDateUseCase @Inject constructor(
     private val dashboardRepository: DashboardRepository
 ) {
-    suspend fun invoke(date: Date): Flow<Response<List<DashboardCardItemModel>>> =
-        dashboardRepository.getDashboardCardItemsByDate(date)
+    suspend fun invoke(
+        date: Date,
+        forceUpdate: Boolean = false
+    ): Flow<Response<List<DashboardCardItemModel>>> =
+        dashboardRepository.getDashboardCardItemsByDate(date, forceUpdate)
 }

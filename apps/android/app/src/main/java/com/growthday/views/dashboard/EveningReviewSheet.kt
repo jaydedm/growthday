@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
@@ -15,11 +17,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.growthday.models.Lifescore
 import com.growthday.navigation.LocalAuthNavController
@@ -32,6 +36,7 @@ import com.growthday.services.analytics.AnalyticsService
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.LifescoreCalculator
+import com.growthday.views.SkeletonView
 import com.growthday.views.journal.JournalCard
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
@@ -43,16 +48,16 @@ fun EveningReviewSheet(
     step: GrowthLoopStep,
     onClose: () -> Unit = {}
 ) {
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen("Evening Reflection")
-    }
     val searchJournalModel = LocalSearchJournalViewModelProvider.current
-    val journal = remember(searchJournalModel.journals) {
-        searchJournalModel.journals.map { journals ->
-            journals.find { it.parentId == dashboardParentId(step.data.id) }
-        }
-    }.collectAsState(initial = null)
+    AnalyticsService.screen("Evening Reflection")
 
+    val journal by remember {
+        searchJournalModel.journals.map {
+            it.firstOrNull {
+                it.parentId == dashboardParentId(step.data.id)
+            }
+        }
+    }.collectAsState(null)
 
     Scaffold(
         topBar = {
@@ -66,15 +71,22 @@ fun EveningReviewSheet(
                     MaterialTheme.colorScheme.background
                 )
         ) {
-
-            journal.value?.let {
+            journal?.let {
                 JournalCard(
                     journal = it,
                     showTypeChip = false,
                     growthLoopStepData = step
                 )
+            } ?: run {
+                SkeletonView(
+                    color = Color.Gray.copy(alpha = 0.2f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(250.dp)
+                        .padding(16.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                )
             }
-
             DailyScores()
         }
     }

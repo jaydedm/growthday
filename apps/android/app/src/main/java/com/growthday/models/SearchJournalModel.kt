@@ -1,14 +1,5 @@
 package com.growthday.models
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarToday
-import androidx.compose.material.icons.filled.Eco
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.NightsStay
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.WbSunny
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
@@ -280,6 +271,10 @@ class SearchJournalModel @Inject constructor(
 
     fun setParentId(parentId: String) {
         this.parentId = parentId
+    }
+
+    fun unsetParentId() {
+        this.parentId = null
     }
 
     fun cleanIsCreated() {

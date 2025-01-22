@@ -113,7 +113,7 @@ class DashboardScreenModel @Inject constructor(
         featuredVideoState,
         mindsetCardState,
         checklistCardState,
-        eveningReviewCardState
+        eveningReviewCardState,
     ) { dailyFire, featuredVideo, mindset, checklist, eveningReview ->
         DashboardCardState.Data(
             dailyFireState = dailyFire,
@@ -156,15 +156,28 @@ class DashboardScreenModel @Inject constructor(
 
     init {
         viewModelScope.launch {
+            observeGrowthLoopState()
+        }
+    }
+
+    fun initialize(forceUpdate: Boolean = false) {
+        viewModelScope.launch {
             fetchUserProfile()
             getGrowthLoopProgressUseCase.invoke()
             fetchDashboardStreakData()
-            fetchDashboardCards()
+            fetchDashboardCards(forceUpdate)
             if (recentlyPlayed.value == null) {
                 recentlyPlayedRepository.prepare()
             }
-            observeGrowthLoopState()
         }
+    }
+
+    fun loadDashboardCards() {
+        mindsetCardState.value = DashboardCardItemState.Loading
+        checklistCardState.value = DashboardCardItemState.Loading
+        eveningReviewCardState.value = DashboardCardItemState.Loading
+        dailyFireState.value = DashboardCardItemState.Loading
+        featuredVideoState.value = DashboardCardItemState.Loading
     }
 
     fun hideGrowthLoopCompletionModal() {
@@ -213,8 +226,8 @@ class DashboardScreenModel @Inject constructor(
         }
     }
 
-    private suspend fun fetchDashboardCards() {
-        getDashboardCardsByDateUseCase.invoke(Date()).collectLatest { response ->
+    private suspend fun fetchDashboardCards(forceUpdate: Boolean = false) {
+        getDashboardCardsByDateUseCase.invoke(Date(), forceUpdate).collectLatest { response ->
             when (response) {
                 is Response.Loading -> {}
 

@@ -19,11 +19,14 @@ class DashboardRepositoryImpl @Inject constructor(
     private val cardItemDao: DashboardCardItemDao,
 ) : DashboardRepository {
 
-    override suspend fun getDashboardCardItemsByDate(date: Date): Flow<Response<List<DashboardCardItemModel>>> =
+    override suspend fun getDashboardCardItemsByDate(
+        date: Date,
+        forceUpdate: Boolean
+    ): Flow<Response<List<DashboardCardItemModel>>> =
         flow {
             try {
                 val localCardItems = cardItemDao.getBy(date.formattedAsYYYYMMDD())
-                if (localCardItems.isNotEmpty()) {
+                if (localCardItems.isNotEmpty() && !forceUpdate) {
                     emit(Response.Success(localCardItems))
                 } else {
                     DashboardRequests.getDashboardCard(date)?.let { cardData ->

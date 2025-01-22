@@ -41,7 +41,6 @@ import com.growthday.screens.CheckListItem
 import com.growthday.screens.ChecklistItemStyles
 import com.growthday.screens.LocalCheckListViewModelProvider
 import com.growthday.screens.PlaceholderCheckListItem
-import com.growthday.utils.getCurrentLocalDate
 import com.growthday.utils.rememberKeyboardOpen
 import com.growthday.views.SkeletonView
 import kotlinx.datetime.LocalDate
@@ -55,17 +54,8 @@ fun ChecklistCard(
     isScrollTarget: Boolean
 ) {
     val checklistModel = LocalCheckListViewModelProvider.current
-    val currentChecklistDate by checklistModel.selectedDate.collectAsState()
     val calendarViewModel: CalendarViewModel = viewModel()
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
-
-    LaunchedEffect(Unit) {
-        val currentDate = getCurrentLocalDate()
-        if (currentChecklistDate != currentDate)
-            checklistModel.setDate(
-                currentDate
-            )
-    }
 
     Row(
         modifier = Modifier
@@ -74,6 +64,7 @@ fun ChecklistCard(
     ) {
         when (cardState) {
             is DashboardCardItemState.Data -> {
+                checklistModel.fetchChecklistForToday()
 
                 LaunchedEffect(isScrollTarget) {
                     if (isScrollTarget) {

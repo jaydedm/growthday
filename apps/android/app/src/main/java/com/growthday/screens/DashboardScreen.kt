@@ -22,7 +22,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.pullrefresh.PullRefreshIndicator
+import androidx.compose.material.pullrefresh.pullRefresh
+import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ScaffoldDefaults
@@ -66,6 +69,7 @@ import com.growthday.navigation.Screen
 import com.growthday.styles.Neutral800
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.LockInPortraitMode
 import com.growthday.utils.PlayerAwareScaffold
 import com.growthday.utils.formattedAsYYYYMMDD
 import com.growthday.views.CastButton
@@ -86,12 +90,12 @@ import kotlinx.coroutines.launch
 import java.time.LocalTime
 import java.util.Date
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun DashboardScreen(
     viewModel: DashboardScreenModel,
     cardScrollTarget: String? = null,
-    navigateToLeaderboard: () -> Unit = {}
+    navigateToLeaderboard: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsState()
     val scope = rememberCoroutineScope()
@@ -102,6 +106,13 @@ fun DashboardScreen(
     var isShowingCompletionModal by remember { mutableStateOf(false) }
     var currentShelf by remember { mutableStateOf(DashboardShelf.RECOMMENDED_VIDEOS) }
     val lazyListState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
+
+    LockInPortraitMode()
+
+    LaunchedEffect(Unit) {
+        viewModel.initialize()
+    }
 
     LaunchedEffect(
         growthLoopState?.isShowingCompletionModal
@@ -138,52 +149,73 @@ fun DashboardScreen(
         )
     }
 
-    Box {
-        BackgroundImage(alpha = uiState.backgroundImageAlpha)
-        Column {
-            StatusBarBackground(alpha = uiState.topBarAlpha)
-            DashboardScaffold(
-                topBar = { TopBar(viewModel, uiState.topBarAlpha) }
-            ) { padding ->
-                GrowthLoopBottomSheet(
-                    step = activeGrowthLoopStep,
-                    onClose = {
-                        activeGrowthLoopStep = null
-                    },
-                    updateStep = {
-                        activeGrowthLoopStep = it
-                    }
-                )
-
-                GrowthLoopCompletionModal(
-                    streakState = streakState,
-                    isVisible = isShowingCompletionModal,
-                    onViewLeaderboard = {
-                        viewModel.hideGrowthLoopCompletionModal()
-                        navigateToLeaderboard()
-                    },
-                    onDismiss = {
-                        viewModel.hideGrowthLoopCompletionModal()
-                    }
-                )
-                Content(
-                    state = state,
-                    uiState = uiState,
-                    lazyListState = lazyListState,
-                    onShelfSelected = { currentShelf = it },
-                    navigateToLeaderboard = navigateToLeaderboard,
-                    cardScrollTarget = cardScrollTarget,
-                    onGrowthLoopStepSelected = {
-                        scope.launch {
-                            activeGrowthLoopStep = it
-                            viewModel.recordGrowthLoopStepStarted(it.data.id)
-                        }
-                    },
-                    modifier = Modifier.padding(
-                        top = padding.calculateTopPadding(),
-                    ),
-                )
+    Box(modifier = Modifier.fillMaxSize()) {
+        val pullRefreshState = rememberPullRefreshState(
+            refreshing = false,
+            onRefresh = {
+                coroutineScope.launch {
+                    viewModel.loadDashboardCards()
+                    viewModel.initialize(forceUpdate = true)
+                }
             }
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .pullRefresh(pullRefreshState)
+        ) {
+            BackgroundImage(alpha = uiState.backgroundImageAlpha)
+            Column {
+                StatusBarBackground(alpha = uiState.topBarAlpha)
+                DashboardScaffold(
+                    topBar = { TopBar(viewModel, uiState.topBarAlpha) }
+                ) { padding ->
+                    GrowthLoopBottomSheet(
+                        step = activeGrowthLoopStep,
+                        onClose = {
+                            activeGrowthLoopStep = null
+                        },
+                        updateStep = {
+                            activeGrowthLoopStep = it
+                        }
+                    )
+
+                    GrowthLoopCompletionModal(
+                        streakState = streakState,
+                        isVisible = isShowingCompletionModal,
+                        onViewLeaderboard = {
+                            viewModel.hideGrowthLoopCompletionModal()
+                            navigateToLeaderboard()
+                        },
+                        onDismiss = {
+                            viewModel.hideGrowthLoopCompletionModal()
+                        }
+                    )
+                    Content(
+                        state = state,
+                        uiState = uiState,
+                        lazyListState = lazyListState,
+                        onShelfSelected = { currentShelf = it },
+                        navigateToLeaderboard = navigateToLeaderboard,
+                        cardScrollTarget = cardScrollTarget,
+                        onGrowthLoopStepSelected = {
+                            scope.launch {
+                                activeGrowthLoopStep = it
+                                viewModel.recordGrowthLoopStepStarted(it.data.id)
+                            }
+                        },
+                        modifier = Modifier.padding(
+                            top = padding.calculateTopPadding(),
+                        ),
+                    )
+                }
+            }
+
+            PullRefreshIndicator(
+                refreshing = false,
+                state = pullRefreshState,
+                modifier = Modifier.align(Alignment.TopCenter)
+            )
         }
     }
 }
@@ -197,7 +229,7 @@ private fun Content(
     onShelfSelected: (DashboardShelf) -> Unit,
     modifier: Modifier,
     navigateToLeaderboard: () -> Unit = {},
-    cardScrollTarget: String? = null
+    cardScrollTarget: String? = null,
 ) {
     LazyColumn(
         state = lazyListState,
@@ -212,7 +244,6 @@ private fun Content(
         }
         when (state) {
             is DashboardState.Data -> {
-
                 item {
                     ShelfTabButtons(
                         currentShelf = uiState.currentShelf,
@@ -297,10 +328,10 @@ private fun Content(
 @Composable
 private fun DashboardScaffold(
     topBar: @Composable () -> Unit,
-    content: @Composable (PaddingValues) -> Unit
+    content: @Composable (PaddingValues) -> Unit,
 ) {
     val focusManager = LocalFocusManager.current
-    val keyboardController = LocalSoftwareKeyboardController.current
+    LocalSoftwareKeyboardController.current
     PlayerAwareScaffold(
         containerColor = Color.Transparent,
         topBar = topBar,
@@ -320,7 +351,7 @@ private fun DashboardScaffold(
 private fun ShelfTabButtons(
     currentShelf: DashboardShelf,
     onShelfSelected: (DashboardShelf) -> Unit,
-    recentlyPlayed: List<RecentlyPlayed>?
+    recentlyPlayed: List<RecentlyPlayed>?,
 ) {
     Row(
         modifier = Modifier

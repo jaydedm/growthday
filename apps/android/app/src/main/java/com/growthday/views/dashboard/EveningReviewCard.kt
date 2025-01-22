@@ -18,7 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,8 +50,6 @@ fun EveningReviewCard(
 ) {
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val lifescoresViewModel = LocalLifescoreViewModelProvider.current
-    val paywallProvider = LocalPaywallProviderModel.current
-    val searchJournalModel = LocalSearchJournalViewModelProvider.current
 
     LaunchedEffect(Unit) {
         lifescoresViewModel.getDailyLifescores(1)
@@ -64,14 +62,6 @@ fun EveningReviewCard(
     ) {
         when (cardState) {
             is DashboardCardItemState.Data -> {
-                val systemInDarkTheme = isSystemInDarkTheme()
-
-                val imageResId = if (systemInDarkTheme) {
-                    R.drawable.evening_journal_dark
-                } else {
-                    R.drawable.evening_journal
-                }
-
                 LaunchedEffect(isScrollTarget) {
                     if (isScrollTarget) {
                         bringIntoViewRequester.bringIntoView()
@@ -97,69 +87,12 @@ fun EveningReviewCard(
                     }
                 }.collectAsState(initial = 0)
 
-                val growthLoopJournalId = dashboardParentId(cardState.id)
-
-                val status = remember(growthLoopState) {
-                    growthLoopState?.getIndicatorStatusBy(cardState.id)
-                        ?: StreakIndicatorStatus.INCOMPLETE
-                }
-
-                val journal by remember {
-                    searchJournalModel.journals.map {
-                        it.firstOrNull {
-                            it.parentId == growthLoopJournalId
-                        }
-                    }
-                }.collectAsState(null)
-
-                if (journal == null) {
-                    searchJournalModel.searchJournals()
-                }
-
-                StreakIndicator(
-                    dots = 10,
-                    status = status
-                )
-                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                DashboardCardScaffold(
-                    imageResId = imageResId,
-                    titleResId = R.string.score_your_day,
-                    subtitleResId = R.string.score_your_day_capture_gratitude,
-                    modifyToDarkMode = systemInDarkTheme,
-                    onClick = {
-                        paywallProvider.showPaywallForLockedContent(
-                            placement = OfferPlacement.LIFESCORES,
-                            validEntitlementsClickHandler = {
-                                handleClick(
-                                    status = status,
-                                    assessmentComplete = assessmentComplete.value,
-                                    eveningReviewCardData = cardState,
-                                    updateGrowthLoopStep = {
-                                        onSetGrowthLoopStep(it)
-                                    }
-                                )
-                            },
-                            onComplete = { hasPurchased ->
-                                if (hasPurchased) {
-                                    handleClick(
-                                        status = status,
-                                        assessmentComplete = assessmentComplete.value,
-                                        eveningReviewCardData = cardState,
-                                        updateGrowthLoopStep = {
-                                            onSetGrowthLoopStep(it)
-                                        }
-                                    )
-                                }
-                            }
-                        )
-                    },
-                    footerContent = {
-                        if (status == StreakIndicatorStatus.COMPLETE) {
-                            scoreAverage.value?.let {
-                                Footer(it)
-                            }
-                        }
-                    }
+                Content(
+                    growthLoopState = growthLoopState,
+                    cardState = cardState,
+                    assessmentComplete = assessmentComplete.value,
+                    scoreAverage = scoreAverage.value,
+                    onSetGrowthLoopStep = onSetGrowthLoopStep
                 )
             }
 
@@ -176,6 +109,84 @@ fun EveningReviewCard(
             else -> {}
         }
     }
+}
+
+@Composable
+private fun Content(
+    growthLoopState: GrowthLoopState?,
+    cardState: DashboardCardItemState.Data,
+    assessmentComplete: Boolean,
+    scoreAverage: Int?,
+    onSetGrowthLoopStep: (GrowthLoopStep) -> Unit = {},
+) {
+    val completionStatus = remember { mutableStateOf(StreakIndicatorStatus.INCOMPLETE) }
+    val searchJournalModel = LocalSearchJournalViewModelProvider.current
+
+    LaunchedEffect(growthLoopState) {
+        growthLoopState?.getIndicatorStatusBy(cardState.id)?.let {
+            completionStatus.value = it
+        }
+    }
+
+    val systemInDarkTheme = isSystemInDarkTheme()
+    val paywallProvider = LocalPaywallProviderModel.current
+
+    val imageResId = if (systemInDarkTheme) {
+        R.drawable.evening_journal_dark
+    } else {
+        R.drawable.evening_journal
+    }
+
+    StreakIndicator(
+        dots = 10,
+        status = completionStatus.value
+    )
+    Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+    DashboardCardScaffold(
+        imageResId = imageResId,
+        titleResId = R.string.score_your_day,
+        subtitleResId = R.string.score_your_day_capture_gratitude,
+        modifyToDarkMode = systemInDarkTheme,
+        onClick = {
+            searchJournalModel.apply {
+                unsetParentId()
+                searchJournals()
+            }
+            val currentStatus = completionStatus.value
+            paywallProvider.showPaywallForLockedContent(
+                placement = OfferPlacement.LIFESCORES,
+                validEntitlementsClickHandler = {
+                    handleClick(
+                        status = currentStatus,
+                        assessmentComplete = assessmentComplete,
+                        eveningReviewCardData = cardState,
+                        updateGrowthLoopStep = {
+                            onSetGrowthLoopStep(it)
+                        }
+                    )
+                },
+                onComplete = { hasPurchased ->
+                    if (hasPurchased) {
+                        handleClick(
+                            status = currentStatus,
+                            assessmentComplete = assessmentComplete,
+                            eveningReviewCardData = cardState,
+                            updateGrowthLoopStep = {
+                                onSetGrowthLoopStep(it)
+                            }
+                        )
+                    }
+                }
+            )
+        },
+        footerContent = {
+            if (completionStatus.value == StreakIndicatorStatus.COMPLETE) {
+                scoreAverage?.let {
+                    Footer(it)
+                }
+            }
+        }
+    )
 }
 
 @Composable
@@ -197,11 +208,12 @@ private fun Footer(scoreAverage: Int) {
 }
 
 private fun handleClick(
-    status: StreakIndicatorStatus?,
+    status: StreakIndicatorStatus,
     assessmentComplete: Boolean,
     eveningReviewCardData: DashboardCardItemState.Data,
-    updateGrowthLoopStep: (GrowthLoopStep) -> Unit
+    updateGrowthLoopStep: (GrowthLoopStep) -> Unit,
 ) {
+
     if (status == StreakIndicatorStatus.COMPLETE) {
         updateGrowthLoopStep(
             GrowthLoopStep(

@@ -23,6 +23,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.pullrefresh.PullRefreshIndicator
+import androidx.compose.material.pullrefresh.pullRefresh
+import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,18 +47,18 @@ import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.google.accompanist.swiperefresh.SwipeRefresh
-import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.growthday.models.CommunityFeedListViewModel
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun CommunityFeedList(
     userProfileId: String,
     avatar: String,
     navigateToDetails: () -> Unit,
 ) {
-    val viewModel = hiltViewModel<CommunityFeedListViewModel>(LocalContext.current as ComponentActivity)
+    val viewModel =
+        hiltViewModel<CommunityFeedListViewModel>(LocalContext.current as ComponentActivity)
 
     val isLoading by viewModel.isLoading.collectAsState()
     val isLoadingMore by viewModel.isLoadingMore.collectAsState()
@@ -83,11 +87,9 @@ fun CommunityFeedList(
             }
     }
 
-    Box(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        SwipeRefresh(
-            state = rememberSwipeRefreshState(false),
+    Box(modifier = Modifier.fillMaxSize()) {
+        val pullRefreshState = rememberPullRefreshState(
+            refreshing = false,
             onRefresh = {
                 coroutineScope.launch {
                     viewModel.initialize(
@@ -96,6 +98,12 @@ fun CommunityFeedList(
                     )
                 }
             }
+        )
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .pullRefresh(pullRefreshState)
         ) {
             when {
                 isLoading -> LoadingState()
@@ -121,6 +129,12 @@ fun CommunityFeedList(
                     }
                 }
             }
+
+            PullRefreshIndicator(
+                refreshing = false,
+                state = pullRefreshState,
+                modifier = Modifier.align(Alignment.TopCenter)
+            )
         }
     }
 }

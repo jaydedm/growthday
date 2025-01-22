@@ -113,6 +113,17 @@ class ChecklistViewModel @Inject constructor(
         }
     }
 
+    fun fetchChecklistForToday() {
+        viewModelScope.launch {
+            prepareChecklist.invoke(getCurrentLocalDate()).collect {
+                checklistData.value = when (it) {
+                    is Response.Success -> it.data
+                    else -> checklistData.value
+                }
+            }
+        }
+    }
+
     fun setDate(date: LocalDate) {
         selectedDate.value = date
         viewModelScope.launch {
