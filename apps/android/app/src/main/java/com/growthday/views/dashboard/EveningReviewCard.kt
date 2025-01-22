@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +32,7 @@ import com.growthday.models.state.DashboardCardItemState
 import com.growthday.models.state.GrowthLoopState
 import com.growthday.models.state.getIndicatorStatusBy
 import com.growthday.navigation.LocalLifescoreViewModelProvider
+import com.growthday.navigation.LocalSearchJournalViewModelProvider
 import com.growthday.screens.dashboardParentId
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -49,6 +51,7 @@ fun EveningReviewCard(
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val lifescoresViewModel = LocalLifescoreViewModelProvider.current
     val paywallProvider = LocalPaywallProviderModel.current
+    val searchJournalModel = LocalSearchJournalViewModelProvider.current
 
     LaunchedEffect(Unit) {
         lifescoresViewModel.getDailyLifescores(1)
@@ -94,9 +97,23 @@ fun EveningReviewCard(
                     }
                 }.collectAsState(initial = 0)
 
+                val growthLoopJournalId = dashboardParentId(cardState.id)
+
                 val status = remember(growthLoopState) {
                     growthLoopState?.getIndicatorStatusBy(cardState.id)
                         ?: StreakIndicatorStatus.INCOMPLETE
+                }
+
+                val journal by remember {
+                    searchJournalModel.journals.map {
+                        it.firstOrNull {
+                            it.parentId == growthLoopJournalId
+                        }
+                    }
+                }.collectAsState(null)
+
+                if (journal == null) {
+                    searchJournalModel.searchJournals()
                 }
 
                 StreakIndicator(

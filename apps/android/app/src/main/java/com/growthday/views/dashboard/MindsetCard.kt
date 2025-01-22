@@ -76,6 +76,10 @@ fun MindsetCard(
                 }
             }.collectAsState(null)
 
+            if (journal == null) {
+                searchJournalModel.searchJournals()
+            }
+
             val subtitleResId = if (status == StreakIndicatorStatus.COMPLETE) {
                 R.string.off_to_a_great_start
             } else {
