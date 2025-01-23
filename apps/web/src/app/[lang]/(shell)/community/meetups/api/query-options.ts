@@ -10,6 +10,7 @@ import { compact } from 'lodash-es';
 import { MeetupSelectedSet } from '../../../meetups/api/get/query-options';
 import dayjs from 'dayjs';
 import { GraphQLResult } from 'aws-amplify/api';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 // Auto generated query has missing nested fields
 export const searchMeetups = /* GraphQL */ `
@@ -109,9 +110,7 @@ export function searchExploreMeetupsQuery(graphqlClient: GraphqlClient) {
         }
       })) as GraphQLResult<{ searchMeetups: MeetupSelectedSet[] }>;
 
-      if (errors && errors.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       const nextPageParam =
         data.searchMeetups?.length === pageSize ? pageParam + pageSize : null;
@@ -157,9 +156,7 @@ export function searchHostingMeetupsQuery(graphqlClient: GraphqlClient) {
         }
       })) as GraphQLResult<{ searchMeetups: MeetupSelectedSet[] }>;
 
-      if (errors && errors.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       const nextPageParam =
         data.searchMeetups?.length === pageSize ? pageParam + pageSize : null;
@@ -223,9 +220,7 @@ export function searchGoingMeetupsQuery(
           }
         );
 
-      if (errors && errors.length) {
-        throw errors;
-      }
+        throwGraphqlError(errors);
 
       // If empty pages are returned, we have found a page in sort order
       //  with entries that don't match the filter

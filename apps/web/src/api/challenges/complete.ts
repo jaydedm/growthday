@@ -11,6 +11,7 @@ import {
   GrowthCoinTransactionSource,
   GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export type ChallengeTaskMutationVariables = {
   progress: ChallengeProgress;
@@ -92,9 +93,7 @@ export function useCompleteChallengeTask() {
         pick(updatedProgress, 'id', 'children', 'completeTime', 'coinsEarned')
       );
 
-      if ('errors' in response && response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       const coinsDelta = (updatedProgress.coinsEarned || 0) - originalCoins;
       return { ...response.data, coinsDelta };
@@ -170,9 +169,7 @@ export function useUncompleteChallengeTask() {
         pick(updatedProgress, 'id', 'children', 'completeTime')
       );
 
-      if ('errors' in response && response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data;
     },

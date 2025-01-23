@@ -9,6 +9,7 @@ import {
   listJournalsQueryKey,
   listJournalsVariables
 } from './query-options';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export async function listJournals(filterInput: ListJournalsFilterInput = {}) {
   const user = await getCurrentUserServer();
@@ -34,9 +35,7 @@ export async function listJournals(filterInput: ListJournalsFilterInput = {}) {
           }
         );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         data,

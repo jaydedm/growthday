@@ -19,6 +19,7 @@ import {
   getChallengeProgressQueryKey
 } from './query-options';
 import { EntityType } from '@/__generated__/API';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export async function listChallenges(
   filterInput: ListChallengesFilterInput = {}
@@ -49,9 +50,8 @@ export async function listChallenges(
         }
       );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
+
       return {
         entities: compact(entities) as unknown as ListChallengeItem[],
         pageParam: nextToken
@@ -87,9 +87,7 @@ export async function listChallengeProgress(
         { limit: variables.limit, nextToken: pageParam, sortDirection: 'DESC' }
       );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         progress: compact(progress) as unknown as ChallengeProgress[],

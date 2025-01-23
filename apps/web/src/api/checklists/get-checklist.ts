@@ -7,6 +7,7 @@ import {
 } from './types';
 import { listChecklistItemsByOwnerAndDateQuery } from './string-queries';
 import { listDailyRecurringChecklistItems } from './list-daily-recurring-checklist-items';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 /**
  * Get a checklist for the selected date, populated with checklist items.
@@ -21,9 +22,7 @@ export async function getChecklist(
 ) {
   const { data: checklistData, errors: checklistErrors } = await graphqlClient.models.Checklist.get({ owner: userId, date });
 
-  if (checklistErrors?.length) {
-    throw checklistErrors;
-  }
+  throwGraphqlError(checklistErrors);
   if (!checklistData) {
     return null;
   };
@@ -38,9 +37,7 @@ export async function getChecklist(
       variables: { date, owner: userId }
     }) as ListChecklistItemsResult;
 
-    if (response.errors) {
-      throw response.errors;
-    }
+    throwGraphqlError(response.errors);
 
     checklistItems = [...checklistItems, ...response.data.listChecklistItemByOwnerAndDate.items];
     nextToken = response.data.listChecklistItemByOwnerAndDate.nextToken;

@@ -3,6 +3,7 @@ import { useAuthStore } from '@/stores/auth-store-provider';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ReferralProfile } from '../types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useUpdateReferralProfile() {
   const graphqlClient = useGraphqlClient();
@@ -14,9 +15,7 @@ export function useUpdateReferralProfile() {
       const { data, errors } =
         await graphqlClient.mutations.updateReferralProfile(variables);
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data;
     },
     onSuccess: (data) => {

@@ -20,6 +20,7 @@ import {
   ListLeaderboardReferralsQueryKey
 } from './query-options';
 import { ListLeaderboard } from './types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 type ListLeaderboardPage = {
   leaderboards: ListLeaderboard[];
@@ -64,9 +65,7 @@ export function listLeaderboardStreaksQuery(
         };
       }>;
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       const result =
         data.listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount;
@@ -118,9 +117,7 @@ export function listLeaderboardCoinsQuery(
         };
       }>;
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       const result = data.listLeaderboardByMonthAndTotalCoinsCount;
 

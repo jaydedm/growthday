@@ -1,5 +1,6 @@
 import { GraphqlClient } from '@/libs/amplify/types';
 import type { Schema } from '@/schema';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { SelectionSet } from 'aws-amplify/api';
 
 export const meetupsSelectionSet = [
@@ -46,9 +47,7 @@ export function getMeetupQuery(
         }
       );
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data;
     }
@@ -90,9 +89,7 @@ export function getMeetupPreviewQuery(
         }
       );
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data;
     }

@@ -6,6 +6,7 @@ import { useAuthStore } from '@/stores/auth-store-provider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ChallengeProgress } from './types';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useJoinChallengeMutation() {
   const graphqlClient = useGraphqlClient();
@@ -21,9 +22,7 @@ export function useJoinChallengeMutation() {
       const { data, errors } =
         await graphqlClient.models.ChallengeProgress.create(input);
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data as ChallengeProgress;
     },
     onSuccess: (data, variables, context) => {

@@ -19,6 +19,7 @@ import {
   MonthlyScoreName
 } from '../assessments/constants/score-names';
 import { lifescoreHistoryQueryKeyPrefix } from './constants';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
   mostRecentTransactionBySource
@@ -79,9 +80,7 @@ export const useCreateDailyLifescoreMutation = (parentId?: string | null) => {
         }
       );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return data;
     },
@@ -158,9 +157,7 @@ export const useCreateMonthlyLifescoreMutation = (parentId?: string | null) => {
           ...(parentId ? { parentId } : {})
         });
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return data;
     },

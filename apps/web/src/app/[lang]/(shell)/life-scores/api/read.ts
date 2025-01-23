@@ -12,6 +12,7 @@ import {
   getLifescoreHistoryQueryKey,
   lifescoreHistoryQueryKeyPrefix
 } from './constants';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export const useLifescoreHistory = (
   lifescoreType: LifescoreType,
@@ -120,9 +121,7 @@ export function useGetLifescoreByParentId<
               options
             );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return (
         (data?.[0] as T extends 'daily' ? DailyLifescore : MonthlyLifescore) ||

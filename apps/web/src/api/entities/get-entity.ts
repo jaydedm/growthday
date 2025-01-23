@@ -13,6 +13,7 @@ import {
   ParentEntityItem,
   parentEntitySelectionSet
 } from './types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function getEntityQuery(
   graphqlClient: GraphqlClient,
@@ -35,9 +36,7 @@ export function getEntityQuery(
         getOptions,
         { selectionSet: entitySelectionSet }
       );
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return entity as EntityItem;
     }
   };
@@ -65,9 +64,7 @@ export function getParentEntityQuery(
         getOptions,
         { selectionSet: parentEntitySelectionSet }
       );
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return entity as ParentEntityItem;
     }
   };

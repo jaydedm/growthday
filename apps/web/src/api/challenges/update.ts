@@ -5,6 +5,7 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ChallengeProgress } from './types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useUpdateChallengeProgressMutation() {
   const graphqlClient = useGraphqlClient();
@@ -19,9 +20,7 @@ export function useUpdateChallengeProgressMutation() {
       const { data, errors } =
         await graphqlClient.models.ChallengeProgress.update(input);
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data as ChallengeProgress;
     },
     onSuccess: (data, variables, context) => {

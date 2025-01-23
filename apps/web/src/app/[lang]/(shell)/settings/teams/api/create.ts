@@ -21,6 +21,7 @@ import {
   Team,
   TeamMember
 } from './read/query-options';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function usePurchaseTeam() {
   const authStore = useAuthStore();
@@ -35,9 +36,7 @@ export function usePurchaseTeam() {
     }: PurchaseTeamMutationVariables & { paymentMethodId: string }) {
       const { errors, data } = await graphql.mutations.purchaseTeam(input);
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       if (data?.requiresAction) {
         if (!stripe) throw new Error('STRIPE_NOT_INITIALIZED');
@@ -89,9 +88,7 @@ export function useInviteTeamMembers() {
     async mutationFn(input: Schema['inviteTeamMembers']['args']) {
       const { errors, data } = await graphql.mutations.inviteTeamMembers(input);
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return data;
     },

@@ -1,6 +1,7 @@
 import { SelectionSet } from 'aws-amplify/api';
 import { GraphqlClient } from '@/libs/amplify/types';
 import type { Schema } from '@/schema';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 type UserProfile = Schema['UserProfile']['type'];
 
@@ -57,9 +58,7 @@ export function getCurrentUserProfileQuery(
         }
       );
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data as UserProfileSelectionSetResponse | null;
     }
@@ -94,9 +93,7 @@ export function getUserProfileByIdQuery(
           }
         );
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data[0] as UserProfileSelectionSetResponse | null;
     }

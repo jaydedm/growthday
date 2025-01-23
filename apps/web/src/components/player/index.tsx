@@ -12,6 +12,7 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { VidstackPlayerProps } from './components/vidstack-player';
 import { getVttContent } from './utils/get-vtt-content';
 import { createBlobUrl } from '@/utils/create-blob-url';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export type PlayerProps = VidstackPlayerProps & {
   entityId: string;
@@ -47,9 +48,7 @@ export function Player(props: PlayerProps) {
         assetType,
         locator
       });
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data;
     }
   });

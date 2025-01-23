@@ -6,6 +6,7 @@ import {
 import { compact, uniqBy } from 'lodash-es';
 import { listRecentlyPlayedQueryKey } from './query-options';
 import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export type ListRecentlyPlayedPage = {
   data: RecentlyPlayedItem[];
@@ -60,9 +61,7 @@ export function listRecentlyPlayed(
           }
         );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         data: compact(data) as unknown as RecentlyPlayedItem[],

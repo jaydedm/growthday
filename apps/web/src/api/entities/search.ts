@@ -14,6 +14,7 @@ import {
   useInfiniteQuery,
   useQueryClient
 } from '@tanstack/react-query';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
   const queryKey = searchEntitiesQueryKey(filterInput);
@@ -55,9 +56,7 @@ export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
         errors = updatedResults.errors;
       }
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         entities: compact(

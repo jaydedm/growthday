@@ -10,6 +10,7 @@ import {
   CommentLikeSelectionSetResponse,
   getUserCommentLikeQueryKey
 } from './read';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export type CreateCommentLikeMutationInput = Pick<
   CreateCommentLikeInput,
@@ -45,9 +46,7 @@ export function useCreateCommentLike() {
         threadId: payload.threadId,
         userProfileId
       });
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
       return response.data;
     },
     async onMutate(payload) {

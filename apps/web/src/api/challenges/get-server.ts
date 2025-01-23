@@ -5,6 +5,7 @@ import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { getChallengeProgressQueryKey } from './query-options';
 import { ChallengeProgress } from './types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export async function getChallengeProgress(id: string) {
   const user = await getCurrentUserServer();
@@ -21,9 +22,7 @@ export async function getChallengeProgress(id: string) {
       const { data, errors } = await graphqlClient.models.ChallengeProgress.get(
         { id }
       );
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data as ChallengeProgress;
     }
   });

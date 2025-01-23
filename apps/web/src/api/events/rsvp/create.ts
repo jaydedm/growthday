@@ -12,6 +12,7 @@ import dayjs from 'dayjs';
 import { v4 } from 'uuid';
 import { getEventRsvpQueryKey } from './query-options';
 import { useUpdateMeetupInStore } from '@/app/[lang]/(shell)/meetups/api/use-update-meetup-in-store';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 type EventRsvp = Schema['EventRsvp']['type'];
 
@@ -61,9 +62,7 @@ export function useCreateRsvp({ onSuccess, onError }: CreateRsvpOptions = {}) {
         meetupId
       });
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data as unknown as EventRsvp;
     },

@@ -13,6 +13,7 @@ import {
   ParentEntityItem,
   parentEntitySelectionSet
 } from './types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 /**
  * Utility to stream current user's public profile on server side
@@ -35,9 +36,7 @@ export async function getEntity(filterInput: GetEntityFilterInput) {
         getOptions,
         { selectionSet: entitySelectionSet }
       );
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return entity as EntityItem | null;
     }
   });
@@ -56,9 +55,7 @@ export async function getParentEntity(filterInput: GetEntityFilterInput) {
         getOptions,
         { selectionSet: parentEntitySelectionSet }
       );
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return entity as ParentEntityItem | null;
     }
   });

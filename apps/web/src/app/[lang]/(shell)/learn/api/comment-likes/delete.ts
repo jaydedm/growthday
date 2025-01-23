@@ -7,6 +7,7 @@ import {
   CommentLikeSelectionSetResponse,
   getUserCommentLikeQueryKey
 } from './read';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 /**
  * Type definition for the variables required to delete a comment like.
@@ -36,9 +37,7 @@ export function useDeleteCommentLike() {
       const response = await graphql.models.CommentLike.delete({
         id: payload.id
       });
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
     },
     /**
      * Function to handle optimistic updates before the mutation is fired.

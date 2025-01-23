@@ -1,6 +1,7 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { Schema } from '@/schema';
 import { useAuthStore } from '@/stores/auth-store-provider';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { useMutation } from '@tanstack/react-query';
 
 export function useCreateGiftSubscriptions() {
@@ -22,9 +23,7 @@ export function useCreateGiftSubscriptions() {
           buyerLastName: user?.family_name
         });
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return data;
     }

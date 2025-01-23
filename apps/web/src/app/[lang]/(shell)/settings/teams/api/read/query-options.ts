@@ -1,6 +1,7 @@
 import { OfferingType, TeamSubscriptionState } from '@/__generated__/API';
 import { GraphqlClient } from '@/libs/amplify/types';
 import { Schema } from '@/schema';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { UseSuspenseInfiniteQueryOptions } from '@tanstack/react-query';
 import { SelectionSet } from 'aws-amplify/api';
 import { compact } from 'lodash-es';
@@ -37,9 +38,7 @@ export function getTeamQuery(
         { selectionSet: teamSelectionSet }
       );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return data.at(0);
     }
@@ -81,9 +80,7 @@ export function getTeamOfferingQuery(graphqlClient: GraphqlClient) {
           }
         );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return (data.at(0) as TeamOffering) ?? null;
     }
@@ -149,9 +146,7 @@ export function listTeamMembersQuery(
           }
         );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         data: compact(data),

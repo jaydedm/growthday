@@ -6,6 +6,7 @@ import {
   UserProfileQueryKey,
   UserProfileSelectionSetResponse
 } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 /**
  * Custom hook for updating user profile data.
@@ -37,9 +38,7 @@ export function useUpdateUserProfile() {
         ...input
       });
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data;
     },

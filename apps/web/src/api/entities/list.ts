@@ -11,6 +11,7 @@ import {
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { EntityType } from '@/__generated__/API';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useListEntities(filterInput: ListEntitiesFilterInput) {
   const queryKey = listEntitiesQueryKey(filterInput);
@@ -38,9 +39,7 @@ export function useListEntities(filterInput: ListEntitiesFilterInput) {
         }
       );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         entities: compact(entities) as unknown as ListEntityItem[],

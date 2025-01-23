@@ -4,15 +4,14 @@ import {
   CreateCdnImageMutationVariables
 } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useCreateCdnImage() {
   const graphqlClient = useGraphqlClient();
   return useMutation({
     async mutationFn(input: CreateCdnImageMutationVariables) {
       const response = await graphqlClient.mutations.createCdnImage(input);
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
       return response.data;
     }
   });

@@ -9,6 +9,7 @@ import {
   searchNotesQueryKey,
   searchNotesQueryVariables
 } from './query-options';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 /**
  * A hook that returns a react query useInfiniteQuery hook for searching notes using opensearch.
@@ -43,9 +44,7 @@ export function useSearchNotes() {
         from: pageParam
       });
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         notes,

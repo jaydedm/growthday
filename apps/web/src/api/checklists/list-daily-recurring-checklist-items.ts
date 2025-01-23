@@ -5,6 +5,7 @@ import {
   ListDailyRecurringChecklistItemsResult
 } from './types';
 import { listRecurringChecklistItemsQuery } from './string-queries';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 /**
  * List daily recurring checklist items.
@@ -25,9 +26,7 @@ export async function listDailyRecurringChecklistItems(
       variables: { owner: userId, frequency: ItemFrequency.DAILY }
     }) as ListDailyRecurringChecklistItemsResult;
 
-    if (response.errors) {
-      throw response.errors;
-    }
+    throwGraphqlError(response.errors);
 
     checklistItems = [...checklistItems, ...response.data.listChecklistItemByOwnerAndFrequencyAndWeekday.items];
     nextToken = response.data.listChecklistItemByOwnerAndFrequencyAndWeekday.nextToken;

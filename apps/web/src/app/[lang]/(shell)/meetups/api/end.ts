@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { produce } from 'immer';
 import { getMeetupQueryKey, MeetupSelectedSet } from './get/query-options';
 import { useUpdateMeetupInStore } from './use-update-meetup-in-store';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 /**
  * Hook for ending a meetup
@@ -24,9 +25,7 @@ export function useEndMeetup() {
         ...input,
         liveState: MeetupLiveState.ENDED
       });
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
       return response.data;
     },
     onSuccess: async (_, variables) => {

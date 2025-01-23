@@ -9,6 +9,7 @@ import {
   searchEntitiesQueryKey,
   searchEntitiesVariables
 } from './query-options';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
   const queryKey = searchEntitiesQueryKey(filterInput);
@@ -38,9 +39,7 @@ export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
         errors = updatedResults.errors;
       }
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         entities: compact(

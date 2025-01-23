@@ -2,6 +2,7 @@ import { Entity } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
 import { useAuthStore } from '@/stores/auth-store-provider';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { useQuery } from '@tanstack/react-query';
 import { SelectionSet } from 'aws-amplify/data';
 
@@ -48,9 +49,7 @@ export function useGetUserEntityLike(
           }
         );
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data[0] ?? null;
     }

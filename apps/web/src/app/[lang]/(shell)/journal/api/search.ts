@@ -10,6 +10,7 @@ import {
   listJournalsQueryKey,
   listJournalsVariables
 } from './query-options';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useSearchJournals(filterInput: ListJournalsFilterInput = {}) {
   const authStore = useAuthStore();
@@ -31,9 +32,7 @@ export function useSearchJournals(filterInput: ListJournalsFilterInput = {}) {
         ...(journalType ? { journalType: [journalType] } : {})
       });
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         data,

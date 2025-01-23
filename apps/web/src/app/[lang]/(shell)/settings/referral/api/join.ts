@@ -3,6 +3,7 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ReferralProfile } from '../types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useJoinReferralProgram() {
   const graphqlClient = useGraphqlClient();
@@ -14,9 +15,7 @@ export function useJoinReferralProgram() {
       const { data, errors } =
         await graphqlClient.mutations.joinReferralProgram({ paypalEmail });
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data;
     },
     onSuccess: (data) => {

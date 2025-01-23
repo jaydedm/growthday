@@ -3,6 +3,7 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { createSlug } from '@/utils/create-slug';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { useMutation } from '@tanstack/react-query';
 
 /**
@@ -40,9 +41,7 @@ export function useCreateMeetup() {
       });
 
       // Check if the API returned any errors
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       // Return the created room data
       return response.data;

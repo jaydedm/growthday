@@ -1,5 +1,6 @@
 import { GraphqlClient } from '@/libs/amplify/types';
 import type { Schema } from '@/schema';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { SelectionSet } from 'aws-amplify/api';
 
 const EventRsvpSelectionSet = ['parentId', 'parentType', 'eventStartTime'] as const
@@ -33,9 +34,7 @@ export function getEventRsvpQuery(
         }
       );
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data as EventRSVP | null;
     }

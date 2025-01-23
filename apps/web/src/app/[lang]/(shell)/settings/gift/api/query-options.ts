@@ -1,6 +1,7 @@
 import { OfferingType } from '@/__generated__/API';
 import { GraphqlClient } from '@/libs/amplify/types';
 import { Schema } from '@/schema';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { UseSuspenseInfiniteQueryOptions } from '@tanstack/react-query';
 import { SelectionSet } from 'aws-amplify/api';
 import { compact } from 'lodash-es';
@@ -54,9 +55,7 @@ export function getGiftSubscriptionOfferingsQuery(
           }
         );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return data.at(0) ?? null;
     }
@@ -114,9 +113,7 @@ export function listGiftRecipientsQuery(
           { nextToken: pageParam, limit: 100 }
         );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         data: compact(data),

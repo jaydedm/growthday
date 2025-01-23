@@ -11,6 +11,7 @@ import {
   RecentlyPlayedFilterInput
 } from './query-options';
 import { RecentlyPlayedItem } from './types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
   const authStore = useAuthStore();
@@ -36,9 +37,7 @@ export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
         listRecentlyPlayedByOwnerAndEntityId: { items: RecentlyPlayedItem[] };
       }>;
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return (data?.listRecentlyPlayedByOwnerAndEntityId?.items?.[0] ||
         null) as unknown as RecentlyPlayedItem | null;

@@ -9,6 +9,7 @@ import {
 } from '@/app/[lang]/(shell)/learn/api/recently-played/query-options';
 import { RecentlyPlayedItem } from '@/app/[lang]/(shell)/learn/api/recently-played/types';
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export async function getRecentlyPlayed(
   filterInput: RecentlyPlayedFilterInput
@@ -32,9 +33,7 @@ export async function getRecentlyPlayed(
             entityId: { eq: variables.entityId }
           }
         );
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data?.[0] as unknown as RecentlyPlayedItem | null;
     }
   });

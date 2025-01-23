@@ -10,6 +10,7 @@ import {
   listEntitiesVariables
 } from './query-options';
 import { EntityType } from '@/__generated__/API';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export async function listEntities(filterInput: ListEntitiesFilterInput) {
   const queryKey = listEntitiesQueryKey(filterInput);
@@ -38,9 +39,7 @@ export async function listEntities(filterInput: ListEntitiesFilterInput) {
         }
       );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return {
         entities: compact(entities) as unknown as ListEntityItem[],
         pageParam: nextToken

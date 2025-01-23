@@ -11,6 +11,7 @@ import {
   SocialProofQueryResponse
 } from '@/api/social-proof/read';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 /**
  * Custom React hook for creating an entity like.
@@ -39,9 +40,7 @@ export function useCreateEntityLike() {
         ...payload,
         userProfileId
       });
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
       return response.data;
     },
     async onMutate(payload) {

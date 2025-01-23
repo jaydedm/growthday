@@ -9,6 +9,7 @@ import {
 } from '@/api/social-proof/read';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 /**
@@ -40,9 +41,7 @@ export function useDeleteEntityLike() {
       const response = await graphql.models.EntityLike.delete({
         id: payload.id
       });
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
     },
     /**
      * Function to handle optimistic updates before the mutation is fired.

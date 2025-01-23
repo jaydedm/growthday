@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { DashboardCardItem, DashboardProgress } from './types';
 import { getDashboardProgressQueryKey } from './query-options';
 import { getNewOrUpdatedProgress, grantCoinsOnCompletion } from './utils';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useUpdateDashboardProgress(
   owner: string,
@@ -57,9 +58,7 @@ export function useUpdateDashboardProgress(
         ? await graphqlClient.models.DashboardProgress.update(updatedProgress)
         : await graphqlClient.models.DashboardProgress.create(updatedProgress);
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return data as DashboardProgress;
     },

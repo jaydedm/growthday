@@ -5,6 +5,7 @@ import { produce } from 'immer';
 import { useEffect } from 'react';
 import { getMeetupQueryKey, MeetupSelectedSet } from './get/query-options';
 import { useUpdateMeetupInStore } from './use-update-meetup-in-store';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useUpdateMeetup() {
   const graphqlClient = useGraphqlClient();
@@ -14,9 +15,7 @@ export function useUpdateMeetup() {
   return useMutation({
     mutationFn: async (input: Schema['Meetup']['updateType']) => {
       const response = await graphqlClient.models.Meetup.update(input);
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data;
     },

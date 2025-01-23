@@ -6,6 +6,7 @@ import {
   CombinedChecklistItem,
   PopulatedChecklist
 } from './types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 /**
  * Create a checklist.
@@ -65,11 +66,8 @@ export async function createChecklist(
     if (checklistItem.date === input.date) {
       // amplify SDK not detecting custom types below, casting to any
       const { data, errors } = await graphqlClient.models.ChecklistItem.create(newChecklistItem as any);
-      if (errors) {
-        throw errors;
-      } else {
-        checklistItemMutationResponses.push(data as ChecklistItem);
-      }
+      throwGraphqlError(errors);
+      checklistItemMutationResponses.push(data as ChecklistItem);
     } else {
       checklistItemMutationResponses.push(newChecklistItem); 
     }
@@ -88,19 +86,14 @@ export async function createChecklist(
     } as ChecklistItem;
     // amplify SDK not detecting custom types below, casting to any
     const { data, errors } = await graphqlClient.models.ChecklistItem.update(updatedChecklistItem as any);
-    if (errors) {
-      throw errors;
-    } else {
-      checklistItemMutationResponses.push(data as ChecklistItem);
-    }
+    throwGraphqlError(errors);
+    checklistItemMutationResponses.push(data as ChecklistItem);
   }
 
   // create the checklist
   const { data: checklistData, errors: checklistErrors } = await graphqlClient.models.Checklist.create(transformedChecklist);
 
-  if (checklistErrors?.length) {
-    throw checklistErrors;
-  }
+  throwGraphqlError(checklistErrors);
 
   if (!checklistData) {
     return null;

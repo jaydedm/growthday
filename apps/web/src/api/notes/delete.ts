@@ -7,6 +7,7 @@ import { produce } from 'immer';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { searchNotesQueryKey } from './query-options';
 import { NoteItem, NotesInfiniteData } from './types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 type CustomDeleteNoteMutationVariables = {
   owner: string;
@@ -35,9 +36,7 @@ export function useDeleteNote() {
         entityId,
         parentId
       });
-      if (response.errors) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
       return response.data;
     },
     onMutate: async ({ owner, entityId, parentId }) => {

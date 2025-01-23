@@ -1,5 +1,6 @@
 import { DeleteCdnImageMutationVariables } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { useMutation } from '@tanstack/react-query';
 
 export function useDeleteCdnImage() {
@@ -8,9 +9,7 @@ export function useDeleteCdnImage() {
     mutationFn: async (input: DeleteCdnImageMutationVariables) => {
       const response = await graphqlClient.mutations.deleteCdnImage(input);
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
       return response.data;
     }
   });

@@ -12,6 +12,7 @@ import {
   DashboardProgress,
   dashboardCardSelectionSet
 } from './types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export async function getDashboardCard(date: string) {
   const queryKey = getDashboardCardQueryKey(date);
@@ -25,9 +26,7 @@ export async function getDashboardCard(date: string) {
         { date },
         { selectionSet: dashboardCardSelectionSet }
       );
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data as DashboardCard;
     }
   });
@@ -46,9 +45,7 @@ export async function getDashboardProgress(owner: string, date: string) {
       const { data, errors } = await graphqlClient.models.DashboardProgress.get(
         { date, owner }
       );
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data as DashboardProgress;
     }
   });

@@ -5,6 +5,7 @@ import {
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useUpdateMeetupInStore } from './use-update-meetup-in-store';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 /**
  * Hook for starting a meetup
@@ -23,9 +24,7 @@ export function useStartMeetup() {
      */
     async mutationFn(input: StartMeetupMutationVariables) {
       const response = await graphql.mutations.startMeetup(input);
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
       return response.data;
     },
     /**

@@ -13,6 +13,7 @@ import {
   useMutation,
   useQueryClient
 } from '@tanstack/react-query';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 const updateJournalInQueryData = (
   queryClient: QueryClient,
@@ -56,9 +57,7 @@ export function useUpdateJournal() {
       input: Parameters<typeof graphqlClient.models.Journal.update>[0]
     ) {
       const response = await graphqlClient.models.Journal.update(input);
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
       return response.data;
     },
     onMutate: (input) => {

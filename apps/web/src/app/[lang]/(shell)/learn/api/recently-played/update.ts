@@ -14,6 +14,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { keyBy } from 'lodash-es';
 import round from 'lodash-es/round';
 import { isMediaComplete } from '../../utils/is-media-complete';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 type UpdateRecentlyPlayedInput = {
   entityId: string;
@@ -165,9 +166,7 @@ export function useUpdateRecentlyPlayed({
             typeof graphqlClient.models.RecentlyPlayed.update
           >[0]
         );
-        if (response.errors?.length) {
-          throw response.errors;
-        }
+        throwGraphqlError(response.errors);
         return response.data;
       } else {
         input.owner = owner;
@@ -176,9 +175,7 @@ export function useUpdateRecentlyPlayed({
             typeof graphqlClient.models.RecentlyPlayed.create
           >[0]
         );
-        if (response.errors?.length) {
-          throw response.errors;
-        }
+        throwGraphqlError(response.errors);
         return response.data;
       }
     },

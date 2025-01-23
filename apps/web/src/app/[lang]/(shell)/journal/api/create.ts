@@ -24,6 +24,7 @@ import set from 'lodash-es/set';
 import { v4 } from 'uuid';
 import { JournalItem, JournalsInfiniteData } from '../types';
 import { ListJournalQueryKey, listJournalsQueryKey } from './query-options';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 const addJournalToQueryData = (
   queryClient: QueryClient,
@@ -87,9 +88,7 @@ export function useCreateJournal(options: CreateJournalOptions = {}) {
   return useMutation({
     async mutationFn(input: CreateJournalInput) {
       const response = await graphqlClient.models.Journal.create(input);
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
       return response.data;
     },
     onMutate: (input) => {

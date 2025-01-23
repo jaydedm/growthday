@@ -11,6 +11,7 @@ import {
   listJournalsQueryKey,
   listJournalsVariables
 } from './query-options';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useListJournals(
   filterInput: Omit<ListJournalsFilterInput, 'parentId'> = {}
@@ -37,9 +38,7 @@ export function useListJournals(
           }
         );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         data,
@@ -79,9 +78,7 @@ export function useListJournalsByParentId(
         }
       });
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       const { items, nextToken } = data?.listJournalByOwnerAndParentId ?? {};
 

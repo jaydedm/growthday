@@ -1,6 +1,7 @@
 import { SocialProof } from '@/__generated__/API';
 import { GraphqlClient } from '@/libs/amplify/types';
 import { Schema } from '@/schema';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { SelectionSet } from 'aws-amplify/api';
 
 export const getSocialProofQueryKey = (parentId: SocialProof['parentId']) => [
@@ -40,9 +41,7 @@ export function getSocialProofQuery(
         }
       );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return data;
     },

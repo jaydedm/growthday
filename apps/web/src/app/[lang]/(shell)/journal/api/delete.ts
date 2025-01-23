@@ -8,6 +8,7 @@ import { produce } from 'immer';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { listJournalsQueryKey } from './query-options';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useDeleteJournal() {
   const authStore = useAuthStore();
@@ -22,9 +23,7 @@ export function useDeleteJournal() {
       input: Parameters<typeof graphqlClient.models.Journal.delete>[0]
     ) {
       const response = await graphqlClient.models.Journal.delete(input);
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
       return response.data;
     },
     onMutate: (input) => {

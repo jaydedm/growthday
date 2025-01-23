@@ -8,6 +8,7 @@ import {
   ParentEntityItem,
   parentEntitySelectionSet
 } from './types';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useGetEntity(variables: GetEntityQueryVariables) {
   const queryKey = getEntityQueryKey(variables);
@@ -20,9 +21,7 @@ export function useGetEntity(variables: GetEntityQueryVariables) {
         variables,
         { selectionSet: entitySelectionSet }
       );
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data as EntityItem;
     },
     enabled: !!variables.id
@@ -40,9 +39,7 @@ export function useGetParentEntity(variables: GetEntityQueryVariables) {
         variables,
         { selectionSet: parentEntitySelectionSet }
       );
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data as ParentEntityItem;
     },
     enabled: !!variables.id

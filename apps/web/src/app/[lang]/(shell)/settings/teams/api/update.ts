@@ -14,6 +14,7 @@ import {
 } from './read/query-options';
 import { produce } from 'immer';
 import type { Schema } from '@/schema';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useCancelTeamMemberRenewals() {
   const graphqlClient = useGraphqlClient();
@@ -25,9 +26,7 @@ export function useCancelTeamMemberRenewals() {
     async mutationFn(input: Schema['cancelTeamMemberRenewals']['args']) {
       const { data, errors } =
         await graphqlClient.mutations.cancelTeamMemberRenewals(input);
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data;
     },
     onMutate: async (input) => {
@@ -93,9 +92,7 @@ export function usePurchaseTeamSeats() {
       const { data, errors } =
         await graphqlClient.mutations.purchaseTeamSeats(input);
 
-      if (errors) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return data;
     },

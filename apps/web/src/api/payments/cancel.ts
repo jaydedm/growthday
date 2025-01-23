@@ -16,6 +16,7 @@ import {
   getStripeScheduledSubscriptionQueryKey,
   listStripeSubscriptionsQueryKey
 } from './query-options';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 function updateSubscriptionStatus(
   queryClient: QueryClient,
@@ -54,9 +55,7 @@ export function useCancelSubscription() {
       const { errors, data } =
         await graphqlClient.mutations.cancelSubscription(input);
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
       return data;
     },
     onSuccess: (_data, variables) => {

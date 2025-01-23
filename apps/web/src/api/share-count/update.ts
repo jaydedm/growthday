@@ -11,6 +11,7 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import UpdateSocialProof from '../social-proof/update-social-proof.graphql';
 import CreateSocialProof from '../social-proof/create-social-proof.graphql';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export const useUpdateShareCount = () => {
   const graphqlClient = useGraphqlClient();
@@ -41,9 +42,7 @@ export const useUpdateShareCount = () => {
           updateSocialProof: SocialProofQueryResponse;
         }>;
 
-        if (errors?.length) {
-          throw errors;
-        }
+        throwGraphqlError(errors);
 
         return data.updateSocialProof;
       }
@@ -61,9 +60,7 @@ export const useUpdateShareCount = () => {
         createSocialProof: SocialProofQueryResponse;
       }>;
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return data.createSocialProof;
     },

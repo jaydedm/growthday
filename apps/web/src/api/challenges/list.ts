@@ -21,6 +21,7 @@ import {
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { EntityType } from '@/__generated__/API';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 export function useListChallenges(filterInput: ListChallengesFilterInput = {}) {
   const authStore = useAuthStore();
@@ -49,9 +50,7 @@ export function useListChallenges(filterInput: ListChallengesFilterInput = {}) {
         }
       );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         entities: compact(entities) as unknown as ListChallengeItem[],
@@ -87,9 +86,7 @@ export function useListChallengeProgress(
         { limit: variables.limit, nextToken: pageParam, sortDirection: 'DESC' }
       );
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
 
       return {
         progress: compact(progress) as unknown as ChallengeProgress[],

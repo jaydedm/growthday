@@ -1,6 +1,7 @@
 import { CommentLike } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useAuthStore } from '@/stores/auth-store-provider';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import {
   useQuery,
   useQueryClient,
@@ -54,9 +55,7 @@ export function useGetUserCommentLike(commentId: CommentLike['commentId']) {
           }
         );
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
       return response.data[0] ?? null;
     }
   });
@@ -89,9 +88,7 @@ export function useGetUserThreadCommentLike(threadId: CommentLike['threadId']) {
           }
         );
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data;
     },

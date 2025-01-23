@@ -10,6 +10,7 @@ import {
 } from '@/api/social-proof/query-options';
 import type { Schema } from '@/schema';
 import { useUpdateMeetupInStore } from '@/app/[lang]/(shell)/meetups/api/use-update-meetup-in-store';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
 type EventRSVP = Schema['EventRsvp']['type'];
 
@@ -37,9 +38,7 @@ export function useDeleteRsvp() {
         parentId
       });
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      throwGraphqlError(response.errors);
 
       return response.data as unknown as EventRSVP;
     },
