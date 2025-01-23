@@ -114,15 +114,17 @@ export const handler: DynamoDBStreamHandler = async (event) => {
         // and also keep adding to total streaks count
         (currentMonthLeaderboard.dashboardStreaks as any).items.forEach(
           (streak: LeaderboardSelectedSet['dashboardStreaks'][number]) => {
-            const streakCount = calculateMonthStreakCount(
-              currentMonth,
-              streak.dashboardStreak.startDate,
-              streak.dashboardStreak.lastActiveDate
-            );
-            totalStreaksCount += streakCount;
+            if (streak.dashboardStreak) {
+              const streakCount = calculateMonthStreakCount(
+                currentMonth,
+                streak.dashboardStreak.startDate,
+                streak.dashboardStreak.lastActiveDate
+              );
+              totalStreaksCount += streakCount;
 
-            if (streakCount > highestStreakCount) {
-              highestStreakCount = streakCount;
+              if (streakCount > highestStreakCount) {
+                highestStreakCount = streakCount;
+              }
             }
           }
         );

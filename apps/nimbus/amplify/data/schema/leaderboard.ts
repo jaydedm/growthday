@@ -37,7 +37,7 @@ export const leaderboardSchema = {
       leaderboard: a.belongsTo('Leaderboard', ['owner', 'month']),
       dashboardStreak: a.belongsTo('DashboardStreak', 'dashboardStreakId')
     })
-    .disableOperations(['subscriptions', 'delete'])
+    .disableOperations(['subscriptions'])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
       allow.owner().to(['read'])
