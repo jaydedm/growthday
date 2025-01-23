@@ -177,6 +177,11 @@ const profileRedirects = [
     permanent: false
   },
   {
+    source: '/profile/coins',
+    destination: '/leaderboard/coins',
+    permanent: false
+  },
+  {
     source: '/profile/referral',
     destination: '/settings/referral',
     permanent: false
