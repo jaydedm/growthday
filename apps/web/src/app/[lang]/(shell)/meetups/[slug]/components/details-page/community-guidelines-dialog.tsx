@@ -1,3 +1,4 @@
+import useStableCallback from '@/hooks/use-stable-callback';
 import { RenderHTML } from '@/libs/editor/html';
 import { Trans } from '@lingui/macro';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -10,9 +11,12 @@ import {
   DialogActions,
   DialogContent,
   DialogProps,
-  FormControlLabel
+  FormControlLabel,
+  IconButton
 } from '@mui/material';
 import { useState } from 'react';
+import { CloseIcon } from 'yet-another-react-lightbox';
+
 const guidelines = `
 <h1 id="-center-growth-meetup-community-guidelines-center-"><center>Meetups Community Guidelines</center></h1>
 <p><br/></p>
@@ -79,6 +83,10 @@ export function CommunityGuidelinesDialog({
 }: CommunityGuidelinesDialogProps) {
   const [isChecked, setIsChecked] = useState(false);
 
+  const close = useStableCallback(() => {
+    props.onClose?.({}, 'backdropClick');
+  });
+
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setIsChecked(event.target.checked);
   };
@@ -97,13 +105,28 @@ export function CommunityGuidelinesDialog({
 
   return (
     <Dialog fullWidth maxWidth="md" {...props}>
+      <IconButton
+        aria-label="close"
+        onClick={close}
+        sx={{
+          position: 'absolute',
+          right: 0,
+          top: 0
+        }}
+      >
+        <CloseIcon />
+      </IconButton>
       <DialogContent>
         <RenderHTML>{guidelines}</RenderHTML>
         {!reviewing && (
           <Box mt={2}>
             <FormControlLabel
               control={
-                <Checkbox checked={isChecked} onChange={handleCheckboxChange} disabled={isAcceptingGuidelines} />
+                <Checkbox
+                  checked={isChecked}
+                  onChange={handleCheckboxChange}
+                  disabled={isAcceptingGuidelines}
+                />
               }
               label={
                 <Trans id="meetup.details.communityGuidelines.conditions">
@@ -117,7 +140,7 @@ export function CommunityGuidelinesDialog({
       <DialogActions sx={{ justifyContent: reviewing ? 'center' : 'flex-end' }}>
         {!reviewing ? (
           <>
-            <Button variant="text" onClick={props.onClose as () => void}>
+            <Button variant="text" onClick={close}>
               <Trans id="meetup.details.communityGuidelines.cancel">
                 Cancel
               </Trans>
@@ -130,10 +153,7 @@ export function CommunityGuidelinesDialog({
               loading={loading}
             >
               {isAcceptingGuidelines ? (
-                <CircularProgress
-                  size={20}
-                  sx={{color: 'white'}}
-                />
+                <CircularProgress size={20} sx={{ color: 'white' }} />
               ) : (
                 <Trans id="meetup.details.communityGuidelines.accept">
                   Accept
@@ -142,7 +162,7 @@ export function CommunityGuidelinesDialog({
             </LoadingButton>
           </>
         ) : (
-          <Button onClick={props.onClose as () => void}>
+          <Button onClick={close}>
             <Trans id="meetup.details.communityGuidelines.close">Close</Trans>
           </Button>
         )}
