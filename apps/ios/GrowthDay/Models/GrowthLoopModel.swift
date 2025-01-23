@@ -63,6 +63,11 @@ class GrowthLoop {
             DashboardCardItemModel(from: $0)
         } ?? []
         
+        if let date = dashboardCard?.date{
+            UserDefaults.standard
+                .set(date.formattedAsDDMMYYYY, forKey: "DashboardCardDate")
+        }
+        
         if !dashboardCards.isEmpty {
             try? modelContext.delete(model: DashboardCardItemModel.self)
             logger.info("deleted Dashboard Cards")
@@ -102,11 +107,13 @@ class GrowthLoop {
     @MainActor
     func setDashboardCards(_ newDashboardCards: [DashboardCardItemModel]) {
         newDashboardCards.forEach { new in
-            if dashboardCards.contains(where: { existing in existing.id == new.id }) {
-                return
+            if let existingIndex = dashboardCards.firstIndex(
+                where: { $0.order == new.order
+                }) {
+                dashboardCards[existingIndex] = new
+            } else {
+                dashboardCards.append(new)
             }
-            
-            dashboardCards.append(new)
         }
     }
     

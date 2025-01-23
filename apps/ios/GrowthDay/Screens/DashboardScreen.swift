@@ -17,7 +17,9 @@ struct DashboardScreen: View {
     @State private var isShowingBrendonAI = false
     @State private var backgroundOpacity: Double = 1
     @State private var scrollViewProxy: ScrollViewProxy?
-    
+    @Environment(\.scenePhase) var scenePhase
+    @AppStorage("DashboardCardDate") var dashboardCardDate: String?
+
     let columns = [
         GridItem(.fixed(20), spacing: 16),
         GridItem(.flexible())
@@ -34,6 +36,7 @@ struct DashboardScreen: View {
                     ScrollViewReader { _scrollViewProxy in
                         HeroCarousel()
                         Spacer(minLength: 24)
+                            .id("spacer")
                         
                         VStack(alignment: .leading) {
                             HStack {
@@ -130,6 +133,7 @@ struct DashboardScreen: View {
                     Task {
                         streaks.addOptimisticStreak()
                         await streaks.updateStreaks()
+                        streaks.updateWeeklyStreakStatus()
                         await GrowthCoinModel.createTransaction(
                             coinsAdded: 5,
                             source: .dashboard,
@@ -152,6 +156,18 @@ struct DashboardScreen: View {
                     await growthLoop.configure(modelContext, player: player)
                 }
             }
+            .onChange(of: scenePhase) { newPhase in
+                if newPhase == .active {
+                    scrollViewProxy?.scrollTo("spacer", anchor: .center)
+                    syncDashboard(force: true)
+                }
+            }
+            .refreshable {
+                syncDashboard(force: true)
+            }
+            .onAppear {
+                syncDashboard()
+            }
             .onOpenURL(perform: handleDeepLink)
             .track("Dashboard")
         }
@@ -169,6 +185,25 @@ struct DashboardScreen: View {
             }
         }
     }
+    
+    private func syncDashboard(force: Bool = false)  {
+        Task{
+            let today = Date().formattedAsDDMMYYYY()
+            if let dashboardCardDate, dashboardCardDate != today {
+                await growthLoop.syncDashboardCards()
+                await growthLoop.syncDashboardProgress()
+                await streaks.updateStreaks()
+                streaks.updateWeeklyStreakStatus()
+                return
+            }
+            if force{
+                await growthLoop.syncDashboardProgress()
+                await streaks.updateStreaks()
+                streaks.updateWeeklyStreakStatus()
+            }
+        }
+    }
+    
 }
 
 #Preview {

@@ -27,6 +27,12 @@ extension Date {
         return dateFormatter.string(from: self)
     }
     
+    func formattedAsDDMMYYYY() -> String {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "dd-MM-YYYY"
+        return dateFormatter.string(from: self)
+    }
+    
     var formattedAsYYYYMMDD: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
@@ -55,6 +61,12 @@ extension Temporal.Date {
         return formatter.string(from: self.foundationDate)
     }
 
+    var formattedAsDDMMYYYY: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "dd-MM-YYYY"
+        return formatter.string(from: self.foundationDate)
+    }
+    
     private var foundationDate: Date {
         let isoDateFormatter = ISO8601DateFormatter()
         isoDateFormatter.formatOptions = [.withFullDate]
