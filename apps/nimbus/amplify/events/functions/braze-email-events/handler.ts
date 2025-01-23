@@ -214,13 +214,6 @@ async function sendCustomEvent(
       brazeTransformEvent({
         name: eventNameMapping[event] || event,
         email: braze_id || external_id ? undefined : emailAddress,
-        user_alias:
-          braze_id || external_id
-            ? undefined
-            : {
-                alias_name: emailAddress,
-                alias_label: 'email'
-              },
         external_id,
         braze_id: external_id ? undefined : braze_id,
         time: time,
