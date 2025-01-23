@@ -10,11 +10,33 @@ import { styled } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import { Breakpoint } from '@mui/system/createTheme/createBreakpoints';
+import { clsx } from 'clsx';
 import { ReactNode, useEffect, useState } from 'react';
 
 const drawerWidth = 400;
 const headerHeight = 64;
 const breakpoint: Breakpoint = 'lg';
+
+const DrawerContainer = styled(Stack, {
+  shouldForwardProp: (propName) => !['hydrated'].includes(propName as string)
+})<{
+  hydrated: boolean;
+}>(({ theme, hydrated }) => ({
+  [theme.breakpoints.down(breakpoint)]: {
+    '@keyframes drawerResponsiveVisibility': {
+      '0%': { display: 'none' },
+      '99%': { display: 'none' },
+      '100%': {}
+    },
+    '.drawer-backdrop, .drawer-toggle, .drawer-panel': hydrated
+      ? {
+          animation: 'drawerResponsiveVisibility 300ms'
+        }
+      : {
+          display: 'none'
+        }
+  }
+}));
 
 const StyledContent = styled('div', {
   shouldForwardProp: (propName) =>
@@ -135,18 +157,20 @@ export function DrawerLayout({
   disablePageLayout,
   ...pageLayoutProps
 }: DrawerLayoutProps) {
-  const isMobileView = useMediaQuery(
-    (theme: Theme) => theme.breakpoints.down('lg'),
-    {
-      noSsr: true
-    }
+  const isMobileView = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('lg')
   );
+  const [hydrated, setHydrated] = useState(false);
   const [open, setOpen] = useState(!isMobileView);
   const { i18n } = useLingui();
 
   useEffect(() => {
     setOpen(!isMobileView);
   }, [isMobileView]);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   const toggleDrawer = () => {
     setOpen((state) => !state);
@@ -158,13 +182,15 @@ export function DrawerLayout({
   };
 
   return (
-    <Stack
+    <DrawerContainer
+      hydrated={hydrated}
       direction={anchor === 'left' ? 'row-reverse' : 'row'}
       spacing={0}
       position="relative"
     >
-      <StyledContent open={open} anchor={anchor}>
+      <StyledContent open={open} anchor={anchor} className="drawer-content">
         <Backdrop
+          className="drawer-backdrop"
           sx={{
             display: { [breakpoint]: 'none' },
             zIndex: (theme) => theme.zIndex.drawer
@@ -179,6 +205,7 @@ export function DrawerLayout({
         )}
       </StyledContent>
       <Box
+        className="drawer-toggle"
         sx={{
           position: 'sticky',
           top: headerHeight,
@@ -199,6 +226,7 @@ export function DrawerLayout({
       </Box>
       <StyledDrawer
         {...DrawerProps}
+        className={clsx('drawer-panel', DrawerProps?.className)}
         variant="persistent"
         anchor={anchor}
         open={open}
@@ -206,6 +234,6 @@ export function DrawerLayout({
       >
         {drawerContent}
       </StyledDrawer>
-    </Stack>
+    </DrawerContainer>
   );
 }

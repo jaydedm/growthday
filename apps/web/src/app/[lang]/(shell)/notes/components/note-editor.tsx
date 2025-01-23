@@ -16,6 +16,8 @@ export type NoteEditorProps = {
   fill?: boolean;
 };
 
+export const fillHeight = 'calc(100vh - 113px)';
+
 export function NoteEditor({
   value,
   onChange,
@@ -26,10 +28,6 @@ export function NoteEditor({
 }: NoteEditorProps) {
   const { i18n } = useLingui();
   const maxLength = 350000;
-  const minHeight = {
-    xs: 'calc(100vh - 49px)',
-    lg: 'calc(100vh - 113px)'
-  };
   return (
     <>
       <Editor
@@ -38,9 +36,9 @@ export function NoteEditor({
           ...(fill
             ? {
                 sx: {
-                  minHeight,
+                  minHeight: fillHeight,
                   '> div': {
-                    minHeight,
+                    minHeight: fillHeight,
                     '> div': {
                       borderRadius: '0',
                       height: 200

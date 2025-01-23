@@ -13,7 +13,7 @@ import { useAuthStore } from '@/stores/auth-store-provider';
 import { Skeleton } from '@mui/material';
 import { useRef, useCallback } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
-import { NoteEditor } from '../../../notes/components/note-editor';
+import { fillHeight, NoteEditor } from '../../../notes/components/note-editor';
 
 export type NotesEditorWithApiProps = {
   fill?: boolean;
@@ -100,11 +100,17 @@ export function NotesEditorWithApi({
     { maxWait: 5000 } // Save at most every 5 seconds while typing
   );
 
-  const skeletonHeight = fill ? 'calc(100vh - 113px)' : 110;
+  const skeletonHeight = fill ? fillHeight : 110;
 
   return (
     <>
-      {isLoading && <Skeleton variant="rectangular" width={'100%'} height={skeletonHeight} />}
+      {isLoading && (
+        <Skeleton
+          variant="rectangular"
+          width={'100%'}
+          height={skeletonHeight}
+        />
+      )}
       {!isLoading && (
         <>
           <NoteEditor
