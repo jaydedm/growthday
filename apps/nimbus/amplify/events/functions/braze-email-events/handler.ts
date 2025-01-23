@@ -170,7 +170,8 @@ async function createAnonymousProfile(emailAddress: string, logger: Logger) {
         user_alias: {
           alias_name: emailAddress,
           alias_label: 'email'
-        }
+        },
+        _update_existing_only: false
       }
     ]
   };
