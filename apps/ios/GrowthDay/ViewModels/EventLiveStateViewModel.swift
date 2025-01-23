@@ -45,4 +45,9 @@ class EventLiveStateViewModel {
         self.event = await GrowthDayAPI.query(request: .getEvent(id: eventId))
     }
     
+    func refresh() async {
+        if let eventId = event?.id {
+            self.event = await GrowthDayAPI.query(request: .getEvent(id: eventId))
+        }
+    }
 }
