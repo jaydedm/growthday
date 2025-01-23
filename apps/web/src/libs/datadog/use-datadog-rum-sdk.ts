@@ -1,5 +1,6 @@
 'use client';
 
+import type { RumPublicApi } from '@datadog/browser-rum-core';
 import { useQuery } from '@tanstack/react-query';
 
 // Note that environment variables cannot be destructured for client-side usage
@@ -14,6 +15,12 @@ const NODE_ENV = process.env.NODE_ENV;
 const enabled = Boolean(
   NODE_ENV === 'production' && DATADOG_APPLICATION_ID && DATADOG_CLIENT_TOKEN
 );
+
+declare global {
+  interface Window {
+    datadogRum: RumPublicApi | undefined;
+  }
+}
 
 /**
  * This hook uses `useQuery` from React Query to dynamically import the Datadog Rum SDK
@@ -42,8 +49,9 @@ export function useDatadogRumSdk() {
     queryKey: ['datadog-rum'],
     queryFn: async () => {
       const { datadogRum } = await import('@datadog/browser-rum');
-      if (datadogRum) {
-        datadogRum.init({
+      window.datadogRum = datadogRum;
+      if (window.datadogRum) {
+        window.datadogRum.init({
           applicationId: DATADOG_APPLICATION_ID!,
           clientToken: DATADOG_CLIENT_TOKEN!,
           site: 'datadoghq.com',
@@ -54,10 +62,11 @@ export function useDatadogRumSdk() {
           trackUserInteractions: true,
           trackResources: true,
           trackLongTasks: true,
+          trackViewsManually: true,
           defaultPrivacyLevel: 'mask-user-input'
         });
       }
-      return datadogRum;
+      return window.datadogRum;
     },
     enabled,
     staleTime: Infinity

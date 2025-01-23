@@ -4,6 +4,7 @@ const redirects = require('./next-redirect');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  productionBrowserSourceMaps: true,
   sassOptions: {
     silenceDeprecations: ['legacy-js-api']
   },

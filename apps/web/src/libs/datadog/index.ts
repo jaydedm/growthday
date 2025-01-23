@@ -1,12 +1,31 @@
 'use client';
 
 import { useGetSubscriberInfo } from '@/entitlements/api/get';
-import { useDatadogRumSdk } from './use-datadog-rum-sdk';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { useAuthStore } from '@/stores/auth-store-provider';
+import { kebabCase, trim } from 'lodash-es';
+import capitalize from 'lodash-es/capitalize';
 import { useEffect } from 'react';
+import { useDatadogRumSdk } from './use-datadog-rum-sdk';
+
+export function normalizePathForDatadog(pathname: string) {
+  if (!pathname) return 'home';
+
+  // Remove leading/trailing slashes and spaces
+  let normalized = trim(pathname, '/ ');
+
+  // Convert to kebab case for consistency
+  normalized = kebabCase(normalized);
+
+  // Handle root path
+  if (!normalized) return 'home';
+
+  return normalized;
+}
 
 export function InitializeDataDog() {
   const { data: datadogRum } = useDatadogRumSdk();
+  const pathname = useCleanPathname();
   const authStore = useAuthStore();
   const user = authStore.useTracked.user();
   const { data: subscriberInfo } = useGetSubscriberInfo();
@@ -30,6 +49,13 @@ export function InitializeDataDog() {
       });
     }
   }, [datadogRum, subscriberInfo, user]);
+
+  useEffect(() => {
+    if (datadogRum) {
+      const viewName = normalizePathForDatadog(pathname);
+      datadogRum.startView({ name: viewName });
+    }
+  }, [pathname, datadogRum]);
 
   // Render nothing - this component is only included so that the init code
   // above will run client-side
