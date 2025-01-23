@@ -154,7 +154,7 @@ export function InitializeEditor({
   const handleValidation = useCallback(
     (content: string = '') => {
       if (maxLength && onValidateRef.current) {
-        const length = content.length;
+        const length = content?.length ?? 0;
         const isValid = length < maxLength;
 
         if (isValid !== isValidState) {
