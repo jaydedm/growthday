@@ -154,61 +154,11 @@ export function LinkList(props: ListProps) {
       return (
         <Fragment key={id}>
           <ListItem sx={{ px: 1.5, py: 0.25 }}>
-            {isSmallScreen ? (
-              <StyledTooltip title={ariaLabel} placement="right" arrow>
-                <ListItemButton
-                  id={id}
-                  selected={selected}
-                  {...(href ? { href } : {})}
-                  sx={{
-                    borderRadius: 1,
-                    px: 1.5,
-                    [`&.${listItemButtonClasses.selected}`]: {
-                      backgroundColor:
-                        'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))'
-                    },
-                    [`&, &.${listItemButtonClasses.selected}`]: {
-                      '&:hover': {
-                        backgroundColor:
-                          'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-hoverOpacity))'
-                      },
-                      '&:focus': {
-                        backgroundColor:
-                          'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-focusOpacity))'
-                      }
-                    }
-                  }}
-                  onClick={(event) => {
-                    analytics.track('Click', {
-                      element_id: id,
-                      parent_id: 'left-nav',
-                      type: 'BUTTON'
-                    });
-                    onClick?.(event);
-                  }}
-                  aria-label={ariaLabel}
-                >
-                  <ListItemIcon>
-                    <Icon color={color} aria-hidden="true" />
-                  </ListItemIcon>
-                  <ListItemText
-                    primaryTypographyProps={{
-                      color,
-                      sx: {
-                        wordBreak: 'break-all'
-                      }
-                    }}
-                    primary={title}
-                    sx={{
-                      display: {
-                        xs: 'none',
-                        md: 'block'
-                      }
-                    }}
-                  />
-                </ListItemButton>
-              </StyledTooltip>
-            ) : (
+            <StyledTooltip
+              title={isSmallScreen ? ariaLabel : ''}
+              placement="right"
+              arrow
+            >
               <ListItemButton
                 id={id}
                 selected={selected}
@@ -254,13 +204,14 @@ export function LinkList(props: ListProps) {
                   primary={title}
                   sx={{
                     display: {
-                      xs: 'none',
+                      xs: 'block',
+                      sm: 'none',
                       md: 'block'
                     }
                   }}
                 />
               </ListItemButton>
-            )}
+            </StyledTooltip>
           </ListItem>
 
           {divider && <Divider component="li" role="listitem" sx={{ my: 1 }} />}
@@ -276,7 +227,8 @@ export function LinkList(props: ListProps) {
       {...props}
       sx={{
         width: {
-          xs: 70,
+          xs: 200,
+          sm: 70,
           md: 200
         },
         minHeight: '100%',

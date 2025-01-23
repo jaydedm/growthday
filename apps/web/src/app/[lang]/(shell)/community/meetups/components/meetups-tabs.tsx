@@ -1,14 +1,7 @@
 'use client';
 import { useCallback, useState, SyntheticEvent } from 'react';
 import { Trans } from '@lingui/macro';
-import {
-  Button,
-  Fab,
-  Tab,
-  Typography,
-  useMediaQuery,
-  useTheme
-} from '@mui/material';
+import { Button, Fab, Tab } from '@mui/material';
 import TabContext from '@mui/lab/TabContext';
 import { usePathname } from 'next/navigation';
 import urlJoin from 'proper-url-join';
@@ -16,7 +9,7 @@ import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { Entitlement } from '@/entitlements/enums';
 import { useRouter } from '@/hooks/use-router';
 import { CalendarToday } from '@mui/icons-material';
-import { LeftSubNav } from '../../../components/left-subnav';
+import { TabNav } from '../../../components/tab-nav';
 
 export enum MeetupTabsEnum {
   EXPLORE = 'explore',
@@ -24,13 +17,13 @@ export enum MeetupTabsEnum {
   HOSTING = 'hosting'
 }
 
-export function MeetupsTabs() {
+export function MeetupsTabs({ isMobile }: { isMobile?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const activeTab = pathname?.split('/').at(-1) ?? MeetupTabsEnum.EXPLORE;
-  const [selectedTab, setSelectedTab] = useState<MeetupTabsEnum>(activeTab as MeetupTabsEnum);
-  const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down('lg'));
+  const [selectedTab, setSelectedTab] = useState<MeetupTabsEnum>(
+    activeTab as MeetupTabsEnum
+  );
 
   const { isEntitled, showUpsell, isLoading } = useUpsellOffering({
     requiredEntitlements: [
@@ -40,11 +33,14 @@ export function MeetupsTabs() {
     ]
   });
 
-  const handleChange = useCallback((_: SyntheticEvent, newValue: MeetupTabsEnum) => {
-    if (newValue) {
-      setSelectedTab(newValue);
-    }
-  }, []);
+  const handleChange = useCallback(
+    (_: SyntheticEvent, newValue: MeetupTabsEnum) => {
+      if (newValue) {
+        setSelectedTab(newValue);
+      }
+    },
+    []
+  );
 
   const handleClickSchedule = useCallback(() => {
     if (isEntitled) {
@@ -56,45 +52,28 @@ export function MeetupsTabs() {
 
   return (
     <TabContext value={selectedTab}>
-      <LeftSubNav
-        orientation={isSmallScreen ? 'horizontal' : 'vertical'}
-        centered={isSmallScreen}
-        withBackground
-        onChange={handleChange}
-      >
+      <TabNav withBackground isHorizontal={isMobile} onChange={handleChange}>
         <Tab
           value={MeetupTabsEnum.EXPLORE}
           // @ts-ignore
           href={urlJoin('community', 'meetups', MeetupTabsEnum.EXPLORE)}
-          label={
-            <Typography component="span">
-              <Trans id="community.meetups.explore-label">Explore</Trans>
-            </Typography>
-          }
+          label={<Trans id="community.meetups.explore-label">Explore</Trans>}
         />
         <Tab
           value={MeetupTabsEnum.GOING}
           // @ts-ignore
           href={urlJoin('community', 'meetups', MeetupTabsEnum.GOING)}
-          label={
-            <Typography component="span">
-              <Trans id="community.meetups.going-label">Going</Trans>
-            </Typography>
-          }
+          label={<Trans id="community.meetups.going-label">Going</Trans>}
         />
         <Tab
           value={MeetupTabsEnum.HOSTING}
           // @ts-ignore
           href={urlJoin('community', 'meetups', MeetupTabsEnum.HOSTING)}
-          label={
-            <Typography component="span">
-              <Trans id="community.meetups.hosting-label">Hosting</Trans>
-            </Typography>
-          }
+          label={<Trans id="community.meetups.hosting-label">Hosting</Trans>}
         />
-      </LeftSubNav>
+      </TabNav>
 
-      {isSmallScreen ? (
+      {isMobile ? (
         <Fab
           variant="extended"
           color="primary"
@@ -116,7 +95,6 @@ export function MeetupsTabs() {
           <Trans id="community.meetups.schedule">Schedule</Trans>
         </Button>
       )}
-
     </TabContext>
   );
 }

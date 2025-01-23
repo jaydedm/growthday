@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import Tooltip, { TooltipProps } from '@mui/material/Tooltip';
 import { styled } from '@mui/material/styles';
@@ -11,9 +11,9 @@ export const StyledTooltip = styled(({ className, ...props }: TooltipProps) => (
     color: theme.palette.common.white,
     fontSize: '1rem',
     border: `1px solid ${theme.palette.divider}`,
-    padding: '10px',
+    padding: '8px 12px'
   },
   [`& .MuiTooltip-arrow`]: {
-    color: 'rgba(0,0,0,0.8)',
-  },
+    color: 'rgba(0,0,0,0.8)'
+  }
 }));

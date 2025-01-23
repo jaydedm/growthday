@@ -5,18 +5,15 @@ import { EntityComments } from '@/app/[lang]/(shell)/learn/components/comments/e
 import { Trans } from '@lingui/macro';
 import TabContext from '@mui/lab/TabContext';
 import TabPanel from '@mui/lab/TabPanel';
-import { useMediaQuery } from '@mui/material';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Grid from '@mui/material/Grid';
-import { useTheme } from '@mui/material/styles';
 import Tab from '@mui/material/Tab';
-import Typography from '@mui/material/Typography';
 import dynamic from 'next/dynamic';
 import { SyntheticEvent, useCallback, useState } from 'react';
-import { TabsEnum, TabsEntityId } from './components/thread'
-import { ChatThread } from './components/thread'
-import { LeftSubNav } from '../../components/left-subnav';
+import { TabsEnum, TabsEntityId } from './components/thread';
+import { ChatThread } from './components/thread';
+import { TabNav } from '../../components/tab-nav';
 
 const CreateComment = dynamic(
   () =>
@@ -26,9 +23,32 @@ const CreateComment = dynamic(
   { ssr: false }
 );
 
-export default function ChatPage({ }) {
-  const theme = useTheme();
-  const isMediumScreen = useMediaQuery(theme.breakpoints.up('md'));
+export function ChatTabs({
+  isMobile,
+  onChange
+}: {
+  isMobile?: boolean;
+  onChange: (event: SyntheticEvent, newValue: TabsEnum) => void;
+}) {
+  return (
+    <TabNav onChange={onChange} withBackground isHorizontal={isMobile}>
+      <Tab
+        label={<Trans id="community.chat.tabs.general">General</Trans>}
+        value={TabsEnum.General}
+      />
+      <Tab
+        label={<Trans id="community.chat.tabs.CHPC">CHPC</Trans>}
+        value={TabsEnum.CHPC}
+      />
+      <Tab
+        label={<Trans id="community.chat.tabs.ULTRA">ULTRA</Trans>}
+        value={TabsEnum.ULTRA}
+      />
+    </TabNav>
+  );
+}
+
+export default function ChatPage({}) {
   const [selectedTab, setSelectedTab] = useState<TabsEnum>(TabsEnum.General);
 
   const handleChange = useCallback((_: SyntheticEvent, newValue: TabsEnum) => {
@@ -39,66 +59,17 @@ export default function ChatPage({ }) {
 
   return (
     <TabContext value={selectedTab}>
-      <Grid container gap={3}>
-        <Grid
-          item
-          sx={{
-            flex: {
-              xs: '0 0 100%',
-              md: '0 0 200px'
-            }
-          }}
-        >
-          <LeftSubNav
-            onChange={handleChange}
-            withBackground
-            orientation={isMediumScreen ? 'vertical' : 'horizontal'}
-          >
-            <Tab
-              disableRipple
-              label={
-                <Typography
-                  component="span"
-                  data-testid="community-feed-title"
-                >
-                  <Trans id="community.chat.tabs.general">General</Trans>
-                </Typography>
-              }
-              value={TabsEnum.General}
-            />
-            <Tab
-              disableRipple
-              label={
-                <Typography
-                  data-testid="community-chat-title"
-                  component="span"
-                >
-                  <Trans id="community.chat.tabs.CHPC">CHPC</Trans>
-                </Typography>
-              }
-              value={TabsEnum.CHPC}
-            />
-            <Tab
-              disableRipple
-              label={
-                <Typography
-                  data-testid="community-meetup-title"
-                  component="span"
-                >
-                  <Trans id="community.chat.tabs.ULTRA">ULTRA</Trans>
-                </Typography>
-              }
-              value={TabsEnum.ULTRA}
-            />
-          </LeftSubNav>
+      <Grid container gap={3} position={'relative'}>
+        <Grid xs={12} lg={2.5} top={0}>
+          {/*Rendering different versions of tabs for mobile vs desktop makes sure layout shift doesn't happen on server side*/}
+          <Box display={{ xs: 'none', lg: 'block' }}>
+            <ChatTabs onChange={handleChange} />
+          </Box>
+          <Box justifyContent="center" display={{ xs: 'flex', lg: 'none' }}>
+            <ChatTabs onChange={handleChange} isMobile />
+          </Box>
         </Grid>
-        <Grid
-          item
-          xs
-          sx={{
-            flex: '1 1 auto'
-          }}
-        >
+        <Grid flex={1}>
           <Box>
             <TabPanel value={TabsEnum.General} sx={{ p: 0 }}>
               <Card

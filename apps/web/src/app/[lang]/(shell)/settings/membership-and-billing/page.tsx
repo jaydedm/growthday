@@ -38,7 +38,6 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
         <Stack direction="column" spacing={2}>
           <Stack
             direction={{ xs: 'column', md: 'row' }}
-            alignItems="flex-end"
             justifyContent="space-between"
           >
             <Box>
@@ -61,12 +60,14 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
                 </Trans>
               </Typography>
             </Box>
-            <Suspense>
-              <SubscriptionUpgradeButton
-                id="change-plan-button"
-                parentId="membership-and-billing"
-              />
-            </Suspense>
+            <Box alignSelf="flex-end">
+              <Suspense>
+                <SubscriptionUpgradeButton
+                  id="change-plan-button"
+                  parentId="membership-and-billing"
+                />
+              </Suspense>
+            </Box>
           </Stack>
           <CurrentSubscriptionInfo />
         </Stack>

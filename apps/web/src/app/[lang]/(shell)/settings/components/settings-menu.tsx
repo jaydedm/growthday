@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import urlJoin from 'proper-url-join';
 import { useCallback, useMemo, useState, SyntheticEvent } from 'react';
 import { UserProfilePreview } from '../../profile/components/user-profile-preview';
-import { LeftSubNav } from '../../components/left-subnav';
+import { TabNav } from '../../components/tab-nav';
 
 /**
  * Represents a list of menu items for the settings menu.
@@ -29,7 +29,9 @@ const menuItems = [
   },
   {
     id: 'referral-program',
-    label: <Trans id="settings.menu.referral-program">Ambassador Program</Trans>,
+    label: (
+      <Trans id="settings.menu.referral-program">Ambassador Program</Trans>
+    ),
     link: '/referral'
   },
   {
@@ -80,36 +82,13 @@ export function SettingsMenu({ isMobile = false }: SettingsMenuProps) {
     <>
       {!isMobile && <UserProfilePreview />}
       <TabContext value={selectedTab}>
-        <LeftSubNav
-          variant="scrollable"
-          scrollButtons="auto"
-          orientation={isMobile ? 'horizontal' : 'vertical'}
-          sx={{ pb: isMobile ? 0 : 2 }}
-          onChange={handleChange}
-        >
+        <TabNav isHorizontal={isMobile} onChange={handleChange}>
           {menuItems.map(({ label, id, link: baseLink }) => {
             const href = urlJoin('settings', baseLink);
 
-            return (
-              <Tab
-                sx={
-                  !isMobile
-                    ? {
-                      padding: `8px 16px`,
-                      alignItems: 'flex-start',
-                      minHeight: 0,
-                      textAlign: 'left'
-                    }
-                    : {}
-                }
-                value={id}
-                key={id}
-                label={label}
-                href={href}
-              />
-            );
+            return <Tab value={id} key={id} label={label} href={href} />;
           })}
-        </LeftSubNav>
+        </TabNav>
       </TabContext>
     </>
   );

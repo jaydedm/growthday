@@ -70,10 +70,7 @@ export function EntityComments({
   };
 
   return (
-    <Stack
-      direction="column"
-      position="relative"
-    >
+    <Stack direction="column" position="relative">
       {children}
       <Stack direction="column">
         {isLoading && <EntityCommentSkeleton />}
@@ -99,7 +96,7 @@ export function EntityComments({
           )
         ) : (
           <InfiniteLoader
-            my={8}
+            py={4}
             hasMore={hasNextPage}
             loadMore={fetchNextPage}
             isLoading={isLoading || isFetchingNextPage}

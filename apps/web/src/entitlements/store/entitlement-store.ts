@@ -22,6 +22,7 @@ export const entitlementsStore = createStore('entitlements')<EntitlementStore>({
   isRefreshingEntitlements: false
 }).extendActions((set) => ({
   resetState: () => {
+    set.devOpen(false);
     set.devOverride(false);
     set.devOpen(false);
     set.devEntitlements([]);

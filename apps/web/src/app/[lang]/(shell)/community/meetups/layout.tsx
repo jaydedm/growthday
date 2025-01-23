@@ -7,8 +7,12 @@ export default function MeetupsFeedLayout({ children }: LayoutProps) {
   return (
     <Grid container gap={3} position={'relative'}>
       <Grid xs={12} lg={2.5} top={0}>
-        <Box>
+        {/*Rendering different versions of tabs for mobile vs desktop makes sure layout shift doesn't happen on server side*/}
+        <Box display={{ xs: 'none', lg: 'block' }}>
           <MeetupsTabs />
+        </Box>
+        <Box justifyContent="center" display={{ xs: 'flex', lg: 'none' }}>
+          <MeetupsTabs isMobile />
         </Box>
       </Grid>
       <Grid flex={1}>{children}</Grid>

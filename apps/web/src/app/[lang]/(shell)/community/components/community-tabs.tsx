@@ -44,7 +44,6 @@ export function CommunityTabs({}) {
         value={activeTab}
       >
         <Tab
-          disableRipple
           href="/community/feed"
           label={
             <Typography
@@ -58,7 +57,6 @@ export function CommunityTabs({}) {
           value={TabsEnum.Feed}
         />
         <Tab
-          disableRipple
           href="/community/chat"
           label={
             <Typography
@@ -72,7 +70,6 @@ export function CommunityTabs({}) {
           value={TabsEnum.Chat}
         />
         <Tab
-          disableRipple
           href="/community/meetups/explore"
           label={
             <Typography
