@@ -24,7 +24,8 @@
     "prepare": "npm run amplify-pull",
     "start": "next start",
     "test": "jest",
-    "translate": "npx tsx tools/translate.ts"
+    "translate": "npx tsx tools/translate.ts",
+    "clean-sourcemaps": "rimraf ./.vercel/output/static/_next/static/**/*.map"
   },
   "dependencies": {
     "@aws-sdk/client-cognito-identity": "^3.699.0",
@@ -207,6 +208,7 @@
     "minipass": "^7.1.2",
     "patch-package": "^8.0.0",
     "prettier": "^3.4.1",
+    "rimraf": "^6.0.1",
     "sass": "^1.81.0",
     "tablemark": "^3.1.0",
     "ts-node": "^10.9.2",
