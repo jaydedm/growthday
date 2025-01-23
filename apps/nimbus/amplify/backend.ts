@@ -115,6 +115,7 @@ import {
   configureMeetupNotificationsHandler,
   meetupNotificationsHandler
 } from './events/functions/meetup-notifications/resource';
+import { addDeletionProtection } from './addDeletionProtection';
 
 // Load .env file
 readEnv();
@@ -325,6 +326,12 @@ overrideParameterStorePermissions(
   backend.kajabiStripeWebhookHandler.resources.lambda,
   backend.kajabiWebhookHandler.resources.lambda
 );
+
+// CI env var is only set in pipeline
+/// doing this so we can still delete sandboxes
+if (process.env.CI) {
+  addDeletionProtection(backend);
+}
 
 Stack.of(backend.data).tags.setTag('billing', 'GrowthDay 3.0');
 Stack.of(strapiDataSync).tags.setTag('billing', 'GrowthDay 3.0');
