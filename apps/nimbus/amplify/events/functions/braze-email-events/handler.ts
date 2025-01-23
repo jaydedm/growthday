@@ -201,6 +201,15 @@ async function sendCustomEvent(
 ) {
   logger.info('sendCustomEvent', { emailAddress, braze_id, event, payload });
   const trackEventRequest: BrazeTrackRequest = {
+    attributes: [
+      {
+        email: emailAddress,
+        user_alias: {
+          alias_name: emailAddress,
+          alias_label: 'email'
+        }
+      }
+    ],
     events: [
       brazeTransformEvent({
         name: eventNameMapping[event] || event,
