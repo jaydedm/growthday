@@ -698,6 +698,7 @@
 		7CB485EE2CDDFB0100B9E4F1 /* CommentReplyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB485ED2CDDFB0100B9E4F1 /* CommentReplyScreen.swift */; };
 		7CB7F3752D382BF00019F794 /* ChecklistItemOptionsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB7F3742D382BF00019F794 /* ChecklistItemOptionsSheet.swift */; };
 		7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */; };
+		7CC371CD2D3794E200618E36 /* CommentListContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC371CC2D3794E200618E36 /* CommentListContentView.swift */; };
 		7CC371D22D37D34200618E36 /* SwipeActions in Frameworks */ = {isa = PBXBuildFile; productRef = 7CC371D12D37D34200618E36 /* SwipeActions */; };
 		7CC99B272D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC99B262D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift */; };
 		7CC99B292D1ABB660067B592 /* iPhoneNumberField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC99B282D1ABB650067B592 /* iPhoneNumberField.swift */; };
@@ -1522,6 +1523,7 @@
 		7CB485ED2CDDFB0100B9E4F1 /* CommentReplyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentReplyScreen.swift; sourceTree = "<group>"; };
 		7CB7F3742D382BF00019F794 /* ChecklistItemOptionsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistItemOptionsSheet.swift; sourceTree = "<group>"; };
 		7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextDivider.swift; sourceTree = "<group>"; };
+		7CC371CC2D3794E200618E36 /* CommentListContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentListContentView.swift; sourceTree = "<group>"; };
 		7CC99B262D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "iPhoneNumberField+ViewModifiers.swift"; sourceTree = "<group>"; };
 		7CC99B282D1ABB650067B592 /* iPhoneNumberField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iPhoneNumberField.swift; sourceTree = "<group>"; };
 		7CCC82212CF7782E00BFB792 /* MeetupStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupStateView.swift; sourceTree = "<group>"; };
@@ -2942,6 +2944,7 @@
 				7CB485DF2CDCAE9B00B9E4F1 /* CommentItemView.swift */,
 				7CB485E02CDCAE9B00B9E4F1 /* CommentLikeView.swift */,
 				7CB485E12CDCAE9B00B9E4F1 /* CommentListView.swift */,
+				7CC371CC2D3794E200618E36 /* CommentListContentView.swift */,
 				7CB485E22CDCAE9B00B9E4F1 /* EditCommentModal.swift */,
 			);
 			path = Comments;
@@ -3353,6 +3356,7 @@
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
 				7C1C20F32C89D72000F55C44 /* ChallengeTask.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
+				7CC371CD2D3794E200618E36 /* CommentListContentView.swift in Sources */,
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				52B9A8D02CEB720300D335AB /* PlayerSettings.swift in Sources */,
 				7C4B5F032D1ED6C800820681 /* CertificateRequest.swift in Sources */,

@@ -8,18 +8,27 @@ struct CommentReplyScreen: View {
     var threadId: String? = nil
     var parentType: CommentParentType = .entity
     var showImagePicker = false
-    var title: String = "Replies"
+    var showTitle: Bool = true
     var focusedField: FocusState<MediaActionsTextInputs?>.Binding?
     var parentComment: CommentItem? = nil
     var topPadding = 16.0
 
     var body: some View {
-        CommentListView(focusedField: focusedField, parentId: parentId,threadId:threadId, parentType:parentType, commentType: .reply, showImagePicker: showImagePicker, parentComment: parentComment)
-            .padding(.top, topPadding)
-            .padding(.bottom, 16)
-            .navigationTitle(title)
-            .id(parentId)
-            .track("Comment Reply")
+        if showTitle{
+            CommentListView(focusedField: focusedField, parentId: parentId,threadId:threadId, parentType:parentType, commentType: .reply, showImagePicker: showImagePicker, parentComment: parentComment)
+                .padding(.top, topPadding)
+                .padding(.bottom, 16)
+                .navigationTitle("Replies")
+                .id(parentId)
+                .track("Comment Reply")
+        }else{
+            CommentListView(focusedField: focusedField, parentId: parentId,threadId:threadId, parentType:parentType, commentType: .reply, showImagePicker: showImagePicker, parentComment: parentComment)
+                .padding(.top, topPadding)
+                .padding(.bottom, 16)
+                .id(parentId)
+                .track("Comment Reply")
+        }
+        
     }
 }
 

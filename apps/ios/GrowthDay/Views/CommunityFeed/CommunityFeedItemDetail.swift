@@ -49,7 +49,7 @@ struct CommunityFeedItemDetail: View {
                 threadId: item.parentId,
                 parentType: .comment,
                 showImagePicker: false,
-                title: "",
+                showTitle: false,
                 focusedField: $focusedField,
                 topPadding: 0
             )

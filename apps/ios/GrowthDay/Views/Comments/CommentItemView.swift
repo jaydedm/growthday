@@ -11,7 +11,7 @@ struct CommentItemView: View {
     @State private var profileImageInput: ImageInput? = nil
     @State private var userId: String? = nil
     @State private var badges: UserProfileBadges?
-    @State private var selectedComment: CommentItem? = nil
+    @Binding var selectedComment: CommentItem?
     @Environment(CommentListViewModel.self) private var model
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
@@ -126,35 +126,7 @@ struct CommentItemView: View {
     @ViewBuilder
     private var replyButton: some View {
         ZStack {
-            if openReplyInSheet {
-                VStack{}
-                    .sheet(isPresented:Binding(
-                        get: { selectedComment != nil },
-                        set: { _ in
-                            selectedComment = nil
-                            model.isCommentSelectedForReply = false
-                        }
-                    ) ){
-                        VStack{
-                            HStack{
-                                Spacer()
-                                Text("Comment Reply")
-                                    .typography(.heading6)
-                                Spacer()
-                            }
-                            .padding(.bottom, 8)
-                            CommentReplyScreen(
-                                parentId: selectedComment?.id ?? comment.id,
-                                threadId: model.threadId,
-                                parentType: .comment,
-                                showImagePicker: showImagePicker,
-                                parentComment: comment
-                            )
-                        }
-                        .padding(.vertical)
-                        .presentationDragIndicator(.visible)
-                    }
-            }else{
+            if !openReplyInSheet {
                 NavigationLink(
                     destination: CommentReplyScreen(
                         parentId: selectedComment?.id ?? comment.id,

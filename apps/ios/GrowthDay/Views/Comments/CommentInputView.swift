@@ -76,7 +76,7 @@ struct CommentInputView: View {
             } else {
                 TextField(commentType == .comment ? "Add a comment..." :  "Add a reply...", text: $commentText)
                     .typography(.body)
-                    .padding(.leading, 4)
+                    .padding(.leading, 8)
                     .frame(height: 40)
             }
         }
