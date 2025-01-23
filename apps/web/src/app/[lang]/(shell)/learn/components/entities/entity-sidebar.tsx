@@ -67,7 +67,7 @@ export function EntitySidebar({
   );
 
   const [value, setValue] = useState<EntityTabsEnum>(
-    hasOutline ? EntityTabsEnum.Outline : EntityTabsEnum.Notes
+    hasOutline ? EntityTabsEnum.Outline : EntityTabsEnum.Comments
   );
 
   const handleChange = (event: SyntheticEvent, newValue: EntityTabsEnum) => {
