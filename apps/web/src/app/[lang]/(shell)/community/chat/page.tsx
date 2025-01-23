@@ -23,7 +23,7 @@ const CreateComment = dynamic(
   { ssr: false }
 );
 
-export function ChatTabs({
+function ChatTabs({
   isMobile,
   onChange
 }: {
