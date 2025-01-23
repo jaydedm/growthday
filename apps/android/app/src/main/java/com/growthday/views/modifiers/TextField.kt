@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.growthday.R
 import com.growthday.utils.Identifiers
+import com.growthday.utils.getHighLightColor
 
 
 @Composable
@@ -96,8 +97,8 @@ private object TextFieldStyles {
                 focusedContainerColor = MaterialTheme.colorScheme.background,
                 unfocusedBorderColor = MaterialTheme.colorScheme.surfaceContainerLow,
                 unfocusedLabelColor = MaterialTheme.colorScheme.onBackground,
-                focusedBorderColor = MaterialTheme.colorScheme.primary,
-                focusedLabelColor = MaterialTheme.colorScheme.primary,
+                focusedBorderColor = getHighLightColor(),
+                focusedLabelColor = getHighLightColor(),
                 focusedTextColor = MaterialTheme.colorScheme.onBackground,
                 unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
                 errorTextColor = MaterialTheme.colorScheme.onSurface,

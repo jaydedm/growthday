@@ -33,6 +33,8 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
@@ -51,6 +53,7 @@ import com.growthday.services.analytics.ElementType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
+import com.growthday.utils.getHighLightColor
 import com.growthday.utils.isValidEmail
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonType
@@ -231,7 +234,7 @@ private fun ForgotPasswordButton() {
         Text(
             text = stringResource(R.string.forgot_password),
             style = typography(TextVariant.CaptionSemiBold),
-            color = MaterialTheme.colorScheme.primary,
+            color = getHighLightColor(),
             modifier = Modifier.clickable {
                 scope.launch {
                     navController.navigate(Screen.ForgotPassword.route)
@@ -261,7 +264,8 @@ private fun LogInButton() {
             .padding(vertical = 24.dp)
             .height(45.dp)
             .fillMaxWidth()
-            .testTag(Identifiers.Screens.SignIn.submitButton),
+            .testTag(Identifiers.Screens.SignIn.submitButton)
+            .semantics { contentDescription = "Submit Sign In Form" },
         enabled = (
             !isSubmitting.value &&
                 email.value.isNotBlank() &&
@@ -313,7 +317,7 @@ private fun CreateAccountButton() {
             style = typography(TextVariant.BodySmall).copy(
                 textDecoration = TextDecoration.Underline
             ),
-            color = MaterialTheme.colorScheme.primary,
+            color = getHighLightColor(),
             modifier = Modifier.clickable {
                 AnalyticsService.track(
                     Click(

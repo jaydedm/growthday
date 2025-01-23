@@ -49,6 +49,7 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.HideStatusBar
 import com.growthday.utils.Identifiers
+import com.growthday.utils.getHighLightColor
 import com.growthday.views.LogoView
 
 @Composable
@@ -156,7 +157,7 @@ fun WelcomeScreen() {
                             style = typography(TextVariant.Body).copy(
                                 textDecoration = TextDecoration.Underline
                             ),
-                            color = MaterialTheme.colorScheme.primary,
+                            color = getHighLightColor(),
                             modifier = Modifier.clickable {
                                 AnalyticsService.track(
                                     Click(
@@ -192,7 +193,7 @@ private fun TermsAndConditionsText() {
         append(stringResource(R.string.terms_message))
 
         pushStringAnnotation(tag = TERMS_TAG, annotation = TERMS_URL)
-        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.primary)) {
+        withStyle(style = SpanStyle(color = getHighLightColor())) {
             append(stringResource(R.string.terms_of_use))
         }
         pop()
@@ -206,7 +207,7 @@ private fun TermsAndConditionsText() {
         )
 
         pushStringAnnotation(tag = PRIVACY_TAG, annotation = PRIVACY_URL)
-        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.primary)) {
+        withStyle(style = SpanStyle(color = getHighLightColor())) {
             append(stringResource(R.string.privacy_policy))
         }
         pop()

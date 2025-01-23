@@ -34,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
@@ -51,6 +53,7 @@ import com.growthday.services.analytics.ElementType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
+import com.growthday.utils.getHighLightColor
 import com.growthday.utils.isValidEmail
 import com.growthday.utils.isValidPassword
 import com.growthday.views.modifiers.Button
@@ -146,7 +149,7 @@ private fun TermsAndConditionsText() {
         )
 
         pushStringAnnotation(tag = TERMS_TAG, annotation = TERMS_URL)
-        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.primary)) {
+        withStyle(style = SpanStyle(color = getHighLightColor())) {
             append(stringResource(R.string.terms_of_use))
         }
         pop()
@@ -160,7 +163,7 @@ private fun TermsAndConditionsText() {
         )
 
         pushStringAnnotation(tag = PRIVACY_TAG, annotation = PRIVACY_URL)
-        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.primary)) {
+        withStyle(style = SpanStyle(color = getHighLightColor())) {
             append(stringResource(R.string.privacy_policy))
         }
         pop()
@@ -284,7 +287,7 @@ private fun LoginButton() {
             style = typography(TextVariant.BodySmall).copy(
                 textDecoration = TextDecoration.Underline
             ),
-            color = MaterialTheme.colorScheme.primary,
+            color = getHighLightColor(),
             modifier = Modifier.clickable {
                 navController.navigate(Screen.SignIn.route)
             }
@@ -304,7 +307,8 @@ fun SignUpButton() {
             .padding(vertical = 24.dp)
             .height(45.dp)
             .fillMaxWidth()
-            .testTag(Identifiers.Screens.SignUp.submitButton),
+            .testTag(Identifiers.Screens.SignUp.submitButton)
+            .semantics { contentDescription = "Submit Sign Up Form" },
         type = ButtonType.Primary,
         enabled = (
             !isSubmitting.value &&

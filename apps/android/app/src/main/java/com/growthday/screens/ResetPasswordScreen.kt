@@ -3,6 +3,7 @@ package com.growthday.screens
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,9 +50,11 @@ import com.growthday.navigation.Screen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
+import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
+import com.growthday.utils.getHighLightColor
 import com.growthday.utils.isValidPassword
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonType
@@ -181,16 +184,18 @@ private fun ResendCodeButton() {
     val context = LocalContext.current
     val authSession = LocalAuthSession.current
     val scope = rememberCoroutineScope()
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .height(48.dp)
             .testTag(Identifiers.Screens.ResetPassword.resendCodeButton),
         horizontalArrangement = Arrangement.End
     ) {
         Text(
             text = stringResource(R.string.resend_code),
             style = typography(TextVariant.Caption),
-            color = MaterialTheme.colorScheme.primary,
+            color = getHighLightColor(),
             modifier = Modifier.clickable {
                 scope.launch {
                     authSession.sendVerificationCode(email.value)
@@ -401,7 +406,7 @@ fun AnnotatedText(
         // Clickable text
         withStyle(
             style = SpanStyle(
-                color = MaterialTheme.colorScheme.primary,
+                color = getHighLightColor(),
             )
         ) {
             append(clickableText)
