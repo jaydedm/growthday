@@ -111,8 +111,13 @@ struct EmailSignupScreen: View {
             try await authSession.signUp(email: email, password: password)
         } catch let error {
             withAnimation { hasError = true }
+            if let authError = error as? AuthError {
+                if authError.errorDescription.contains("ACCOUNT_EXISTS_ERROR") {
+                    errorMessage = "An account with this email already exists. Please log in or reset your password."
+                    return
+                }
+            }
             errorMessage = error.localizedDescription
-            return
         }
 
         isSigningUp = true;
