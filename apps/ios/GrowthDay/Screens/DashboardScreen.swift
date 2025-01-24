@@ -133,7 +133,6 @@ struct DashboardScreen: View {
                     Task {
                         streaks.addOptimisticStreak()
                         await streaks.updateStreaks()
-                        streaks.updateWeeklyStreakStatus()
                         await GrowthCoinModel.createTransaction(
                             coinsAdded: 5,
                             source: .dashboard,
