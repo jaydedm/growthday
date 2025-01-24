@@ -2,7 +2,22 @@ import { BrazeEventName, BrazeStore } from '../types/types-braze';
 import { fetchProduct, NimbusProduct } from '../client/nimbus-client';
 import { Stripe } from 'stripe';
 
-export function determineStripeEventType(
+/**
+ * Maps `customer` field from various Stripe events to customer ID.
+ */
+export function toCustomerId(
+  customer: string | Stripe.Customer | Stripe.DeletedCustomer | null
+): string {
+  const customerId = typeof customer === 'string' ? customer : customer?.id;
+
+  if (!customerId) {
+    throw new Error('No customer ID in webhook event');
+  }
+
+  return customerId;
+}
+
+export function toBrazeEventTypeForPurchase(
   invoice: Stripe.Invoice,
   subscription: Stripe.Subscription | null
 ): BrazeEventName | null {
@@ -41,6 +56,28 @@ export function determineStripeEventType(
   // Case 4: Renewal invoice
   else if (billingReason === 'subscription_cycle') {
     return BrazeEventName.RENEWAL;
+  }
+
+  return null;
+}
+
+export function toBrazeEventTypeForUpdate(
+  subscription: Stripe.Subscription,
+  stripeEventType: Stripe.Event.Type
+): BrazeEventName | null {
+  if (stripeEventType === 'customer.subscription.deleted') {
+    if (subscription.trial_end) {
+      // Case 1: Trial cancelled
+      return BrazeEventName.TRIAL_CANCELLED;
+    } else if (subscription.status === 'canceled') {
+      // Case 2: Non-trial subscription cancelled
+      return BrazeEventName.CANCELLATION;
+    } else {
+      // Case 3: Non-trial subscription cancelled
+      return BrazeEventName.EXPIRATION;
+    }
+  } else if (subscription.cancel_at_period_end) {
+    return BrazeEventName.CANCELLATION;
   }
 
   return null;

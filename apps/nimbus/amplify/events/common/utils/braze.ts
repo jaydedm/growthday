@@ -122,6 +122,7 @@ export function determineSubscriptionStatus(
   try {
     // Check if subscription will not renew
     const willNotRenew = subscription.cancel_at_period_end;
+    const trialEnd = subscription.trial_end;
 
     // Get current timestamp for comparison
     const now = Math.floor(Date.now() / 1000);
@@ -158,6 +159,10 @@ export function determineSubscriptionStatus(
       }
 
       case 'canceled':
+        return trialEnd
+          ? MembershipStatus.CANCELLED_TRIAL
+          : MembershipStatus.CANCELLED;
+
       case 'unpaid': {
         return MembershipStatus.EXPIRED;
       }

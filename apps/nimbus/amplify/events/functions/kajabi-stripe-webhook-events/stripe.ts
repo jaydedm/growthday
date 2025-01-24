@@ -9,8 +9,7 @@ import {
   BrazeCustomEvent,
   BrazeEventName,
   BrazePurchase,
-  BrazeStore,
-  BrazeUserAttributes
+  BrazeStore
 } from '../../common/types/types-braze';
 import { logger } from './handler';
 import { getSSMParameter } from '../../common/utils/ssm-utils';
@@ -23,8 +22,7 @@ import { postBrazeUserTrack } from '../../common/client/braze-client';
 import { isVideoOrAudioProduct } from '../../common/entitlements';
 import { UserProfile } from '../../common/types/types-cognito';
 import {
-  determineStripeEventType,
-  getMetadata,
+  toBrazeEventTypeForPurchase,
   mapInvoiceToProduct,
   mapSubscriptionToProduct
 } from '../../common/utils/stripe';
@@ -264,7 +262,7 @@ function generateEvents(
 ) {
   const eventType = isManualInvoice
     ? BrazeEventName.NON_SUBSCRIPTION_PURCHASE
-    : determineStripeEventType(invoice, subscription);
+    : toBrazeEventTypeForPurchase(invoice, subscription);
 
   const events: {
     purchaseEvents: BrazePurchase[];
