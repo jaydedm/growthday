@@ -132,6 +132,7 @@ class MediaPlayerModel {
             return
         }
         AVPlayerInstance.play()
+        self.AVPlayerInstance.rate = speed
         isPlaying = true
         addPlaybackIntervalObserver()
     }
