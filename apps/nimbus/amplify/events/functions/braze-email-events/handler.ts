@@ -147,12 +147,6 @@ async function processBrazeEvent(
 async function lookupBrazeUser(emailAddress: string, logger: Logger) {
   const brazeExportRequest: BrazeExportUserRequest = {
     email_address: emailAddress,
-    user_aliases: [
-      {
-        alias_name: emailAddress,
-        alias_label: 'email'
-      }
-    ],
     fields_to_export: ['external_id', 'braze_id', 'email', 'phone']
   };
 
