@@ -55,8 +55,8 @@ struct ForgotPasswordScreen: View {
     
     func handleResetPassword() async {
         form.resetValidations()
-        form.validateEmail()
-
+        guard form.validateEmail() else { return }
+        
         Task {
             do {
                 try await authSession.resetPassword(email: form.email)
@@ -77,6 +77,12 @@ struct ForgotPasswordScreen: View {
                 {
                     form.errorMessage =
                         "A user with this email address was not found"
+                    return
+                }
+                if error.errorDescription.contains(
+                     "validation error detected")
+                {
+                    form.errorMessage = "Please enter a valid email address"
                     return
                 }
 

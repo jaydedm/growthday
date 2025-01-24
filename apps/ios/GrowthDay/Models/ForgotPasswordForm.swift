@@ -42,12 +42,13 @@ class ForgotPasswordForm {
         }
     }
     
-    func validateEmail() {
+    func validateEmail() -> Bool{
         if !Validators.validateEmail(email) {
             withAnimation { hasError = true }
-            errorMessage = "Please enter an email"
-            return
+            errorMessage = "Please enter a valid email address"
+            return false
         }
+        return true
     }
     
     func resetValidations() {
