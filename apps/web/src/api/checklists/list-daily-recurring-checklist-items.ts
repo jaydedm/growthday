@@ -1,9 +1,6 @@
 import { GraphqlClient } from '@/libs/amplify/types';
 import { ItemFrequency } from '@/__generated__/API';
-import {
-  ChecklistItem,
-  ListDailyRecurringChecklistItemsResult
-} from './types';
+import { ChecklistItem, ListDailyRecurringChecklistItemsResult } from './types';
 import { listRecurringChecklistItemsQuery } from './string-queries';
 import { throwGraphqlError } from '@/utils/throw-graphql-error';
 
@@ -16,24 +13,24 @@ export async function listDailyRecurringChecklistItems(
   graphqlClient: GraphqlClient,
   userId: string
 ) {
-  let keepFetchingChecklistItems = true;
   let checklistItems: ChecklistItem[] = [];
-  let nextToken: string | null;
+  let nextToken: string | null = null;
 
-  while (keepFetchingChecklistItems) {
-    const response = await graphqlClient.graphql({
-      query: listRecurringChecklistItemsQuery(),
-      variables: { owner: userId, frequency: ItemFrequency.DAILY }
-    }) as ListDailyRecurringChecklistItemsResult;
+  do {
+    const response = (await graphqlClient.graphql({
+      query: listRecurringChecklistItemsQuery,
+      variables: { owner: userId, frequency: ItemFrequency.DAILY, nextToken }
+    })) as ListDailyRecurringChecklistItemsResult;
 
     throwGraphqlError(response.errors);
 
-    checklistItems = [...checklistItems, ...response.data.listChecklistItemByOwnerAndFrequencyAndWeekday.items];
-    nextToken = response.data.listChecklistItemByOwnerAndFrequencyAndWeekday.nextToken;
-    if (!nextToken) {
-      keepFetchingChecklistItems = false;
-    }
-  }
+    checklistItems = [
+      ...checklistItems,
+      ...response.data.listChecklistItemByOwnerAndFrequencyAndWeekday.items
+    ];
+    nextToken =
+      response.data.listChecklistItemByOwnerAndFrequencyAndWeekday.nextToken;
+  } while (nextToken);
 
   return checklistItems;
 }
