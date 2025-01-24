@@ -3,12 +3,13 @@ import SwiftUI
 
 struct DashboardStreakCard: View {
     @Environment(Streaks.self) private var streaks
+    var horizontalPadding = 20.0
     
     var body: some View {
         NavigationLink(destination: LeaderboardScreen()) {
             VStack {
                 HStack {
-                    HStack(spacing: 12) {
+                    HStack(spacing: 6) {
                         Text("\(streaks.activeCount)")
                             .typography(.heading5)
                             .foregroundColor(.textPrimary)
@@ -55,7 +56,7 @@ struct DashboardStreakCard: View {
                 }
             }
             .frame(height: 60)
-            .padding(.horizontal, 20)
+            .padding(.horizontal, horizontalPadding)
             .background(.elevation1)
         }
     }

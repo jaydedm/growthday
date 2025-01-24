@@ -18,29 +18,79 @@ class GrowthLoop {
     
     @MainActor
     func complete(_ step: GrowthLoopStep) {
+        // Stop if the step is already complete
         guard completionStatus[step] != .complete else { return }
         trackTaskProgress(step, status: .taskCompleted)
         completionStatus[step] = .complete
-        let stepItem = dashboardCards.first(where: { $0.order == step.order })
+        
+        // Ensure we have the matching dashboard card
+        guard let stepItem = dashboardCards.first(where: { $0.order == step.order }) else {
+            return
+        }
         
         Task {
-            if var dashboardProgress = await DashboardProgress.get(),
-               let index = dashboardProgress.children?.firstIndex(where: { $0.parentId == stepItem?.id }) {
-                
-                dashboardProgress.children?[index].completeTime = Temporal.DateTime.now()
-                
-                let isGrowthLoopComplete = dashboardProgress.children?.allSatisfy({ $0.completeTime != nil }) ?? false
-                
-                if isGrowthLoopComplete {
-                    dashboardProgress.completeTime = Temporal.DateTime.now()
-                    isShowingCompletionAlert = true
-                }
-                
-                if let response = await DashboardProgress.update(dashboardProgress) {
-                    updateProgressCache(response.children)
+            // Try to load existing progress; if none, create it
+            var dashboardProgress = await DashboardProgress.get()
+            if dashboardProgress == nil {
+                dashboardProgress = await newDashboardProgress()
+            }
+            
+            guard var dashboardProgress = dashboardProgress else { return }
+            
+            
+            // If there are no children, create a new dashboard progress
+            if (dashboardProgress.children?.isEmpty ?? true) {
+                let newDashboardProgress = await newDashboardProgress()
+                dashboardProgress.children = newDashboardProgress.children
+            }
+            
+            var childIndex = dashboardProgress.children?.firstIndex {
+                $0.parentId == stepItem.id
+            }
+            
+            // If not found, try creating a new dashboard progress and re-check
+            if childIndex == nil {
+                let newDashboardProgress = await newDashboardProgress()
+                dashboardProgress.children = newDashboardProgress.children  // Reassign children
+                childIndex = dashboardProgress.children?.firstIndex {
+                    $0.parentId == stepItem.id
                 }
             }
+            
+            guard let index = childIndex else { return }
+            
+            // Mark child's step as complete
+            dashboardProgress.children?[index].completeTime = Temporal.DateTime.now()
+            
+            // Check if all child steps are complete
+            let isGrowthLoopComplete = dashboardProgress.children?.allSatisfy {
+                $0.completeTime != nil
+            } ?? false
+            
+            if isGrowthLoopComplete {
+                dashboardProgress.completeTime = Temporal.DateTime.now()
+                isShowingCompletionAlert = true
+            }
+            
+            // Update the dashboard progress remotely with retry logic
+            await updateDashboardProgressWithRetry(dashboardProgress, maxRetries: 3, delay: 2)
         }
+    }
+    
+    @MainActor
+    private func updateDashboardProgressWithRetry(_ dashboardProgress: DashboardProgress, maxRetries: Int, delay: UInt64) async {
+        var retries = 0
+        while retries < maxRetries {
+            if let response = await DashboardProgress.update(dashboardProgress) {
+                updateProgressCache(response.children)
+                return
+            }
+            retries += 1
+            if retries < maxRetries {
+                try? await Task.sleep(nanoseconds: delay * 1_000_000_000)
+            }
+        }
+        print("Failed to update dashboard progress after \(maxRetries) retries.")
     }
     
     @MainActor

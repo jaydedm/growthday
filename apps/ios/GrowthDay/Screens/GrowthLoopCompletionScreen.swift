@@ -20,7 +20,7 @@ struct GrowthLoopCompletionScreen: View {
             
             HStack{
                 Spacer()
-                DashboardStreakCard()
+                DashboardStreakCard(horizontalPadding: 8.0)
                     .shadow(color: Color.black.opacity(0.1), radius: 10, x: 0, y: 2)
                     .padding(.bottom, 32)
                 Spacer()
