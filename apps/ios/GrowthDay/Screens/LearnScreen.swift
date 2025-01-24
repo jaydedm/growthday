@@ -27,9 +27,10 @@ struct LearnScreen: View {
                     LearnShelf(items: learnData.popular, title: "Popular", id: "recommendations-entity-carousel", showAll: false)
                     LearnShelf(items: learnData.masterclass, title: "Masterclass Series", tag: .masterclass)
                     LearnShelf(items: learnData.challenges, title: "Challenges", height: 381)
-                    LearnShelf(items: learnData.ultra, title: "ULTRA", tag: .ultra)
+                    LearnShelf(items: learnData.ultra, title: "ULTRA Courses", tag: .ultra)
                     LearnShelf(items: learnData.ultraReplays, title: "ULTRA Replays", tag: .ultra)
-                    LearnShelf(items: learnData.chpc, title: "CHPC", tag: .chpc)
+                    LearnShelf(items: learnData.chpc, title: "CHPC Courses", tag: .chpc)
+                    LearnShelf(items: learnData.chpcReplays, title: "CHPC Replays", tag: .chpc)
                 }
             }
         }

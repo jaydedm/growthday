@@ -12,6 +12,7 @@ import Amplify
     var challenges: [any Searchable] = []
     var events: [any Searchable] = []
     var chpc: [any Searchable] = []
+    var chpcReplays: [any Searchable] = []
     var ultra: [any Searchable] = []
     var ultraReplays: [any Searchable] = []
     var recommendationId: String?
@@ -71,6 +72,10 @@ import Amplify
         
         if let chpcResults = response?.chpc {
             chpc = getConcreteModels(for: chpcResults)
+        }
+        
+        if let chpcReplaysResults = response?.chpcReplays {
+            chpcReplays = getConcreteModels(for: chpcReplaysResults)
         }
         
         if let ultraResults = response?.ultra {

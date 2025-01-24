@@ -32,6 +32,7 @@ extension GraphQLRequest {
           masterClass: \(browseEntities(for: .course, tags: ["masterclass"], userEntitlements: userEntitlements))
           challenges: \(browseEntities(for: .challenge, userEntitlements: userEntitlements))
           chpc: \(browseEntities(for: .course, tags: ["chpc"], userEntitlements: userEntitlements))
+          chpcReplays: \(browseEntities(for: .replay, tags: ["chpc"], userEntitlements: userEntitlements))
           ultra: \(browseEntities(for: .course, tags: ["ultra"], userEntitlements: userEntitlements))
           ultraReplays: \(browseEntities(for: .replay, tags: ["ultra"], sortField: "startTime", userEntitlements: userEntitlements))
         }
@@ -162,6 +163,7 @@ struct LearnScreenDeferredResponse: Codable {
     var masterclass: searchResults?
     var challenges: searchResults
     var chpc: searchResults?
+    var chpcReplays: searchResults?
     var ultra: searchResults?
     var ultraReplays: searchResults?
 }
