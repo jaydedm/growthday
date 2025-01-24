@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -99,6 +100,7 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.dailyFireDarkOrange
 import com.growthday.styles.dailyFirelightOrange
 import com.growthday.styles.typography
+import com.growthday.utils.AnimatedVisibilityByKeyboardState
 import com.growthday.utils.HideNavigationBar
 import com.growthday.utils.KeepScreenIdle
 import com.growthday.utils.KeepScreenOn
@@ -237,6 +239,7 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                     enabled = !isBricked
                 )
                 .padding(top = topPadding.coerceAtLeast(0.dp))
+                .imePadding()
         ) {
             Crossfade(
                 targetState = dragProgress > 0.45f,
@@ -547,11 +550,15 @@ private fun DefaultPlayer() {
         if (!controlsOverlayVisible || isLiveEvent) {
             PlaybackProgressIndicator(modifier = Modifier.height(4.dp))
         }
-        Spacer(modifier = Modifier.padding(8.dp))
-        TitleText()
-        Spacer(modifier = Modifier.padding(2.dp))
-        ContentDescription()
-        Spacer(Modifier.padding(4.dp))
+        AnimatedVisibilityByKeyboardState {
+            Column {
+                Spacer(modifier = Modifier.padding(8.dp))
+                TitleText()
+                Spacer(modifier = Modifier.padding(2.dp))
+                ContentDescription()
+                Spacer(Modifier.padding(4.dp))
+            }
+        }
     }
 }
 

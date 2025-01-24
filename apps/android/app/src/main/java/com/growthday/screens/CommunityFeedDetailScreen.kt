@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -43,6 +41,7 @@ import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.DataDogService
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.onCommentUpdateSubscriptionById
+import com.growthday.utils.AnimatedVisibilityByKeyboardState
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.comments.RepliesListView
 import com.growthday.views.community.CommunityFeedCardHeader
@@ -108,31 +107,33 @@ fun CommunityFeedDetailScreen() {
         )
     }
 
-    updatedItem?.let {
-        Scaffold(
-            topBar = {
-                Row(
-                    modifier = Modifier
-                        .height(44.dp)
-                        .fillMaxWidth()
-                ) {
-                    IconButton(onClick = { authNavController.popBackStack() }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.back),
-                            tint = MaterialTheme.colorScheme.onBackground,
-                        )
-                    }
+    Scaffold(
+        modifier = Modifier
+            .fillMaxSize()
+            .imePadding(),
+        topBar = {
+            Row(
+                modifier = Modifier
+                    .height(44.dp)
+                    .fillMaxWidth()
+            ) {
+                IconButton(onClick = { authNavController.popBackStack() }) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.back),
+                        tint = MaterialTheme.colorScheme.onBackground,
+                    )
                 }
             }
-        ) { paddingValues ->
-            Column(
-                modifier = Modifier
-                    .padding(top = paddingValues.calculateTopPadding())
-                    .fillMaxSize()
-                    .imePadding()
-            ) {
-                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+        }
+    ) { paddingValues ->
+        Column(
+            modifier = Modifier
+                .padding(top = paddingValues.calculateTopPadding())
+                .fillMaxSize()
+        ) {
+            AnimatedVisibilityByKeyboardState(animationDurationInMillis = 75) {
+                Column {
                     Box(modifier = Modifier.padding(16.dp)) {
                         CommunityFeedCardHeader(item = updatedItem, viewModel = viewModel)
                     }
@@ -156,39 +157,39 @@ fun CommunityFeedDetailScreen() {
                     Box(modifier = Modifier.padding(16.dp)) {
                         CommunityFeedComment(item = updatedItem.communityItem)
                     }
-
-                    HorizontalDivider()
-
-                    CommunityFeedItemActions(
-                        item = updatedItem,
-                        navigateToEntity = {
-                            coroutineScope.launch {
-                                viewModel.navigateToEntity(
-                                    entityId = updatedItem.communityItem?.entityInfo?.entityId,
-                                    player = player,
-                                    context = context,
-                                    paywallProvider = paywallProvider
-                                )
-                            }
-                        },
-                        navigateToDetails = {},
-                        isReply = true,
-                        likeComment = viewModel::likeComment,
-                        unLikeComment = viewModel::unlikeComment
-                    )
-
-                    HorizontalDivider()
                 }
-
-                RepliesListView(
-                    parentId = updatedItem.communityItem?.commentId.orEmpty(),
-                    threadId = updatedItem.communityItem?.parentId.orEmpty(),
-                    showImagePicker = false,
-                    profileId = viewModel.selfPublicProfileId,
-                    avatar = viewModel.userAvatar,
-                    navigateToPublicProfile = {}
-                )
             }
+
+            HorizontalDivider()
+
+            CommunityFeedItemActions(
+                item = updatedItem,
+                navigateToEntity = {
+                    coroutineScope.launch {
+                        viewModel.navigateToEntity(
+                            entityId = updatedItem.communityItem?.entityInfo?.entityId,
+                            player = player,
+                            context = context,
+                            paywallProvider = paywallProvider
+                        )
+                    }
+                },
+                navigateToDetails = {},
+                isReply = true,
+                likeComment = viewModel::likeComment,
+                unLikeComment = viewModel::unlikeComment
+            )
+
+            HorizontalDivider()
+
+            RepliesListView(
+                parentId = updatedItem.communityItem?.commentId.orEmpty(),
+                threadId = updatedItem.communityItem?.parentId.orEmpty(),
+                showImagePicker = false,
+                profileId = viewModel.selfPublicProfileId,
+                avatar = viewModel.userAvatar,
+                navigateToPublicProfile = {}
+            )
         }
     }
 }

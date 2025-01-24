@@ -66,8 +66,7 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
             Modifier
                 .fillMaxWidth()
                 .fillMaxHeight()
-                .navigationBarsPadding()
-                .imePadding(),
+                .navigationBarsPadding(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
@@ -98,7 +97,6 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
                 .fillMaxHeight(),
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.Start
-
         ) {
             if (currentMediaItem?.mediaId != null) {
                 currentMediaItem?.getCustomMetadata()?.let { meta ->
@@ -122,8 +120,7 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .fillMaxHeight()
-                .imePadding(),
+                .fillMaxHeight(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
