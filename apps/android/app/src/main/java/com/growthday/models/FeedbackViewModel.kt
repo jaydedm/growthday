@@ -35,7 +35,7 @@ class FeedbackViewModel @Inject constructor(
     private var _growthCoinTransactionModel = GrowthCoinTransactionModel()
 
     val feedbackFeatureCategories = listOf(
-        "Home", "Journal", "Life scores", "Checklist", "Challenges", "Learn",
+        "Home", "Journal", "Life Scores", "Checklists", "Challenges", "Learn",
         "Community", "Profile", "Notes", "Notifications", "Other issue"
     )
 

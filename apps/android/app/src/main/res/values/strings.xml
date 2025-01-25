@@ -79,6 +79,7 @@
   <string name="image_added">Images added successfully!</string>
   <string name="image_deleted">Images deleted successfully!</string>
   <string name="inappropriate_content">Inappropriate Content</string>
+  <string name="general_feedback">General feedback</string>
   <string name="journal">Journal</string>
   <string name="journal_label">Journal</string>
   <string name="journal_submitted">Journal Submitted</string>

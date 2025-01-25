@@ -10,7 +10,7 @@ import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
 
 const supportTopics = [
   {
-    value: 'General Question',
+    value: 'General question',
     label: (
       <Trans id="feedback.support.form.generalQuestion">General Question</Trans>
     )

@@ -39,7 +39,7 @@ fun FeedbackTab(
     val focusManager = LocalFocusManager.current
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
 
-    val feedbackCategories = listOf(stringResource(R.string.feature_suggestion), stringResource(R.string.inappropriate_content))
+    val feedbackCategories = listOf(stringResource(R.string.feature_suggestion), stringResource(R.string.general_feedback))
     val featureSuggestionString = stringResource(R.string.feature_suggestion)
 
         Column(

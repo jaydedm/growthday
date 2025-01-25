@@ -7,7 +7,7 @@ struct FeedbackTabView: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
-    private let feedbackCategories = ["Feature suggestion", "Inappropriate Content"]
+    private let feedbackCategories = ["Feature suggestion", "General feedback"]
 
     var body: some View {
         ScrollView {
