@@ -144,7 +144,7 @@ data class PlaybackEvent(
         return RudderProperty().putValue(
             mutableMapOf<String, Any?>().apply {
                 put("session_id", playbackProperties.sessionId)
-                put("content_asset_ids", playbackProperties.contentAssetIDs ?: "null")
+                put("content_asset_id", playbackProperties.contentAssetID)
                 put("position", playbackProperties.position)
                 put("total_length", playbackProperties.totalLength ?: "null")
                 put("bitrate", playbackProperties.bitrate)

@@ -7,7 +7,6 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import com.growthday.enums.PlayerMode
-import com.growthday.extensions.getCurrentMediaItems
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.getPlaybackQuality
 import com.growthday.extensions.getPlaybackTime
@@ -342,18 +341,18 @@ class MediaPlayerAnalyticsListener(private val player: Player) : AnalyticsListen
         method: String? = null
     ): PlaybackProperties {
         player.apply {
+            val entityId = currentMediaItem?.mediaId ?: "unknown"
             val playbackQuality = getPlaybackQuality()
             val playbackTime =
                 currentTimeline.getPlaybackTime(currentMediaItemIndex, currentPosition)
             val videoPlayer = currentMediaItem?.getCustomMetadata()?.assetType?.name?.split("_")
                 ?.first()?.lowercase()
                 ?: "unknown"
-            val assetIDs: List<String> = getCurrentMediaItems().map { item -> item.mediaId }
             val mediaSessionId = MediaPlayerService.mediaSession?.id
             val props = PlaybackProperties(
-                name = eventType.name,
+                name = eventType.value,
                 sessionId = mediaSessionId ?: "unknown",
-                contentAssetIDs = assetIDs.ifEmpty { null },
+                contentAssetID = entityId,
                 position = positionOverride ?: playbackTime.positionWithAdTime,
                 seekPosition = seekPosition,
                 totalLength = playbackTime.totalLength,

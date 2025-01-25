@@ -3,7 +3,7 @@ package com.growthday.models.mediaPlayer
 data class PlaybackProperties(
     val name: String,
     val sessionId: String,
-    val contentAssetIDs: List<String>?,
+    val contentAssetID: String,
     val position: Int,
     val seekPosition: Int?,
     val totalLength: Int?,
