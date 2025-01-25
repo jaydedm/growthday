@@ -18,8 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -28,12 +26,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.storage.StorageAccessLevel
 import com.growthday.R
 import com.growthday.enums.OfferPlacement
 import com.growthday.models.ImageInput
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
+import com.growthday.utils.GrowthDayText
 import com.growthday.views.ImagePicker
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.modifiers.Button
@@ -82,17 +82,16 @@ fun JournalEditor(
                             modifier = Modifier.padding(vertical = 8.dp)
                         )
                     } else if (question.isNotEmpty()) {
-                        Text(
-                            question,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Bold
+                        GrowthDayText(
+                            text = question,
+                            style = typography(TextVariant.BodySmall),
                         )
                     }
                     Box {
                         if (responses.getOrElse(index) { "" }.isEmpty()) {
-                            Text(
-                                stringResource(R.string.journals_write_placeholder),
-                                style = MaterialTheme.typography.bodyMedium,
+                            GrowthDayText(
+                                text = stringResource(R.string.journals_write_placeholder),
+                                style = typography(TextVariant.BodySmall),
                                 modifier = Modifier.padding(vertical = 10.dp)
                             )
                         }
@@ -194,7 +193,12 @@ fun JournalEditorFooter(
                 modifier = Modifier,
                 type = ButtonType.Primary,
             ) {
-                Text(if (currentQuestionIndex < questions.size - 1) stringResource(R.string.next) else buttonLabel)
+                val text = if (currentQuestionIndex < questions.size - 1) {
+                    stringResource(R.string.next)
+                } else {
+                    buttonLabel
+                }
+                GrowthDayText(text = text)
             }
         }
     }

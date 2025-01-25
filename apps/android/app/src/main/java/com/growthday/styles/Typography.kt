@@ -14,11 +14,16 @@ val provider = GoogleFont.Provider(
     certificates = R.array.com_google_android_gms_fonts_certs
 )
 
-val fontName = GoogleFont("Inter") // NON-NLS
-
-val fontFamily = FontFamily(
+val interFont = FontFamily(
     Font(
-        googleFont = fontName,
+        googleFont = GoogleFont("Inter"),
+        fontProvider = provider
+    )
+)
+
+val merriweatherFont = FontFamily(
+    Font(
+        googleFont = GoogleFont("Merriweather"),
         fontProvider = provider
     )
 )
@@ -46,91 +51,91 @@ val textVariantStyles = mapOf(
         fontSize = 16.sp,
         fontWeight = FontWeight.Normal,
         lineHeight = 20.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.BodySmall to TextStyle(
         fontSize = 14.sp,
         fontWeight = FontWeight.Normal,
         lineHeight = 18.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.Button to TextStyle(
         fontSize = 16.sp,
         fontWeight = FontWeight.Medium,
         lineHeight = 20.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.ButtonSmall to TextStyle(
         fontSize = 14.sp,
         fontWeight = FontWeight.Medium,
         lineHeight = 18.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.Caption to TextStyle(
         fontSize = 12.sp,
         fontWeight = FontWeight.Normal,
         lineHeight = 16.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.CaptionSemiBold to TextStyle(
         fontSize = 12.sp,
         fontWeight = FontWeight.SemiBold,
         lineHeight = 16.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.OverLine to TextStyle(
         fontSize = 10.sp,
         fontWeight = FontWeight.Medium,
         lineHeight = 12.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.SubHeading1 to TextStyle(
         fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold,
         lineHeight = 30.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.SubHeading2 to TextStyle(
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
         lineHeight = 25.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.Heading1 to TextStyle(
         fontSize = 32.sp,
         fontWeight = FontWeight.ExtraBold,
         lineHeight = 40.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.Heading2 to TextStyle(
         fontSize = 24.sp,
         fontWeight = FontWeight.Bold,
         lineHeight = 32.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.Heading3 to TextStyle(
         fontSize = 20.sp,
         fontWeight = FontWeight.Bold,
         lineHeight = 26.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.Heading4 to TextStyle(
         fontSize = 18.sp,
         fontWeight = FontWeight.Bold,
         lineHeight = 26.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.Heading5 to TextStyle(
         fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold,
         lineHeight = 24.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
     TextVariant.Heading6 to TextStyle(
         fontSize = 14.sp,
         fontWeight = FontWeight.ExtraBold,
         lineHeight = 20.sp,
-        fontFamily = fontFamily
+        fontFamily = interFont
     ),
 )
 

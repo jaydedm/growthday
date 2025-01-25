@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.R
-import com.growthday.styles.fontFamily
+import com.growthday.styles.interFont
 import com.growthday.views.learn.RecentlyPlayedShelf
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonType
@@ -84,7 +84,7 @@ enum class DashboardShelf {
                 style = TextStyle(
                     fontSize = 11.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    fontFamily = fontFamily
+                    fontFamily = interFont
                 ),
                 textAlign = TextAlign.Center,
                 color = contentColor

@@ -16,9 +16,9 @@ private const val MEDIUM_SCREEN_PADDING = 32
 private const val BIG_SCREEN_PADDING = 100
 private const val EXTRA_LARGE_SCREEN_PADDING = 140
 
-private const val SMALL_SCREEN = 4.0
-private const val MEDIUM_SCREEN = 5.5
-private const val BIG_SCREEN = 6.8
+const val SMALL_SCREEN = 4.0
+const val MEDIUM_SCREEN = 5.5
+const val BIG_SCREEN = 6.8
 
 private const val FULL_PADDING_PERCENTAGE = 1.0
 private const val REDUCED_PADDING_PERCENTAGE = 0.7
@@ -64,18 +64,7 @@ fun Context.getScreenHeightByLimit(
  *   and visually appealing, even with varying numbers of rows.
  */
 fun dynamicItemPaddingByScreenSizeAndRowsLimit(context: Context, rowsLimit: Double): Dp {
-    val displayMetrics: DisplayMetrics = context.resources.displayMetrics
-
-    val screenWidthPx = displayMetrics.widthPixels
-    val screenHeightPx = displayMetrics.heightPixels
-    val xdpi = displayMetrics.xdpi
-    val ydpi = displayMetrics.ydpi
-
-    val screenWidthInches = screenWidthPx / xdpi
-    val screenHeightInches = screenHeightPx / ydpi
-    val screenDiagonalInches = sqrt(
-        (screenWidthInches * screenWidthInches + screenHeightInches * screenHeightInches)
-    )
+    val screenDiagonalInches = getScreenSize(context)
 
     val rowsPaddingPercentage = when (rowsLimit) {
         TWO_ROWS -> FULL_PADDING_PERCENTAGE
@@ -89,6 +78,22 @@ fun dynamicItemPaddingByScreenSizeAndRowsLimit(context: Context, rowsLimit: Doub
         screenDiagonalInches <= BIG_SCREEN -> (BIG_SCREEN_PADDING * rowsPaddingPercentage).dp
         else -> (EXTRA_LARGE_SCREEN_PADDING * rowsPaddingPercentage).dp
     }
+}
+
+fun getScreenSize(context: Context): Float {
+    val displayMetrics: DisplayMetrics = context.resources.displayMetrics
+
+    val screenWidthPx = displayMetrics.widthPixels
+    val screenHeightPx = displayMetrics.heightPixels
+    val xdpi = displayMetrics.xdpi
+    val ydpi = displayMetrics.ydpi
+
+    val screenWidthInches = screenWidthPx / xdpi
+    val screenHeightInches = screenHeightPx / ydpi
+    val screenDiagonalInches = sqrt(
+        (screenWidthInches * screenWidthInches + screenHeightInches * screenHeightInches)
+    )
+    return screenDiagonalInches
 }
 
 @Composable
