@@ -193,7 +193,7 @@ function RenderExternalSubscriptionInfo({
 
 export function CurrentSubscriptionInfoContent() {
   const {
-    expired: { subscriptions: expiredSubscriptions }
+    expired: { memberships: expiredSubscriptions }
   } = useStreamingUserSubscriptions();
   const { data: subscriberInfo } = useStreamGetSubscriberInfo();
   const membershipSubscription = useStreamingMembershipSubscription();
