@@ -55,7 +55,10 @@ export default async function Dashboard({
 
   const month = dayjs.tz(date, timezone).format('YYYY-MM');
   const weekDates = createWeekDates(date, timezone);
-  const startOfWeek = weekDates[0];
+  const yesterday = dayjs
+    .tz(date, timezone)
+    .subtract(1, 'day')
+    .format('YYYY-MM-DD');
 
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
@@ -65,7 +68,7 @@ export default async function Dashboard({
       getDashboardProgressQuery(graphqlClient, user.id, date)
     );
     queryClient.prefetchQuery(
-      getDashboardStreakQuery(graphqlClient, user.id, startOfWeek)
+      getDashboardStreakQuery(graphqlClient, user.id, yesterday)
     );
     queryClient.prefetchQuery(getChecklistQuery(graphqlClient, user.id, date));
     queryClient.prefetchQuery(

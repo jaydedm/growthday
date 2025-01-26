@@ -11,9 +11,10 @@ export function useSuspenseStreakInfo(date: string, weekDates: string[]) {
   const authStore = useAuthStore();
   const userId = authStore.useTracked.userId() ?? '';
   const graphqlClient = useGraphqlClient();
-  const startOfWeek = weekDates[0];
+  const yesterday = dayjs.tz(date).subtract(1, 'day').format('YYYY-MM-DD');
+
   const { data: dashboardStreaks } = useSuspenseQuery(
-    getDashboardStreakQuery(graphqlClient, userId, startOfWeek)
+    getDashboardStreakQuery(graphqlClient, userId, yesterday)
   );
 
   const currentStreakCount = useMemo(
