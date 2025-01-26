@@ -6,6 +6,8 @@ struct YouStack: View {
     let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
     let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
     @Environment(UserProfileViewModel.self) var userProfileViewModel
+    @Environment(\.modelContext) private var modelContext
+    
 
     @Binding var navigationPath: NavigationPath
 
@@ -62,6 +64,7 @@ struct YouStack: View {
                                 defaults.removePersistentDomain(forName: bundleID)
                             }
                             defaults.synchronize()
+                            clearSwiftData()
                         }
                     })
                 }
@@ -122,6 +125,17 @@ struct YouStack: View {
                     )
                 }
             }
+        }
+    }
+    
+    func clearSwiftData() {
+        do {
+            try modelContext.delete(model: UnsavedJournal.self)
+            try modelContext.delete(model: DashboardCardItemModel.self)
+            try modelContext.delete(model: DashboardProgressItemModel.self)
+            try modelContext.delete(model: BrickedMedia.self)
+        } catch {
+            print("Failed to clear Swift data: \(error.localizedDescription)")
         }
     }
 }
