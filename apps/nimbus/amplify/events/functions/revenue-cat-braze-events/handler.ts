@@ -92,7 +92,9 @@ async function mapAndProcessEvent(event: RevenueCatEventBridgeEvent) {
   });
 
   if (rcEvent !== null) {
-    await addBadges(rcEvent);
+    //TODO: temporary skip
+    //await addBadges(rcEvent);
+
     return mapToBrazeTrackEvent(rcEvent);
   }
 
