@@ -109,7 +109,7 @@ fun LearnScreen(
     val popular by learnModel.popular.observeAsState()
     val masterclass by learnModel.masterclass.observeAsState()
     val ultra by learnModel.ultra.observeAsState()
-    val chcp by learnModel.chpc.observeAsState()
+    val chpc by learnModel.chpc.observeAsState()
 
     val courseFetchStatus by learnModel.courseFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val replayFetchStatus by learnModel.replayFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
@@ -185,7 +185,7 @@ fun LearnScreen(
                     masterclassFetchStatus = masterclassFetchStatus,
                     ultra = ultra,
                     ultraFetchStatus = ultraFetchStatus,
-                    chcp = chcp,
+                    chcp = chpc,
                     chcpFetchStatus = chcpFetchStatus
                 )
             }
@@ -395,7 +395,7 @@ private fun LearnContent(
                     EntityShelfHeader(
                         hasData = chcp.isNotEmpty(),
                         status = chcpFetchStatus,
-                        title = stringResource(R.string.chcp_courses),
+                        title = stringResource(R.string.chpc_courses),
                         type = LearnType.CHPC.type
                     )
                     when (chcpFetchStatus) {

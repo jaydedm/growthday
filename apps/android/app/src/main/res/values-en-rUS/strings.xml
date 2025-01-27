@@ -51,7 +51,7 @@
   <string name="chat_label">Chat</string>
   <string name="chat_room_not_active">Chat Room not active</string>
   <string name="chat_save_message">Edit the message above. Click Save when you\'re done.</string>
-  <string name="chcp_courses">CHCP Courses</string>
+  <string name="chpc_courses">CHPC Courses</string>
   <string name="check_email_for_code">Check %1$s for a verification code.</string>
   <string name="checklist">Checklist</string>
   <string name="checklist_item_placeholder">New Task</string>

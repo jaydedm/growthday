@@ -109,7 +109,7 @@ private fun Header(learnType: LearnType) {
         LearnType.REPLAY -> stringResource(R.string.replays)
         LearnType.MASTERCLASS -> stringResource(R.string.masterclass_series)
         LearnType.ULTRA -> stringResource(R.string.ultra_courses)
-        LearnType.CHPC -> stringResource(R.string.chcp_courses)
+        LearnType.CHPC -> stringResource(R.string.chpc_courses)
     }
 
     Row(
