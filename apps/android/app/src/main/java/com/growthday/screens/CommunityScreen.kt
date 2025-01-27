@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.core.model.temporal.Temporal
 import com.growthday.R
+import com.growthday.enums.Entitlement
+import com.growthday.enums.OfferPlacement
 import com.growthday.models.CommunityViewModel
 import com.growthday.models.Meetup
 import com.growthday.models.SnackbarManager
@@ -49,6 +51,7 @@ import com.growthday.navigation.Screen
 import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.community.CommunityChatTabScreen
 import com.growthday.views.community.CommunityFeedList
 import com.growthday.views.community.CommunityMeetupTabScreen
@@ -252,6 +255,7 @@ private fun TabsSection(
     onTabSelected: (Tab) -> Unit,
 ) {
     val tabs = listOf(Tab.Feed, Tab.Chat, Tab.Meetup)
+    val paywallProvider = LocalPaywallProviderModel.current
 
     TabRow(
         selectedTabIndex = tabs.indexOf(selectedTab),
@@ -267,7 +271,22 @@ private fun TabsSection(
         tabs.forEach { tab ->
             Tab(
                 selected = selectedTab == tab,
-                onClick = { onTabSelected(tab) },
+                onClick = {
+                    if (tab == Tab.Chat) {
+                        paywallProvider.showPaywallForLockedContent(
+                            placement = OfferPlacement.MASTERY,
+                            entitlements = Entitlement.baseSubscription,
+                            validEntitlementsClickHandler = {
+                                onTabSelected(tab)
+                            },
+                            onComplete = { hasPurchased ->
+                                if (hasPurchased) onTabSelected(tab)
+                            }
+                        )
+                    } else {
+                        onTabSelected(tab)
+                    }
+                },
                 selectedContentColor = LocalContentColor.current,
                 unselectedContentColor = LocalContentColor.current.copy(alpha = 0.60f),
                 text = {
