@@ -40,7 +40,7 @@
       android:value="key_test_lEoLV0Q2GfgUB3gteXuD5gokxFanWEwG" />
     <meta-data
       android:name="io.branch.sdk.TestMode"
-      android:value="true" />
+      android:value="false" />
 
     <activity
       android:name=".MainActivity"
