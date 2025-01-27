@@ -14,6 +14,7 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { postBrazeUserTrack } from '../../common/client/braze-client';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
+import { addBadges } from './user-profile';
 
 const endpoint: string | undefined = getEnvVarBySuffix(
   process.env,
@@ -50,19 +51,7 @@ export const handler = async (sqsEvent: SQSEvent) => {
       sqsEvent.Records.map((it) => JSON.parse(it.body)).filter((it) => !!it);
 
     const brazeTrackEvents: BrazeTrackEvent[] = (
-      await Promise.all(
-        rcEventBridgeEvents.map((it) => {
-          const rcEvent = toRevenueCatEvent(it);
-
-          logger.info('RevenueCat event', {
-            rcEvent: JSON.stringify(toLogPayload(rcEvent), null, 2)
-          });
-
-          return rcEvent !== null
-            ? mapToBrazeTrackEvent(rcEvent)
-            : Promise.resolve([]);
-        })
-      )
+      await Promise.all(rcEventBridgeEvents.map(mapAndProcessEvent))
     ).flat() as BrazeTrackEvent[];
 
     const brazeRequest: BrazeTrackRequest = {
@@ -94,6 +83,21 @@ export const handler = async (sqsEvent: SQSEvent) => {
     throw error;
   }
 };
+
+async function mapAndProcessEvent(event: RevenueCatEventBridgeEvent) {
+  const rcEvent = toRevenueCatEvent(event);
+
+  logger.info('RevenueCat event', {
+    rcEvent: JSON.stringify(toLogPayload(rcEvent), null, 2)
+  });
+
+  if (rcEvent !== null) {
+    await addBadges(rcEvent);
+    return mapToBrazeTrackEvent(rcEvent);
+  }
+
+  return Promise.resolve([]);
+}
 
 function toRevenueCatEvent(
   rcEventBridgeEvent: RevenueCatEventBridgeEvent
