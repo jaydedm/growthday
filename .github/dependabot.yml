@@ -19,6 +19,8 @@ updates:
     allow:
       # Allow both direct and indirect updates for all packages
       - dependency-type: 'all'
+    ignore:
+      - dependency-name: '@opensearch-project/opensearch'
     schedule:
       interval: 'weekly'
     reviewers:
@@ -150,7 +152,7 @@ updates:
         dependency-type: 'production'
       development-dependencies:
         dependency-type: 'development'
-        
+
   - package-ecosystem: 'npm'
     directory: '/apps/shared'
     schedule:
