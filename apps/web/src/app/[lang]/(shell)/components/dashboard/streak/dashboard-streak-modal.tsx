@@ -3,6 +3,7 @@
 import { useOnUpdateDashboardStreak } from '@/api/dashboard/use-on-update-dashboard-streak';
 import { GROWTH_COINS_DASHBOARD_STREAK } from '@/api/dashboard/utils';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
+import dayjs from 'dayjs';
 import { CurrentStreakCount } from './current-streak-count';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import Skeleton from '@mui/material/Skeleton';
@@ -31,9 +32,12 @@ export function DashboardStreakModal({
   const authStore = useAuthStore();
   const dialogState = usePopupState({ variant: 'dialog' });
   const userId = authStore.useTracked.userId() ?? '';
-  const startOfWeek = weekDates[0];
+  const lastStreakDate = dayjs
+    .tz(weekDates[0])
+    .subtract(1, 'day')
+    .format('YYYY-MM-DD');
 
-  useOnUpdateDashboardStreak(userId, startOfWeek, (streak) => {
+  useOnUpdateDashboardStreak(userId, lastStreakDate, (streak) => {
     if (streak.lastActiveDate === date) {
       dialogState.open();
     }

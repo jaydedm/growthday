@@ -1,6 +1,10 @@
 'use client';
 
-import { getDashboardStreakQuery } from '@/api/dashboard/get-streak';
+import { listDashboardStreaksQuery } from '@/api/dashboard/list-streaks';
+import {
+  getCurrentStreakCount,
+  isInBetween
+} from '../utils/get-current-streak-count';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { useSuspenseQuery } from '@tanstack/react-query';
@@ -11,21 +15,17 @@ export function useSuspenseStreakInfo(date: string, weekDates: string[]) {
   const authStore = useAuthStore();
   const userId = authStore.useTracked.userId() ?? '';
   const graphqlClient = useGraphqlClient();
-  const yesterday = dayjs.tz(date).subtract(1, 'day').format('YYYY-MM-DD');
+  const lastStreakDate = dayjs
+    .tz(weekDates[0])
+    .subtract(1, 'day')
+    .format('YYYY-MM-DD');
 
   const { data: dashboardStreaks } = useSuspenseQuery(
-    getDashboardStreakQuery(graphqlClient, userId, yesterday)
+    listDashboardStreaksQuery(graphqlClient, userId, lastStreakDate)
   );
 
   const currentStreakCount = useMemo(
-    () =>
-      // Find the streak in dashboardStreaks which has lastActiveDate
-      // as yesterday or today. We do this by checking the difference between
-      // given date and each streaks lastActiveDate, if that is 0 or 1.
-      dashboardStreaks?.find((streak) => {
-        const diff = dayjs(date).diff(streak.lastActiveDate, 'day');
-        return diff === 0 || diff === 1;
-      })?.count ?? 0,
+    () => getCurrentStreakCount(dashboardStreaks, date),
     [dashboardStreaks, date]
   );
 
@@ -36,12 +36,7 @@ export function useSuspenseStreakInfo(date: string, weekDates: string[]) {
       // marked as completed
       weekDates.filter((weekDate) => {
         return dashboardStreaks?.some((streak) =>
-          dayjs(weekDate).isBetween(
-            streak.startDate,
-            streak.lastActiveDate,
-            'day',
-            '[]' // Inclusive of both `startDate` and `lastActiveDate`
-          )
+          isInBetween(weekDate, streak.startDate, streak.lastActiveDate)
         );
       }),
     [dashboardStreaks, weekDates]

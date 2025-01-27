@@ -1,3 +1,4 @@
+import { getCurrentStreakCount } from './get-current-streak-count';
 import sortBy from 'lodash-es/sortBy';
 import {
   DashboardCard,
@@ -10,7 +11,7 @@ import { EntityItem } from '@/api/entities/types';
 import { EntityType } from '@/__generated__/API';
 import { getDashboardProgressQueryKey } from '@/api/dashboard/query-options';
 import { getDashboardCardQueryKey } from '@/api/dashboard/query-options';
-import { getDashboardStreakQueryKey } from '@/api/dashboard/query-options';
+import { listDashboardStreaksQueryKey } from '@/api/dashboard/query-options';
 import dayjs from 'dayjs';
 import { dashboardDevToolStore } from '@/stores/dashboard-dev-tool-store';
 import { DashboardStreak } from '@/api/dashboard/types';
@@ -152,16 +153,20 @@ export function getStreakCountFromCache(
   owner: string,
   date: string
 ) {
-  const startOfWeek = dayjs.tz(date).startOf('week').format('YYYY-MM-DD');
-  const dashboardStreakQueryKey = getDashboardStreakQueryKey(
+  const lastStreakDate = dayjs
+    .tz(date)
+    .locale('en')
+    .startOf('week')
+    .subtract(1, 'day')
+    .format('YYYY-MM-DD');
+  const dashboardStreakQueryKey = listDashboardStreaksQueryKey(
     owner,
-    startOfWeek
+    lastStreakDate
   );
-  const streakData = queryClient.getQueryData<DashboardStreak>(
+  const dashboardStreaks = queryClient.getQueryData<DashboardStreak[]>(
     dashboardStreakQueryKey
   );
-  const streakCount = streakData?.count || 0;
-  return streakCount;
+  return getCurrentStreakCount(dashboardStreaks, date);
 }
 
 /** Get the dashboard progress from cache. */

@@ -2,22 +2,22 @@ import { GraphqlClient } from '@/libs/amplify/types';
 import { DefaultError } from '@tanstack/query-core';
 import { UseSuspenseQueryOptions } from '@tanstack/react-query';
 import {
-  getDashboardStreakQueryKey,
-  GetDashboardStreakQueryKey
+  listDashboardStreaksQueryKey,
+  ListDashboardStreaksQueryKey
 } from './query-options';
 import { DashboardStreak, dashboardStreakSelectionSet } from './types';
 
-export function getDashboardStreakQuery(
+export function listDashboardStreaksQuery(
   graphqlClient: GraphqlClient,
   owner: string,
-  lastActiveDate: string
+  lastStreakDate: string
 ): UseSuspenseQueryOptions<
   DashboardStreak[],
   DefaultError,
   DashboardStreak[],
-  GetDashboardStreakQueryKey
+  ListDashboardStreaksQueryKey
 > {
-  const queryKey = getDashboardStreakQueryKey(owner, lastActiveDate);
+  const queryKey = listDashboardStreaksQueryKey(owner, lastStreakDate);
   return {
     queryKey,
     queryFn: async () => {
@@ -28,10 +28,10 @@ export function getDashboardStreakQuery(
         await graphqlClient.models.DashboardStreak.listDashboardStreakByOwnerAndLastActiveDate(
           {
             owner,
-            lastActiveDate: { ge: lastActiveDate }
+            lastActiveDate: { ge: lastStreakDate }
           },
           {
-            sortDirection: 'ASC',
+            sortDirection: 'DESC',
             selectionSet: dashboardStreakSelectionSet
           }
         );

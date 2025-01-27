@@ -3,7 +3,7 @@ import {
   getDashboardCardQuery,
   getDashboardProgressQuery
 } from '@/api/dashboard/get-dashboard';
-import { getDashboardStreakQuery } from '@/api/dashboard/get-streak';
+import { listDashboardStreaksQuery } from '@/api/dashboard/list-streaks';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
@@ -55,8 +55,8 @@ export default async function Dashboard({
 
   const month = dayjs.tz(date, timezone).format('YYYY-MM');
   const weekDates = createWeekDates(date, timezone);
-  const yesterday = dayjs
-    .tz(date, timezone)
+  const lastStreakDate = dayjs
+    .tz(weekDates[0], timezone)
     .subtract(1, 'day')
     .format('YYYY-MM-DD');
 
@@ -68,7 +68,7 @@ export default async function Dashboard({
       getDashboardProgressQuery(graphqlClient, user.id, date)
     );
     queryClient.prefetchQuery(
-      getDashboardStreakQuery(graphqlClient, user.id, yesterday)
+      listDashboardStreaksQuery(graphqlClient, user.id, lastStreakDate)
     );
     queryClient.prefetchQuery(getChecklistQuery(graphqlClient, user.id, date));
     queryClient.prefetchQuery(

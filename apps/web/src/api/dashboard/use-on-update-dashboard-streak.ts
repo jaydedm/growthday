@@ -6,16 +6,16 @@ import { useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { produce } from 'immer';
 import { useCallback, useEffect } from 'react';
-import { getDashboardStreakQueryKey } from './query-options';
+import { listDashboardStreaksQueryKey } from './query-options';
 import { DashboardStreak, dashboardStreakSelectionSet } from './types';
 
 export function useOnUpdateDashboardStreak(
   owner: string,
-  lastActiveDate: string,
+  lastStreakDate: string,
   callback?: (item: DashboardStreak) => void
 ) {
   const queryClient = useQueryClient();
-  const queryKey = getDashboardStreakQueryKey(owner, lastActiveDate);
+  const queryKey = listDashboardStreaksQueryKey(owner, lastStreakDate);
   const graphqlClient = useGraphqlClient();
   const stableCallback = useStableCallback(callback);
 
@@ -49,7 +49,7 @@ export function useOnUpdateDashboardStreak(
       const options = {
         selectionSet: dashboardStreakSelectionSet,
         filter: {
-          lastActiveDate: { ge: lastActiveDate }
+          lastActiveDate: { ge: lastStreakDate }
         }
       };
 
@@ -68,5 +68,5 @@ export function useOnUpdateDashboardStreak(
         updateSubscription.unsubscribe();
       };
     }
-  }, [graphqlClient, lastActiveDate, owner, onSubscribe]);
+  }, [graphqlClient, lastStreakDate, owner, onSubscribe]);
 }

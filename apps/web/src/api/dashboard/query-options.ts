@@ -14,13 +14,13 @@ export type GetDashboardProgressQueryKey = ReturnType<
   typeof getDashboardProgressQueryKey
 >;
 
-export function getDashboardStreakQueryKey(
+export function listDashboardStreaksQueryKey(
   owner: string,
-  lastActiveDate: string
+  lastStreakDate: string
 ) {
-  return ['GetDashboardStreak', owner, { lastActiveDate }] as const;
+  return ['ListDashboardStreaks', owner, { lastStreakDate }] as const;
 }
 
-export type GetDashboardStreakQueryKey = ReturnType<
-  typeof getDashboardStreakQueryKey
+export type ListDashboardStreaksQueryKey = ReturnType<
+  typeof listDashboardStreaksQueryKey
 >;
