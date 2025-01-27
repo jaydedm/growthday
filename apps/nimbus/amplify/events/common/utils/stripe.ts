@@ -24,10 +24,20 @@ export function toBrazeEventTypeForPurchase(
   // In case of one time purchases
   if (!subscription) return null;
 
-  const trialEnd = subscription.trial_end; // Trial end timestamp, null if no trial
-  const invoicePeriodStart = invoice.period_start; // Start of the invoice period
-  const billingReason = invoice.billing_reason; // Reason for the invoice generation
-  const createdAt = invoice.created; // Timestamp when the invoice was created
+  // Timestamp when the invoice was created
+  const createdAt = invoice.created;
+  // Reason for the invoice generation
+  const billingReason = invoice.billing_reason;
+  // Start of the invoice period (start of a new cycle for a subscription)
+  // This is different to `invoice.period_start` which looks back one period
+  // for subscription invoice.
+  // Trial conversion event will contain:
+  // `invoice.period_start` - trial start date
+  // invoice.lines.date[0].period_start - trial conversion date
+  const invoiceNewCycleStart = invoice.lines.data[0].period.start;
+
+  // Trial end timestamp, null if no trial
+  const trialEnd = subscription.trial_end;
 
   // Case 1: Trial started
   if (
@@ -41,8 +51,7 @@ export function toBrazeEventTypeForPurchase(
   else if (
     billingReason === 'subscription_cycle' &&
     trialEnd &&
-    invoicePeriodStart > trialEnd &&
-    invoicePeriodStart - trialEnd < 48 * 60 * 60 // 2 days
+    trialEnd === invoiceNewCycleStart
   ) {
     return BrazeEventName.TRIAL_CONVERTED;
   }

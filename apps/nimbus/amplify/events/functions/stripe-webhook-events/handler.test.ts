@@ -26,6 +26,10 @@ jest.mock('@aws-lambda-powertools/logger', () => {
 });
 
 jest.mock('../../common/client/stripe-client', () => {
+  const stripeSubscription = jest
+    .requireActual('../../common/test/test-utils')
+    .jsonFromFile('stripe-subscription.json');
+
   return {
     stripeClient: {
       customers: {
@@ -41,7 +45,10 @@ jest.mock('../../common/client/stripe-client', () => {
           currency: 'sgd',
           description: 'Jest User Account created'
         })
-      )
+      ),
+      subscriptions: {
+        retrieve: jest.fn().mockResolvedValue(stripeSubscription)
+      }
     }
   };
 });
@@ -112,6 +119,14 @@ const USER_UUID = 'user-uuid';
 const EVENT_CREATED = Math.floor(new Date().getTime() / 1000);
 const TIMESTAMP = new Date(EVENT_CREATED * 1000);
 
+const rcCustomerAttributes = {
+  email: 'alice.doe@growthday.com',
+  familyName: 'Doe',
+  givenName: 'Alice',
+  phoneNumber: '+1234567890',
+  uuid: USER_UUID
+};
+
 const brazeUserAttributes = {
   email: 'alice.doe@growthday.com',
   external_id: USER_UUID,
@@ -125,100 +140,158 @@ describe('handler', () => {
     jest.clearAllMocks();
   });
 
-  test.each([
-    {
-      subscriptionRenewed: undefined,
-      expectedStatus: 'ACTIVE',
-      expectedType: 'INITIAL_PURCHASE'
-    }
-  ])(
-    'should process stripe webhook event with $expectedStatus status',
-    async () => {
-      const stripeEvent = jsonFromFile<Stripe.EventBase>(
-        'stripe-invoice-paid-event.json'
-      );
-      stripeEvent.created = EVENT_CREATED;
-      const sqsEvent = mockSqsEvent(stripeEvent);
+  it('should handle stripe event for trial_conversion', async () => {
+    const stripeEvent = jsonFromFile<Stripe.EventBase>(
+      'stripe-invoice-trial-conversion-event.json'
+    );
+    stripeEvent.created = EVENT_CREATED;
+    const sqsEvent = mockSqsEvent(stripeEvent);
 
-      await handler(sqsEvent);
+    await handler(sqsEvent);
 
-      // Check the user was granted entitlement in RC
-      expect(grantEntitlement).toHaveBeenCalledWith(
-        USER_UUID,
-        '02_PRODUCTIVITY_MASTERCLASS',
-        'lifetime'
-      );
+    // Check the user was granted entitlement in RC
+    expect(grantEntitlement).toHaveBeenCalledWith(USER_UUID, '01_MASTERY', {
+      endTime: 1740346739000
+    });
 
-      // Check the customer attributes are updated in RC
-      expect(updateCustomerAttributes).toHaveBeenCalledWith({
-        email: 'alice.doe@growthday.com',
-        familyName: 'Doe',
-        givenName: 'Alice',
-        phoneNumber: '+1234567890',
-        uuid: USER_UUID
-      });
+    // Check the customer attributes are updated in RC
+    expect(updateCustomerAttributes).toHaveBeenCalledWith(rcCustomerAttributes);
 
-      // Check the correct event was sent to Braze
-      expect(postBrazeUserTrack).toHaveBeenCalledWith({
-        attributes: [
-          {
-            active_entitlement_ids: [
-              '01_MASTERY',
-              '02_PRODUCTIVITY_MASTERCLASS'
-            ],
-            ...brazeUserAttributes
-          }
-        ],
-        events: [
-          {
-            external_id: USER_UUID,
-            email: 'alice.doe@growthday.com',
-            name: 'non_subscription_purchase',
-            properties: {
-              billing_interval: 'ONE_TIME',
-              business_unit: 'GD',
-              campaign_id: 'pmc',
-              category: 'COURSES',
-              event_timestamp_ms: TIMESTAMP.getTime(),
-              environment: 'PRODUCTION',
-              offering_stack_id: 'pmc',
-              product_id: '02_ProductivityMasterclass',
-              source_price_id: 'price_1LS5D3FBHm5Si8uCw1IkjxIO',
-              source_product_id: 'prod_M6bMCrzBWvDyvj',
-              store: 'STRIPE_GROWTHDAYINC',
-              type: 'non_subscription_purchase'
-            },
-            time: TIMESTAMP.toISOString()
-          }
-        ],
-        purchases: [
-          {
-            external_id: USER_UUID,
-            email: 'alice.doe@growthday.com',
-            currency: 'USD',
-            price: 10,
+    // Check the correct event was sent to Braze
+    expect(postBrazeUserTrack).toHaveBeenCalledWith({
+      attributes: [
+        {
+          active_entitlement_ids: ['01_MASTERY', '02_PRODUCTIVITY_MASTERCLASS'],
+          gd_membership_status: 'active',
+          ...brazeUserAttributes
+        }
+      ],
+      events: [
+        {
+          external_id: USER_UUID,
+          email: 'alice.doe@growthday.com',
+          name: 'trial_converted',
+          properties: {
+            billing_interval: 'MONTH',
+            business_unit: 'GD',
+            campaign_id: 'monthly-trial',
+            category: 'CORE_APP_SUBSCRIPTION',
+            event_timestamp_ms: TIMESTAMP.getTime(),
+            environment: 'PRODUCTION',
+            offering_stack_id: 'monthly-trial',
+            product_id: '01_Mastery',
+            source_price_id: 'price_1NqK73FBHm5Si8uCWdib7qiV',
+            source_product_id: 'prod_OdbFXaTjkcFwLF',
+            store: 'STRIPE_GROWTHDAYINC',
+            type: 'trial_converted'
+          },
+          time: TIMESTAMP.toISOString()
+        }
+      ],
+      purchases: [
+        {
+          external_id: USER_UUID,
+          email: 'alice.doe@growthday.com',
+          currency: 'USD',
+          price: 49,
+          product_id: '01_Mastery',
+          quantity: 1,
+          properties: {
+            billing_interval: 'MONTH',
+            business_unit: 'GD',
+            campaign_id: 'monthly-trial',
+            category: 'CORE_APP_SUBSCRIPTION',
+            offering_stack_id: 'monthly-trial',
+            period_type: 'NORMAL',
+            price_in_purchased_currency: 49,
+            source_price_id: 'price_1NqK73FBHm5Si8uCWdib7qiV',
+            source_product_id: 'prod_OdbFXaTjkcFwLF',
+            store: 'STRIPE_GROWTHDAYINC',
+            transaction_id: 'in_12345',
+            type: 'trial_converted'
+          },
+          time: TIMESTAMP.toISOString()
+        }
+      ]
+    });
+  });
+
+  it('should handle stripe event for non_subscription_purchase', async () => {
+    const stripeEvent = jsonFromFile<Stripe.EventBase>(
+      'stripe-invoice-non-subscription-event.json'
+    );
+    stripeEvent.created = EVENT_CREATED;
+    const sqsEvent = mockSqsEvent(stripeEvent);
+
+    await handler(sqsEvent);
+
+    // Check the user was granted entitlement in RC
+    expect(grantEntitlement).toHaveBeenCalledWith(
+      USER_UUID,
+      '02_PRODUCTIVITY_MASTERCLASS',
+      'lifetime'
+    );
+
+    // Check the customer attributes are updated in RC
+    expect(updateCustomerAttributes).toHaveBeenCalledWith(rcCustomerAttributes);
+
+    // Check the correct event was sent to Braze
+    expect(postBrazeUserTrack).toHaveBeenCalledWith({
+      attributes: [
+        {
+          active_entitlement_ids: ['01_MASTERY', '02_PRODUCTIVITY_MASTERCLASS'],
+          ...brazeUserAttributes
+        }
+      ],
+      events: [
+        {
+          external_id: USER_UUID,
+          email: 'alice.doe@growthday.com',
+          name: 'non_subscription_purchase',
+          properties: {
+            billing_interval: 'ONE_TIME',
+            business_unit: 'GD',
+            campaign_id: 'pmc',
+            category: 'COURSES',
+            event_timestamp_ms: TIMESTAMP.getTime(),
+            environment: 'PRODUCTION',
+            offering_stack_id: 'pmc',
             product_id: '02_ProductivityMasterclass',
-            quantity: 1,
-            properties: {
-              billing_interval: 'ONE_TIME',
-              business_unit: 'GD',
-              campaign_id: 'pmc',
-              category: 'COURSES',
-              offering_stack_id: 'pmc',
-              period_type: 'NORMAL',
-              price_in_purchased_currency: 10,
-              source_price_id: 'price_1LS5D3FBHm5Si8uCw1IkjxIO',
-              source_product_id: 'prod_M6bMCrzBWvDyvj',
-              store: 'STRIPE_GROWTHDAYINC',
-              transaction_id: 'in_12345',
-              type: 'non_subscription_purchase'
-            },
-            time: TIMESTAMP.toISOString()
-          }
-        ]
-      });
-    }
-  );
+            source_price_id: 'price_1LS5D3FBHm5Si8uCw1IkjxIO',
+            source_product_id: 'prod_M6bMCrzBWvDyvj',
+            store: 'STRIPE_GROWTHDAYINC',
+            type: 'non_subscription_purchase'
+          },
+          time: TIMESTAMP.toISOString()
+        }
+      ],
+      purchases: [
+        {
+          external_id: USER_UUID,
+          email: 'alice.doe@growthday.com',
+          currency: 'USD',
+          price: 10,
+          product_id: '02_ProductivityMasterclass',
+          quantity: 1,
+          properties: {
+            billing_interval: 'ONE_TIME',
+            business_unit: 'GD',
+            campaign_id: 'pmc',
+            category: 'COURSES',
+            offering_stack_id: 'pmc',
+            period_type: 'NORMAL',
+            price_in_purchased_currency: 10,
+            source_price_id: 'price_1LS5D3FBHm5Si8uCw1IkjxIO',
+            source_product_id: 'prod_M6bMCrzBWvDyvj',
+            store: 'STRIPE_GROWTHDAYINC',
+            transaction_id: 'in_12345',
+            type: 'non_subscription_purchase'
+          },
+          time: TIMESTAMP.toISOString()
+        }
+      ]
+    });
+  });
 
   test.each([
     {

@@ -129,6 +129,10 @@ async function handleInvoicePaid(
     ? await stripeClient.subscriptions.retrieve(invoice.subscription as string)
     : null;
 
+  logger.info('Retrieved Stripe subscription', {
+    subscription
+  });
+
   const giftReceiverEmail = getMetadata(
     subscription,
     'gift_subscription_receiver_email'
