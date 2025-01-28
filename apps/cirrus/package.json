@@ -39,5 +39,8 @@
     "aws-amplify": "~6.10.3",
     "dayjs": "^1.11.13",
     "s3-sync-client": "^4.3.1"
+  },
+  "optionalDependencies": {
+    "@parcel/watcher-linux-x64-glibc": "^2.5.1"
   }
 }
