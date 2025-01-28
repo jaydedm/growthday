@@ -92,6 +92,7 @@ export default async function PrivacyPage({ params }: PageProps) {
             <Link
               href="mailto:support@growthday.com"
               aria-label="contact-support"
+              sx={{ ml: 0.5 }}
             >
               support@growthday.com.
             </Link>
