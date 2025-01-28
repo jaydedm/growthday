@@ -64,6 +64,7 @@ import com.growthday.models.state.DashboardUIState
 import com.growthday.models.state.GrowthLoopState
 import com.growthday.models.state.ProfileState
 import com.growthday.models.state.StreakState
+import com.growthday.navigation.DeepLinks
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.styles.Neutral800
@@ -265,7 +266,7 @@ private fun Content(
                             DailyFireCard(
                                 cardState = state.dashboardCardState.dailyFireState,
                                 growthLoopState = state.growthLoopState,
-                                isScrollTarget = cardScrollTarget == "daily-fire",
+                                isScrollTarget = cardScrollTarget == DeepLinks.Authenticated.DAILY_FIRE.value,
                             )
                         }
                         item {
@@ -273,7 +274,7 @@ private fun Content(
                                 cardState = state.dashboardCardState.mindsetCardState,
                                 growthLoopState = state.growthLoopState,
                                 onSetGrowthLoopStep = onGrowthLoopStepSelected,
-                                isScrollTarget = cardScrollTarget == "morning-mindset"
+                                isScrollTarget = cardScrollTarget == DeepLinks.Authenticated.MORNING_MINDSET.value
                             )
                         }
                         item {
@@ -281,14 +282,14 @@ private fun Content(
                                 cardState = state.dashboardCardState.checklistCardState,
                                 growthLoopState = state.growthLoopState,
                                 onSetGrowthLoopStep = onGrowthLoopStepSelected,
-                                isScrollTarget = cardScrollTarget == "checklist"
+                                isScrollTarget = cardScrollTarget == DeepLinks.Authenticated.CHECKLIST.value
                             )
                         }
                         item {
                             FeaturedVideoCard(
                                 cardState = state.dashboardCardState.featuredVideo,
                                 growthLoopState = state.growthLoopState,
-                                isScrollTarget = cardScrollTarget == "featured-video"
+                                isScrollTarget = cardScrollTarget == DeepLinks.Authenticated.FEATURED_VIDEO.value
                             )
                         }
                         item {
@@ -296,7 +297,7 @@ private fun Content(
                                 cardState = state.dashboardCardState.eveningReviewCardState,
                                 growthLoopState = state.growthLoopState,
                                 onSetGrowthLoopStep = onGrowthLoopStepSelected,
-                                isScrollTarget = cardScrollTarget == "evening-reflection"
+                                isScrollTarget = cardScrollTarget == DeepLinks.Authenticated.EVENING_REFLECTION.value
                             )
                         }
                     }

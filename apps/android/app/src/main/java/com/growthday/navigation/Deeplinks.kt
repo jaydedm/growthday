@@ -1,6 +1,6 @@
 package com.growthday.navigation
 
-const val ROOT_URI = "growthday://app"
+const val ROOT_URI = "growthday://"
 const val ROOT_WEB_URL = "https://app.growthday.com"
 
 interface DeepLink {
@@ -10,40 +10,40 @@ interface DeepLink {
 object DeepLinks {
     enum class Authenticated : DeepLink {
         DAILY_FIRE {
-            override val value: String = "/daily-fire"
+            override val value: String = "daily-fire"
         },
         MORNING_MINDSET {
-            override val value: String = "/morning-mindset"
+            override val value: String = "morning-mindset"
         },
         DASHBOARD_CHECKLIST {
-            override val value: String = "/checklist"
+            override val value: String = "checklist"
         },
         FEATURED_VIDEO {
-            override val value: String = "/featured-video"
+            override val value: String = "featured-video"
         },
         EVENING_REFLECTION {
-            override val value: String = "/evening-reflection"
+            override val value: String = "evening-reflection"
         },
         PROFILE {
-            override val value: String = "/you/profile"
+            override val value: String = "profile"
         },
         CHECKLIST {
-            override val value: String = "/you/checklist"
+            override val value: String = "you/checklist"
         },
         NOTES {
-            override val value: String = "/you/notes"
+            override val value: String = "notes"
         },
         EVENT {
-            override val value: String = "/event/{id}"
+            override val value: String = "event/{id}"
         },
         LIFE_SCORE_ASSESSMENT {
-            override val value: String = "/you/life-scores/assessments/{frequency}"
+            override val value: String = "you/life-scores/assessments/{frequency}"
         };
     }
 
     enum class Unauthenticated : DeepLink {
         SIGN_IN {
-            override val value: String = "/sign-in"
+            override val value: String = "sign-in"
         };
     }
 }

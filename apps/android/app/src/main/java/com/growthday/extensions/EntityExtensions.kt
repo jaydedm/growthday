@@ -335,7 +335,7 @@ private suspend fun Entity.prepareContent(
                 var course: Entity? = null
 
                 if (fetchAdditionalFields) {
-                    getEntity(id, withChildren = true)?.let {
+                    getEntity(rootEntityId, withChildren = true)?.let {
                         course = it
                     }
                 }

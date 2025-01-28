@@ -16,12 +16,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.amplifyframework.datastore.generated.model.Journal
 import com.growthday.R
 import com.growthday.models.state.DashboardCardItemState
 import com.growthday.models.state.GrowthLoopState
@@ -43,30 +46,11 @@ fun MindsetCard(
     onSetGrowthLoopStep: (GrowthLoopStep) -> Unit,
     isScrollTarget: Boolean
 ) {
-    val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val searchJournalModel = LocalSearchJournalViewModelProvider.current
 
     when (cardState) {
         is DashboardCardItemState.Data -> {
-            val systemInDarkTheme = isSystemInDarkTheme()
-
-            val imageResId = if (systemInDarkTheme) {
-                R.drawable.journal_dark
-            } else {
-                R.drawable.journal
-            }
-
-            LaunchedEffect(isScrollTarget) {
-                if (isScrollTarget) {
-                    bringIntoViewRequester.bringIntoView()
-                }
-            }
             val growthLoopJournalId = dashboardParentId(cardState.id)
-
-            val status = remember(growthLoopState) {
-                growthLoopState?.getIndicatorStatusBy(cardState.id)
-                    ?: StreakIndicatorStatus.INCOMPLETE
-            }
 
             val journal by remember {
                 searchJournalModel.journals.map {
@@ -80,49 +64,13 @@ fun MindsetCard(
                 searchJournalModel.searchJournals()
             }
 
-            val subtitleResId = if (status == StreakIndicatorStatus.COMPLETE) {
-                R.string.off_to_a_great_start
-            } else {
-                R.string.fill_out_todays_prompt
-            }
-
-            val sheetType = if (status == StreakIndicatorStatus.COMPLETE) {
-                GrowthLoopContentType.MINDSET_JOURNAL_UPDATE
-            } else {
-                GrowthLoopContentType.MINDSET_JOURNAL_CREATE
-            }
-
-            Row(
-                modifier = Modifier
-                    .padding(horizontal = 16.dp)
-                    .bringIntoViewRequester(bringIntoViewRequester)
-            ) {
-                StreakIndicator(
-                    dots = 10,
-                    status = status
-                )
-                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-
-                DashboardCardScaffold(
-                    titleResId = R.string.todays_mindset,
-                    imageResId = imageResId,
-                    subtitleResId = subtitleResId,
-                    modifyToDarkMode = systemInDarkTheme,
-                    onClick = {
-                        onSetGrowthLoopStep(
-                            GrowthLoopStep(
-                                type = sheetType,
-                                data = cardState
-                            )
-                        )
-                    }
-                ) {
-                    journal?.responses?.firstOrNull()?.let {
-                        JournalPreview(it)
-                    }
-                }
-            }
-
+            Content(
+                cardData = cardState,
+                growthLoopState = growthLoopState,
+                journal = journal,
+                isScrollTarget = isScrollTarget,
+                onSetGrowthLoopStep = onSetGrowthLoopStep
+            )
         }
 
         is DashboardCardItemState.Loading -> {
@@ -137,6 +85,86 @@ fun MindsetCard(
         }
 
         else -> {}
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun Content(
+    cardData: DashboardCardItemState.Data,
+    growthLoopState: GrowthLoopState?,
+    journal: Journal?,
+    isScrollTarget: Boolean,
+    onSetGrowthLoopStep: (GrowthLoopStep) -> Unit,
+) {
+    val bringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val systemInDarkTheme = isSystemInDarkTheme()
+
+    var completionStatus by remember { mutableStateOf(StreakIndicatorStatus.INCOMPLETE) }
+
+    val imageResId = if (systemInDarkTheme) {
+        R.drawable.journal_dark
+    } else {
+        R.drawable.journal
+    }
+
+    val subtitleResId = if (completionStatus == StreakIndicatorStatus.COMPLETE) {
+        R.string.off_to_a_great_start
+    } else {
+        R.string.fill_out_todays_prompt
+    }
+
+    LaunchedEffect(isScrollTarget) {
+        if (isScrollTarget) {
+            bringIntoViewRequester.bringIntoView()
+        }
+    }
+
+    LaunchedEffect(growthLoopState) {
+        growthLoopState?.getIndicatorStatusBy(cardData.id)?.let {
+            completionStatus = it
+        }
+    }
+
+    fun handleClick() {
+        val sheetType = if (completionStatus == StreakIndicatorStatus.COMPLETE) {
+            GrowthLoopContentType.MINDSET_JOURNAL_UPDATE
+        } else {
+            GrowthLoopContentType.MINDSET_JOURNAL_CREATE
+        }
+        onSetGrowthLoopStep(
+            GrowthLoopStep(
+                type = sheetType,
+                data = cardData
+            )
+        )
+    }
+
+    Row(
+        modifier = Modifier
+            .padding(horizontal = 16.dp)
+            .bringIntoViewRequester(bringIntoViewRequester)
+    ) {
+        StreakIndicator(
+            dots = 10,
+            status = completionStatus
+        )
+        Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+
+        DashboardCardScaffold(
+            titleResId = R.string.todays_mindset,
+            imageResId = imageResId,
+            subtitleResId = subtitleResId,
+            modifyToDarkMode = systemInDarkTheme,
+            onClick = {
+                handleClick()
+            }
+        ) {
+            journal?.responses?.firstOrNull()?.let {
+                JournalPreview(it)
+            }
+        }
     }
 }
 

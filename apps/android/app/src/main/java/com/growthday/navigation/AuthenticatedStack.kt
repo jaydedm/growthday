@@ -441,7 +441,8 @@ fun AuthenticatedStack(
                 journalGraph(navController)
                 composable(
                     route = Screen.Community.routeTemplate,
-                    deepLinks = Screen.Community.deepLinks
+                    deepLinks = Screen.Community.deepLinks,
+                    arguments = Screen.Community.navArgs
                 ) { backStackEntry ->
                     val tab = backStackEntry.arguments?.getString("tab")
                     CommunityScreen(
