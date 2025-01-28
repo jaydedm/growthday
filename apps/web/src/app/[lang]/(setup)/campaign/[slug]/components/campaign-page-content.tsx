@@ -1,5 +1,6 @@
 'use client';
 
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { trackSignup } from '@/libs/firstpromoter';
 import { safeJsonParse } from '@/utils/safe-json';
 import { OfferingMain } from './offerings/offering-main';
@@ -22,7 +23,6 @@ import {
   campaignRedirectUrl
 } from '../utils';
 import { useRouter } from '@/hooks/use-router';
-import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { CampaignOfferingStack, Offering } from '../api/types';
 import { useGetOfferingStack, useStreamingGetCampaign } from '../api/get';
@@ -38,7 +38,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   const authStore = useAuthStore();
   const { data: campaign } = useStreamingGetCampaign(slug);
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
   const user = authStore.useTracked.user();
   const isSignedIn = authStore.useTracked.isSignedIn();
   const { i18n } = useLingui();

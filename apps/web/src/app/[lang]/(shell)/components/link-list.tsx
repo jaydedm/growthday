@@ -7,6 +7,7 @@ import { LearnIcon } from '@/assets/icons/menu/learn-icon';
 import { CommunityIcon } from '@/assets/icons/menu/community-icon';
 import { LifeScoresIcon } from '@/assets/icons/menu/life-scores-icon';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import BugReportOutlinedIcon from '@mui/icons-material/BugReportOutlined';
 import { NoteIcon } from '@/assets/icons/menu/note-icon';
 import { PlanIcon } from '@/assets/icons/menu/plan-icon';
@@ -25,7 +26,6 @@ import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
-import { usePathname } from 'next/navigation';
 import {
   ComponentType,
   Fragment,
@@ -49,7 +49,7 @@ type MenuItem = {
 
 export function LinkList(props: ListProps) {
   const appStore = useAppStore();
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
   const { i18n } = useLingui();
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.only('sm'));
@@ -113,14 +113,14 @@ export function LinkList(props: ListProps) {
   const bottomMenuItems: MenuItem[] = [
     ...(isDev
       ? [
-        {
-          id: 'nav-devtools',
-          Icon: BugReportOutlinedIcon,
-          title: <Trans id="left-nav.dev-tools">DevTools</Trans>,
-          ariaLabel: i18n.t('left-nav.dev-tools'),
-          onClick: () => entitlementsStore.set.devOpen(true)
-        }
-      ]
+          {
+            id: 'nav-devtools',
+            Icon: BugReportOutlinedIcon,
+            title: <Trans id="left-nav.dev-tools">DevTools</Trans>,
+            ariaLabel: i18n.t('left-nav.dev-tools'),
+            onClick: () => entitlementsStore.set.devOpen(true)
+          }
+        ]
       : []),
     {
       id: 'nav-feedback',

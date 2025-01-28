@@ -1,12 +1,12 @@
 'use client';
 
 import { EntityItem } from '@/api/entities/types';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { playerStore } from '@/stores/player-store';
 import { styled } from '@mui/material/styles';
 import { treeItemClasses } from '@mui/x-tree-view/TreeItem';
 import { TreeItem2, TreeItem2Props } from '@mui/x-tree-view/TreeItem2';
 import { useRouter } from '@/hooks/use-router';
-import { usePathname } from 'next/navigation';
 import { useCallback } from 'react';
 import { useGetRecentlyPlayed } from '../../api/recently-played/get';
 import { OutlineTreeItemIcon } from './outline-tree-item-icon';
@@ -52,7 +52,7 @@ export function OutlineTreeItem({
   const isCompleted = !!recentPlayed?.completeTime;
 
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
   const newPathname = pathname.replace(activeSlugId ?? '', item.id);
   const isActive = activeSlugId === item.id;
 

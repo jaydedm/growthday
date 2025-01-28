@@ -1,6 +1,7 @@
 'use client';
 
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { useChangeLocale, useCurrentLocale } from '@/i18n';
 import { i18nConfig, localeNameMap } from '@/i18n/config';
 import { useAppStore } from '@/stores/app-store-provider';
@@ -41,7 +42,6 @@ import {
   PopupState,
   usePopupState
 } from 'material-ui-popup-state/hooks';
-import { usePathname } from 'next/navigation';
 
 type SubMenuProps = {
   popupState: PopupState;
@@ -238,7 +238,7 @@ export function NavbarPopoverMenu() {
   const { i18n } = useLingui();
   const isSignedIn = authStore.useTracked.isSignedIn();
   const { data: profile } = useGetCurrentUserProfile();
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
 
   const src = profile?.profileImage?.url;
 
@@ -355,7 +355,7 @@ export function NavbarPopoverMenu() {
               message: 'Sign in'
             })}
             onClick={(e) => {
-              e.preventDefault()
+              e.preventDefault();
               redirect('/sign-in');
               handleClick('nav-sign-in');
               popupState.close();
@@ -435,7 +435,7 @@ export function NavbarPopoverMenu() {
               key="sign-out-button"
               data-testid="nav-user-profile-menu-sign-out"
               component={Link}
-              href='/sign-out'
+              href="/sign-out"
               aria-label={i18n.t({
                 id: 'user-profile-menu.logout',
                 message: 'Log out'
@@ -466,7 +466,7 @@ export function NavbarPopoverMenu() {
             }}
             id="nav-user-profile-menu-sign-up"
             data-testid="nav-user-profile-menu-sign-up"
-            href='/sign-up'
+            href="/sign-up"
             aria-label={i18n.t('user-profile-menu.sign-up')}
             onClick={(e) => {
               e.preventDefault();

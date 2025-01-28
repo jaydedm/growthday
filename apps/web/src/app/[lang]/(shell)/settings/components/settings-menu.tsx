@@ -1,8 +1,8 @@
 'use client';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { Trans } from '@lingui/macro';
 import TabContext from '@mui/lab/TabContext';
 import Tab from '@mui/material/Tab';
-import { usePathname } from 'next/navigation';
 import urlJoin from 'proper-url-join';
 import { useCallback, useMemo, useState, SyntheticEvent } from 'react';
 import { UserProfilePreview } from '../../profile/components/user-profile-preview';
@@ -61,7 +61,7 @@ export type SettingsMenuProps = {
  * Displays a settings menu based on the menu items provided.
  */
 export function SettingsMenu({ isMobile = false }: SettingsMenuProps) {
-  const currentPath = usePathname();
+  const currentPath = useCleanPathname();
 
   const activeTab = useMemo(
     () =>

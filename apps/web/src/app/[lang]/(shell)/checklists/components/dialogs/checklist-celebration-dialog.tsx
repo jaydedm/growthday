@@ -1,5 +1,6 @@
 'use client';
 
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import Image from 'next/image';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -14,7 +15,6 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import { checklistCelebrationDialogStore } from '@/stores/checklist-celebration-dialog-store';
-import { usePathname } from 'next/navigation';
 import { useEffect, useCallback } from 'react';
 
 /**
@@ -25,7 +25,7 @@ export function ChecklistCelebrationDialog() {
   const { i18n } = useLingui();
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
   const shouldShowDialog = pathname === '/notes';
 
   const resetDialog = useCallback(() => {
@@ -36,7 +36,7 @@ export function ChecklistCelebrationDialog() {
 
   useEffect(() => {
     resetDialog();
-  }, [shouldShowDialog, resetDialog])
+  }, [shouldShowDialog, resetDialog]);
 
   return (
     <>
@@ -50,15 +50,19 @@ export function ChecklistCelebrationDialog() {
           maxWidth="sm"
           fullWidth
         >
-          <Box display="flex" flexDirection="row" flexGrow={1} justifyContent="center" sx={{ mt: 3 }}>
+          <Box
+            display="flex"
+            flexDirection="row"
+            flexGrow={1}
+            justifyContent="center"
+            sx={{ mt: 3 }}
+          >
             <Image
               src={celebrationImage}
-              alt={
-                i18n.t({
-                  id: 'checklist-item.celebration-dialog-image-alt',
-                  message: 'celebration'
-                })
-              }
+              alt={i18n.t({
+                id: 'checklist-item.celebration-dialog-image-alt',
+                message: 'celebration'
+              })}
               width={214}
               height={200}
               style={{
@@ -113,7 +117,7 @@ export function ChecklistCelebrationDialog() {
                   parent_id: 'Checklists',
                   type: 'BUTTON'
                 });
-                checklistCelebrationDialogStore.set.isOpen(false)
+                checklistCelebrationDialogStore.set.isOpen(false);
               }}
               sx={{ width: '326px' }}
             >

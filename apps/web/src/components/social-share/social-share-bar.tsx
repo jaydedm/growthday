@@ -5,6 +5,7 @@ import facebookLogo from '@/assets/logos/facebook.webp';
 import linkedinLogo from '@/assets/logos/linkedin.webp';
 import whatsappLogo from '@/assets/logos/whatsapp.webp';
 import xLogo from '@/assets/logos/x.webp';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -19,7 +20,6 @@ import Typography from '@mui/material/Typography';
 import { visuallyHidden } from '@mui/utils';
 import kebabCase from 'lodash-es/kebabCase';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
 import urlJoin from 'proper-url-join';
 
 import {
@@ -68,7 +68,7 @@ export function SocialShareBar({
 }: SocialShareBarProps) {
   const { mutate } = useUpdateShareCount();
   const { i18n } = useLingui();
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
   const [, copyToClipboard] = useCopyToClipboard();
   const url =
     inputUrl || urlJoin(APP_URL, appendedPathname || pathname, { query });

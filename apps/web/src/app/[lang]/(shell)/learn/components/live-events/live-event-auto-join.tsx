@@ -1,6 +1,7 @@
 'use client';
 import { EntityItem } from '@/api/entities/types';
 import { useCreateRsvp } from '@/api/events/rsvp/create';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useEffect } from 'react';
 import {
@@ -9,7 +10,7 @@ import {
   MeetupLiveState
 } from '@/__generated__/API';
 import { useGetEventRsvp } from '@/api/events/rsvp/read-client';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useRouter } from '@/hooks/use-router';
 import urlJoin from 'proper-url-join';
 
@@ -28,7 +29,7 @@ export function EventAutoRsvp({
 }: EventAutoRsvpProps) {
   const { mutate: createRsvp } = useCreateRsvp();
   const { data: eventRsvp, isLoading: loadingRsvp } = useGetEventRsvp(parentId);
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
   const searchParams = useSearchParams();
   const router = useRouter();
 

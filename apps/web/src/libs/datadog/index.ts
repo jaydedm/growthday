@@ -4,7 +4,6 @@ import { useGetSubscriberInfo } from '@/entitlements/api/get';
 import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { kebabCase, trim } from 'lodash-es';
-import capitalize from 'lodash-es/capitalize';
 import { useEffect } from 'react';
 import { useDatadogRumSdk } from './use-datadog-rum-sdk';
 

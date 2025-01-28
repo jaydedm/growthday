@@ -2,12 +2,12 @@
 
 import { useJoinChallengeMutation } from '@/api/challenges/join';
 import { ParentEntityItem } from '@/api/entities/types';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { challengesStore } from '@/stores/challenges-store';
 import dayjs from 'dayjs';
 import { useRouter } from '@/hooks/use-router';
-import { usePathname } from 'next/navigation';
 import { v4 as uuidV4 } from 'uuid';
 import {
   calculateChallengeStartTime,
@@ -25,7 +25,7 @@ export function useJoinChallenge({ entity }: UseJoinChallengeOptions) {
   const { startTime: challengeStartTime } = calculateChallengeStartTime(entity);
   const isSignedIn = authStore.useTracked.isSignedIn();
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
 
   const userId = authStore.useTracked.userId();
 

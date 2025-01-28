@@ -2,6 +2,7 @@
 
 import { useSearchAutocomplete } from '@/api/entities/search-autocomplete';
 import { SearchEntityItem } from '@/api/entities/types';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { Nullable } from '@/types';
 import { absoluteFill } from '@/utils/styles';
 import { useLingui } from '@lingui/react';
@@ -16,7 +17,7 @@ import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import { useRouter } from '@/hooks/use-router';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { SyntheticEvent, useCallback, useEffect, useState } from 'react';
 import { BrendonAIButton } from './brendon-ai-button';
 import { SearchInput } from './search-input';
@@ -29,7 +30,7 @@ export type SearchBarProps = {
 export function SearchBar(props: SearchBarProps) {
   const [visible, setVisible] = useState(false);
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
   const searchParams = useSearchParams();
   const { i18n } = useLingui();
 

@@ -1,5 +1,6 @@
 import { renderHook } from '@testing-library/react';
 import { useAnalyticsPageView } from './use-analytics-page-view';
+// eslint-disable-next-line no-restricted-imports
 import { usePathname } from 'next/navigation';
 import capitalize from 'lodash-es/capitalize';
 

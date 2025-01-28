@@ -1,9 +1,9 @@
 'use client';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { useCallback, useState, SyntheticEvent } from 'react';
 import { Trans } from '@lingui/macro';
 import { Button, Fab, Tab } from '@mui/material';
 import TabContext from '@mui/lab/TabContext';
-import { usePathname } from 'next/navigation';
 import urlJoin from 'proper-url-join';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { Entitlement } from '@/entitlements/enums';
@@ -18,7 +18,7 @@ export enum MeetupTabsEnum {
 }
 
 export function MeetupsTabs({ isMobile }: { isMobile?: boolean }) {
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
   const router = useRouter();
   const activeTab = pathname?.split('/').at(-1) ?? MeetupTabsEnum.EXPLORE;
   const [selectedTab, setSelectedTab] = useState<MeetupTabsEnum>(

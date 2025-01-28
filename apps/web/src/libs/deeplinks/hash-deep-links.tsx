@@ -1,14 +1,14 @@
-import { usePathname } from 'next/navigation';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { useEffect } from 'react';
 
 export function HashDeepLinks() {
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
     const handleDeepLink = () => {
-      const hash = pathname?.split('#')[1];
+      const hash = window.location.hash.slice(1);
       if (hash) {
         const element = document.getElementById(hash);
         if (element) {

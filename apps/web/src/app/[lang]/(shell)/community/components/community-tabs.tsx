@@ -1,12 +1,12 @@
 'use client';
 
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { Trans } from '@lingui/macro';
 import { Typography } from '@mui/material';
 import Box from '@mui/material/Box';
 import styled from '@mui/material/styles/styled';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
-import { usePathname } from 'next/navigation';
 import { APP_HEADER_HEIGHT } from '../../components/constants';
 
 enum TabsEnum {
@@ -22,7 +22,7 @@ const TabContainer = styled(Box)(({ theme }) => ({
 }));
 
 export function CommunityTabs({}) {
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
   const activeTab = pathname.split('/').at(2) || TabsEnum.Feed;
 
   return (

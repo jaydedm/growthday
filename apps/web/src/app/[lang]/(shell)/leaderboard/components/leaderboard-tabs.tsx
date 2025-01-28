@@ -2,14 +2,14 @@
 
 import { FireIcon } from '@/assets/icons/dashboard/fire-icon';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
+import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import { Trans } from '@lingui/macro';
 import AttachMoneyOutlinedIcon from '@mui/icons-material/AttachMoneyOutlined';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
-import { usePathname } from 'next/navigation';
 
 export function LeaderboardTabs() {
-  const pathname = usePathname();
+  const pathname = useCleanPathname();
   const activeTab = pathname.split('/').pop() || 'streaks';
 
   return (

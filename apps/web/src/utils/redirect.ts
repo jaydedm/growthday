@@ -1,6 +1,6 @@
 'use client';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useRouter } from '@/hooks/use-router';
 
 // Client side logic to set and redirect to the callback URL
@@ -23,7 +23,6 @@ export function useRedirectToCallbackUrl() {
 }
 
 export function useSetCallbackUrlAndRedirect() {
-  const search = useSearchParams();
   const router = useRouter();
 
   return useStableCallback((redirectPath: string) => {
