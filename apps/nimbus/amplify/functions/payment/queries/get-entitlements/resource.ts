@@ -3,6 +3,7 @@ import { defineFunction } from '@aws-amplify/backend';
 export const getEntitlementsHandler = defineFunction({
   name: 'get-entitlements',
   entry: './handler.ts',
+  timeoutSeconds: 20,
   memoryMB: 1024,
   environment: {
     LOG_LEVEL: 'INFO',

@@ -3,7 +3,7 @@ import { defineFunction } from '@aws-amplify/backend';
 export const postSignUpWorker = defineFunction({
   name: 'post-signup-worker',
   entry: './handler.ts',
-  timeoutSeconds: 10,
+  timeoutSeconds: 60,
   memoryMB: 1024,
   environment: {
     LOG_LEVEL: 'INFO',
