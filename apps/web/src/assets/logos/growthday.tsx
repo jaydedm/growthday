@@ -1,15 +1,23 @@
 import { SvgIcon, SvgIconProps } from '@mui/material';
 
-export function GrowthDayLogo(props: SvgIconProps) {
+export function GrowthDayLogo({ sx, ...props }: SvgIconProps) {
   return (
     <SvgIcon
       color="secondary"
       {...props}
-      sx={{
-        height: 36,
-        width: 192,
-        ...props.sx
-      }}
+      sx={[
+        {
+          height: {
+            xs: 24,
+            sm: 36
+          },
+          width: {
+            xs: 128,
+            sm: 192
+          }
+        },
+        ...(Array.isArray(sx) ? sx : [sx])
+      ]}
       viewBox="0 0 463 87"
       fill="none"
     >

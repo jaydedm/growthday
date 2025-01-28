@@ -1,8 +1,13 @@
 import { LayoutProps } from '@/types';
 import Box from '@mui/material/Box';
+import { Metadata } from 'next';
 import { AppHeader } from './components/app-header';
 import { LeftNav } from './components/left-nav';
 import dynamic from 'next/dynamic';
+
+export const metadata: Metadata = {
+  itunes: { appId: '1543291315' }
+};
 
 const DifferentTimezoneDetectDialog = dynamic(
   () =>

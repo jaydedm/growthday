@@ -213,8 +213,14 @@ export function OnboardingModal() {
           <Box py={1} textAlign="center">
             <GrowthDayLogo
               sx={{
-                height: 50.4,
-                width: 268.8
+                height: {
+                  xs: 36,
+                  sm: 50.4
+                },
+                width: {
+                  xs: 192,
+                  sm: 268.8
+                }
               }}
             />
           </Box>

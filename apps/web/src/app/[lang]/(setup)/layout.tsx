@@ -39,11 +39,11 @@ export default async function SetupLayout({ children }: LayoutProps) {
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            gap: { xs: 1.5, sm: 2, md: 3 },
+            gap: { xs: 1, sm: 2, md: 3 },
             '&, &:last-child': {
               px: 2,
-              pt: { xs: 4, sm: 4 },
-              pb: { xs: 4, sm: 4 }
+              pt: { xs: 2, sm: 4 },
+              pb: { xs: 2, sm: 4 }
             }
           }}
         >

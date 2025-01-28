@@ -21,9 +21,7 @@ import { Trans } from '@lingui/macro';
 import { LinkList } from './link-list';
 import { APP_HEADER_HEIGHT } from './constants';
 import { Entitlement } from '@/entitlements/enums';
-import {
-  useSetCallbackUrlAndRedirect
-} from '@/utils/redirect';
+import { useSetCallbackUrlAndRedirect } from '@/utils/redirect';
 
 const NavbarPopoverMenu = dynamic(
   () => import('./navbar-popover-menu').then((mod) => mod.NavbarPopoverMenu),
@@ -92,21 +90,7 @@ export function AppHeader() {
               href="/"
               aria-label={i18n.t('app-header.aria.home')}
             >
-              <GrowthDayLogo
-                color="inherit"
-                sx={{
-                  height: {
-                    xs: 24,
-                    sm: 28,
-                    md: 36
-                  },
-                  width: {
-                    xs: 128,
-                    sm: 149,
-                    md: 192
-                  }
-                }}
-              />
+              <GrowthDayLogo color="inherit" />
             </ButtonBase>
 
             <Box sx={{ flexGrow: 1, display: { xs: 'flex', lg: 'none' } }} />
@@ -173,7 +157,7 @@ export function AppHeader() {
                 id="nav-sign-up"
                 data-testid="nav-sign-up"
                 color="inherit"
-                href='/sign-up'
+                href="/sign-up"
                 onClick={(e) => {
                   e.preventDefault();
                   redirect('/sign-up');
