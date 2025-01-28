@@ -16,7 +16,7 @@
     "@faker-js/faker": "^9.4.0",
     "@types/jest": "^29.5.14",
     "aws-cdk": "^2.177.0",
-    "aws-cdk-lib": "^2.1",
+    "aws-cdk-lib": "^2.177.0",
     "aws-sdk-client-mock": "^4.1.0",
     "aws-sdk-client-mock-jest": "^4.1.0",
     "constructs": "^10.3.0",
