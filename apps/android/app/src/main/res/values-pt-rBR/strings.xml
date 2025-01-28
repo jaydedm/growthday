@@ -631,4 +631,6 @@
     <item quantity="other">O evento começa em %d minutos</item>
   </plurals>
   <string name="try_again">Tentar Novamente</string>
+  <string name="privacy_protect_message">Suas entradas de diário e suas notas, listas de verificação e pontuações pessoais são privadas para você, a menos que escolha compartilhá-las. Essas informações são criptografadas. Você também pode solicitar a exclusão ou exportação de alguns de seus dados, dependendo dos nossos recursos atuais. Basta nos informar em</string>
+  <string name="learn_more_about">Saiba mais sobre nossas</string>
 </resources>

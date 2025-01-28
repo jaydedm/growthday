@@ -631,4 +631,6 @@
     <item quantity="other">L\'événement commence dans %d minutes</item>
   </plurals>
   <string name="try_again">Réessayer</string>
+  <string name="privacy_protect_message">Vos entrées de journal et vos notes, listes de contrôle et scores personnels sont tous privés pour vous, sauf si vous choisissez de les partager. Ces informations sont cryptées. Vous pouvez également demander la suppression ou l\'exportation de certaines de vos données en fonction de nos fonctionnalités actuelles, faites-le nous savoir à</string>
+  <string name="learn_more_about">En savoir plus sur nos</string>
 </resources>
