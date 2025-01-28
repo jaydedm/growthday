@@ -209,11 +209,11 @@ class CreateJournalViewModel @Inject constructor(
 
     fun upsertGrowthLoopProgress(id: String) {
         viewModelScope.launch {
-            upsertGrowthLoopProgressUseCase.invoke(id)
             trackGrowthLoopStepEventUseCase.invoke(
                 cardId = id,
                 eventType = GrowthLoopEventType.TASK_COMPLETED
             )
+            upsertGrowthLoopProgressUseCase.invoke(id)
         }
     }
 

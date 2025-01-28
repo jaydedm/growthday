@@ -14,7 +14,6 @@ import com.growthday.domain.usecase.TrackGrowthLoopStepEventUseCase
 import com.growthday.domain.usecase.UpsertGrowthLoopProgressUseCase
 import com.growthday.extensions.getLocalDate
 import com.growthday.extensions.getLocalEndDate
-import com.growthday.models.room.entities.GrowthLoopStepModel
 import com.growthday.models.state.ChecklistDataState
 import com.growthday.models.state.ChecklistState
 import com.growthday.models.state.ChecklistUIState
@@ -702,15 +701,12 @@ class ChecklistViewModel @Inject constructor(
         }
     }
 
-    // GROWTH LOOP TASK NOT GETTING MARKED COMPLETE
     suspend fun upsertGrowthLoopProgress(stepId: String) {
-        val step: GrowthLoopStepModel? = getGrowthLoopStepByIdUseCase.invoke(stepId)
-        if (step != null && step.completeTime != null) return
-        upsertProgressUseCase.invoke(stepId)
         trackGrowthLoopStepEventUseCase.invoke(
             cardId = stepId,
             eventType = GrowthLoopEventType.TASK_COMPLETED
         )
+        upsertProgressUseCase.invoke(stepId)
     }
 }
 
