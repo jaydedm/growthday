@@ -40,8 +40,9 @@ import {
   DefaultVideoLayoutProps
 } from '@vidstack/react/player/layouts/default';
 import Image from 'next/image';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { sendPlaybackMetrics } from '../utils/send-playback-metrics';
+import { SendPlaybackMetricsOptions } from '../types';
 import { usePlayerTranslations } from '../utils/use-player-translations';
 import { BigPlayButton } from './controls/big-play-button';
 import { CloseButton } from './controls/close-button';
@@ -161,6 +162,13 @@ export function VidstackPlayer({
     entityId: parentEntityId || entityId
   });
 
+  const analyticsPayload: SendPlaybackMetricsOptions = {
+    entity_id: entityId || '',
+    root_entity_id: parentEntityId,
+    entity_type: entityType,
+    title
+  };
+
   const smallAudioLayoutQuery = useCallback<MediaPlayerQuery>(({ width }) => {
     return width < 600;
   }, []);
@@ -190,7 +198,7 @@ export function VidstackPlayer({
    */
   const handlePlay = (event: MediaPlayEvent) => {
     if (entityId) {
-      sendPlaybackMetrics('Video Playback Resumed', entityId);
+      sendPlaybackMetrics('Video Playback Resumed', analyticsPayload);
     }
     if (props.onPlay) {
       props.onPlay(event);
@@ -237,8 +245,8 @@ export function VidstackPlayer({
       event.target.pause();
     } else {
       if (entityId) {
-        sendPlaybackMetrics('Video Playback Buffer Completed', entityId);
-        sendPlaybackMetrics('Video Playback Started', entityId);
+        sendPlaybackMetrics('Video Playback Buffer Completed', analyticsPayload);
+        sendPlaybackMetrics('Video Playback Started', analyticsPayload);
       }
       if (props.onPlaying) {
         props.onPlaying(event);
@@ -251,7 +259,7 @@ export function VidstackPlayer({
    */
   const handlePause = (event: MediaPauseEvent) => {
     if (entityId) {
-      sendPlaybackMetrics('Video Playback Paused', entityId);
+      sendPlaybackMetrics('Video Playback Paused', analyticsPayload);
     }
     if (props.onPause) {
       props.onPause(event);
@@ -268,7 +276,7 @@ export function VidstackPlayer({
    */
   const handleWaiting = (event: MediaWaitingEvent) => {
     if (entityId) {
-      sendPlaybackMetrics('Video Playback Buffer Started', entityId);
+      sendPlaybackMetrics('Video Playback Buffer Started', analyticsPayload);
     }
     if (props.onWaiting) {
       props.onWaiting(event);
@@ -280,7 +288,7 @@ export function VidstackPlayer({
    */
   const handleStalled = (event: MediaStalledEvent) => {
     if (entityId) {
-      sendPlaybackMetrics('Video Playback Interrupted', entityId);
+      sendPlaybackMetrics('Video Playback Interrupted', analyticsPayload);
     }
     if (props.onStalled) {
       props.onStalled(event);
@@ -292,7 +300,7 @@ export function VidstackPlayer({
    */
   const handleSeeking = (detail: number, event: MediaSeekingEvent) => {
     if (entityId) {
-      sendPlaybackMetrics('Video Playback Seek Started', entityId);
+      sendPlaybackMetrics('Video Playback Seek Started', analyticsPayload);
     }
     if (props.onSeeking) {
       props.onSeeking(detail, event);
@@ -304,7 +312,7 @@ export function VidstackPlayer({
    */
   const handleSeeked = (detail: number, event: MediaSeekedEvent) => {
     if (entityId) {
-      sendPlaybackMetrics('Video Playback Seek Completed', entityId);
+      sendPlaybackMetrics('Video Playback Seek Completed', analyticsPayload);
     }
     if (props.onSeeked) {
       props.onSeeked(detail, event);
@@ -316,7 +324,7 @@ export function VidstackPlayer({
    */
   const handleEnded = (event: MediaEndedEvent) => {
     if (entityId) {
-      sendPlaybackMetrics('Video Playback Completed', entityId);
+      sendPlaybackMetrics('Video Playback Completed', analyticsPayload);
     }
     if (props.onEnded) {
       props.onEnded(event);
@@ -329,7 +337,7 @@ export function VidstackPlayer({
    */
   const handleAbort = (event: MediaAbortEvent) => {
     if (entityId) {
-      sendPlaybackMetrics('Video Playback Interrupted', entityId);
+      sendPlaybackMetrics('Video Playback Interrupted', analyticsPayload);
     }
     if (props.onAbort) {
       props.onAbort(event);

@@ -1,3 +1,5 @@
+import { EntityType } from '@/__generated__/API';
+
 /** Rudderstack analytics playback event names. */
 export type PlaybackEventName = 
   "Video Playback Started" |
@@ -24,4 +26,15 @@ export type PlaybackEventMeta = {
   method?: string;
   livestream: boolean;
   playback_delay?: number;
+  entity_id: string;
+  root_entity_id?: string;
+  entity_type?: EntityType;
+  title?: string;
 };
+
+export type SendPlaybackMetricsOptions = {
+  entity_id: string;
+  root_entity_id?: string;
+  entity_type?: EntityType;
+  title?: string;
+}

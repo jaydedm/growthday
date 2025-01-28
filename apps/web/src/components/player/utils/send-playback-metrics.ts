@@ -1,12 +1,13 @@
 import { playerStore } from '@/stores/player-store';
-import { PlaybackEventName, PlaybackEventMeta } from '../types';
+import { PlaybackEventName, PlaybackEventMeta, SendPlaybackMetricsOptions } from '../types';
 
 /* Send event playback analytics to rudderstack */
-export function sendPlaybackMetrics(eventName: PlaybackEventName, entityId: string) {
+export function sendPlaybackMetrics(eventName: PlaybackEventName, options: SendPlaybackMetricsOptions) {
+  const { entity_id: entityId } = options;
   const player = playerStore.get.playerInstance(entityId)?.ref?.current;
   if (player) {
     const videoQuality = Array.from(player.qualities).find(quality => quality?.selected === true);
-    let meta: PlaybackEventMeta = {
+    let meta: PlaybackEventMeta  = {
       content_asset_id: entityId || 'undefined',
       position: Number(player.currentTime.toFixed(0)),
       total_length: Number(player.duration.toFixed(0)),
@@ -16,8 +17,11 @@ export function sendPlaybackMetrics(eventName: PlaybackEventName, entityId: stri
       sound: player.volume * 100,
       full_screen: document.fullscreenElement === playerStore.get.playerInstance(entityId)?.ref?.current,
       quality: String(videoQuality?.height) || 'undefined',
-      // livestream: player.duration === Infinity,
       livestream: player.duration === Infinity,
+      entity_id: options.entity_id,
+      root_entity_id: options.root_entity_id,
+      entity_type: options.entity_type,
+      title: options.title
     };
     if (
       eventName === 'Video Playback Started' ||
