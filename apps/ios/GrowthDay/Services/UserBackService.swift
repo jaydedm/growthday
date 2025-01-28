@@ -20,16 +20,21 @@ struct UserBackService {
         async let userAgent = "\(UIDevice.current.model); iOS \(UIDevice.current.systemVersion)"
         
         let encodedAttachment = image?.jpegData(compressionQuality: 0.75)?.base64EncodedString() ?? ""
+        let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+        let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
+        let deviceName = await UIDevice.current.name
+        let osName = await UIDevice.current.systemName
+        let osVersion = await UIDevice.current.systemVersion
+        let timezone = TimeZone.current.identifier
         
-        let userBackObject: [String: String] = await [
+        var userBackObject: [String: String] = await [
             "access_token": userBackKey,
-            "page": "mobile app",
-            "page_title": "mobile app",
+            "page": "mobile: iOS App \(appVersion ?? "").\(buildNumber)",
+            "page_title": "\(deviceName), \(osName) \(osVersion)",
             "name": name ?? "",
             "email": email ?? "",
             "title": subject,
             "description": description,
-            "attachment": "data:image/jpg;base64,\(encodedAttachment)",
             "categories": ["Mobile", type, primaryCategory, secondaryCategory].compactMap { $0.isEmpty ? nil : $0 }.joined(separator: ","),
             "window_x": "\(Int(windowBounds.width))",
             "window_y": "\(Int(windowBounds.height))",
@@ -48,9 +53,13 @@ struct UserBackService {
             "attachment_file_name": "image.jpg",
             "assignee": "0",
             "window_top": "0",
-            "window_left": "0"
+            "window_left": "0",
+            "custom_data": timezone,
         ]
         
+        if !encodedAttachment.isEmpty {
+            userBackObject["attachment"] = "data:image/jpg;base64,\(encodedAttachment)"
+        }
         guard let formData = encodeFormData(userBackObject) else {
             completion(.failure(URLError(.badURL)))
             return
