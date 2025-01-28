@@ -1,6 +1,7 @@
 import { EntityInteractionEvent, FrontEndEvent } from '../types';
 import { RudderEvent } from '../../types';
 import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import {
   PersonalizeEventsClient,
   PutEventsCommand
@@ -8,8 +9,8 @@ import {
 import { Channel, EntityType, EventType } from '../../types';
 
 const logger = new Logger({
-  logLevel: 'INFO',
-  serviceName: 'EntityEventTrackerHandler'
+  serviceName: 'EntityEventTrackerHandler',
+  logLevel: process.env.LOG_LEVEL as LogLevel
 });
 
 const { AWS_REGION = 'us-east-1', ENTITY_TRACKING_ID = '' } = process.env;
@@ -59,7 +60,7 @@ export async function putEventToDataset(
 
     const response = await personalizeClient.send(new PutEventsCommand(params));
 
-    logger.info(
+    logger.debug(
       `Imported event for user: ${event.userId} item: ${event.itemId}`
     );
 
@@ -84,7 +85,9 @@ export function toEntityInteractionEvent(event: RudderEvent<FrontEndEvent>) {
       interactionEvent = toMobileEntityInteractionEvent(event);
       break;
     default:
-      logger.info(`Skipping, unknown or empty channel ${channel}`);
+      logger.info(`Skipping, unknown or empty channel ${channel}`, {
+        props: event.properties
+      });
       interactionEvent = null;
       break;
   }
@@ -97,26 +100,28 @@ function toWebEntityInteractionEvent(
   const props = event.properties;
 
   if (!props) {
-    logger.info(`Skipping, properties is empty`);
+    logger.debug(`Skipping, properties is empty`);
     return null;
   }
 
   if (!props?.path) {
-    logger.info(`Skipping, path is empty`);
+    logger.debug(`Skipping, path is empty`);
     return null;
   }
 
   const parts = props.path.split('/').filter((part) => part);
 
   if (parts[0] !== 'learn') {
-    logger.info(
+    logger.debug(
       `Skipping, not a click event on learn content, path: ${props.path}`
     );
     return null;
   }
 
   if (parts.length < 3) {
-    logger.info(`Skipping, page doesn't contain entity ID`);
+    logger.info(`Skipping, page doesn't contain entity ID`, {
+      props: JSON.stringify(props)
+    });
     return null;
   }
 
@@ -178,7 +183,9 @@ function toMobileEntityInteractionEvent(
   }
 
   if (!props.element_id) {
-    logger.warn('Skipping, element_id is empty');
+    logger.warn('Skipping, element_id is empty', {
+      props: JSON.stringify(props)
+    });
     return null;
   }
 

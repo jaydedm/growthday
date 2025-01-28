@@ -1,4 +1,5 @@
 import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import type { SQSHandler } from 'aws-lambda';
 import {
   RudderAwsEventBridgeEvent,
@@ -17,8 +18,8 @@ import {
 import { FrontEndEvent } from '../types';
 
 const logger = new Logger({
-  logLevel: 'INFO',
-  serviceName: 'EntityEventTrackerHandler'
+  serviceName: 'EntityEventTrackerHandler',
+  logLevel: process.env.LOG_LEVEL as LogLevel
 });
 
 /**
@@ -31,19 +32,18 @@ const logger = new Logger({
  * - Android 3.0 App (GD 3.0)
  */
 export const handler: SQSHandler = async (event) => {
-  logger.info(`Received ${event.Records.length} SQS events`);
+  logger.debug(`Received ${event.Records.length} SQS events`);
 
   for (const record of event.Records) {
     const rudderStackEvent: RudderAwsEventBridgeEvent<FrontEndEvent> =
       JSON.parse(record.body);
 
-    //TODO: change to debug
-    logger.info('SQS event', JSON.stringify(rudderStackEvent, null, 2));
+    logger.debug('SQS event', JSON.stringify(rudderStackEvent, null, 2));
 
     await processEvent(rudderStackEvent.detail);
   }
 
-  logger.info(`Processed ${event.Records.length} SQS events`);
+  logger.debug(`Processed ${event.Records.length} SQS events`);
 };
 
 async function processEvent(event: RudderEvent<FrontEndEvent>) {
@@ -55,7 +55,7 @@ async function processEvent(event: RudderEvent<FrontEndEvent>) {
       await putEventToDataset(interactionEvent, await getImpressionData(event));
     }
   } else {
-    logger.info('Skipping, not a Personalize interaction event');
+    logger.debug('Skipping, not a Personalize interaction event');
   }
 }
 

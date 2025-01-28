@@ -1,5 +1,6 @@
 import { RudderEvent } from '../../types';
 import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import {
   AttributeValue,
   DynamoDBClient,
@@ -15,8 +16,8 @@ import { FrontEndEvent } from '../types';
 const DEFAULT_TTL_HOURS = 10;
 
 const logger = new Logger({
-  logLevel: 'INFO',
-  serviceName: 'EntityEventTrackerHandler'
+  serviceName: 'EntityEventTrackerHandler',
+  logLevel: process.env.LOG_LEVEL as LogLevel
 });
 
 const { AWS_REGION = 'us-east-1', ENTITY_INTERACTION_TABLE = '' } = process.env;
@@ -29,7 +30,7 @@ const dynamodbClient = new DynamoDBClient({ region: AWS_REGION });
 export async function getElementIdsForSession(
   sessionId: string
 ): Promise<string[]> {
-  logger.info(`Getting all by interaction session ID: ${sessionId}`);
+  logger.debug(`Getting all by interaction session ID: ${sessionId}`);
 
   const params = {
     ExpressionAttributeValues: {
@@ -80,7 +81,7 @@ export async function putInteractionEventToDynamo(
 
     const response = await dynamodbClient.send(new PutItemCommand(params));
 
-    logger.info(`Stored event for user: ${event.userId}`);
+    logger.debug(`Stored event for user: ${event.userId}`);
 
     return response;
   } catch (err: any) {
@@ -97,11 +98,11 @@ function toDynamoItem(
   const props = event.properties;
 
   if (!props.interactionSessionId) {
-    logger.warn('Interaction session ID is missing');
+    logger.warn('Interaction session ID is missing in interaction event');
     return null;
   }
   if (!props.element_id) {
-    logger.warn('Interaction session ID is missing');
+    logger.warn('Element ID is missing in interaction event');
     return null;
   }
 
