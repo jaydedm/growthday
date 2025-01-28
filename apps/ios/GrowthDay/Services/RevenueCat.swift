@@ -147,7 +147,7 @@ enum Entitlement: String, CaseIterable {
     case ultra = "06_ULTRA"
     case teams = "05_TEAMS"
     case audioCourses = "01_AUDIO_COURSES"
-    case videoCourses = "01_VIDEO_COURSES"
+    case videoCourses = "11_VIDEO_COURSES"
     case productivityMasterclass = "02_PRODUCTIVITY_MASTERCLASS"
     case successAccelerator = "02_SUCCESS_ACCELERATOR"
     case focusDisciplineMasterclass = "02_FOCUS_DISCIPLINE_MASTERCLASS"
