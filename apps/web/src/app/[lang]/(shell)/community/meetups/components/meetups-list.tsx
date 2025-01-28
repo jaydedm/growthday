@@ -28,20 +28,21 @@ export function MeetupsList({
     overscan: 5
   });
 
+  const items = rowVirtualizer.getVirtualItems();
+  const lastItemIndex = items.at(-1)?.index ?? -1;
+
   useEffect(() => {
     if (!loadMore) {
       return;
     }
-    const lastItem = rowVirtualizer.getVirtualItems().at(-1);
-
-    if (!lastItem) {
+    if (lastItemIndex === -1) {
       return;
     }
 
-    if (lastItem.index >= meetups.length - 1) {
+    if (lastItemIndex >= meetups.length - 1) {
       loadMore();
     }
-  }, [loadMore, meetups.length, rowVirtualizer]);
+  }, [lastItemIndex, loadMore, meetups.length]);
 
   return (
     <Card>
@@ -52,7 +53,7 @@ export function MeetupsList({
           position: 'relative'
         }}
       >
-        {rowVirtualizer.getVirtualItems().map((virtualItem) => {
+        {items.map((virtualItem) => {
           const isLoaderRow = virtualItem.index > meetups.length - 1;
 
           return (
