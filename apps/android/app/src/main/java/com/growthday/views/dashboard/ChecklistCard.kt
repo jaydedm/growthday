@@ -25,6 +25,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.ItemFrequency
 import com.growthday.R
@@ -127,6 +129,13 @@ private fun ChecklistCardContent(
     val checkListViewModel = LocalCheckListViewModelProvider.current
     val focusManager = LocalFocusManager.current
     val isKeyboardOpen = rememberKeyboardOpen()
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+
+    LaunchedEffect(lifecycleState) {
+        if (lifecycleState == Lifecycle.State.RESUMED) {
+            checkListViewModel.fetchChecklistForToday()
+        }
+    }
 
     LaunchedEffect(isKeyboardOpen) {
         if (!isKeyboardOpen) {
