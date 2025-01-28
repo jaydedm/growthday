@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Base64
+import com.growthday.BuildConfig
 import com.statsig.androidsdk.Statsig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -35,21 +36,26 @@ class UserBackService(private val context: Context) {
     ) {
         val config = Statsig.getConfig("elrond")
         val userBackKey = config.getString("userBackKey", "")
+        val appVersion = BuildConfig.VERSION_NAME
+        val buildNumber = BuildConfig.VERSION_CODE
+        val deviceName = android.os.Build.MODEL
+        val osName = "Android"
+        val osVersion = android.os.Build.VERSION.RELEASE
+        val timezone = java.util.TimeZone.getDefault().id
 
         val windowBounds = context.resources.displayMetrics
         val userAgent = "${android.os.Build.MODEL}; Android ${android.os.Build.VERSION.RELEASE}"
 
         val encodedAttachment = imageUri?.let { encodeImageToBase64(it) } ?: ""
 
-        val userBackObject = mapOf(
+        val userBackObject = mutableMapOf(
             "access_token" to "${userBackKey}",
-            "page" to "mobile app",
-            "page_title" to "mobile app",
+            "page" to "mobile: Android App $appVersion.$buildNumber",
+            "page_title" to "$deviceName, $osName $osVersion",
             "name" to name,
             "email" to email,
             "title" to subject,
             "description" to description,
-            "attachment" to "data:image/jpg;base64,$encodedAttachment",
             "categories" to listOf("Mobile", type,  primaryCategory, secondaryCategory).filter { it.isNotEmpty() }.joinToString(","),
             "window_x" to windowBounds.widthPixels.toString(),
             "window_y" to windowBounds.heightPixels.toString(),
@@ -68,8 +74,13 @@ class UserBackService(private val context: Context) {
             "attachment_file_name" to "image.jpg",
             "assignee" to "0",
             "window_top" to "0",
-            "window_left" to "0"
+            "window_left" to "0",
+            "custom_data" to timezone
         )
+
+        if (encodedAttachment.isNotEmpty()) {
+            userBackObject["attachment"] = "data:image/jpg;base64,$encodedAttachment"
+        }
 
         val formData = buildFormData(userBackObject)
         if (formData == null) {
