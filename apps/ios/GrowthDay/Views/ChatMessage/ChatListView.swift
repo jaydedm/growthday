@@ -15,14 +15,13 @@ struct ChatListView: View {
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     @Environment(AuthSessionModel.self) private var authSession
 
-
     var body: some View {
         VStack(spacing: 0) {
             ZStack(alignment: .top) {
                 if viewModel.isLoading {
                     ProgressView()
                         .padding(.top, 36)
-                }else if viewModel.chatRoom == nil{
+                } else if viewModel.chatRoom == nil {
                     Text("Chat Room not active")
                         .padding(16)
                 }
@@ -46,7 +45,7 @@ struct ChatListView: View {
                     }
                 }
             }
-            
+
         }
         .environment(viewModel)
         .onTapGesture {
@@ -86,7 +85,7 @@ struct ChatListView: View {
 
                         }
                 }
-                VStack{}
+                VStack {}
                     .id("bottom")
                     .frame(height: 8)
                     .onAppear {
@@ -124,16 +123,16 @@ struct ChatListView: View {
 
                 }
             }
-            .onDisappear{
+            .onDisappear {
                 viewModel.unSubscribe()
             }
             .onChange(of: viewModel.list.count) { _ in
                 if isUserAtBottom {
-                    if viewModel.list.count % 100 == 0{
+                    if viewModel.list.count % 100 == 0 {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                             scrollToBottom(proxy: proxy)
                         }
-                    }else{
+                    } else {
                         scrollToBottom(proxy: proxy)
                     }
                 }
@@ -151,7 +150,7 @@ struct ChatListView: View {
                     val in sendMessage(messageText: val, proxy: proxy)
                 }.ignoresSafeArea()
             }
-                   
+
         }
 
     }

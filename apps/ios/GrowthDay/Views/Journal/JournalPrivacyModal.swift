@@ -3,7 +3,7 @@ import SwiftUI
 struct JournalPrivacyModal: View {
     var body: some View {
         NavigationView {
-            ScrollView(showsIndicators: false){
+            ScrollView(showsIndicators: false) {
                 VStack(alignment: .center) {
                     Spacer()
                     Image("privacy-image")
@@ -18,19 +18,17 @@ struct JournalPrivacyModal: View {
                         .foregroundColor(.textSecondary)
                         .multilineTextAlignment(.center)
                         .padding(.vertical, 4)
-                    
+
                     NavigationLink( destination: ProtectionView(title: PrivacyScreens.protect.label, content: PrivacyScreens.protect.content)
                     ) {
                         Text("How we protect your information?")
                             .typography(.body)
                     }
-                    
+
                     Spacer()
-                    
+
                 }.padding()
             }
         }
     }
 }
-
-

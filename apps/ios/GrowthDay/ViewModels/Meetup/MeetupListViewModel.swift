@@ -7,7 +7,7 @@ class MeetupListViewModel {
     var isLoading: Bool = true
     var isLoadingMore = false
     var query: String = ""
-    var owner: String? = nil
+    var owner: String?
 
     @ObservationIgnored
     private var currentFrom: Int = 0
@@ -18,10 +18,10 @@ class MeetupListViewModel {
     @ObservationIgnored
     var hasMoreData: Bool = true
     @ObservationIgnored
-    private var nextToken: String? = nil
+    private var nextToken: String?
 
     var goingMeetupIds: Set<String> = []
-    var rsvpMeetup: Meetup? = nil
+    var rsvpMeetup: Meetup?
 
     var selectedTab: Filterable = MeetupListTabs.explore {
         didSet {
@@ -45,15 +45,14 @@ class MeetupListViewModel {
         await loadMeetups()
     }
 
-
     func loadMeetups() async {
         guard !isFetching && hasMoreData else { return }
         isFetching = true
         isLoadingMore = true
 
-        if selectedTab as! MeetupListTabs == .going{
+        if selectedTab as! MeetupListTabs == .going {
 
-            if let response = await GrowthDayAPI.query(request: .listEventRsvpByOwnerAndParentTypeAndEventStartTimeAndCreatedAt( parentType: .meetup, limit: pageSize, nextToken: nextToken )){
+            if let response = await GrowthDayAPI.query(request: .listEventRsvpByOwnerAndParentTypeAndEventStartTimeAndCreatedAt( parentType: .meetup, limit: pageSize, nextToken: nextToken )) {
 
                 for meetupRsvp in response.items {
                     do {
@@ -75,12 +74,11 @@ class MeetupListViewModel {
             isFetching  = false
             isLoadingMore = false
 
-        }else{
+        } else {
 
         let isHostingTab = selectedTab as! MeetupListTabs == .hosting
 
             let meetupResponse = await GrowthDayAPI.query(request: .searchMeetup(query: query, visibility: isHostingTab ? [.private, .public] : [.public], liveState: isHostingTab ? [.live, .upcoming, .canceled, .ended] : [.live, .upcoming], hosting: isHostingTab, from: currentFrom, size: pageSize, sortDirection: "asc", sortField: "startTime"))
-
 
         guard let meetups = meetupResponse else {
             isLoading = false
@@ -93,7 +91,6 @@ class MeetupListViewModel {
         self.hasMoreData = meetupItems.count == self.pageSize
         self.currentFrom += meetupItems.count
 
-
             self.meetupItems.append(contentsOf: meetups)
             isLoading = false
             isFetching  = false
@@ -103,7 +100,6 @@ class MeetupListViewModel {
 
         }
     }
-
 
     private func processRSVPs(for meetups: [Meetup]) async {
         guard let owner = owner else { return }
@@ -135,14 +131,13 @@ class MeetupListViewModel {
                     userProfileId: owner,
                     eventStartTime: meetup.startTime.iso8601String,
                     meetupId: meetup.id
-                ))) != nil{
+                ))) != nil {
             goingMeetupIds.insert(meetup.id)
             rsvpMeetup = meetup
         }
     }
 
 }
-
 
 enum MeetupListTabs: Filterable, CaseIterable {
     case explore, going, hosting

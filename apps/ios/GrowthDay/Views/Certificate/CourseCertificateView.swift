@@ -5,9 +5,9 @@ struct CourseCertificateView: View {
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     @Environment(MediaPlayerViewState.self) var viewState
 
-    @State var certificate: CourseCertificate? = nil
+    @State var certificate: CourseCertificate?
     @State private var showCertificateSheet = false
-    
+
     var body: some View {
         VStack {
             if player.progress.isCourseComplete {
@@ -17,7 +17,7 @@ struct CourseCertificateView: View {
                     certificateLineItem
                 }
                 .sheet(isPresented: $showCertificateSheet) {
-                    if let certificate{
+                    if let certificate {
                         CertificateSheetView(certificate: certificate)
                             .presentationDetents([.height(viewState.detailsViewHeight)])
                             .presentationBackgroundInteraction(.enabled)
@@ -29,9 +29,9 @@ struct CourseCertificateView: View {
                 }
             }
         }
-        
+
     }
-    
+
     private var certificateLineItem: some View {
         HStack {
             VStack(alignment: .center) {
@@ -44,12 +44,12 @@ struct CourseCertificateView: View {
             .frame(width: 40, height: 40)
             .background(.neutral50)
             .cornerRadius(8)
-            
+
             VStack(alignment: .leading) {
                 Text("Certificate of Completion")
                     .typography(.heading5)
                     .foregroundColor(.textPrimary)
-                
+
                 if let createdAt = certificate?.createdAt {
                     Text(
                         createdAt.formattedAsMMMDDYYYY
@@ -64,13 +64,13 @@ struct CourseCertificateView: View {
         }
         .padding()
         .background(.neutral100)
-        
+
     }
-    
+
     private func fetchOrGenerateCertificate() {
         Task {
             guard let entityId = player.currentItem?.entityId else { return }
-            
+
             // Attempt to fetch the certificate
             if let response = await GrowthDayAPI.query(request: .getCourseCertificate(entityId: entityId)) {
                 certificate = response
@@ -78,7 +78,7 @@ struct CourseCertificateView: View {
                 request: .generateCourseCertificate(entityId: entityId, fullName: name)
             ) {
                 certificate = response
-                
+
             }
         }
     }

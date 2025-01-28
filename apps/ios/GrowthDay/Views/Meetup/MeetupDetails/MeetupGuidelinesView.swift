@@ -8,7 +8,7 @@ struct MeetupGuidelinesView: View {
         VStack(alignment: .center) {
             Button(action: {
                 isGuidelinesModelPresented = true
-            }){
+            }) {
                 HStack {
                     Image(systemName: "book")
                     Text("Community Guidelines")
@@ -20,8 +20,8 @@ struct MeetupGuidelinesView: View {
                 .background(.neutral50)
                 .cornerRadius(10)
             }
-            .sheet(isPresented: $isGuidelinesModelPresented){
-                ScrollView(showsIndicators: false){
+            .sheet(isPresented: $isGuidelinesModelPresented) {
+                ScrollView(showsIndicators: false) {
                     RichTextReaderView(.constant(MeetupGuidelinesContent))
                 }
                 .presentationDragIndicator(.visible)
@@ -30,7 +30,6 @@ struct MeetupGuidelinesView: View {
         }
     }
 }
-
 
 struct AcceptMeetupGuidelinesView: View {
 
@@ -41,12 +40,12 @@ struct AcceptMeetupGuidelinesView: View {
     var onAccept: (() -> Void)
 
     var body: some View {
-        VStack{
+        VStack {
 
         }
-        .sheet(isPresented: isGuidelinesModelPresented){
+        .sheet(isPresented: isGuidelinesModelPresented) {
             VStack {
-                ScrollView(showsIndicators: false){
+                ScrollView(showsIndicators: false) {
                     RichTextReaderView(.constant(MeetupGuidelinesContent))
                 }
                 HStack {
@@ -71,7 +70,6 @@ struct AcceptMeetupGuidelinesView: View {
                 .buttonStyle(.primary, isDisabled: !guidelinesAccepted)
                 .disabled(!guidelinesAccepted)
 
-
             }
             .presentationDragIndicator(.visible)
             .padding()
@@ -79,9 +77,6 @@ struct AcceptMeetupGuidelinesView: View {
 
     }
 }
-
-
-
 
 var MeetupGuidelinesContent = """
 <h1 id="-center-growth-meetup-community-guidelines-center-"><center>Meetups Community Guidelines</center></h1>

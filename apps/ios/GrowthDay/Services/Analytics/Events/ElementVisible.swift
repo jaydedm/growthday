@@ -5,15 +5,15 @@ struct ElementVisible: Trackable {
     var id: String
     var type: ElementType
     var index: Int? = 0
-    var parentId: String? = nil
-    var parentName: String? = nil
+    var parentId: String?
+    var parentName: String?
     var name: String
     var interactionSessionId: String?
     var properties: [String: Any] {
         return buildRudderProperties()
     }
-    
-    func buildRudderProperties() -> [String : Any] {
+
+    func buildRudderProperties() -> [String: Any] {
         var eventProperties = [String: Any]()
         eventProperties["element_id"] = id
         eventProperties["type"] = type.rawValue

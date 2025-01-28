@@ -7,8 +7,8 @@ struct FeaturedVideoCard: View {
     @Environment(GrowthLoop.self) private var growthLoop
     @Environment(Streaks.self) private var streaks
     @State var featuredVideo: FeaturedVideo
-    @State private var duration: Double? = nil
-    
+    @State private var duration: Double?
+
     func handlePress() async {
         Analytics.track(
             event: Click(
@@ -20,7 +20,7 @@ struct FeaturedVideoCard: View {
         growthLoop.trackTaskProgress(.featuredVideo, status: .taskStart)
         await featuredVideo.action(context: SearchContext(player: player))
     }
-    
+
     var body: some View {
         if featuredVideo.images == nil || featuredVideo.images?.isEmpty == true { EmptyView() } else {
             HStack(alignment: .center) {
@@ -28,25 +28,25 @@ struct FeaturedVideoCard: View {
                     Text(featuredVideo.title)
                         .typography(.heading5)
                         .foregroundStyle(.textPrimary)
-                    
+
                     HStack {
                         Image(systemName: "clock")
                             .resizable()
                             .frame(width: 12, height: 12)
                             .foregroundStyle(.textSecondary)
-                        
+
                         if let duration {
                             Text(Formatters.mediaTimeCommittment(from: duration))
                                 .typography(.bodySmall)
                                 .foregroundStyle(.textSecondary)
                         }
                     }
-                    
+
                     Spacer()
                 }
-                
+
                 Spacer()
-                
+
                 ZStack {
                     AsyncImage(url: featuredVideo.imageUrl) { phase in
                         switch phase {
@@ -55,7 +55,7 @@ struct FeaturedVideoCard: View {
                                 .aspectRatio(contentMode: .fill)
                         case .empty:
                             ProgressView()
-                        case .failure(_):
+                        case .failure:
                             Image(systemName: "photo")
                         @unknown default:
                             EmptyView()
@@ -64,7 +64,7 @@ struct FeaturedVideoCard: View {
                     .frame(width: 116, height: 64)
                     .aspectRatio(16/9, contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
-                    
+
                     Image(systemName: "play.circle.fill")
                         .foregroundStyle(.white)
                 }
@@ -86,7 +86,7 @@ struct FeaturedVideoCard: View {
                     if let url = URL(string: locator) {
                         let asset = AVAsset(url: url)
                         let _duration = try? await asset.load(.duration).seconds
-                        
+
                         withAnimation {
                             duration = _duration
                         }

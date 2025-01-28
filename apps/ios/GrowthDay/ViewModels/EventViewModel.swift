@@ -12,7 +12,7 @@ class EventViewModel {
     var owner: String?
     var publicProfileId: String?
 
-    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<EventEntityLiveStateResponse>>? = nil
+    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<EventEntityLiveStateResponse>>?
     var onUpdateSubscriptionState: SubscriptionConnectionState = .disconnected
 
     deinit {
@@ -45,7 +45,6 @@ class EventViewModel {
         }
     }
 
-
     func loadEvent(eventId: String, owner: String, publicProfileId: String) async {
         guard eventId != event?.id else { return }
         isLoading = true
@@ -64,7 +63,7 @@ class EventViewModel {
     }
 
     func createEventRsvp() async {
-        guard let owner = owner , let publicProfileId = publicProfileId,  let eventId = event?.id, let startTime = event?.startTime?.iso8601String  else { return }
+        guard let owner = owner, let publicProfileId = publicProfileId, let eventId = event?.id, let startTime = event?.startTime?.iso8601String  else { return }
         rsvpLoading = true
         defer { rsvpLoading = false }
         eventRSPV = await GrowthDayAPI.query(
@@ -77,12 +76,11 @@ class EventViewModel {
                 eventStartTime: startTime,
                 socialProofId: eventId
             )
-                                             
+
         )
 
         self.event = await GrowthDayAPI.query(request: .getEvent(id: eventId))
     }
-
 
     func deleteEventRsvp() async {
         guard let owner = owner, let eventId = event?.id else { return }

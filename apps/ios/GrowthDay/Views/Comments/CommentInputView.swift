@@ -22,7 +22,6 @@ struct CommentInputView: View {
         .frame(height: showImagePicker && !imageInputs.isEmpty ? 154 : 40)
     }
 
-
     private var imageScrollView: some View {
         ScrollView(.horizontal) {
             HStack {

@@ -3,12 +3,12 @@ import BrazeKit
 import Kingfisher
 
 struct BrazeShelf: View {
-    @State var cards: [Braze.ContentCard]? = nil
-    
+    @State var cards: [Braze.ContentCard]?
+
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             if let cards {
-                HStack(spacing: 16) {                    
+                HStack(spacing: 16) {
                     ForEach(cards, id: \.id) { card in
                         if let url = card.imageURL {
                             KFImage(url)
@@ -22,7 +22,7 @@ struct BrazeShelf: View {
                                 }
                         }
                     }
-                    
+
                     Spacer(minLength: 16)
                 }
             }
@@ -31,7 +31,7 @@ struct BrazeShelf: View {
         .frame(width: UIScreen.main.bounds.width)
         .task(getCards)
     }
-    
+
     private func getCards() async {
         if let contentCards = BrazeService.cards(for: .recommended) {
             cards = contentCards

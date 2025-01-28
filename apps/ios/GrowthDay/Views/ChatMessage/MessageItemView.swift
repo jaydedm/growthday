@@ -6,8 +6,8 @@ struct MessageItemView: View {
     let message: ChatMessage
 
     @State private var displayName: String = "User"
-    @State private var userId: String? = nil
-    @State private var profileImageInput: ImageInput? = nil
+    @State private var userId: String?
+    @State private var profileImageInput: ImageInput?
     @State private var badges: UserProfileBadges?
 
     var body: some View {
@@ -46,7 +46,6 @@ struct MessageItemView: View {
                         }
                     }
                 }
-                
 
                 RichTextReaderView(.constant(message.content))
                     .typography(.body)

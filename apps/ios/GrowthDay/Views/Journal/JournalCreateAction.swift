@@ -5,7 +5,7 @@ struct JournalCreateAction: View {
     var viewModel: ListJournalModel
     var saveToLocalStorage: (() -> Void)?
     @Environment(\.dismiss) var dismiss
-    var onCreate: (() -> Void)? = nil
+    var onCreate: (() -> Void)?
 
     private var isDisabled: Bool {
         return  model.isImageProcessing || model.isSubmitting || (model.currentQuestionIndex < model.questions.count - 1 ? false : model.isSaveDisabled)
@@ -15,7 +15,7 @@ struct JournalCreateAction: View {
         VStack {
             Spacer()
             HStack {
-                if model.imageInputs.count < 10{
+                if model.imageInputs.count < 10 {
                     ImagePicker(
                         onChange: { inputs in
                             model.imageInputs.append(contentsOf: inputs)
@@ -45,7 +45,7 @@ struct JournalCreateAction: View {
                         ProgressView()
                             .padding(.horizontal, 16)
 
-                    }else{
+                    } else {
                         Text(model.currentQuestionIndex < model.questions.count - 1 ? "Next" : "Submit")
                     }
                 }

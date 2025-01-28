@@ -2,7 +2,7 @@ import SwiftUI
 
 struct TimerView: View {
     var secondsToStart: Int
-    var timeLimit: TimeInterval? = nil
+    var timeLimit: TimeInterval?
     @State private var timeLeftString: String = ""
     @State private var remainingTime: TimeInterval
     @State private var timer: Timer?
@@ -23,7 +23,7 @@ struct TimerView: View {
 
     private func startCountdown() {
         timeLeftString = Formatters.howLongUntil(remainingTime)
-        
+
         // Start timer immediately if no timeLimit is provided, or if remaining time is below timeLimit
         if timeLimit == nil || remainingTime <= timeLimit! {
             timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in

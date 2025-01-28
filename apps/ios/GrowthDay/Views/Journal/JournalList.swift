@@ -88,7 +88,7 @@ struct JournalList: View {
 
     @ViewBuilder
     private var skeletonCard: some View {
-        HStack{
+        HStack {
             VStack(alignment: .leading, spacing: 10) {
                 SkeletonView(color: .neutral200)
                     .frame( width: 100, height: 12)
@@ -117,8 +117,6 @@ struct JournalList: View {
         .padding(.vertical, 4)
     }
 
-
-
     @ViewBuilder
     private var journalTypeMenu: some View {
         Menu {
@@ -134,7 +132,7 @@ struct JournalList: View {
                 Button(action: {
                     Task {
                         viewModel.selectedJournalType = type
-                        await viewModel.search()                        
+                        await viewModel.search()
                     }
                 }) {
                     Text(type.text)

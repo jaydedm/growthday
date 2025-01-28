@@ -62,11 +62,11 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func getEventLiveState(id: String) -> GraphQLRequest<EventEntityLiveStateResponse> {
         let document = """
             query getEventLiveState($id: ID!) {
-              getEntity(id: $id) {                
+              getEntity(id: $id) {
                 id
                 liveState
               }
@@ -82,7 +82,6 @@ extension GraphQLRequest {
         )
     }
 }
-
 
 struct EventEntityLiveStateResponse: Codable, Model {
     var id: String

@@ -1,10 +1,10 @@
 enum SocialMediaType: String, CaseIterable {
     case instagram
     case linkedin
-    case x
+    case x // swiftlint:disable:this identifier_name
     case facebook
     case website
-    
+
     var title: String {
         switch self {
         case .instagram:
@@ -19,7 +19,7 @@ enum SocialMediaType: String, CaseIterable {
             return "Website"
         }
     }
-    
+
     var label: String {
         switch self {
         case .instagram:
@@ -34,7 +34,7 @@ enum SocialMediaType: String, CaseIterable {
             return "Website"
         }
     }
-    
+
     var icon: String {
         switch self {
         case .instagram:
@@ -49,7 +49,7 @@ enum SocialMediaType: String, CaseIterable {
             return "globe"
         }
     }
-    
+
     var editPlaceholder: String {
         switch self {
             case .website:

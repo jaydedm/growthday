@@ -2,6 +2,6 @@ import SwiftUI
 
 @Observable
 class GrowthCoinSnackbar {
-    var title: String? = nil
-    var transaction: GrowthCoinTransaction? = nil
+    var title: String?
+    var transaction: GrowthCoinTransaction?
 }

@@ -2,7 +2,6 @@ import Foundation
 import AWSPluginsCore
 import Amplify
 
-
 extension GraphQLRequest {
     static func sendViewHeartbeat(
         entityId: String,
@@ -23,7 +22,7 @@ extension GraphQLRequest {
         var input: [String: Any] = [
             "entityId": entityId
         ]
-        if sessionId != nil{
+        if sessionId != nil {
             input["sessionId"] = sessionId
         }
 
@@ -36,4 +35,3 @@ extension GraphQLRequest {
         )
     }
 }
-

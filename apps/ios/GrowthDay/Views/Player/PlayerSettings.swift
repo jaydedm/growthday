@@ -11,7 +11,7 @@ struct PlayerSettings: View {
                 get: { viewState.isShowingSettings },
                 set: { val in  viewState.isShowingSettings  = val}
             )) {
-                ZStack(alignment: .topTrailing){
+                ZStack(alignment: .topTrailing) {
                     List {
                         Picker("Playback Speed", selection: player.playbackSpeed) {
                             Text("0.5").tag(0.5 as Float)
@@ -25,7 +25,7 @@ struct PlayerSettings: View {
                     }
                     .padding(.top, player.mode == .landscapeFocused ? 28 : 0)
                     .scrollContentBackground(.hidden)
-                    
+
                     if player.mode == .landscapeFocused {
                         Button(action: {
                             viewState.isShowingSettings = false
@@ -37,13 +37,13 @@ struct PlayerSettings: View {
                                 .clipShape(Circle())
                         }
                         .padding(4)
-                        
+
                     }
                 }
                 .background(.neutral100)
                 .presentationDragIndicator(.visible)
-                
+
             }
     }
-    
+
 }

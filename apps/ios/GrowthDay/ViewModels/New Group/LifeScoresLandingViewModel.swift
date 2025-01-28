@@ -6,7 +6,7 @@ import Amplify
 class LifeScoresLandingViewModel {
     var dailyScores: [DailyLifescore] = []
     var monthlyScores: [MonthlyLifescore] = []
-    
+
     func onAppear() {
         if dailyScores.isEmpty || monthlyScores.isEmpty {
             Task {
@@ -14,10 +14,10 @@ class LifeScoresLandingViewModel {
             }
         }
     }
-    
+
     func getLifeScores() async {
         let response = await GrowthDayAPI.query(request: .listDailyAndMonthlyLifeScores())
-    
+
         /// Parse Daily LifeScores
         if let dailyJSON = response?.value(at: "daily"),
            let dailyData = try? JSONEncoder().encode(dailyJSON),
@@ -26,7 +26,7 @@ class LifeScoresLandingViewModel {
                 dailyScores = _dailyScores.items
             }
         }
-        
+
         /// Parse Monthly LifeScores
         if let monthlyJSON = response?.value(at: "monthly"),
            let monthlyData = try? JSONEncoder().encode(monthlyJSON),
@@ -36,11 +36,11 @@ class LifeScoresLandingViewModel {
             }
         }
     }
-    
+
     @MainActor
     func getAverage(scores: [Int], maxScore: Int) -> Int {
         guard !scores.isEmpty else { return 0 }
-        
+
         let sum = scores.reduce(0) { $0 + $1 }
         let average = Double(sum) / Double(maxScore) * 100
         return Int(average)

@@ -3,8 +3,8 @@ import SwiftData
 
 struct JournalUpdate: View {
     var viewModel: ListJournalModel
-    var label: String? = nil
-    var imageUrl: String? = nil
+    var label: String?
+    var imageUrl: String?
     @Binding var journal: Journal
     @Environment(\.modelContext) private var modelContext
 
@@ -54,12 +54,12 @@ struct JournalUpdate: View {
         VStack(alignment: .leading) {
             if !journal.questions.isEmpty {
                 JournalPromptButton(journalType: journal.journalType, backgroundColor: .neutral50, isSelected: false, action: { _ in })
-                
+
                 if let images = journal.images {
                     imageScrollView(images: images)
                         .padding(.bottom, 4)
                 }
-                
+
                 ZStack(alignment: .leading) {
                     JournalInput(
                         questions: journal.questions,
@@ -93,11 +93,11 @@ struct JournalUpdate: View {
                     }
                 ))
         }
-        .onAppear{
+        .onAppear {
             loadFromLocalStorage()
         }
-        .onDisappear{
-            if !hasChanges{
+        .onDisappear {
+            if !hasChanges {
                clearLocalStorage()
             }
         }
@@ -106,9 +106,9 @@ struct JournalUpdate: View {
         .padding(.horizontal, 16)
         .toolbar {
             Toolbars.journalEditToolbar(title: "Update Entry", isPrivacyModalPresented: $isPrivacyModalPresented, dismiss: {
-                if hasChanges{
+                if hasChanges {
                     isUnsavedChangeModalPresented = true
-                }else{
+                } else {
                     dismiss()
                 }
 
@@ -186,7 +186,6 @@ struct JournalUpdate: View {
             .cornerRadius(8)
         }
     }
-
 
     private func updateJournal() async {
         journal.responses = editedResponses

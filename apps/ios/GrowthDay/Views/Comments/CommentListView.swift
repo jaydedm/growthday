@@ -9,21 +9,21 @@ struct CommentListView: View {
     @State var isImageProcessing: Bool = false
     @State private var selectedCommentForEdit: CommentItem?
     @State private var editedCommentText = ""
-    @State private var selectedCommentForReply: CommentItem? = nil
+    @State private var selectedCommentForReply: CommentItem?
 
     @State private var isUserAtBottom = true
     @State private var isLoadingOlderComments = false
-    @State private var scrollPositionID: String? = nil
+    @State private var scrollPositionID: String?
 
     var parentId: String
-    var threadId: String? = nil
+    var threadId: String?
     var parentType: CommentParentType = .entity
     var commentType: CommentType = .comment
 
     var showImagePicker = false
     var openReplyInSheet: Bool = false
     var keyboardAware: Bool = false
-    var parentComment: CommentItem? = nil
+    var parentComment: CommentItem?
     var defaultScrollAnchor: UnitPoint = .top
 
     @Environment(UserProfileViewModel.self) var userProfileViewModel
@@ -38,8 +38,7 @@ struct CommentListView: View {
                             .padding(.top, 36)
                         Spacer()
                     }
-                }
-                else if commentModel.list.isEmpty {
+                } else if commentModel.list.isEmpty {
                     VStack {
                         if let comment = parentComment {
                             CommentItemView(
@@ -57,9 +56,8 @@ struct CommentListView: View {
                     .onTapGesture {
                         focusedField?.wrappedValue = .none
                     }
-                }
-                else {
-                    if openReplyInSheet{
+                } else {
+                    if openReplyInSheet {
                         CommentListContentView(
                             parentComment: parentComment,
                             showImagePicker: showImagePicker,
@@ -75,7 +73,7 @@ struct CommentListView: View {
                             defaultScrollAnchor: defaultScrollAnchor
                         )
                         .environment(commentModel)
-                    } else{
+                    } else {
                         NavigationStack {
                             CommentListContentView(
                                 parentComment: parentComment,
@@ -109,7 +107,7 @@ struct CommentListView: View {
                         onCommentSubmit: {handleCommentSubmit()}
                     )
                     .keyboardAware()
-                }else{
+                } else {
                     CommentInputView(
                         commentText: $commentText,
                         imageInputs: $imageInputs,
@@ -176,15 +174,13 @@ struct CommentListView: View {
                 commentModel.subscribeToCommentDeleteEvents()
             }
         }
-        .onDisappear{
+        .onDisappear {
             commentModel.onCreateSubscription?.cancel()
             commentModel.onCommentUpdateSubscription?.cancel()
             commentModel.onCommentDeleteSubscription?.cancel()
         }
         .environment(commentModel)
     }
-
-
 
     private func handleCommentSubmit() {
         commentModel.create(

@@ -7,7 +7,7 @@ class Streaks {
     var activeCount: Int = 0
     var weeklyStreakStatus: [DailyStreakStatus] = []
     let dateFormatter = DateFormatter()
-    
+
     @MainActor
     func onAppear() {
         Task {
@@ -16,14 +16,14 @@ class Streaks {
             updateWeeklyStreakStatus()
         }
     }
-    
+
     @MainActor
     func updateStreaks() async {
         if let response = await GrowthDayAPI.query(request: .listDashboardStreaks()) {
             streaks = response.elements
         }
     }
-    
+
     @MainActor
     func updateActiveCount() {
         if let activeStreak = streaks.first {
@@ -35,7 +35,7 @@ class Streaks {
             if let lastActiveDate = dateFormatter.date(from: lastActiveDateString) {
                 let isRecentlyActive = calendar.isDate(lastActiveDate, inSameDayAs: today) ||
                 calendar.isDate(lastActiveDate, inSameDayAs: yesterday)
-                
+
                 if isRecentlyActive && activeStreak.count > activeCount {
                     activeCount = activeStreak.count
                 }
@@ -49,35 +49,35 @@ class Streaks {
         let currentWeek = getCurrentWeek()
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
-        
+
         weeklyStreakStatus = currentWeek.map { date in
             var status: DailyStreakStatus = .incomplete
-            
+
             if calendar.isDate(date, inSameDayAs: today) {
                 withAnimation {
                     status = .current
                 }
             }
-            
+
             if activeDays.contains(where: {
                 calendar.isDate($0, inSameDayAs: date)
             }) {
                 withAnimation {
-                    status = .complete                    
+                    status = .complete
                 }
             }
-            
+
             return status
         }
     }
-    
+
     @MainActor
     func addOptimisticStreak() {
         activeCount += 1
         let calendar = Calendar.current
         let today = Date()
         var startDateString = calendar.startOfDay(for: today).formatted(as: "yyyy-MM-dd")
-        
+
         guard let start = try? Temporal.Date(iso8601String: startDateString) else {
             return
         }
@@ -89,13 +89,13 @@ class Streaks {
                 owner: ""
             )
         )
-        
+
         updateWeeklyStreakStatus()
     }
 
     private func getActiveDays() -> Set<Date> {
         var activeDays: Set<Date> = []
-        
+
         for streak in streaks {
             let calendar = Calendar.current
             let startDateString = streak.startDate.iso8601FormattedString(format: .short)
@@ -127,14 +127,14 @@ class Streaks {
                 direction: .backward
             )!
         }
-        
+
         var weekDates: [Date] = []
-        
+
         for index in 0...6 {
             let newDate = calendar.date(byAdding: .day, value: index, to: startDate)!
             weekDates.append(calendar.startOfDay(for: newDate))
         }
-        
+
         return weekDates
     }
 }

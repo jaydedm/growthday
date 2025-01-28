@@ -17,7 +17,6 @@ public struct CommentItem: Model {
     public var createdAt: Temporal.DateTime
     public var updatedAt: Temporal.DateTime?
 
-
     public var replies: List<CommentItem>?
     public var likesCount: Int?
     public var likes: List<CommentLike>?
@@ -25,7 +24,7 @@ public struct CommentItem: Model {
 
 }
 
-public struct CommentItemUserProfile: Model{
+public struct CommentItemUserProfile: Model {
     public let owner: String?
     public var displayName: String?
     public var publicProfileId: String?

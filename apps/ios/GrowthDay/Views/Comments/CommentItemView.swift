@@ -8,8 +8,8 @@ struct CommentItemView: View {
     var openReplyInSheet = false
 
     @State private var displayName: String = "Growthday User"
-    @State private var profileImageInput: ImageInput? = nil
-    @State private var userId: String? = nil
+    @State private var profileImageInput: ImageInput?
+    @State private var userId: String?
     @State private var badges: UserProfileBadges?
     @Binding var selectedComment: CommentItem?
     @Environment(CommentListViewModel.self) private var model
@@ -49,7 +49,7 @@ struct CommentItemView: View {
         VStack(alignment: .leading) {
             headerSection
             commentTextSection
-            VStack(alignment: .leading){
+            VStack(alignment: .leading) {
                 imageGallerySection
                 actionButtonsSection
             }
@@ -62,15 +62,15 @@ struct CommentItemView: View {
         HStack(alignment: .lastTextBaseline) {
             Text(displayName)
                 .typography(.subHeading1)
-                
+
             if badges?.growthday == true {
                 TeamBadgeView()
             }
-            
+
             if badges?.ultra == true {
                 UtlraBadgeView()
             }
-            
+
             if badges?.chpc == true {
                 CHPCBadgeView()
             }
@@ -98,7 +98,7 @@ struct CommentItemView: View {
                     width: 150,
                     enableFullScreen: true,
                     showDeleteIcon: false,
-                    onDelete: {val in model.deleteImage(comment)}
+                    onDelete: {_ in model.deleteImage(comment)}
                 )
                 .contentShape(Rectangle())
                 .padding(.bottom, 8)

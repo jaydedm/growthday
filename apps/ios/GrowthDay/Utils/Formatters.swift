@@ -24,12 +24,12 @@ struct Formatters {
             return "\(weeks) week\(weeks > 1 ? "s" : "") ago"
         }
     }
-    
+
     static func mediaTimeCommittment(from seconds: Double) -> String {
         let roundedSeconds = max(0, Int(seconds))
         let minutes = roundedSeconds / 60
         let hours = minutes / 60
-        
+
         if hours >= 1 {
             return "\(hours) hour" + (hours > 1 ? "s" : "")
         } else {
@@ -39,12 +39,12 @@ struct Formatters {
 
     /// Converts Double to format used in payer UIs. i.e `24:36`
     static func toPlaybackTime(seconds: Double) -> String {
-        if (seconds.isNaN || seconds.isInfinite) { return "00:00" }
+        if seconds.isNaN || seconds.isInfinite { return "00:00" }
         let hours = floor(seconds / 3600)
         let minutes = floor(seconds / 60).truncatingRemainder(dividingBy: 60)
         let _seconds = seconds.truncatingRemainder(dividingBy: 60)
 
-        if (hours > 0) {
+        if hours > 0 {
             return String(format: "%02d:%02d:%02d", Int(hours), Int(minutes), Int(_seconds))
         }
 
@@ -69,9 +69,9 @@ struct Formatters {
             let seconds = Int(remainingTime) % 60
             if remainingTime <= 3600 {
                 // Show seconds if less than 1 hour left
-                if hours == 0{
+                if hours == 0 {
                     timeLeftString = String(format: "%02d:%02d", minutes, seconds)
-                }else{
+                } else {
                     timeLeftString = String(format: "%02d:%02d:%02d", hours, minutes, seconds)
                 }
             } else {
@@ -85,17 +85,15 @@ struct Formatters {
         if value <= 0 {
             return "0"
         }
-        
+
         let number = Double(value)
         let thousand = number / 1000
         let million = number / 1000000
         if million >= 1.0 {
             return "\(round(million*10)/10)M"
-        }
-        else if thousand >= 1.0 {
+        } else if thousand >= 1.0 {
             return "\(round(thousand*10)/10)k"
-        }
-        else {
+        } else {
             return "\(value)"
         }
     }

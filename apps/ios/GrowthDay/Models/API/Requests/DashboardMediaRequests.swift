@@ -60,7 +60,7 @@ extension GraphQLRequest {
               }
           """
         }
-        
+
         return GraphQLRequest<DashboardResponse>(
             document: document,
             variables: [

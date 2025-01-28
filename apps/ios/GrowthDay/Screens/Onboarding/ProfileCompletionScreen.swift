@@ -8,27 +8,27 @@ struct ProfileCompletionScreen: View {
     @State var firstName: String = ""
     @State var lastName: String = ""
     @State var phoneNumberText: String = ""
-    @State var phoneNumber: PhoneNumber? = nil
+    @State var phoneNumber: PhoneNumber?
 
     @State private var hasError = false
     @State private var errorMessage = ""
     @FocusState private var focusedField: ProfileField?
-    
+
     var body: some View {
         VStack {
             Spacer(minLength: 36)
-            
+
             Image("app_icon")
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 128, height: 128)
-            
+
             TitleView(
                 title:
                     "Let’s complete your profile to access your membership",
                 color: Color.black
             )
-            
+
             ScrollView {
                 VStack(spacing: 24) {
                     TextField("", text: $firstName)
@@ -42,7 +42,7 @@ struct ProfileCompletionScreen: View {
                                     Color(UIColor.systemGray),
                                     lineWidth: 1
                                 )
-                            
+
                             if firstName.isEmpty {
                                 HStack {
                                     Text(ProfileField.firstName.rawValue)
@@ -50,13 +50,13 @@ struct ProfileCompletionScreen: View {
                                         .typography(.bodySmall)
                                         .padding(.leading, 16)
                                         .allowsHitTesting(false)
-                                    
+
                                     Spacer()
                                 }
                             }
                         }
                         .focused($focusedField, equals: ProfileField.firstName)
-                        .onChange(of: focusedField) { newFocus in
+                        .onChange(of: focusedField) { _ in
                             if focusedField == .firstName {
                                 Analytics.track(
                                     event: Click(
@@ -73,7 +73,7 @@ struct ProfileCompletionScreen: View {
                             }
                         }
                         .submitLabel(.next)
-                    
+
                     TextField("", text: $lastName)
                         .foregroundColor(.black)
                         .padding()
@@ -85,7 +85,7 @@ struct ProfileCompletionScreen: View {
                                     Color(UIColor.systemGray),
                                     lineWidth: 1
                                 )
-                            
+
                             if lastName.isEmpty {
                                 HStack {
                                     Text(ProfileField.lastName.rawValue)
@@ -93,13 +93,13 @@ struct ProfileCompletionScreen: View {
                                         .typography(.bodySmall)
                                         .padding(.leading, 16)
                                         .allowsHitTesting(false)
-                                    
+
                                     Spacer()
                                 }
                             }
                         }
                         .focused($focusedField, equals: ProfileField.lastName)
-                        .onChange(of: focusedField) { newFocus in
+                        .onChange(of: focusedField) { _ in
                             if focusedField == .lastName {
                                 Analytics.track(
                                     event: Click(
@@ -116,7 +116,7 @@ struct ProfileCompletionScreen: View {
                             }
                         }
                         .submitLabel(.next)
-                    
+
                     iPhoneNumberField("", text: $phoneNumberText, phoneNumber: $phoneNumber)
                         .autofillPrefix(true)
                         .flagHidden(false)
@@ -137,7 +137,7 @@ struct ProfileCompletionScreen: View {
                                     Color(UIColor(hexString: "#8E8E93")!),
                                     lineWidth: 1
                                 )
-                            
+
                             if phoneNumberText.isEmpty {
                                 HStack {
                                     Text(ProfileField.phoneNumber.rawValue)
@@ -145,13 +145,13 @@ struct ProfileCompletionScreen: View {
                                         .typography(.bodySmall)
                                         .padding(.leading, 48)
                                         .allowsHitTesting(false)
-                                    
+
                                     Spacer()
                                 }
                             }
                         }
                         .focused($focusedField, equals: ProfileField.phoneNumber)
-                        .onChange(of: focusedField) { newFocus in
+                        .onChange(of: focusedField) { _ in
                             if focusedField == .phoneNumber {
                                 Analytics.track(
                                     event: Click(
@@ -162,16 +162,16 @@ struct ProfileCompletionScreen: View {
                                     ))
                             }
                         }
-                    
+
                     if hasError {
                         ErrorTextView(errorMessage: errorMessage)
                     }
                 }
             }
             .scrollIndicators(.never)
-            
+
             Spacer()
-            
+
             if focusedField != nil, focusedField.unsafelyUnwrapped == .phoneNumber {
                 VStack {
                     ActionButton(
@@ -191,13 +191,13 @@ struct ProfileCompletionScreen: View {
         }
         .background {
             Color(UIColor(hexString: "#FBEADE")!).ignoresSafeArea()
-            
+
             VStack(spacing: 0) {
                 Image("notification_background")
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .ignoresSafeArea()
-                
+
                 Spacer()
             }
         }
@@ -207,21 +207,21 @@ struct ProfileCompletionScreen: View {
         }
         .track("Profile Completion")
     }
-    
+
     private func setDefaultFormValues() {
         if let firstName = authSession.user?.firstName {
             self.firstName = firstName
         }
-        
+
         if let lastName = authSession.user?.lastName {
             self.lastName = lastName
         }
-        
+
         if let phoneNumber = authSession.user?.phoneNumber {
             self.phoneNumberText = phoneNumber
         }
     }
-    
+
     private func handleSubmit() async {
         Analytics.track(
             event: Click(
@@ -238,7 +238,7 @@ struct ProfileCompletionScreen: View {
             }
             return
         }
-        
+
         if lastName.trimmingCharacters(in: .whitespaces).isEmpty {
             withAnimation {
                 hasError = true
@@ -246,7 +246,7 @@ struct ProfileCompletionScreen: View {
             }
             return
         }
-        
+
         guard let phoneNumber else {
             withAnimation {
                 hasError = true
@@ -254,11 +254,11 @@ struct ProfileCompletionScreen: View {
             }
             return
         }
-        
+
         let country = String(phoneNumber.countryCode)
         let nationalNumber = String(phoneNumber.nationalNumber)
         let fullNumber = "+" + country + nationalNumber
-        
+
         if !validatePhoneNumber(phone: fullNumber) {
             withAnimation {
                 hasError = true
@@ -266,33 +266,33 @@ struct ProfileCompletionScreen: View {
             }
             return
         }
-        
+
         hasError = false
         errorMessage = ""
-        
+
         // Save the profile information in the user profile
         await authSession.completeProfile(firstName: firstName, lastName: lastName, phoneNumber: fullNumber)
-        
+
         var _userProfile = userProfileViewModel.userProfile
         _userProfile?.displayName = "\(firstName) \(lastName)"
-        
+
         if let _userProfile {
-            await userProfileViewModel.update(profile: _userProfile)            
+            await userProfileViewModel.update(profile: _userProfile)
         }
-        
+
         onComplete()
     }
-    
+
     func validatePhoneNumber(phone: String) -> Bool {
         let phoneRegex = "^[0-9+]{0,1}+[0-9]{5,16}$"
         let phoneTest = NSPredicate(format: "SELF MATCHES %@", phoneRegex)
         return phoneTest.evaluate(with: phone)
     }
-    
+
     private func hideKeyboard() {
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
-    
+
     private enum ProfileField: String {
         case firstName = "First Name"
         case lastName = "Last Name"

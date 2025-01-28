@@ -7,7 +7,7 @@ struct BillingScreen: View {
     @Environment(SubscriptionPlan.self) private var subscriptionPlan
     @Environment(\.openURL) private var openUrl
     @State var isShowingPaywall = false
-    
+
     var body: some View {
         ScrollView {
             HStack {
@@ -15,12 +15,12 @@ struct BillingScreen: View {
                     Text("Plan Info")
                         .typography(.heading4)
                         .padding(.vertical, 16)
-                    
+
                     HStack(alignment: .top) {
                         VStack(alignment: .leading) {
                             Text("Subscription Plan")
                                 .typography(.subHeading1)
-                            
+
                             switch subscriptionPlan.status {
                             case .active:
                                 Text(subscriptionPlan.name)
@@ -33,9 +33,9 @@ struct BillingScreen: View {
                             }
                         }
                         .padding(.bottom, 16)
-                        
+
                         Spacer()
-                        
+
                         switch subscriptionPlan.status {
                         case .active:
                             Button("Manage") {
@@ -63,26 +63,25 @@ struct BillingScreen: View {
                             .buttonStyle(.inline)
                         }
                     }
-                    
+
                     if subscriptionPlan.status == .active,
                        let paymentAmount = subscriptionPlan.localizedPrice,
-                       let nextPaymentDate = subscriptionPlan.nextPayment
-                    {
+                       let nextPaymentDate = subscriptionPlan.nextPayment {
                         Text("Price")
                             .typography(.subHeading1)
-                        
+
                         Text(paymentAmount)
                             .padding(.bottom, 16)
-                        
+
                         Text("Next Payment Date")
                             .typography(.subHeading1)
-                        
+
                         Text(nextPaymentDate)
                             .padding(.bottom, 16)
                     }
                 }
                 .padding(.horizontal, 16)
-                
+
                 Spacer()
             }
             .toolbar {
@@ -90,7 +89,7 @@ struct BillingScreen: View {
             }
             .track("Billing")
         }
-        
+
         if subscriptionPlan.status == .active {
             Button("Cancel Subscription") {
                 Task {

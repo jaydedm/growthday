@@ -5,24 +5,24 @@ import Kingfisher
 struct LeaderboardStreaksView: View {
     @Environment(Streaks.self) private var streaks
     @Environment(Leaderboards.self) private var leaderboards
-    @State var incentiveBrazeCard: Braze.ContentCard? = nil
-    
+    @State var incentiveBrazeCard: Braze.ContentCard?
+
     var body: some View {
         @Bindable var leaderboardsBinding = leaderboards
-        
-        ScrollView() {
+
+        ScrollView {
             Spacer(minLength: 24)
-            
+
             streakCard
                 .padding(.horizontal, 24)
-            
+
             Spacer(minLength: 24)
-            
+
             incentiveCard
                 .padding(.horizontal, 24)
-            
+
             Spacer(minLength: 24)
-            
+
             LeaderboardListView(
                 leaderboard: $leaderboardsBinding.streaksLeaderboard,
                 onScrollEnd: {
@@ -41,7 +41,7 @@ struct LeaderboardStreaksView: View {
         }
         .background(.backgroundSecondary)
     }
-    
+
     @ViewBuilder
     private var streakCard: some View {
         var streakCount: Int {
@@ -50,25 +50,25 @@ struct LeaderboardStreaksView: View {
                     streaks.activeCount
                 } else {
                     leaderboards.ownerLeaderboard?.highestStreakCount ?? 0
-                }                
+                }
             }
         }
-        
+
         VStack {
             HStack {
                 Text("Highest Streak this Month")
                     .typography(.heading5)
                     .fontWeight(.bold)
                     .foregroundStyle(.textPrimary)
-                
+
                 Spacer()
-                
+
                 HStack {
                     Text("\(streakCount)")
                         .typography(.heading3)
                         .fontWeight(.bold)
                         .foregroundStyle(.textPrimary)
-                    
+
                     Image(systemName: "flame.fill")
                         .resizable()
                         .frame(width: 16, height: 20)
@@ -91,30 +91,29 @@ struct LeaderboardStreaksView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var incentiveCard: some View {
         VStack {
             HStack {
                 VStack {
                     if let incentiveBrazeCard,
-                       let imageUrl = incentiveBrazeCard.imageURL
-                    {
+                       let imageUrl = incentiveBrazeCard.imageURL {
                         KFImage(imageUrl)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 90, height: 90)
                     }
                 }
-                
+
                 Spacer()
-                
+
                 VStack(alignment: .leading) {
                     Text("This Month's Incentive")
                         .typography(.body)
                         .fontWeight(.bold)
                         .foregroundStyle(.textPrimary)
-                    
+
                     Text("Earn streaks by completing all the tasks on your dashboard. Leaderboard resets every month. Coin earnings factor into streak ties.")
                         .typography(.bodySmall)
                         .foregroundStyle(.textSecondary)
@@ -133,7 +132,7 @@ struct LeaderboardStreaksView: View {
             loadBrazeCards()
         }
     }
-    
+
     private func loadBrazeCards() {
         if let streakCards = BrazeService.cards(for: .streaks) {
             incentiveBrazeCard = streakCards.first

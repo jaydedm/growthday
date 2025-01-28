@@ -38,9 +38,9 @@ struct MeetupScreen: View {
         .task {
             await loadMeetupData()
         }
-        .onChange(of: userProfileViewModel.userProfile?.publicProfileId){
-            if userProfileViewModel.userProfile?.publicProfileId != nil && viewModel.meetup == nil{
-                Task{
+        .onChange(of: userProfileViewModel.userProfile?.publicProfileId) {
+            if userProfileViewModel.userProfile?.publicProfileId != nil && viewModel.meetup == nil {
+                Task {
                     await loadMeetupData()
                 }
             }
@@ -63,7 +63,7 @@ struct MeetupScreen: View {
                     .frame(height: 96)
             }.onFirstAppear {
                 viewModel.subscribeToMeetupUpdateEvents(parentId: meetupId)
-            }.onDisappear{
+            }.onDisappear {
                 viewModel.onUpdateSubscription?.cancel()
             }
         }

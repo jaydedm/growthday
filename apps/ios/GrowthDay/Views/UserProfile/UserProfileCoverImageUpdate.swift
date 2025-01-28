@@ -68,7 +68,7 @@ struct UserProfileCoverImageUpload: View {
                 Button(action: {
                     if var profile = viewModel.userProfile {
                         Task {
-                            if let cdnId = profile.cover?.cdnId{
+                            if let cdnId = profile.cover?.cdnId {
                                 await GrowthDayAPI.mutate(request: .deleteCdnImage(id: cdnId))
                             }
                             profile.cover = nil

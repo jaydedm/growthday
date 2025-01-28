@@ -15,7 +15,7 @@ struct CommunityFeedItemOptions: View {
     private var hasActions: Bool {
         isUserSelf || (authSession.user?.isInGroup(.content) ?? false)
     }
-    
+
     var body: some View {
         if hasActions {
             Button(action: {
@@ -41,8 +41,6 @@ struct CommunityFeedItemOptions: View {
             }
         }
     }
-
-
 
     private func actionSheetContent() -> ActionSheet {
         var buttons: [ActionSheet.Button] = []

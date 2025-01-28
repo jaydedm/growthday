@@ -3,7 +3,7 @@ import WebKit
 
 struct WebView: UIViewRepresentable {
     var urlString: String
-    
+
     func makeUIView(context: Context) -> WKWebView {
         guard let url = URL(string: urlString) else {
             return WKWebView() // Return an empty web view if URL is invalid
@@ -13,7 +13,7 @@ struct WebView: UIViewRepresentable {
         wkWebView.load(request)
         return wkWebView
     }
-    
+
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 }
 

@@ -2,7 +2,7 @@ import SwiftUI
 
 struct AlertPopupView: View {
     @Binding var alertPopup: AlertPopupModel
-    
+
     var body: some View {
         if let message = alertPopup.message {
             HStack {

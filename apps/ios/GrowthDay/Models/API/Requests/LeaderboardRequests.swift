@@ -28,7 +28,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<Items<SyncLeaderboard>>(
             document: document,
             variables: ["month": month, "nextToken": nextToken as Any],
@@ -37,7 +37,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func getOwnerLeaderboard(for month: String) async -> GraphQLRequest<SyncLeaderboard> {
         let owner = await AuthSessionModel.getCurrentUser()?.userId
         let document = """
@@ -62,7 +62,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<SyncLeaderboard>(
             document: document,
             variables: ["month": month, "owner": owner as Any],
@@ -71,7 +71,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listLeaderboardCoins(for month: String, nextToken: String? = nil) -> GraphQLRequest<Items<SyncLeaderboard>> {
         let document = """
             query ListLeaderboardCoins($month: String!, $nextToken: String = null) {
@@ -99,7 +99,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<Items<SyncLeaderboard>>(
             document: document,
             variables: ["month": month, "nextToken": nextToken as Any],
@@ -108,7 +108,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listLeaderboardReferrals(for month: String, nextToken: String? = nil) -> GraphQLRequest<Items<SyncLeaderboard>> {
         let document = """
             query ListLeaderboardReferrals($month: String!, $nextToken: String = null) {
@@ -134,7 +134,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<Items<SyncLeaderboard>>(
             document: document,
             variables: ["month": month, "nextToken": nextToken as Any],
@@ -143,7 +143,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func getReferralInfo() async -> GraphQLRequest<ReferralInfoResponse> {
         let document = """
             query GetReferralInfo {
@@ -168,7 +168,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<ReferralInfoResponse>(
             document: document,
             responseType: ReferralInfoResponse.self,

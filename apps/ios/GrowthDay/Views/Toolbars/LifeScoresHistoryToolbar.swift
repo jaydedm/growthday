@@ -4,9 +4,9 @@ extension Toolbars {
     @ToolbarContentBuilder
     static func lifeScoresHistoryToolbar(_ title: String? = nil, period: Binding<LifeScoresPeriods>, dismiss: DismissAction) -> some ToolbarContent {
         self.backButton(dismiss: dismiss)
-        
+
         self.title(content: "History")
-        
+
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
                 Picker("Time Period", selection: period, content: {

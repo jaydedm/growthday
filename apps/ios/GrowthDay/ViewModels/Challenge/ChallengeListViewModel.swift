@@ -3,12 +3,12 @@ import Amplify
 
 @Observable
 class ChallengeListViewModel {
-    var challengeItems: [(id: String,challenge: Challenge, progress: ChallengeProgress?)] = []
-    var nextChallengeToken: String? = nil
-    var nextProgressToken: String? = nil
+    var challengeItems: [(id: String, challenge: Challenge, progress: ChallengeProgress?)] = []
+    var nextChallengeToken: String?
+    var nextProgressToken: String?
     var hasFetchedAllChallenges = false
     var isLoading = false
-    
+
     var selectedTab: Filterable = ChallengeListTabs.all {
         didSet {
             Task {
@@ -20,7 +20,7 @@ class ChallengeListViewModel {
     var hasNextPage: Bool {
         return nextChallengeToken != nil || nextProgressToken != nil
     }
-    
+
     // Load challenges based on the selected tab
     private func reloadChallenges() async {
         // Reset state when tab changes
@@ -28,10 +28,10 @@ class ChallengeListViewModel {
         nextChallengeToken = nil
         nextProgressToken = nil
         hasFetchedAllChallenges = false
-        
+
         await loadChallenges()
     }
-    
+
     func loadChallenges() async {
         guard !isLoading else { return }
         isLoading = true
@@ -77,17 +77,17 @@ class ChallengeListViewModel {
         for progress in completedProgress {
             if let matchingChallenges = challengeMap[progress.entityId] {
                 for challenge in matchingChallenges {
-                    orderedChallenges.append(("\(challenge.id)-\(progress.id)" ,challenge, progress))
+                    orderedChallenges.append(("\(challenge.id)-\(progress.id)", challenge, progress))
                 }
             }
         }
-        
+
         orderedChallenges.sort { lhs, rhs in
             let lhsDate = lhs.progress?.completionTime?.foundationDate ?? lhs.progress?.endTime.foundationDate ?? .distantPast
             let rhsDate = rhs.progress?.completionTime?.foundationDate ?? rhs.progress?.endTime.foundationDate ?? .distantPast
             return lhsDate > rhsDate
         }
-        
+
         return orderedChallenges
     }
 
@@ -104,7 +104,7 @@ class ChallengeListViewModel {
 
         for challenge in challenges {
             let progress = progressMap[challenge.id]
-            orderedChallenges.append(("\(challenge.id)-\(progress?.id ?? "")" ,challenge, progress))
+            orderedChallenges.append(("\(challenge.id)-\(progress?.id ?? "")", challenge, progress))
         }
 
         orderedChallenges.sort { lhs, rhs in

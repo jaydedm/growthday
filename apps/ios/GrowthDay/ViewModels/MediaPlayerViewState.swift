@@ -20,7 +20,7 @@ class MediaPlayerViewState {
     var orientation = UIDeviceOrientation.unknown
 
     let dailyFireCTAHeight = CGFloat(44)
-    var initialDragOffset: CGFloat? = nil
+    var initialDragOffset: CGFloat?
     var lastVideoPlayerTap: Date?
 
     var playerContainerOffset = CGSize.zero
@@ -103,7 +103,7 @@ class MediaPlayerViewState {
                 isPlayerDetailPresented = true
             }
         case .portraitFocused:
-            withAnimation() {
+            withAnimation {
                 playerContainerRotation = 0
                 playerContainerDimensions = CGSize(
                     width: safeAreaDimensions.width,
@@ -115,7 +115,7 @@ class MediaPlayerViewState {
                 )
                 playerViewDimensions = CGSize(
                     width: UIScreen.main.bounds.width,
-                    height:  currentItem?.mediaType == .text ? safeAreaDimensions.height : UIScreen.main.bounds.width * (9/16)
+                    height: currentItem?.mediaType == .text ? safeAreaDimensions.height : UIScreen.main.bounds.width * (9/16)
                 )
                 playerViewOffset = CGSize(
                     width: 0,
@@ -273,7 +273,7 @@ class MediaPlayerViewState {
                 )
                 isShowingControls = false
                 isShowingDetails = false
-                isPlayerDetailPresented = false                
+                isPlayerDetailPresented = false
             }
         }
     }

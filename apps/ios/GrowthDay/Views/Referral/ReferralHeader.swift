@@ -6,13 +6,11 @@ struct ReferralHeader: View {
             Text("Earn 50% Commissions Promoting GrowthDay!")
                 .typography(.heading3)
                 .multilineTextAlignment(.center)
-            
-            
+
             VStack(alignment: .leading, spacing: 16) {
                 Text("Get Paid for Promoting GrowthDay!")
                     .typography(.heading6)
-                
-                
+
                 HStack(alignment: .top) {
                     Text("•").typography(.body)
                     Text("""

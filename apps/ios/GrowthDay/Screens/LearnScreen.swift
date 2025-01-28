@@ -13,7 +13,7 @@ struct LearnScreen: View {
             LazyVStack(spacing: 32) {
                 SearchForm(formModel: searchModel)
                     .padding([.leading, .trailing], 16)
-                
+
                 if isShowingSearch {
                     SearchResultsView(formModel: searchModel)
                         .padding([.leading, .trailing], 16)

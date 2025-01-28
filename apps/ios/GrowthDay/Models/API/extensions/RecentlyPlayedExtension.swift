@@ -23,7 +23,7 @@ extension RecentlyPlayed: Searchable {
         self.images = nil
         self.id = UUID().uuidString
         self.owner = nil
-        
+
         switch entity.entityType {
         case .courseLesson:
             self.entityId = entity.rootEntityId ?? ""
@@ -44,7 +44,6 @@ extension RecentlyPlayed: Searchable {
             player.add(items)
         }
     }
-
 
     func AVPlayerItems() async -> [AVPlayerItem?] {
         var playerItems: [AVPlayerItem?] = []

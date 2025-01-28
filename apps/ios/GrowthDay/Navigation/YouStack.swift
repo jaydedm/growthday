@@ -7,7 +7,6 @@ struct YouStack: View {
     let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     @Environment(\.modelContext) private var modelContext
-    
 
     @Binding var navigationPath: NavigationPath
 
@@ -127,7 +126,7 @@ struct YouStack: View {
             }
         }
     }
-    
+
     func clearSwiftData() {
         do {
             try modelContext.delete(model: UnsavedJournal.self)
@@ -244,7 +243,6 @@ enum YouStackNavigationPath: Hashable {
     case paywallScreen
 }
 
-
 struct YouStack_Previews: PreviewProvider {
     static var navigationPath = NavigationPath()
 
@@ -253,35 +251,34 @@ struct YouStack_Previews: PreviewProvider {
     }
 }
 
-
 struct YouStackDeepLinkManager: DeepLinkFeatureManager {
     func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, nestedTabRawValue: Binding<String>, player: MediaPlayerModel?) async -> Bool {
-        
+
         if Router.match(url: deepLink, patterns: ["/profile/referral", "/settings/referral"]) != nil {
             selectedTab.wrappedValue = .you
             navigationPath.wrappedValue.append(YouStackNavigationPath.referral)
                    return true
         }
-        
-        if Router.match(url: deepLink, patterns:[ "/profile", "/profile/*"]) != nil {
+
+        if Router.match(url: deepLink, patterns: [ "/profile", "/profile/*"]) != nil {
             selectedTab.wrappedValue = .you
               navigationPath.wrappedValue.append(YouStackNavigationPath.userProfile)
                    return true
         }
-        
+
         if Router.match(url: deepLink, patterns: ["/checklists", "/checklists/*", "/plan", "/plan/*"]) != nil {
             selectedTab.wrappedValue = .you
             navigationPath.wrappedValue.append(YouStackNavigationPath.checklist)
                    return true
         }
-        
-        if Router.match(url: deepLink, patterns: ["/subscription", "/subscription/*", "/buy", "/buy/*", "/buy-subscription",  "/buy-subscription/*"]) != nil  {
+
+        if Router.match(url: deepLink, patterns: ["/subscription", "/subscription/*", "/buy", "/buy/*", "/buy-subscription", "/buy-subscription/*"]) != nil {
             selectedTab.wrappedValue = .you
             navigationPath.wrappedValue.append(YouStackNavigationPath.billingAndMembership)
                    return true
         }
-        
-        if Router.match(url: deepLink, patterns:[ "/notes", "/notes/*"]) != nil {
+
+        if Router.match(url: deepLink, patterns: [ "/notes", "/notes/*"]) != nil {
             selectedTab.wrappedValue = .you
             navigationPath.wrappedValue.append(YouStackNavigationPath.searchNotes)
                    return true

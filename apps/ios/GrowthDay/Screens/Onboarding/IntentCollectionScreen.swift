@@ -8,12 +8,12 @@ struct IntentModel: Identifiable {
 
 struct IntentCollectionScreen: View {
     var onComplete: () -> Void
-    
+
     @State private var hasError = false
     @State private var errorMessage = ""
     @State private var selectedIntents: Set<String> = []
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    
+
     let intents = [
         IntentModel(key: "PRODUCTIVITY", localizedString: "Productivity"),
         IntentModel(key: "MOTIVATION", localizedString: "Motivation"),
@@ -30,83 +30,83 @@ struct IntentCollectionScreen: View {
         IntentModel(
             key: "ENTREPRENEURSHIP", localizedString: "Entrepreneurship"),
         IntentModel(key: "CONFIDENCE", localizedString: "Confidence"),
-        IntentModel(key: "COMMUNICATION", localizedString: "Communication"),
+        IntentModel(key: "COMMUNICATION", localizedString: "Communication")
     ]
 
     var body: some View {
         VStack {
             Spacer()
-            
+
             LogoView()
-            
+
             TitleView(
                 title:
                     "Let's go to work. Select the areas you want to work on the MOST!"
             )
             .padding(.bottom, 24)
-            
+
             Spacer()
-            
+
             VStack(alignment: .center, spacing: 16) {
                 HStack(alignment: .center, spacing: 16) {
                     tagView(for: intents[0])
                     tagView(for: intents[1])
                 }
-                
+
                 HStack(alignment: .center, spacing: 16) {
                     tagView(for: intents[2])
                     tagView(for: intents[3])
                     tagView(for: intents[4])
                 }
-                
+
                 HStack(alignment: .center, spacing: 16) {
                     tagView(for: intents[5])
                     tagView(for: intents[6])
                     tagView(for: intents[7])
                 }
-                
+
                 HStack(alignment: .center, spacing: 16) {
                     tagView(for: intents[8])
                     tagView(for: intents[9])
                     tagView(for: intents[10])
                 }
-                
+
                 HStack(alignment: .center, spacing: 16) {
                     tagView(for: intents[11])
                     tagView(for: intents[12])
                 }
-                
+
                 HStack(alignment: .center, spacing: 16) {
                     tagView(for: intents[13])
                     tagView(for: intents[14])
                 }
             }
-            
+
             if hasError {
                 ErrorTextView(errorMessage: errorMessage)
             }
-            
+
             Spacer()
-            
+
             ActionButton(
                 text: "Next",
                 color: Color(
                     UIColor(hexString: "#FF770E")!),
                 asyncAction: handleNext
             )
-            
+
         }
         .padding(.horizontal, 16)
         .background {
             Color.black
                 .ignoresSafeArea()
-            
+
             Image("background-step1")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
         }
-        .onAppear{
+        .onAppear {
             Analytics.screen(Identifiers.Screens.Onboarding.intentCollectionPage)
         }
         .track("Intent Collection")
@@ -148,11 +148,11 @@ struct IntentCollectionScreen: View {
                 name: "Next"
             )
         )
-        
+
         let intentArray: [String?] = selectedIntents.map { $0 as String? }
         var attributes = UserAttributes()
         attributes.intents = intentArray
-        
+
         if var existingProfile = userProfileViewModel.userProfile {
             if existingProfile.attributes == nil {
                 existingProfile.attributes = attributes
@@ -162,7 +162,7 @@ struct IntentCollectionScreen: View {
             await userProfileViewModel.createOrUpdate(profile: existingProfile)
         } else {
             guard let userId = await AuthSessionModel.getCurrentUser()?.userId else { return }
-            
+
             let newProfile = UserProfile(
                 owner: userId,
                 publicProfileId: userId,
@@ -170,10 +170,10 @@ struct IntentCollectionScreen: View {
             )
             await userProfileViewModel.createOrUpdate(profile: newProfile)
         }
-        
+
         let intentDictionary: [String: String] = Dictionary(uniqueKeysWithValues: selectedIntents.map { ("intent_\($0.lowercased())", "true") })
         await RevenueCatService.setAttributes(intentDictionary)
-            
+
         onComplete()
     }
 }

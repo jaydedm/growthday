@@ -7,7 +7,7 @@ struct SignUpScreen: View {
     @State private var hasError = false
     @State private var errorMessage = ""
     @State private var isSigningUp = false
-    
+
     var onLogin: () -> Void = {}
     var onEmailSignup: () -> Void = {}
     var onUserExists: () -> Void = {}
@@ -18,30 +18,29 @@ struct SignUpScreen: View {
         } else {
             VStack(spacing: 28) {
                 Spacer()
-                
+
                 LogoView()
-                
+
                 TitleView(
                     title: "Create a FREE GrowthDay account",
                     subtitle: "World's #1 system for self-improvement"
                 )
-                
-                
+
                 VStack {
                     SignInOptionsView(
                         onEmailSignup: onEmailSignup,
                         onProviderSignIn: signInWithProvider
                     )
-                    
+
                     AlreadyHaveAccountView(
                         parentId: Identifiers.Screens.SignUp.signupPage)
                     if hasError {
                         ErrorTextView(errorMessage: errorMessage)
                     }
                 }
-                
+
                 SignupDisclaimerTextView()
-                
+
                 Spacer()
             }
             .onAppear {
@@ -78,7 +77,7 @@ struct SignUpScreen: View {
         default:
             id = Identifiers.Screens.SignUp.googleSignUpButton
         }
-            
+
         Analytics.track(
             event: Click(
                 id: id,
@@ -110,7 +109,7 @@ struct SignUpScreen: View {
                         parentId: Identifiers.Screens.SignUp.signupPage,
                         name: "Log in"
                     ))
-                isSigningUp = true;
+                isSigningUp = true
                 onUserExists()
             } catch let error as AuthError {
                 print(error)

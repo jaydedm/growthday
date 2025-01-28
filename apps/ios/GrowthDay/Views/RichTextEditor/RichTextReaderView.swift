@@ -5,7 +5,7 @@ struct RichTextReaderView: View {
     @State private var richText: AttributedString = ""
     @State private var foregroundColor: UIColor
     @State private var linkColor: UIColor
-    
+
     init(_ htmlString: Binding<String>, foregroundColor: UIColor? = nil, linkColor: UIColor? = nil) {
         self._htmlString = htmlString
         self.richText = ""
@@ -18,7 +18,7 @@ struct RichTextReaderView: View {
             .task { updateRichText() }
             .onChange(of: htmlString) { updateRichText() }
     }
-    
+
     private func updateRichText() {
         Task {
             richText = await AttributedString.decode(from: htmlString, foregroundColor: foregroundColor, linkColor: linkColor)

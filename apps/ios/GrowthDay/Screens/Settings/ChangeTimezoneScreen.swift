@@ -4,13 +4,13 @@ struct ChangeTimezoneScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(AlertPopupModel.self) private var alertPopup
-    
+
     @State private var timezone = ""
     @State private var originalTimezone = ""
-    @State private var errorMessage: String? = nil
-    
+    @State private var errorMessage: String?
+
     @FocusState private var isTimezoneFocused: Bool
-    
+
     var body: some View {
         VStack {
             Form {
@@ -22,7 +22,7 @@ struct ChangeTimezoneScreen: View {
                 TimezonePicker(selectedTimezone: $timezone)
             }
             .formStyle(.columns)
-            
+
             Spacer()
         }
         .padding(.top, 24)
@@ -39,21 +39,21 @@ struct ChangeTimezoneScreen: View {
         .onTapGesture { dismissKeyboard() }
         .track("Change Time Zone")
     }
-    
+
     private func loadOriginalTimezone() {
         originalTimezone = authSession.user?.timezone ?? ""
         timezone = originalTimezone
     }
-    
+
     @MainActor
     private func handleSave() {
         errorMessage = nil
-        
+
         guard !timezone.isEmpty else {
             withAnimation { errorMessage = "Please enter a valid timezone." }
             return
         }
-        
+
         Task {
             await authSession.updateAttribute(attributeName: .zoneInfo, value: timezone)
             authSession.user?.timezone = timezone

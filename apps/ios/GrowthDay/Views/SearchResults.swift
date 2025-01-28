@@ -4,7 +4,7 @@ struct SearchResultsView: View {
     @ObservedObject var formModel: SearchModel
     @State var searchResults: [any Searchable] = []
     @State var searchStatus: SearchStatus = .noQuery
-    
+
     func handleSearchCardTap(item: any Searchable, index: Int) {
         Analytics.track(
             event: Click(
@@ -22,7 +22,7 @@ struct SearchResultsView: View {
         self.formModel.query = ""
         dismissKeyboard()
     }
-    
+
     var body: some View {
         ScrollView(showsIndicators: false) {
             switch searchStatus {
@@ -31,7 +31,7 @@ struct SearchResultsView: View {
             case .success:
                 LazyVStack(alignment: .leading) {
                     ForEach(Array(searchResults.enumerated()), id: \.element.id) { index, item in
-                        if (item.imageUrl != nil) {
+                        if item.imageUrl != nil {
                             SearchCard(item: item) {
                                 handleSearchCardTap(item: item, index: index)
                             }
@@ -60,11 +60,11 @@ struct SearchResultsView: View {
 
 struct NoResultsView: View {
     @State var query: String
-    
+
     var body: some View {
         Text("We couldn't find results for \(query)")
             .typography(.heading4)
-            
+
         Text("Please try your search again")
             .typography(.bodySmall)
     }

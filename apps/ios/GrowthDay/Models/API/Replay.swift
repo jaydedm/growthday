@@ -16,8 +16,7 @@ struct Replay: Searchable, Playable {
     var shareUrl: String? {
         "https://app.growthday.com/learn/replays/\(id)"
     }
-    var requiredEntitlements: [String?]? = nil
-
+    var requiredEntitlements: [String?]?
 
     init(from entity: EntityWithoutChildren, playbackPercentage: Double? = 0) {
         self.visibility = entity.visibility
@@ -31,7 +30,7 @@ struct Replay: Searchable, Playable {
         self.playbackPercentage = playbackPercentage
         self.requiredEntitlements = entity.requiredEntitlements
     }
-    
+
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
         self.visibility = recommendedItem.visibility ?? EntityVisibility.public
         self.id = recommendedItem.id
@@ -43,7 +42,7 @@ struct Replay: Searchable, Playable {
         self.recommendationId = recommendationId
         self.requiredEntitlements = recommendedItem.requiredEntitlements
     }
-    
+
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
         self.visibility = searchEntity.visibility ?? EntityVisibility.public
         self.id = searchEntity.id
@@ -60,12 +59,12 @@ struct Replay: Searchable, Playable {
     @MainActor
     func action(context: SearchContext) async {
         guard let player = context.player else { return }
-        
+
         /// There are cases on the Learn screen where Replays are listed without assets. Here, we want to load the assets, then re-call this action.
         guard let asset = assets?.items.first(
             where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }
         )
-                
+
         else {
             if let entity = await GrowthDayAPI.query(request: .getEntity(id: id)) {
                 if let _ = entity.assets?.items.first(where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }) {
@@ -78,13 +77,12 @@ struct Replay: Searchable, Playable {
             }
             return
         }
-        
+
         player.mode = .portrait
-        
+
         /// Get the playback url from the `getPlaybackMedia` query.
         if let playbackContents = await GrowthDayAPI.query(request: .getPlaybackMedia(locator: asset.locator, assetType: asset.assetType)),
-           let url = URL(string: playbackContents.src)
-        {
+           let url = URL(string: playbackContents.src) {
             let playerItem = AVPlayerItem(url: url)
             playerItem.externalMetadata = externalMetadata()
             player.add([playerItem])

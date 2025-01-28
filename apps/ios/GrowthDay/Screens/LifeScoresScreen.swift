@@ -5,17 +5,17 @@ struct LifeScoresScreen: View {
     @State var selectedTab: TabBarItem = TabBarItem(text: "Daily Habits")
     @State var viewModel = LifeScoresLandingViewModel()
     @Environment(\.dismiss) private var dismiss: DismissAction
-    
+
     let tabBarItems = [
         TabBarItem(text: "Daily Habits"),
         TabBarItem(text: "Whole Life")
     ]
-    
+
     var body: some View {
         VStack {
             TabBar(selectedTab: $selectedTab, tabBarItems: tabBarItems)
                 .tint(Color.blue)
-            
+
             TabView(selection: $selectedTab) {
                 DailyLifeScoresLandingView()
                     .tag(tabBarItems[0])
@@ -24,7 +24,7 @@ struct LifeScoresScreen: View {
             }
             .environment(viewModel)
             .tabViewStyle(.page(indexDisplayMode: .never))
-            
+
             Spacer()
         }
         .task { viewModel.onAppear() }

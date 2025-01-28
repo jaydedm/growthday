@@ -14,7 +14,7 @@ extension GraphQLRequest {
             "entityId": recentlyPlayed.entityId,
             "entityType": recentlyPlayed.entityType.rawValue
         ]
-        
+
         var document: String {
           """
             mutation MyMutation($images: [EntityImageInput], $children: [RecentlyPlayedChildInput], $playbackPercentage: Float!, $lastPlayedAt: AWSDateTime!, $entityType: EntityType!, $entityId: ID!, $owner: String!) {
@@ -44,10 +44,10 @@ extension GraphQLRequest {
             }
           """
         }
-        
-        var jsonChildren: Any? = nil
-        var jsonImages: Any? = nil
-        
+
+        var jsonChildren: Any?
+        var jsonImages: Any?
+
         if let children = recentlyPlayed.children {
             do {
                 let children = try JSONEncoder().encode(recentlyPlayed.children)
@@ -56,10 +56,10 @@ extension GraphQLRequest {
                 print("Unexpected error in CreateRecentlyPlayed Mutation: \(error.localizedDescription)")
                 return nil
             }
-            
+
             variables["children"] = jsonChildren
         }
-        
+
         if let images = recentlyPlayed.images {
             do {
                 let images = try JSONEncoder().encode(recentlyPlayed.images)
@@ -68,10 +68,10 @@ extension GraphQLRequest {
                 print("Unexpected error in CreateRecentlyPlayed Mutation: \(error.localizedDescription)")
                 return nil
             }
-            
+
             variables["images"] = jsonImages
         }
-        
+
         return GraphQLRequest<RecentlyPlayed>(
             document: document,
             variables: variables,
@@ -80,7 +80,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func getRecentlyPlayed(entityId: String) async -> GraphQLRequest<Items<RecentlyPlayed>> {
         let user = await AuthSessionModel.getCurrentUser()
         let operationName = "listRecentlyPlayedByOwnerAndEntityId"
@@ -112,7 +112,7 @@ extension GraphQLRequest {
             }
           """
         }
-        
+
         return GraphQLRequest<Items<RecentlyPlayed>>(
             document: recentlyPlayedDocument,
             variables: ["entityId": entityId, "owner": "\(user?.userId ?? "")" as Any],
@@ -121,7 +121,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listRecentlyPlayed() async -> GraphQLRequest<Items<RecentlyPlayed>> {
         let user = await AuthSessionModel.getCurrentUser()
         let operationName = "listRecentlyPlayedByOwnerAndLastPlayedAt"
@@ -154,7 +154,7 @@ extension GraphQLRequest {
             }
           """
         }
-        
+
         return GraphQLRequest<Items<RecentlyPlayed>>(
             document: recentlyPlayedDocument,
             variables: ["owner": "\(user?.userId ?? "")" as Any],
@@ -163,7 +163,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func updateRecentlyPlayed(_ recentlyPlayed: RecentlyPlayed) async -> GraphQLRequest<RecentlyPlayed> {
         let user = await AuthSessionModel.getCurrentUser()
         let operationName = "updateRecentlyPlayed"
@@ -195,14 +195,14 @@ extension GraphQLRequest {
             }
           """
         }
-        
-        var jsonObject: Any? = nil
-        
+
+        var jsonObject: Any?
+
         do {
             let data = try JSONEncoder().encode(UpdateRecentlyPlayedInput(from: recentlyPlayed))
             jsonObject = try JSONSerialization.jsonObject(with: data, options: [])
         } catch {}
-        
+
         return GraphQLRequest<RecentlyPlayed>(
             document: recentlyPlayedDocument,
             variables: ["input": jsonObject as Any],
@@ -223,7 +223,6 @@ struct UpdateRecentlyPlayedInput: Encodable {
     var children: [RecentlyPlayedChild?]?
     var completeTime: Temporal.DateTime?
 
-    
     init(from recentlyPlayed: RecentlyPlayed) {
         self.id = recentlyPlayed.id
         self.entityType = recentlyPlayed.entityType

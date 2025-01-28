@@ -71,7 +71,7 @@ extension GraphQLRequest {
               }
             }
         """
-            
+
         return GraphQLRequest<CourseEntity>(
             document: document,
             variables: ["id": id],
@@ -103,4 +103,3 @@ struct CourseEntity: Codable, Identifiable {
     var assets: Items<Asset>?
     var requiredEntitlements: [String?]?
 }
-

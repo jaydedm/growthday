@@ -7,7 +7,7 @@ struct ChecklistScreen: View {
     @State var checklistModel = ChecklistViewModel(source: .listView)
     @State var snackbarModel = ChecklistSnackbarModel()
     @Environment(\.dismiss) private var dismiss: DismissAction
-    
+
     var body: some View {
         @Bindable var checklistModelBinding = checklistModel
         VStack {
@@ -45,7 +45,7 @@ struct ChecklistScreen: View {
         }
         .track("Checklist")
     }
-    
+
     @ViewBuilder
     private var CelebrationSheet: some View {
         VStack {
@@ -54,15 +54,15 @@ struct ChecklistScreen: View {
                     .playing(loopMode: .playOnce)
             }
             .frame(height: 190)
-            
+
             Text("Great Job!")
                 .typography(.heading2)
                 .padding()
-            
+
             Text("You made great progress today!")
                 .typography(.subHeading1)
                 .padding()
-            
+
             Button(
                 action: { checklistModel.isCelebrationPresented = false }
             ) {

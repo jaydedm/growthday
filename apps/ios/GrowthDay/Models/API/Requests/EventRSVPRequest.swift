@@ -184,7 +184,7 @@ extension GraphQLRequest {
 
         let variables: [String: Any] = [
             "parentType": parentType as Any,
-            "owner":  "\(user?.userId ?? "")" as Any,
+            "owner": "\(user?.userId ?? "")" as Any,
             "sortDirection": sortDirection as Any,
             "limit": limit as Any,
             "nextToken": nextToken as Any

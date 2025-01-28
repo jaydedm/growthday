@@ -8,7 +8,9 @@ struct UpsellValueScreen: View {
 
     private let videoData:
         [(
-            headline: String, title: String, description: String,
+            headline: String,
+            title: String,
+            description: String,
             fileName: String
         )] = [
             (
@@ -28,7 +30,7 @@ struct UpsellValueScreen: View {
                 "Accountability at Your Fingertips",
                 "Stay on track with research-backed tools to measure progress and celebrate every win.",
                 "to-do-dashboard-onboarding"
-            ),
+            )
         ]
 
     var body: some View {
@@ -40,9 +42,9 @@ struct UpsellValueScreen: View {
                     .multilineTextAlignment(.center)
                     .fontWeight(.bold)
             }
-            
+
             Spacer()
-            
+
             Text(videoData[currentVideoIndex].title)
                 .foregroundColor(.white)
                 .typography(.heading3)
@@ -50,7 +52,7 @@ struct UpsellValueScreen: View {
                 .fontWeight(.bold)
                 .padding(.bottom, 8)
                 .transition(.opacity)
-            
+
             Text(videoData[currentVideoIndex].description)
                 .typography(.body)
                 .foregroundColor(.white)
@@ -88,7 +90,7 @@ struct UpsellValueScreen: View {
                 }
                 Spacer()
             }
-            
+
             VStack {
                 Spacer()
                 LinearGradient(
@@ -96,7 +98,7 @@ struct UpsellValueScreen: View {
                         .black.opacity(0),
                         .black.opacity(0.5),
                         .black.opacity(0.8),
-                        .black,
+                        .black
                     ]),
                     startPoint: .top,
                     endPoint: .bottom

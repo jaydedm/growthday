@@ -36,10 +36,9 @@ struct CommentItemActions: View {
                 }
             }
 
-
         }
         .onFirstAppear {
-            Task{
+            Task {
                 let publicProfileId = comment.author?.publicProfileId
                 isUserSelf = viewModel.selfPublicProfileId == publicProfileId
             }

@@ -1,7 +1,6 @@
 import Rudder
 import SwiftUI
 
-
 struct AppNavigator: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(\.modelContext) private var modelContext
@@ -11,8 +10,7 @@ struct AppNavigator: View {
     private func handleUserChange() {
         Task {
             if let user = authSession.user, let userId = user.userId,
-                authSession.authStatus == .signedIn
-            {
+                authSession.authStatus == .signedIn {
                 await signInUser(userId, user)
                 await userProfileViewModel.refetch()
             }

@@ -1,13 +1,13 @@
 import SwiftUI
 
 struct SocialMediaLinksView: View {
-    
-    @State private var selectedSocialMediaType: SocialMediaType? = nil
+
+    @State private var selectedSocialMediaType: SocialMediaType?
     @State private var socialMediaLink: String = ""
-    
+
     @Environment(UserProfileViewModel.self) var viewModel
     var disabled = true
-    
+
     var body: some View {
         VStack(alignment: .leading) {
             ForEach(SocialMediaType.allCases, id: \.self) { socialMedia in
@@ -19,7 +19,7 @@ struct SocialMediaLinksView: View {
             }
         }
         .sheet(isPresented: Binding(get: {selectedSocialMediaType != nil}, set: {_ in selectedSocialMediaType = nil})) {
-            if let selectedSocialMediaType{
+            if let selectedSocialMediaType {
                 EditSocialMediaLinkView(
                     socialMediaLink: $socialMediaLink,
                     type: selectedSocialMediaType
@@ -29,10 +29,10 @@ struct SocialMediaLinksView: View {
             }
         }
     }
-    
+
     private func getLink(for socialMedia: SocialMediaType, hidePlaceholder: Bool) -> String {
         guard let profile = viewModel.userProfile else { return "" }
-        
+
         switch socialMedia {
         case .instagram:
             return profile.socialMediaLinks?.instagram.flatMap { $0.isEmpty ? nil : $0 } ?? (hidePlaceholder ? "" : "Add Instagram")
@@ -46,9 +46,9 @@ struct SocialMediaLinksView: View {
             return profile.socialMediaLinks?.website.flatMap { $0.isEmpty ? nil : $0 } ?? (hidePlaceholder ? "" : "Add Website")
         }
     }
-    
+
     private func showSocialMediaSheet(for socialMedia: SocialMediaType) {
-        
+
         if let socialMediaLinks = viewModel.userProfile?.socialMediaLinks {
             switch socialMedia {
             case .instagram:
@@ -67,15 +67,15 @@ struct SocialMediaLinksView: View {
         }
         selectedSocialMediaType = socialMedia
     }
-    
+
     private func saveSocialMediaLink() {
         Task {
             guard var updatedProfile = viewModel.userProfile else { return }
-            
+
             if updatedProfile.socialMediaLinks == nil {
                 updatedProfile.socialMediaLinks = SocialMediaLinks()
             }
-                        
+
             switch selectedSocialMediaType {
                 case .instagram:
                     updatedProfile.socialMediaLinks?.instagram = socialMediaLink
@@ -93,7 +93,7 @@ struct SocialMediaLinksView: View {
             selectedSocialMediaType = nil
 
             await viewModel.save(updatedProfile)
-            
+
         }
     }
 }
@@ -102,7 +102,7 @@ struct SocialMediaLinkItem: View {
     var socialMediaType: SocialMediaType
     var link: String
     var action: () -> Void
-    
+
     var body: some View {
         if link.isEmpty {
             EmptyView()
@@ -125,4 +125,3 @@ struct SocialMediaLinkItem: View {
         }
     }
 }
-

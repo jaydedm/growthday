@@ -25,6 +25,5 @@ struct ChallengeDayAndJoinCount: View {
             }
         }
     }
-    
 
 }

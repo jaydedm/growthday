@@ -1,15 +1,14 @@
 import SwiftUI
 import Kingfisher
 
-
 // View to display an image in full-screen mode with options for deletion
 struct FullScreenImageViewer: View {
     var imageInput: ImageInput
-    var onDelete: ((ImageInput) -> Void)? = nil
+    var onDelete: ((ImageInput) -> Void)?
 
     @Binding var isPresented: Bool
     @State private var isProcessing = false
-    @State private var image: UIImage? = nil
+    @State private var image: UIImage?
     @State private var isActionSheetPresented = false
 
     private var isCDNImage: Bool {
@@ -21,7 +20,7 @@ struct FullScreenImageViewer: View {
         guard let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else {
             return false
         }
-        
+
         let validExtensions = ["jpg", "jpeg", "png", "webp"]
         return validExtensions.contains(url.pathExtension.lowercased())
     }
@@ -39,7 +38,7 @@ struct FullScreenImageViewer: View {
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                }else if let image {
+                } else if let image {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFit()
@@ -104,14 +103,14 @@ struct FullScreenImageViewer: View {
 
     // Function to delete the image
     private func deleteImage() async {
-        if isCDNImage{
-            if let cdnId = imageInput.cdnId{
+        if isCDNImage {
+            if let cdnId = imageInput.cdnId {
                 await GrowthDayAPI.mutate(request: .deleteCdnImage(id: cdnId))
             }
             isProcessing = false
             onDelete?(imageInput)
             isPresented = false
-        }else{
+        } else {
         await AmplifyImageService.remove(path: imageInput.URL)
         isProcessing = false
         onDelete?(imageInput)

@@ -7,11 +7,11 @@ struct CalendarEvent: Identifiable {
     let startDate: Date
     let endDate: Date
     let description: String
-    
+
     // Requests calendar access and adds the event
     func requestCalendarAccess() async -> Bool {
         let eventStore = EKEventStore()
-        
+
         do {
             // Request write-only access to calendar events
             let accessGranted = try await eventStore.requestWriteOnlyAccessToEvents()
@@ -25,7 +25,7 @@ struct CalendarEvent: Identifiable {
             return false
         }
     }
-    
+
     // Adds the event to the user's calendar with an alarm
     private func addEvent(to eventStore: EKEventStore) async -> Bool {
         let calendarEvent = EKEvent(eventStore: eventStore)
@@ -34,11 +34,11 @@ struct CalendarEvent: Identifiable {
         calendarEvent.endDate = self.endDate
         calendarEvent.notes = self.description
         calendarEvent.calendar = eventStore.defaultCalendarForNewEvents
-        
+
         // Add a reminder 15 minutes before the event
         let alarm = EKAlarm(relativeOffset: -900) // 15 minutes before start
         calendarEvent.addAlarm(alarm)
-        
+
         do {
             try eventStore.save(calendarEvent, span: .thisEvent)
             print("Event added to calendar successfully.")
@@ -48,8 +48,7 @@ struct CalendarEvent: Identifiable {
             return false
         }
     }
-    
-    
+
 }
 
 extension EKEventStore {

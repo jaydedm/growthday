@@ -7,7 +7,7 @@ struct ScreenSharingGridView: View {
 
     @State private var isFullScreen = false
     private let animation: Animation = .default
-    
+
     var body: some View {
         Group {
             ZStack {
@@ -18,11 +18,11 @@ struct ScreenSharingGridView: View {
                     // Normal grid view
                     let grid = calculateGrid()
                     gridContent(grid)
-                    
+
                     if model.participantsCount > DailyVisibleParticipantlimit.screenSharing {
-                        CallOtherParticipantsChip(count:  model.participantsCount - DailyVisibleParticipantlimit.screenSharing, isParticipantListPresented: $isParticipantListPresented)
+                        CallOtherParticipantsChip(count: model.participantsCount - DailyVisibleParticipantlimit.screenSharing, isParticipantListPresented: $isParticipantListPresented)
                     }
-                    
+
                     if grid.shouldOverlayLocalParticipant {
                         overlayLocalParticipant()
                     }
@@ -32,10 +32,10 @@ struct ScreenSharingGridView: View {
         }
         .background(Color(.systemBackground))
     }
-    
+
     @ViewBuilder
     private func gridContent(_ grid: GridProperties) -> some View {
-        
+
         VStack(spacing: 8) {
             ForEach(0 ..< grid.rowCount, id: \.self) { row in
                 HStack(spacing: 8) {
@@ -44,14 +44,14 @@ struct ScreenSharingGridView: View {
                         // 1. Handle Screen Sharing Participant
                         if let screenSharingParticipant = model.screenSharingParticipant, row == 0 && column == 0 {
                             screenSharingParticipantView(screenSharingParticipant)
-                            
+
                             // 2. Handle Local Participant (when there is only one participant)
                         } else if model.participantsCount == 1 {
                             ParticipantView(participant: model.localParticipant)
                                 .transition(.opacity.animation(animation))
                                 .aspectRatio(9 / 16, contentMode: .fit)
                                 .matchedGeometryEffect(id: model.localParticipant.id, in: namespace, properties: .size)
-                            
+
                             // 3. Handle Visible Participants after Screen Sharing
                         } else {
                             let visibleIndex = index - grid.columnCount // Adjust index after screen-sharing row
@@ -84,7 +84,7 @@ struct ScreenSharingGridView: View {
             }
         }
     }
-    
+
     private func screenSharingParticipantView(_ participant: DailyCallParticipant) -> some View {
         ZStack(alignment: .bottomTrailing) {
             ParticipantView(participant: participant, isScreen: true)
@@ -101,7 +101,7 @@ struct ScreenSharingGridView: View {
             }
         }
     }
-    
+
     private func fullScreenParticipantView() -> some View {
         GeometryReader { geometry in
             ZStack(alignment: .bottomTrailing) {
@@ -124,9 +124,7 @@ struct ScreenSharingGridView: View {
             }
         }
     }
-    
-    
-    
+
     @ViewBuilder
     private func overlayLocalParticipant() -> some View {
         VStack {
@@ -144,10 +142,10 @@ struct ScreenSharingGridView: View {
             .padding([.bottom, .trailing], 16)
         }
     }
-    
+
     private func calculateGrid() -> GridProperties {
         let participantsCount = model.participantsCount
-        
+
         switch participantsCount {
         case 1:
             return GridProperties(rowCount: 1, columnCount: 1, shouldOverlayLocalParticipant: false)
@@ -159,6 +157,5 @@ struct ScreenSharingGridView: View {
             return GridProperties(rowCount: 3, columnCount: 2, shouldOverlayLocalParticipant: false, rowHeightRatio: 0.5)
         }
     }
-    
-    
+
 }

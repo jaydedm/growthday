@@ -2,7 +2,7 @@ import SwiftUI
 
 struct SearchScreen: View {
     @State var searchModel = SearchModel()
-    
+
     var body: some View {
         NavigationStack {
             SearchForm(formModel: searchModel)

@@ -10,10 +10,10 @@ struct EventHeaderView: View {
                 eventImageView
                 VStack(alignment: .leading) {
                     Spacer()
-                    HStack{
+                    HStack {
 
                        Spacer()
-                        if viewModel.event?.visibility == .private{
+                        if viewModel.event?.visibility == .private {
                             HStack {
                                 Image(systemName: "shield")
                                     .typography(.caption)
@@ -31,7 +31,7 @@ struct EventHeaderView: View {
 
                         }
                     }
-                    if  viewModel.event?.liveState == .ended  {
+                    if  viewModel.event?.liveState == .ended {
                         EventEndedBannerView()
                     }
                 }
@@ -103,7 +103,6 @@ struct EventHeaderView: View {
     }
 
 }
-
 
 struct EventEndedBannerView: View {
     var body: some View {

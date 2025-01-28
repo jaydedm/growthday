@@ -15,8 +15,8 @@ class GrowthRecommendation: Searchable, Playable {
     var rootEntityId: String?
     var playbackPercentage: Double?
     var recommendationId: String?
-    var requiredEntitlements: [String?]? = nil
-    
+    var requiredEntitlements: [String?]?
+
     init(from entity: EntityWithoutChildren) {
         self.id = entity.id
         self.title = entity.title
@@ -29,7 +29,7 @@ class GrowthRecommendation: Searchable, Playable {
         self.visibility = entity.visibility
         self.requiredEntitlements = entity.requiredEntitlements
     }
-    
+
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
         self.visibility = recommendedItem.visibility ?? EntityVisibility.public
         self.id = recommendedItem.id
@@ -42,7 +42,7 @@ class GrowthRecommendation: Searchable, Playable {
         self.recommendationId = recommendationId
         self.requiredEntitlements = recommendedItem.requiredEntitlements
     }
-    
+
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
         self.visibility = searchEntity.visibility ?? EntityVisibility.public
         self.id = searchEntity.id
@@ -55,18 +55,17 @@ class GrowthRecommendation: Searchable, Playable {
         self.order = searchEntity.order ?? 0
         self.requiredEntitlements = searchEntity.requiredEntitlements
     }
-    
+
     func getPlaybackUrl() async -> URL? {
         guard let locator = assets?.items.first?.locator,
               let assetType = assets?.items.first?.assetType else {
             return nil
         }
-        
-        if let urlString = await GrowthDayAPI.query(request: .getPlaybackMedia(locator: locator, assetType: assetType))
-        {
+
+        if let urlString = await GrowthDayAPI.query(request: .getPlaybackMedia(locator: locator, assetType: assetType)) {
             return URL(string: urlString.src)
         }
-        
+
         return nil
     }
 
@@ -74,12 +73,12 @@ class GrowthRecommendation: Searchable, Playable {
     @MainActor
     func asAVPlayerItem() async -> AVPlayerItem? {
         guard let itemUrl = await getPlaybackUrl() else { return nil }
-        
+
         let playerItem = AVPlayerItem(url: itemUrl)
         playerItem.externalMetadata = defaultMetadata()
         return playerItem
     }
-    
+
     @MainActor
     func action(context: SearchContext) async {
         guard self.assets != nil else {
@@ -87,14 +86,12 @@ class GrowthRecommendation: Searchable, Playable {
                 let recommendation = GrowthRecommendation(from: response)
                 await recommendation.action(context: context)
             }
-            
+
             return
         }
-        
-        
+
         if let player = context.player,
-           let playerItem = await self.asAVPlayerItem()
-        {
+           let playerItem = await self.asAVPlayerItem() {
             player.add([playerItem])
         }
     }

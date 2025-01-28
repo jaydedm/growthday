@@ -1,8 +1,7 @@
 import SwiftUI
 
-
 struct CallOtherParticipantsChip: View {
-    var count:Int
+    var count: Int
     @Binding var isParticipantListPresented: Bool
 
     var body: some View {
@@ -10,7 +9,7 @@ struct CallOtherParticipantsChip: View {
             Spacer()
             HStack {
                 Spacer()
-                
+
                 Text("\(count) Other\(count > 1 ? "s" : "")")
                     .typography(.body)
                     .foregroundColor(.white)
@@ -26,5 +25,4 @@ struct CallOtherParticipantsChip: View {
         }
     }
 
-    
 }

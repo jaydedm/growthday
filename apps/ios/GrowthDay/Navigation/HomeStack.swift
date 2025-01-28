@@ -2,7 +2,7 @@ import SwiftUI
 
 struct HomeStack: View {
     @Binding var navigationPath: NavigationPath
-    
+
     var body: some View {
         NavigationStack(path: $navigationPath) {
             DashboardScreen()

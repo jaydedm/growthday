@@ -5,18 +5,18 @@ struct LeaderboardScreen: View {
     @Environment(GrowthLoop.self) var growthLoop
     @State var leaderboards = Leaderboards()
     @State var selectedTab: TabBarItem = TabBarItem(text: "Daily Habits")
-    
+
     let tabBarItems = [
         TabBarItem(text: "Streaks"),
         TabBarItem(text: "Coins"),
         TabBarItem(text: "Ambassadors")
     ]
-    
+
     var body: some View {
         VStack {
             TabBar(selectedTab: $selectedTab, tabBarItems: tabBarItems)
                 .tint(Color.blue)
-            
+
             TabView(selection: $selectedTab) {
                 LeaderboardStreaksView()
                     .typography(.heading5)

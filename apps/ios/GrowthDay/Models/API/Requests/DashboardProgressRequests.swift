@@ -25,7 +25,7 @@ extension GraphQLRequest {
               }
           """
         }
-        
+
         return GraphQLRequest<DashboardProgress>(
             document: document,
             variables: ["date": date, "owner": owner ?? ""],
@@ -34,7 +34,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func createDashboardProgress(_ dashboardProgress: DashboardProgress) async -> GraphQLRequest<DashboardProgress>? {
         let operationName = "createDashboardProgress"
 
@@ -55,9 +55,9 @@ extension GraphQLRequest {
               }
           """
         }
-        
-        var input: Any? = nil
-        
+
+        var input: Any?
+
         do {
             let data = try JSONEncoder().encode(DashboardProgressInput(from: dashboardProgress))
             input = try JSONSerialization.jsonObject(with: data, options: [])
@@ -65,7 +65,7 @@ extension GraphQLRequest {
             print("Error creating DashboardProgress: \(error.localizedDescription)")
             return nil
         }
-        
+
         return GraphQLRequest<DashboardProgress>(
             document: document,
             variables: ["input": input as Any],
@@ -74,7 +74,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func updateDashboardProgress(_ dashboardProgress: DashboardProgress) async -> GraphQLRequest<DashboardProgress>? {
         let operationName = "updateDashboardProgress"
 
@@ -95,9 +95,9 @@ extension GraphQLRequest {
               }
           """
         }
-        
-        var input: Any? = nil
-        
+
+        var input: Any?
+
         do {
             let data = try JSONEncoder().encode(DashboardProgressInput(from: dashboardProgress))
             input = try JSONSerialization.jsonObject(with: data, options: [])
@@ -105,7 +105,7 @@ extension GraphQLRequest {
             print("Error creating DashboardProgress: \(error.localizedDescription)")
             return nil
         }
-        
+
         return GraphQLRequest<DashboardProgress>(
             document: document,
             variables: ["input": input as Any],
@@ -121,7 +121,7 @@ struct DashboardProgressInput: Encodable {
     var completeTime: Temporal.DateTime?
     var children: [DashboardProgressItem]?
     let owner: String
-    
+
     init(from dashboardProgress: DashboardProgress) {
         self.date = Date().formattedAsYYYYMMDD
         self.completeTime = dashboardProgress.completeTime
@@ -129,4 +129,3 @@ struct DashboardProgressInput: Encodable {
         self.owner = dashboardProgress.owner
     }
 }
-

@@ -2,7 +2,7 @@ import SwiftUI
 
 struct LogoView: View {
     @State private var rotation: Double = 0
-    
+
     var body: some View {
         Image("gday_logo_outlined")
             .resizable()

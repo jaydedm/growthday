@@ -5,31 +5,31 @@ import Amplify
 class UserProfileViewModel {
     var userProfile: UserProfile?
     var isEditModalPresented: Bool = false
-    
+
     // Fetch the current user's profile from the server
     @MainActor
     func get(userId: String? = nil) async {
         let resolvedUserId: String?
-        
+
         if let userId = userId {
             resolvedUserId = userId
         } else {
             resolvedUserId = await AuthSessionModel.getCurrentUser()?.userId
         }
         guard let userId = resolvedUserId else { return }
-        
+
         if let result = await GrowthDayAPI.query(request: .getUserProfile(owner: userId)) {
             self.userProfile = result
         }
     }
 
     @MainActor
-    func getByProfilePublicId(publicProfileId: String) async {        
+    func getByProfilePublicId(publicProfileId: String) async {
         if let result = await GrowthDayAPI.query(request: .getUserProfileByPublicProfileId(publicProfileId: publicProfileId)) {
             self.userProfile = result.items.first
         }
     }
-    
+
     // Update the user's profile on the server
     func update(profile: UserProfile) async {
         let request = await GraphQLRequest<UserProfile>.updateUserProfile(profile: profile)
@@ -41,37 +41,37 @@ class UserProfileViewModel {
             }
         }
     }
-    
+
     func updateAll(profile: UserProfile) async {
-        if let updatedProfile = await GrowthDayAPI.mutate(request: .update(profile, authMode: .amazonCognitoUserPools)){
+        if let updatedProfile = await GrowthDayAPI.mutate(request: .update(profile, authMode: .amazonCognitoUserPools)) {
             DispatchQueue.main.async {
                 self.userProfile = updatedProfile
             }
         }
     }
-    
+
     // Save the updated profile
     func save(_ profile: UserProfile) async {
         await updateAll(profile: profile)
         isEditModalPresented = false
     }
-    
+
     // Refetch the user profile from the server
     func refetch() async {
         await get()
     }
-    
+
     @MainActor
     func create(profile: UserProfile) async {
         if let createdProfile = await GrowthDayAPI.mutate(request: .create(profile, authMode: .amazonCognitoUserPools)) {
             self.userProfile = createdProfile
         }
     }
-    
+
     @MainActor
     func createOrUpdate(profile: UserProfile) async {
         await get()
-        
+
         if self.userProfile != nil {
             await update(profile: profile)
         } else {
@@ -79,4 +79,3 @@ class UserProfileViewModel {
         }
     }
 }
-

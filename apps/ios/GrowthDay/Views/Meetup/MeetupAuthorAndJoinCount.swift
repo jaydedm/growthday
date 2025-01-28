@@ -7,7 +7,7 @@ struct MeetupAuthorAndJoinCount: View {
     var showHostLabel =  false
     var avatarSize: CGFloat = 24
     var foregroundColor: Color = .textPrimary
-    @State private var authorProfile: UserProfile? = nil
+    @State private var authorProfile: UserProfile?
 
     var body: some View {
         VStack {
@@ -24,7 +24,7 @@ struct MeetupAuthorAndJoinCount: View {
                             showBorder: false
                         )
 
-                        VStack(alignment: .leading){
+                        VStack(alignment: .leading) {
                             if showHostLabel {
                                 Text("Hosted by")
                                     .typography(.body)
@@ -48,14 +48,13 @@ struct MeetupAuthorAndJoinCount: View {
                     }
                 }
                 .padding(.trailing, ((item.thumbnail?.url.isEmpty) != nil) ? 0: 8)
-            }.onFirstAppear{
+            }.onFirstAppear {
                 Task {
                     await getAuthorData()
                 }
             }
         }
     }
-
 
     @MainActor
     func getAuthorData() async {

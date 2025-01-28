@@ -8,13 +8,13 @@ class SearchNoteModel: ObservableObject {
     @Published var hasMoreData: Bool = true
     @Published var showPinned: Bool = false
     @Published var query: String = ""
-    @Published var selectedEntityType: EntityType? = nil
-    
+    @Published var selectedEntityType: EntityType?
+
     private var currentFrom: Int = 0
     private var pageSize: Int = 10
-    private var nextToken: String? = nil
+    private var nextToken: String?
     private var isFetching: Bool = false
-    
+
     @MainActor
     func searchNotes() async {
         self.notes = []
@@ -24,7 +24,7 @@ class SearchNoteModel: ObservableObject {
         self.isLoading = true
         loadMoreNotes()
     }
-    
+
     @MainActor
     func loadMoreNotes() {
         guard !isFetching && hasMoreData else { return }
@@ -48,16 +48,16 @@ class SearchNoteModel: ObservableObject {
             }
         }
     }
-    
+
     @MainActor
     func deleteNote(note: Note) {
         if let index = notes.firstIndex(where: { $0.id == note.id }) {
             // Optimistically remove the note from the list
             let removedNote = notes.remove(at: index)
-            
+
             Task {
                 let response = await GrowthDayAPI.mutate(request: .delete(note, authMode: .amazonCognitoUserPools))
-                
+
                 DispatchQueue.main.async {
                     if response == nil {
                         // Undo the optimistic update if the deletion fails
@@ -72,19 +72,19 @@ class SearchNoteModel: ObservableObject {
             }
         }
     }
-    
+
     @MainActor
     func updateNote(note: Note) {
         if let index = notes.firstIndex(where: { $0.id == note.id }) {
             // Optimistically update the note in the list
             let originalNote = notes[index]
             notes[index] = note
-            
+
             Task {
                 var _note  = note
 //                _note.owner = nil
                 let response = await GrowthDayAPI.mutate(request: .update(_note, authMode: .amazonCognitoUserPools))
-                
+
                 DispatchQueue.main.async {
                     if response == nil {
                         // Undo the optimistic update if the update fails
@@ -107,11 +107,11 @@ class SearchNoteModel: ObservableObject {
 }
 
 extension Note: Hashable, Identifiable {
-    public var id:String {self.parentId}
+    public var id: String {self.parentId}
     public func hash(into hasher: inout Hasher) {
         hasher.combine(id)
     }
-    
+
     public static func == (lhs: Note, rhs: Note) -> Bool {
         return lhs.parentId == rhs.parentId
     }

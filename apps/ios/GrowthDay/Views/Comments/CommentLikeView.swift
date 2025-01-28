@@ -2,12 +2,10 @@ import SwiftUI
 
 struct CommentLikeView: View {
     let comment: CommentItem
-    @State var lastLikeTap: Date? = nil
-    @State var commentLike: CommentLike? = nil
+    @State var lastLikeTap: Date?
+    @State var commentLike: CommentLike?
     @Environment(CommentListViewModel.self) private var model
     @State private var isProcessing = false
-
-   
 
     var body: some View {
         Button(action: handleLike) {
@@ -32,14 +30,14 @@ struct CommentLikeView: View {
             }
         }
     }
-    
+
     private func handleLike() {
         guard !isProcessing else { return }
         isProcessing = true
-        
+
         Task {
             defer { isProcessing = false }
-            
+
             if let id = commentLike?.id {
                 await model.unlike(id: id, comment: comment)
                 commentLike = nil

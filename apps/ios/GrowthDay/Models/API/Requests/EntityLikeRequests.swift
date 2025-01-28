@@ -20,7 +20,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<Items<EntityLike>>(
             document: document,
             responseType: Items<EntityLike>.self,
@@ -28,7 +28,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func deleteEntityLike(id: String) -> GraphQLRequest<EntityLike> {
         let operationName = "deleteEntityLike"
         let document = """
@@ -38,7 +38,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<EntityLike>(
             document: document,
             responseType: EntityLike.self,

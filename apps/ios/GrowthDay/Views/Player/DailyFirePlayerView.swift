@@ -12,9 +12,9 @@ struct DailyFirePlayer: View {
     @State private var hasLikedDailyFire = false
     @State private var socialProofModel = SocialProofModel()
     @State private var entityLikesModel = EntityLikesViewModel()
-    @State private var duration: Double? = nil
+    @State private var duration: Double?
     @State private var playbackIcon: String = "play.fill"
-    
+
     var body: some View {
         ZStack {
             GeometryReader { geometry in
@@ -46,11 +46,11 @@ struct DailyFirePlayer: View {
                     .clipped()
                     .contentShape(Rectangle())
             }
-            
+
             VStack(alignment: .leading) {
                 VStack(alignment: .leading) {
                     Spacer(minLength: 12)
-                    
+
                     HStack(alignment: .top) {
                         VStack(alignment: .leading) {
                             HStack {
@@ -63,14 +63,14 @@ struct DailyFirePlayer: View {
                             Text(dailyFire?.title ?? "")
                                 .typography(.body)
                         }
-                        
+
                         Spacer()
-                        
+
                     }
                     .padding([.leading, .trailing], 12)
-                    
+
                     Spacer(minLength: 8)
-                    
+
                     HStack {
                         Button(action: handlePlayPause) {
                             SwiftUI.Image(systemName: playbackIcon)
@@ -78,33 +78,33 @@ struct DailyFirePlayer: View {
                                 .frame(width: 16, height: 16)
                                 .tint(.iconPrimary)
                         }
-                        
+
                         Spacer()
-                        
+
                         if let duration {
                             let time = Formatters.toPlaybackTime(seconds: duration)
                             Text(time).font(.caption)
                         }
                     }.padding([.leading, .trailing], 12)
-                    
+
                     Spacer(minLength: 16)
-                    
+
                     ProgressView(value: 0, total: 1)
                         .progressViewStyle(DailyFireProgressViewStyle())
                         .padding([.leading, .trailing], 12)
-                    
+
                     Spacer(minLength: 14)
-                    
+
                 }
                 .clipped()
                 .contentShape(Rectangle())
                 .onTapGesture {
                     handlePlayPause()
                 }
-                
+
                 actionView()
                 Spacer(minLength: 12)
-                
+
                 if let description = dailyFire?.description {
                     descriptionView(description)
                 }
@@ -130,7 +130,7 @@ struct DailyFirePlayer: View {
                     if let url = URL(string: dailyFire.assets?.items.first?.locator ?? "") {
                         let asset = AVAsset(url: url)
                         let _duration = try? await asset.load(.duration).seconds
-                        
+
                         withAnimation {
                             duration = _duration
                         }
@@ -139,7 +139,7 @@ struct DailyFirePlayer: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private func actionView() -> some View {
         HStack {
@@ -150,14 +150,13 @@ struct DailyFirePlayer: View {
                 themeVariant: .white
             )
             Spacer(minLength: 66)
-            
-            
-            HStack{
+
+            HStack {
                 ChatIcon()
                     .stroke(.white, lineWidth: 1)
                     .fill(.white.opacity(0))
                     .frame(width: 20, height: 20)
-                
+
                 if let commentsCount = socialProofModel.socialProof?.commentsCount, commentsCount > 0 {
                     Text("\(commentsCount)")
                         .typography(.captionSemibold)
@@ -170,11 +169,11 @@ struct DailyFirePlayer: View {
             .onTapGesture {
                 handleExpandPlayer()
             }
-            
+
             Spacer(minLength: 66)
-            
-            if(dailyFire?.id != "" ){
-                ShareLink(item: URL(string: "https://app.growthday.com/campaign/daily-fire")!, preview: SharePreview("Listen to Brendon Burchard\'s Daily Life Coaching Audio!", image: SwiftUI.Image("GrowthDayOrangLogo"))){
+
+            if dailyFire?.id != "" {
+                ShareLink(item: URL(string: "https://app.growthday.com/campaign/daily-fire")!, preview: SharePreview("Listen to Brendon Burchard\'s Daily Life Coaching Audio!", image: SwiftUI.Image("GrowthDayOrangLogo"))) {
                     ShareIcon()
                         .stroke(.white, lineWidth: 1)
                         .fill(.white.opacity(0))
@@ -182,7 +181,7 @@ struct DailyFirePlayer: View {
                     if let sharesCount = socialProofModel.socialProof?.sharesCount, sharesCount > 0 {
                         Text("\(sharesCount)")
                             .typography(.captionSemibold)
-                    } 
+                    }
                 }.simultaneousGesture(TapGesture().onEnded {
                     handleShareIconTapped(entityId: dailyFire?.id)
                 })
@@ -190,14 +189,14 @@ struct DailyFirePlayer: View {
             Spacer()
         }.padding([.leading, .trailing], 12)
     }
-    
+
     @ViewBuilder
     private func descriptionView(_ description: String) -> some View {
         VStack(alignment: .center) {
             Rectangle()
                 .fill(.white.opacity(0.4))
                 .frame(height: 1)
-            
+
             VStack {
                 Spacer()
                 RichTextReaderView(
@@ -211,14 +210,14 @@ struct DailyFirePlayer: View {
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .allowsHitTesting(true)
-                
+
                 Spacer()
             }
         }
         .background(.ultraThinMaterial.opacity(0.8))
         .clipped()
     }
-    
+
     private func updatePlaybackIcon() {
         if player.isPlaying && player.currentItem?.entityType == .dailyfire {
             playbackIcon =  "pause.fill"
@@ -226,41 +225,41 @@ struct DailyFirePlayer: View {
             playbackIcon = "play.fill"
         }
     }
-    
+
     func handlePlayPause() {
         if player.currentItem?.entityType == .dailyfire {
             player.togglePlayPause()
             return
         }
-        
+
         if let dailyFire {
             dailyFire.action(context: SearchContext(player: player))
             growthLoop.trackTaskProgress(.dailyFire, status: .taskStart)
         }
     }
-    
+
     func handleExpandPlayer() {
-        if player.currentItem?.entityType == .dailyfire{
+        if player.currentItem?.entityType == .dailyfire {
             withAnimation {
                 player.mode = .portrait
             }
             return
         }
-        
+
         if let dailyFire {
             player.add(dailyFire.AVPlayerItems, playerMode: .portrait, autoPlay: false)
         }
     }
-    
+
     func handleShareIconTapped(entityId: String?) {
         guard let entityId else { return }
-        
+
         Analytics.track(event: Click(
             id: entityId,
             type: .button,
             name: "Share"
         ))
-        
+
         socialProofModel.incrementShareCount()
     }
 }
@@ -279,7 +278,7 @@ struct DailyFireBackground: View {
     @Environment(MediaPlayerModel.self) private var player
     @State var heightMultiplier = 0.6
     @State var widthMultiplier = 1.5
-    
+
     var body: some View {
         GeometryReader { geometry in
             Rectangle()

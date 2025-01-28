@@ -20,7 +20,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func getDeferredLearnScreenEntities() async -> GraphQLRequest<LearnScreenDeferredResponse> {
         let isUserCHPCOrULTRA = await RevenueCatService.hasValidEntitlement(Entitlement.chpcOrUltra)
         let userEntitlements = await RevenueCatService.customerInfo()?.entitlements.all.map { $0.key } ?? []
@@ -44,7 +44,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func browseEntity(for entityType: EntityType, tags: [String] = [], liveState: EntityLiveState? = nil, pageSize: Int? = 12, pageStart: Int = 0, sortField: String? = "publishAt", sortDirection: String? = "DESC") async -> GraphQLRequest<searchResults> {
         let userEntitlements = await RevenueCatService.customerInfo()?.entitlements.all.map { $0.key }
         let document = """
@@ -69,7 +69,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     private static func browseEntities(for entityType: EntityType, tags: [String] = [], liveState: EntityLiveState? = nil, pageSize: Int? = 12, pageStart: Int = 0, sortField: String? = "publishAt", sortDirection: String? = "DESC", userEntitlements: [String] = []) -> String {
         let doc = """
           browseEntities(tags: \(tags), entityType: "\(entityType.rawValue)", liveState: "\(liveState != nil ? "\(liveState!.rawValue)" : "")", pageSize: \(pageSize!), pageStart: \(pageStart), sortField: "\(sortField!)", sortDirection: "\(sortDirection!)", userEntitlements: \(userEntitlements)) {
@@ -110,10 +110,10 @@ extension GraphQLRequest {
             }
           }
         """
-        
+
         return doc
     }
-    
+
     private static func getDocument(for recommenderType: GetRecommendationsRecommenderType) -> String {
         return """
           getRecommendations(recommenderType: \(recommenderType.rawValue)) {

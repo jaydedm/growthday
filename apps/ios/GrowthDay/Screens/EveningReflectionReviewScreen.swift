@@ -17,19 +17,19 @@ struct EveningReflectionReviewScreen: View {
         self.dailyLifeScore = dailyLifeScore
         let order = GrowthLoopStep.evening.order
         let filter = #Predicate<DashboardCardItemModel> { $0.order == order }
-    
+
         _cards = Query(filter: filter)
     }
-    
+
     var body: some View {
         let secondMostRecentScore = getDailyLifeScore(at: dailyLifeScores.count - 2)
         let label = cards.first?.customPrompt ?? "One thing I can get excited about today is ..."
         let imageUrl = cards.first?.image?.url
-        
+
         ScrollView {
             VStack {
                 Spacer(minLength: 12)
-                if let journal = journal.item, journal.responses != nil  {
+                if let journal = journal.item, journal.responses != nil {
                     NavigationLink(destination: {
                         JournalUpdate(
                             journal: Binding($journal.item)!,
@@ -46,10 +46,10 @@ struct EveningReflectionReviewScreen: View {
                         )
                         .environment(listJournalModel)
                         .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
-                        
+
                     }
-                }else{
-                    Button(action: {isJournalCreationSheetPresented = true}){
+                } else {
+                    Button(action: {isJournalCreationSheetPresented = true}) {
                         JournalCard(
                             journal: Binding($journal.item)!,
                             showTypeChip: false,
@@ -60,31 +60,30 @@ struct EveningReflectionReviewScreen: View {
                         .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
                     }
                 }
-                        
+
                 Spacer(minLength: 24)
-                
+
                 if !dailyLifeScores.isEmpty,
-                   let dailyLifeScore
-                {
+                   let dailyLifeScore {
                     VStack {
                         HStack {
                             Text("Daily Scores")
                                 .typography(.heading3)
                                 .foregroundStyle(.textPrimary)
-                            
+
                             Spacer()
                         }
                         .padding(.horizontal, 16)
-                        
+
                         Spacer(minLength: 12)
-                        
+
                         DailyActivityScoreListView(
                             mostRecentScore: dailyLifeScore,
                             secondMostRecentScore: secondMostRecentScore
                         )
                     }
                 }
-                
+
                 Spacer()
             }
             .sheet(isPresented: $isJournalCreationSheetPresented) {
@@ -118,16 +117,15 @@ struct EveningReflectionReviewScreen: View {
         .background(.backgroundSecondary)
         .track("Evening Reflection")
     }
-    
+
     private func getJournal() {
         if var _journal = listJournalModel.journals.first,
-           let _parentId = listJournalModel.parentId
-        {
+           let _parentId = listJournalModel.parentId {
             _journal.parentId = _parentId
             self.journal.item = _journal
         }
     }
-    
+
     private func getLifeScores() {
         Task {
             if let response = await GrowthDayAPI.query(request: .listDailyLifeScoresByOwnerAndCreatedAt(2, nextToken: nil)) {
@@ -137,7 +135,7 @@ struct EveningReflectionReviewScreen: View {
             }
         }
     }
-    
+
     private func getDailyLifeScore(at position: Int) -> DailyLifescore? {
         guard position >= 0, position < dailyLifeScores.count else { return nil }
         return dailyLifeScores[position]

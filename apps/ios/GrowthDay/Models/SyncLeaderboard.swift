@@ -16,4 +16,3 @@ public struct SyncLeaderboard: Codable {
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
 }
-

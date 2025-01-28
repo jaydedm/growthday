@@ -9,7 +9,7 @@ class ChallengeViewModel {
     var isLoading = false
     var growthCoin: GrowthCoinTransaction?
 
-    var activeDayIndex: Int? = nil
+    var activeDayIndex: Int?
 
     var selectedDayIndex: Int = 0
     var activeDay: ChallengeDay?
@@ -53,8 +53,7 @@ class ChallengeViewModel {
         isLoading = false
     }
 
-
-    var challengeProgressMap: [String: ChallengeDayProgress]  {
+    var challengeProgressMap: [String: ChallengeDayProgress] {
         guard let children = self.challengeProgress?.children else { return [:] }
         return Dictionary(uniqueKeysWithValues: children.compactMap { ($0?.entityId ?? "", $0) as? (String, ChallengeDayProgress) })
     }
@@ -69,7 +68,6 @@ class ChallengeViewModel {
         guard let challenge else {
             return
         }
-
 
         let startTime = challenge.isChallengeEvergreen ?  Calendar.current.startOfDay(for: Date()): challenge.startTime?.foundationDate
 
@@ -115,15 +113,15 @@ class ChallengeViewModel {
         )
 
         let response = await GrowthDayAPI.mutate(request: .create(newProgress, authMode: .amazonCognitoUserPools))
-        
+
         Analytics.track(
             event: ChallengeEvent(
                 eventName: "challenge_joined",
                 challengeId: challenge.id
             )
         )
-        
-        if let response{
+
+        if let response {
             self.challengeProgress = response
         }
     }
@@ -153,7 +151,6 @@ class ChallengeViewModel {
         return RestrictionState(type: .none, timeToUnlock: nil)
     }
 
-
     @MainActor
     func updateActiveDay() {
         guard let challenge else {
@@ -177,7 +174,7 @@ class ChallengeViewModel {
 
         // Update the task's completeTime
         day.children?[taskIndex]?.completeTime = now
-        
+
         Analytics.track(
             event: ChallengeEvent(
                 eventName: "challenge_task_completed",
@@ -186,7 +183,7 @@ class ChallengeViewModel {
                 challengeDayId: dayIndex
             )
         )
-        
+
         // Check if all tasks are completed
         let allTasksCompleted = day.children?.allSatisfy { $0?.completeTime != nil } ?? false
         if allTasksCompleted {
@@ -271,8 +268,6 @@ class ChallengeViewModel {
     }
 
 }
-
-
 
 enum ChallengeRestrictionType {
     case notStarted

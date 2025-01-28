@@ -3,7 +3,7 @@ import AVKit
 
 struct PlayerSlider: View {
     @Environment(MediaPlayerModel.self) var player
-    
+
     var body: some View {
         if let duration = player.currentItem?.duration {
             Slider(
@@ -17,7 +17,7 @@ struct PlayerSlider: View {
                                 preferredTimescale: 600
                             )
                         )
-                        
+
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: {
                             player.isEditing = editing
                         })

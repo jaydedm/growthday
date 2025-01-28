@@ -22,7 +22,7 @@ struct JournalDetail: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 10) {
-                HStack{
+                HStack {
                   JournalPromptButton(journalType: journal.journalType, backgroundColor: .neutral50, isSelected: false, action: { _ in })
                     Spacer()
                     if isDraft {
@@ -52,7 +52,7 @@ struct JournalDetail: View {
             .padding(.vertical, 4)
 
         }
-        .onAppear{
+        .onAppear {
             checkForDraft()
         }
         .actionSheet(isPresented: $isActionSheetPresented, content: actionSheetContent)

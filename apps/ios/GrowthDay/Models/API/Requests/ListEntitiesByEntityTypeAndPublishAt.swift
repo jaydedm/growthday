@@ -32,12 +32,12 @@ extension GraphQLRequest {
                   startTime
                   validUntil
                   liveState
-                  duration  
+                  duration
                 }
               }
             }
         """
-        
+
         return GraphQLRequest<Items<EntityWithoutChildren>>(
             document: document,
             variables: ["entityType": entityType.rawValue, "nextToken": nextToken as Any],

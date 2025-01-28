@@ -11,32 +11,32 @@ struct MediaDetails: View {
     var hasResources: Bool {
         return !(player.currentItem?.resourceUrls.isEmpty ?? true)
     }
-    
+
     var body: some View {
-        if (viewState.isShowingDetails && player.currentItem?.entityType != .dailyfire) {
+        if viewState.isShowingDetails && player.currentItem?.entityType != .dailyfire {
             ZStack(alignment: .topTrailing) {
-                
+
                 HStack {
                     VStack(alignment: .leading) {
                         if let title = player.currentItem?.title {
                             Text(title)
                                 .typography(.heading4)
                         }
-                        
+
                         if hasResources {
                             HStack {
                                 RichTextReaderView($richTextDescription, foregroundColor: .textSecondary)
                                     .frame(height: 10)
                                     .truncationMode(.tail)
                                     .typography(.caption)
-                                
+
                                 Button("More") {
                                     isShowingDescription.toggle()
                                 }
                                 .typography(.caption)
                                 .foregroundStyle(.textPrimary)
                             }
-                            
+
                             Button(action: {
                                 isShowingResources.toggle()
                             }) {
@@ -52,12 +52,12 @@ struct MediaDetails: View {
                                 .clipShape(Capsule())
                             }
                             .buttonStyle(BorderlessButtonStyle())
-                        }else{
+                        } else {
                             RichTextReaderView($richTextDescription, foregroundColor: .textSecondary)
                                 .frame(height: 20)
                                 .truncationMode(.tail)
                                 .typography(.caption)
-                            
+
                             Button("Read More") {
                                 isShowingDescription.toggle()
                             }
@@ -69,7 +69,7 @@ struct MediaDetails: View {
                 }
                 .padding()
             }
-            
+
             .onAppear { updateRichTextDescription() }
             .onChange(of: player.currentItem?.description) { updateRichTextDescription() }
             .sheet(isPresented: $isShowingDescription) {
@@ -79,7 +79,7 @@ struct MediaDetails: View {
                         .typography(.heading3)
                         .padding([.leading, .trailing], 16)
                         .padding([.top], 16)
-                    
+
                     ScrollView {
                         RichTextReaderView($richTextDescription, foregroundColor: .textSecondary)
                             .typography(.caption)
@@ -97,7 +97,7 @@ struct MediaDetails: View {
                         .typography(.heading3)
                         .padding([.leading, .trailing], 16)
                         .padding([.top], 16)
-                    
+
                     ScrollView {
                         VStack(alignment: .leading, spacing: 16) {
                             if let resourceUrls = player.currentItem?.resourceUrls {
@@ -106,22 +106,22 @@ struct MediaDetails: View {
                                         Image(systemName: "doc.text")
                                             .foregroundStyle(.textSecondary)
                                             .frame(width: 24, height: 24)
-                                        
+
                                         VStack(alignment: .leading) {
                                             Text(FileUtils.getFileNameFromUrl(url: url))
                                                 .typography(.caption)
                                                 .lineLimit(1)
                                                 .truncationMode(.tail)
                                                 .foregroundStyle(.blue)
-                                                .onTapGesture{
+                                                .onTapGesture {
                                                     if let url = URL(string: url) {
                                                         UIApplication.shared.open(url)
                                                     }
                                                 }
                                         }
-                                        
+
                                         Spacer()
-                                        
+
                                         Button {
                                             if let url = URL(string: url) {
                                                 UIApplication.shared.open(url)
@@ -137,7 +137,7 @@ struct MediaDetails: View {
                             }
                         }
                     }
-                    
+
                 }
                 .presentationDetents([.fraction(0.25)])
                 .presentationBackgroundInteraction(.enabled)
@@ -145,12 +145,11 @@ struct MediaDetails: View {
             }
         }
     }
-    
+
     private func updateRichTextDescription() {
         if let description = player.currentItem?.description {
             richTextDescription = description
         }
     }
-    
-  
+
 }

@@ -15,7 +15,7 @@ struct ChecklistSnackbar: View {
                     .frame(width: 12, height: 12)
                     .foregroundStyle(.white)
             }
-            
+
             if let title {
                 Text(title)
                 .font(.system(size: 16, weight: .medium))

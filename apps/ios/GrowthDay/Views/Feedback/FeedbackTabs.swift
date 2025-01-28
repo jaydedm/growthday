@@ -28,7 +28,7 @@ struct FeedbackTabs: View {
                     .tag(tabBarItems[2])
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            .onChange(of: selectedTab){ _ in
+            .onChange(of: selectedTab) { _ in
                 dismissKeyboard()
             }
             Spacer()

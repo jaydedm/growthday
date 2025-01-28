@@ -12,16 +12,15 @@ struct JournalCreate: View {
     let localStorageKey = "journal-create"
 
     var isPromptSelectable = true
-    var label: String? = nil
-    var imageUrl: String? = nil
-    var onCreate: (() -> Void)? = nil
-    var defaultJournalType: JournalType? = nil
+    var label: String?
+    var imageUrl: String?
+    var onCreate: (() -> Void)?
+    var defaultJournalType: JournalType?
 
     var body: some View {
         VStack(alignment: .leading) {
             if isPromptSelectable {
-              JournalPromptBar(selectedPrompt: model.selectedJournalType
-                ,backgroundColor: .neutral50, action: {
+              JournalPromptBar(selectedPrompt: model.selectedJournalType, backgroundColor: .neutral50, action: {
                  selectedType in
                 model.handleJournalTypeChange(selectedType)
               })
@@ -124,8 +123,7 @@ struct JournalCreate: View {
             if let savedJournal = try modelContext.fetch(FetchDescriptor<UnsavedJournal>(predicate: #Predicate { $0.id == localStorageKey })).first {
               if let defaultJournalType, savedJournal.responses.isEmpty || savedJournal.responses.allSatisfy({ $0.isEmpty }) {
                 model.handleJournalTypeChange(defaultJournalType)
-              }
-              else {
+              } else {
                 model.responses = savedJournal.responses
                 model.questions = savedJournal.questions ?? []
                 model.selectedJournalType = JournalType(rawValue: savedJournal.type ?? JournalType.custom.rawValue) ?? .custom

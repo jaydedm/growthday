@@ -6,11 +6,11 @@ struct GrowthCoinEarnedEvent: Trackable {
     var sourceEvent: String
     var count: Int
     var balance: Int
-    
+
     var properties: [String: Any] {
         return buildRudderProperties()
     }
-    
+
     func buildRudderProperties() -> [String: Any] {
         var eventProperties = [String: Any]()
         eventProperties["source"] = source

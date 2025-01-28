@@ -26,7 +26,6 @@ final class DailyParticipantViewModel {
         self.screenSharingParticipant = manager.participants.screenSharingParticipant
     }
 
-
     private var participants: DailyCallParticipants {
         didSet {
             self.localParticipant = participants.local
@@ -35,13 +34,12 @@ final class DailyParticipantViewModel {
         }
     }
 
-    func removeParticipant(_ id:  Daily.ParticipantID) async {
+    func removeParticipant(_ id: Daily.ParticipantID) async {
         await manager.removeRemoteParticipant(id)
     }
 
     func muteParticipant(_ id: Daily.ParticipantID) async {
         await manager.muteRemoteParticipant(id)
     }
-
 
 }

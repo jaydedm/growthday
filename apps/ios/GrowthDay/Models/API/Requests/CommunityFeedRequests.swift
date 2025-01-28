@@ -3,7 +3,7 @@ import AWSPluginsCore
 import Amplify
 
 extension GraphQLRequest {
-    
+
     static func listCommunityFeedType(
         feedType: GetCommunityFeedFeedType = .latest,
         limit: Int? = 10,
@@ -64,13 +64,13 @@ extension GraphQLRequest {
           }
         }
         """
-        
+
         let variables: [String: Any] = [
             "feedType": feedType.rawValue as Any,
             "limit": limit as Any,
             "nextToken": nextToken as Any
         ]
-        
+
         return GraphQLRequest<CommunityFeedResponse>(
             document: document,
             variables: variables,

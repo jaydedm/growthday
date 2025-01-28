@@ -19,15 +19,15 @@ struct EmailSignupScreen: View {
         } else {
             VStack {
                 Spacer()
-                
+
                 LogoView()
-                
+
                 TitleView(
                     title: "Create your account", subtitle: nil
                 )
-                
+
                 Spacer(minLength: 12)
-                
+
                 VStack(spacing: 16) {
                     EmailInputField(email: $email, placeholder: "Email Address") {
                         Analytics.track(
@@ -39,30 +39,30 @@ struct EmailSignupScreen: View {
                             )
                         )
                     }
-                    
+
                     PasswordInputField(
                         password: $password,
                         shouldShowPassword: $shouldShowPassword,
                         placeholder: "Password"
                     )
-                    
+
                     if hasError {
                         ErrorTextView(errorMessage: errorMessage)
                     }
-                    
+
                     AlreadyHaveAccountView(
                         parentId: Identifiers.Screens.SignUp.emailSignupPage)
                 }
-                
+
                 Spacer()
-                
+
                 ActionButton(
                     text: "Create Account",
                     color: Color(
                         UIColor(hexString: "#FF770E")!),
                     asyncAction: handleCreateAccount
                 )
-                
+
                 SignupDisclaimerTextView()
             }
             .onAppear {
@@ -96,7 +96,7 @@ struct EmailSignupScreen: View {
                 "Password must have at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols."
             return
         }
-        
+
         dismissKeyboard()
 
         Analytics.track(
@@ -120,7 +120,7 @@ struct EmailSignupScreen: View {
             errorMessage = error.localizedDescription
         }
 
-        isSigningUp = true;
+        isSigningUp = true
         onAccountCreated()
     }
 }

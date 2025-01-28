@@ -21,4 +21,3 @@ struct UserProfileOptionsSheet: View {
         .presentationDragIndicator(.visible)
     }
 }
-

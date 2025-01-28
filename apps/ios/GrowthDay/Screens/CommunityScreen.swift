@@ -5,7 +5,7 @@ struct CommunityScreen: View {
     @Binding var nestedTabRawValue: String
     @State var selectedTab: TabBarItem = TabBarItem(text: "Feed")
     @FocusState private var focusedField: MediaActionsTextInputs?
-    
+
     let tabBarItems = [
         TabBarItem(text: "Feed"),
         TabBarItem(
@@ -14,10 +14,10 @@ struct CommunityScreen: View {
         ),
         TabBarItem(text: "Meetups")
     ]
-    
+
     var body: some View {
         VStack {
-            if focusedField != .comments{
+            if focusedField != .comments {
                 TabBar(selectedTab: $selectedTab, tabBarItems: tabBarItems)
                     .tint(Color.blue)
             }
@@ -35,7 +35,7 @@ struct CommunityScreen: View {
             }
             .onAppear {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                    if nestedTabRawValue == "Feed"{
+                    if nestedTabRawValue == "Feed" {
                         selectedTab = TabBarItem(text: "Feed")
                         nestedTabRawValue = ""
                     } else if  nestedTabRawValue == "Chat" {

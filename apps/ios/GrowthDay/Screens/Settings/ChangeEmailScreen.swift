@@ -5,16 +5,16 @@ struct ChangeEmailScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(AlertPopupModel.self) private var alertPopup
-    
+
     @State var email = ""
     @State var confirmationCode = ""
     @State var isEmailConfirmationSent = false
     @State var buttonTitle = "Save"
-    @State var errorMessage: String? = nil
-    
+    @State var errorMessage: String?
+
     @FocusState var isEmailFocused
     @FocusState var isConfirmationFocused
-    
+
     var body: some View {
         VStack {
             Form {
@@ -23,7 +23,7 @@ struct ChangeEmailScreen: View {
                         .typography(.bodySmall)
                         .foregroundStyle(.red)
                 }
-                
+
                 if !isEmailConfirmationSent {
                     TextField("New Email", text: $email)
                         .fieldStyle(.primary)
@@ -40,7 +40,7 @@ struct ChangeEmailScreen: View {
                 }
             }
             .formStyle(.columns)
-            
+
             Spacer()
         }
         .padding(.horizontal, 16)
@@ -50,19 +50,19 @@ struct ChangeEmailScreen: View {
         }
         .track("Change Email")
     }
-    
+
     @MainActor
     private func handleSave() {
         errorMessage = nil
         let isEmailValid = Validators.validateEmail(email)
-        
+
         guard isEmailValid else {
             withAnimation {
                 errorMessage = "Please enter a valid email address"
             }
             return
         }
-        
+
         Task {
             if !isEmailConfirmationSent {
                 await sendConfirmationCode()
@@ -71,7 +71,7 @@ struct ChangeEmailScreen: View {
             }
         }
     }
-    
+
     private func sendConfirmationCode() async {
         await authSession.updateAttribute(attributeName: .email, value: email)
         withAnimation {
@@ -79,7 +79,7 @@ struct ChangeEmailScreen: View {
             buttonTitle = "Confirm"
         }
     }
-    
+
     private func confirmEmail() async {
         do {
             try await Amplify.Auth.confirm(userAttribute: .email, confirmationCode: confirmationCode)

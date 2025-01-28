@@ -9,7 +9,7 @@ struct FeedbackView: View {
                 Text("Additional Info")
                     .typography(.heading4)
                     .padding(.bottom, 20)
-                
+
                 HStack {
                     VStack(alignment: .leading) {
                         Text("Feedback")
@@ -20,7 +20,7 @@ struct FeedbackView: View {
                             .typography(.body)
                             .foregroundStyle(.textPrimary)
                     }
-                    
+
                     Spacer()
 
                     Toggle(isOn: $isShakeToFeedbackEnabled) {

@@ -3,7 +3,7 @@ import AWSPluginsCore
 import Amplify
 
 extension GraphQLRequest {
-    static func searchNotes(query: String, entityType: EntityType? = nil, from: Int? = 0, size: Int? = 10, sortDirections: [String]? = ["DESC"], sortFields:[String]? = ["createdAt"], pinned: Bool? = false) -> GraphQLRequest<[Note]> {
+    static func searchNotes(query: String, entityType: EntityType? = nil, from: Int? = 0, size: Int? = 10, sortDirections: [String]? = ["DESC"], sortFields: [String]? = ["createdAt"], pinned: Bool? = false) -> GraphQLRequest<[Note]> {
         let operationName = "searchNotes"
         let document = """
         query SearchNotes($query: String, $entityType: [String], $sortFields: [String], $sortDirections: [String], $from: Int, $size: Int, $pinnedState: SearchNotesPinnedState) {
@@ -26,7 +26,7 @@ extension GraphQLRequest {
             "from": from as Any,
             "size": size as Any,
             "sortDirections": sortDirections as Any,
-            "sortFields": sortFields as Any,
+            "sortFields": sortFields as Any
         ]
 
         if let entityType = entityType {

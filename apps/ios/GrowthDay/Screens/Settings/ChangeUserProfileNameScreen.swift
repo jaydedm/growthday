@@ -10,31 +10,30 @@ struct ChangeUserProfileNameScreen: View {
     private var isSaveButtonEnabled: Bool {
         displayName != viewModel.userProfile?.displayName
     }
-    
- 
+
     var body: some View {
         VStack(alignment: .leading) {
             Text("Display Name")
                 .typography(.subHeading1)
                 .padding(.bottom, 4)
-            
+
             TextField("Enter your name", text: $displayName)
                 .fieldStyle(.primary, bottomPadding: 0)
                 .onChange(of: displayName) { _ in
                     showValidationError = false
                 }
-            
+
             if showValidationError {
                 Text(validationErrorMessage)
                     .typography(.body)
                     .foregroundColor(.red)
                     .padding(.top, 4)
-            }else{
+            } else {
                 Text("This appears on your profile and invoices")
                     .typography(.body)
                     .foregroundColor(.textSecondary)
             }
-            
+
             Spacer()
         }
         .padding()
@@ -46,14 +45,14 @@ struct ChangeUserProfileNameScreen: View {
         }
         .track("Change User Profile Name")
     }
-    
+
     private func saveDisplayName() {
         guard Validators.validateDisplayName(displayName) else {
             showValidationError = true
             validationErrorMessage = "Display name should not be empty or contain special characters"
             return
         }
-        
+
         Task {
             if let profile = viewModel.userProfile {
                 var updatedProfile = profile

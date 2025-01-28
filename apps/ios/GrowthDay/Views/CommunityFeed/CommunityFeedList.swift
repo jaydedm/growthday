@@ -4,8 +4,7 @@ import Amplify
 struct CommunityFeedList: View {
     @State private var viewModel = CommunityFeedListViewModel()
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    
-    
+
     var body: some View {
         ScrollView(showsIndicators: false) {
             LazyVStack(alignment: .leading, spacing: 16) {
@@ -31,7 +30,7 @@ struct CommunityFeedList: View {
             }
         }
         .contentMargins(16)
-        .onFirstAppear  {
+        .onFirstAppear {
             if let publicProfileId = userProfileViewModel.userProfile?.publicProfileId {
                 Task {
                     await viewModel.search(selfPublicProfileId: publicProfileId)
@@ -45,9 +44,9 @@ struct CommunityFeedList: View {
         }
         .background(.neutral50)
         .environment(viewModel)
-        
+
     }
-    
+
     @ViewBuilder
     private var loadingState: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -60,18 +59,17 @@ struct CommunityFeedList: View {
                         SkeletonView(color: .neutral200)
                             .padding(.leading, 4)
                             .frame(width: 120, height: 16)
-                        
-                        
+
                     }
-                    
+
                     SkeletonView(color: .neutral200)
                         .frame(width: UIScreen.main.bounds.width - 60, height: 100)
                         .cornerRadius(12)
-                    
+
                     SkeletonView(color: .neutral200)
                         .frame(width: UIScreen.main.bounds.width - 80, height: 16)
                         .padding(.vertical, 16)
-                    
+
                     HStack(spacing: 20) {
                         SkeletonView(color: .neutral200)
                             .frame(width: 60, height: 12)
@@ -89,7 +87,7 @@ struct CommunityFeedList: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var emptyState: some View {
         VStack(alignment: .center, spacing: 8) {
@@ -100,4 +98,3 @@ struct CommunityFeedList: View {
         .padding(.vertical)
     }
 }
-

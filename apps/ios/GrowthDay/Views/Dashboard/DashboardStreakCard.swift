@@ -4,7 +4,7 @@ import SwiftUI
 struct DashboardStreakCard: View {
     @Environment(Streaks.self) private var streaks
     var horizontalPadding = 20.0
-    
+
     var body: some View {
         NavigationLink(destination: LeaderboardScreen()) {
             VStack {
@@ -18,7 +18,7 @@ struct DashboardStreakCard: View {
                             .frame(width: 16, height: 20)
                             .foregroundColor(.orange)
                     }
-                    
+
                     if UIDevice.isIPhone {
                         Spacer()
                     }
@@ -27,11 +27,11 @@ struct DashboardStreakCard: View {
                             .frame(width: 1, height: 36)
                             .foregroundColor(.neutral200)
                     }
-                    
+
                     if UIDevice.isIPhone {
                         Spacer()
                     }
-                    
+
                     ForEach(DaysOfWeekEnum.allCases, id: \.self) { day in
                         if let status = streaks.weeklyStreakStatus[safe: DaysOfWeekEnum.allCases.firstIndex(of: day)!] {
                             HStack {
@@ -49,7 +49,7 @@ struct DashboardStreakCard: View {
                             }
                         }
                     }
-                    
+
                     if UIDevice.isIPhone {
                         Spacer()
                     }
@@ -60,11 +60,11 @@ struct DashboardStreakCard: View {
             .background(.elevation1)
         }
     }
-    
+
     private func strokeColor(for day: DaysOfWeekEnum, status: DailyStreakStatus) -> Color {
         status == .current ? .accent : .clear
     }
-    
+
     private func textColor(for status: DailyStreakStatus) -> Color {
         switch status {
             case .incomplete:
@@ -75,7 +75,7 @@ struct DashboardStreakCard: View {
                 return .white
         }
     }
-    
+
     private func circleColor(for status: DailyStreakStatus) -> Color {
         switch status {
             case .incomplete:

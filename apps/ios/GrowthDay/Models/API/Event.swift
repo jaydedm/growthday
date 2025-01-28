@@ -22,8 +22,7 @@ struct EventEntity: Searchable, Playable {
         "https://app.growthday.com/learn/events/\(id)"
     }
     var playbackPercentage: Double?
-    var requiredEntitlements: [String?]? = nil
-
+    var requiredEntitlements: [String?]?
 
     init(from entity: EntityWithoutChildren, playbackPercentage: Double? = 0) {
         self.visibility = entity.visibility
@@ -41,7 +40,7 @@ struct EventEntity: Searchable, Playable {
         self.redirectId = entity.redirectId
         self.requiredEntitlements = entity.requiredEntitlements
     }
-    
+
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
         self.visibility = recommendedItem.visibility ?? EntityVisibility.public
         self.id = recommendedItem.id
@@ -54,7 +53,7 @@ struct EventEntity: Searchable, Playable {
         self.requiredEntitlements = recommendedItem.requiredEntitlements
 
     }
-    
+
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
         self.visibility = searchEntity.visibility ?? EntityVisibility.public
         self.id = searchEntity.id
@@ -69,12 +68,10 @@ struct EventEntity: Searchable, Playable {
         self.duration = searchEntity.duration
         self.requiredEntitlements = searchEntity.requiredEntitlements
 
-
     }
 
     func externalMetadata() -> [AVMetadataItem] {
         var metadataItems = defaultMetadata()
-
 
         let liveStateMetadataItem = AVMutableMetadataItem()
         liveStateMetadataItem.key = "liveState" as (NSCopying & NSObjectProtocol)?
@@ -110,8 +107,7 @@ struct EventEntity: Searchable, Playable {
 
         /// Get the playback url from the `getPlaybackMedia` query.
         if let playbackContents = await GrowthDayAPI.query(request: .getPlaybackMedia(locator: asset.locator, assetType: asset.assetType)),
-           let url = URL(string: playbackContents.src)
-        {
+           let url = URL(string: playbackContents.src) {
             let playerItem = AVPlayerItem(url: url)
             playerItem.externalMetadata = externalMetadata()
             player.add([playerItem])
@@ -130,12 +126,12 @@ extension EventEntity {
         guard let duration = duration else {
             return startTimeString
         }
-        
+
         // Calculate the end date and time
         guard let endDate = Calendar.current.date(byAdding: .minute, value: Int(duration), to: startDate) else {
             return startTimeString
         }
-        
+
         if Calendar.current.isDate(startDate, inSameDayAs: endDate) {
             // Same day, return time only
             let endTimeString = endDate.formattedAsHMM
@@ -148,7 +144,7 @@ extension EventEntity {
 
     }
 
-    var dateTextColor: Color  {
+    var dateTextColor: Color {
         if self.liveState == .live {
             return .red
         }
@@ -159,8 +155,8 @@ extension EventEntity {
 
         return .textSecondary
     }
-    
-    func getDateTextColor(liveState: EntityLiveState) -> Color  {
+
+    func getDateTextColor(liveState: EntityLiveState) -> Color {
         if liveState == .live {
             return .red
         }

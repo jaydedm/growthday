@@ -3,7 +3,7 @@ import SwiftUI
 struct AccountInfoView: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(SubscriptionPlan.self) private var subscriptionPlan
-    
+
     var body: some View {
         Section {
             ForEach(AccountInfoItems.allCases, id: \.self) { item in
@@ -13,7 +13,7 @@ struct AccountInfoView: View {
                         Text("Account Info")
                             .typography(.heading4)
                             .padding(.bottom, 20)
-                        
+
                         NavigationLink(destination: item.handleNavigation) {
                             accountInfoItem(label: item.label, content: authSession.user?.email ?? "")
                         }
@@ -42,7 +42,7 @@ struct AccountInfoView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private func accountInfoItem(label: String, content: String) -> some View {
         HStack {
@@ -55,12 +55,12 @@ struct AccountInfoView: View {
                     .typography(.body)
                     .foregroundStyle(.textPrimary)
             }
-            
+
             Spacer()
         }
         .padding(.bottom, 16)
     }
-    
+
     @ViewBuilder
     private func phoneNumberItem(label: String, phoneNumber: String) -> some View {
         HStack {
@@ -96,7 +96,7 @@ enum AccountInfoItems: CaseIterable {
     case timezone
     case password
     case phone
-    
+
     var label: String {
         switch self {
         case .email:
@@ -111,7 +111,7 @@ enum AccountInfoItems: CaseIterable {
             "Security"
         }
     }
-    
+
     @ViewBuilder
     func handleNavigation() -> some View {
         switch self {

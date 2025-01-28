@@ -21,7 +21,6 @@ struct UserProfileImagePickerButton: View {
     }
 }
 
-
 enum UserProfileImageType {
     case cover, profile
 }

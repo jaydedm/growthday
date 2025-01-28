@@ -6,44 +6,43 @@ final class AnalyticsServiceTest: XCTestCase {
         // Act
         let clickEvent = Click(id: "test-button", type: .button, name: "Test Button")
         let expectedProperties: [String: Any] = [
-            "element_id":"test-button",
+            "element_id": "test-button",
             "type": "BUTTON",
-            "name":"Test Button",
+            "name": "Test Button",
             "index": 0
         ]
-        
+
         // Assert
         assertPropertiesMatch(actual: clickEvent.properties, expected: expectedProperties)
     }
-    
+
     func testAnalyticsServiceTracksSrollEvents() {
         // Act
         let scrollEvent = Scroll(id: "test-id", type: InteractionType.swipe)
         let expectedProperties: [String: String] = [
-            "element_id":"test-id",
+            "element_id": "test-id",
             "type": "Swipe"
         ]
-        
+
         // Assert
         assertPropertiesMatch(actual: scrollEvent.properties, expected: expectedProperties)
-        
+
     }
-    
+
     func testAnalyticsTracksEventVisibleEvents() {
         // Act
         let visibleEvent = ElementVisible(id: "visible-element", type: .card, name: "Card 1")
         let expectedProperties: [String: Any] = [
-            "element_id":"visible-element",
-            "type":"CARD",
-            "name":"Card 1",
+            "element_id": "visible-element",
+            "type": "CARD",
+            "name": "Card 1",
             "index": 0
         ]
-        
+
         // Assert
         assertPropertiesMatch(actual: visibleEvent.properties, expected: expectedProperties)
     }
 }
-
 
 func assertPropertiesMatch(actual: [String: Any], expected: [String: Any], message: String = "") {
     for key in actual.keys {

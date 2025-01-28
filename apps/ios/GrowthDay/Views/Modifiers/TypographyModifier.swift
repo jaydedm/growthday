@@ -2,15 +2,15 @@ import Foundation
 import SwiftUI
 
 struct ApplyTypography: ViewModifier {
-    let textVariant: textVariant
+    let textVariant: TextVariant
     let defaultTextStyle = TextStyle(size: 16, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 10)
     var textStyle: TextStyle {
         textVariantStyles[textVariant] ?? defaultTextStyle
     }
-    
+
     func body(content: Content) -> some View {
         let InterFont = Font.custom(textStyle.fontFamily, size: textStyle.size)
-        
+
         return AnyView(
             content.font(InterFont)
                 .textCase(textStyle.textCase)
@@ -21,12 +21,12 @@ struct ApplyTypography: ViewModifier {
 }
 
 extension View {
-    func typography(_ textVariant: textVariant) -> some View {
+    func typography(_ textVariant: TextVariant) -> some View {
         return self.modifier(ApplyTypography(textVariant: textVariant))
     }
 }
 
-enum textVariant {
+enum TextVariant {
     case body
     case bodySmall
     case button
@@ -45,7 +45,7 @@ enum textVariant {
 }
 
 // Design System Typography Reference: https://www.figma.com/file/nzYXr5nyR7wJbcq3QWIGHy/00---Web-%7C-Foundation?type=design&node-id=86%3A82&mode=design&t=Dph2q4onwfE9MH49-1
-let textVariantStyles: [textVariant: TextStyle] = [
+let textVariantStyles: [TextVariant: TextStyle] = [
     .body: TextStyle(size: 14, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 4),
     .bodySmall: TextStyle(size: 14, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 2),
     .button: TextStyle(size: 16, fontFamily: "Inter-Medium", fontWeight: .medium, lineSpacing: 2),
@@ -60,7 +60,7 @@ let textVariantStyles: [textVariant: TextStyle] = [
     .heading3: TextStyle(size: 20, fontFamily: "Inter-SemiBold", fontWeight: .semibold, lineSpacing: 0),
     .heading4: TextStyle(size: 18, fontFamily: "Inter-Bold", fontWeight: .bold, lineSpacing: 3),
     .heading5: TextStyle(size: 16, fontFamily: "Inter-SemiBold", fontWeight: .semibold, lineSpacing: 3),
-    .heading6: TextStyle(size: 14, fontFamily: "Inter-Bold", fontWeight: .bold, lineSpacing: 2),
+    .heading6: TextStyle(size: 14, fontFamily: "Inter-Bold", fontWeight: .bold, lineSpacing: 2)
 ]
 
 struct TextStyle {

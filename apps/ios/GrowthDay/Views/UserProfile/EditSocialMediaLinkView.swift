@@ -31,7 +31,7 @@ struct EditSocialMediaLinkView: View {
 
     private func onSaveAction() {
         if type == .website {
-            socialMediaLink = ensureURLHasScheme(socialMediaLink) 
+            socialMediaLink = ensureURLHasScheme(socialMediaLink)
         }
         onSave()
     }

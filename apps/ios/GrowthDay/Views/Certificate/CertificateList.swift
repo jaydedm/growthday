@@ -3,7 +3,7 @@ import Amplify
 
 struct CertificateList: View {
     @State private var viewModel = CertificateListViewModel()
-    
+
     var body: some View {
         VStack(alignment: .leading) {
             if !viewModel.certificateItems.isEmpty {
@@ -12,12 +12,12 @@ struct CertificateList: View {
                         .typography(.heading3)
                         .padding(.top, 20)
                         .padding(.horizontal, 16)
-                    
+
                     Divider()
                         .padding(.bottom, 12)
                 }
             }
-            
+
             ForEach(viewModel.certificateItems) { certificate in
                 CertificateCard(certificate: certificate)
                     .padding(.bottom, 8)
@@ -28,14 +28,13 @@ struct CertificateList: View {
                             }
                         }
                     }
-                
+
                 Divider()
                     .padding(.top, 4)
                     .padding(.bottom, 12)
-                
-                
+
             }
-            
+
             if viewModel.isLoadingMore {
                 ProgressView()
             }
@@ -49,11 +48,10 @@ struct CertificateList: View {
             }
         }
     }
-    
-    
+
     private func shouldLoadMoreData(for certificate: CourseCertificate) -> Bool {
         guard let lastCertificateId = viewModel.certificateItems.last?.id else { return false }
         return lastCertificateId == certificate.id
     }
-    
+
 }

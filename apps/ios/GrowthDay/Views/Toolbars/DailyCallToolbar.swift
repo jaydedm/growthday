@@ -2,12 +2,12 @@ import SwiftUI
 
 extension Toolbars {
     @ToolbarContentBuilder
-    static func DailyCallToolbar(title: String, onLeave: @escaping () -> ()) -> some ToolbarContent {
+    static func DailyCallToolbar(title: String, onLeave: @escaping () -> Void) -> some ToolbarContent {
             ToolbarItem(placement: .topBarLeading) {
                 Text(title)
                     .typography(.subHeading1)
             }
-            
+
             ToolbarItem(placement: .topBarTrailing) {
                 Button(role: .destructive) {
                     onLeave()
@@ -21,7 +21,5 @@ extension Toolbars {
                 .cornerRadius(8)
             }
     }
-   
+
 }
-
-

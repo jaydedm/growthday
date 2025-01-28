@@ -7,7 +7,7 @@ extension HeroCarousel {
         var selectedTabBarItem = TabBarItem(
             text: "Recommended For You"
         )
-        
+
         var tabBarItems: [TabBarItem] {
             if recentlyPlayed.isEmpty {
                 [TabBarItem(text: "Recommended For You")]
@@ -18,11 +18,11 @@ extension HeroCarousel {
                 ]
             }
         }
-        
+
         @MainActor
         func fetchRecentlyPlayed() async {
             let response = await GrowthDayAPI.query(request: .listRecentlyPlayed())
-            
+
             if let recentlyPlayedEntities = response {
                 recentlyPlayed = recentlyPlayedEntities.items
             }

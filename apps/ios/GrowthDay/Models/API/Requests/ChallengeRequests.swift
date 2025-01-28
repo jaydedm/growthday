@@ -24,7 +24,7 @@ extension GraphQLRequest {
                   socialProof {
                     parentId
                     joinCount
-                  }        
+                  }
                   startTime
                   validUntil
                   assets {
@@ -93,7 +93,7 @@ extension GraphQLRequest {
                }
                """
         let variables: [String: Any] = [
-            "owner":   "\(user?.userId ?? "")" as Any,
+            "owner": "\(user?.userId ?? "")" as Any,
             "limit": limit as Any,
             "nextToken": nextToken as Any
         ]

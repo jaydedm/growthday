@@ -5,13 +5,13 @@ struct ChangeZipcodeScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(AlertPopupModel.self) private var alertPopup
-    
+
     @State private var zipcode = ""
     @State private var originalZipcode = ""
-    @State private var errorMessage: String? = nil
-    
+    @State private var errorMessage: String?
+
     @FocusState private var isZipcodeFocused: Bool
-    
+
     var body: some View {
         VStack {
             Form {
@@ -20,7 +20,7 @@ struct ChangeZipcodeScreen: View {
                         .typography(.bodySmall)
                         .foregroundStyle(.red)
                 }
-                
+
                 TextField("Zipcode", text: $zipcode)
                     .fieldStyle(.primary)
                     .textInputAutocapitalization(.never)
@@ -28,7 +28,7 @@ struct ChangeZipcodeScreen: View {
                     .padding(.bottom, 24)
             }
             .formStyle(.columns)
-            
+
             Spacer()
         }
         .padding(.horizontal, 16)
@@ -46,12 +46,12 @@ struct ChangeZipcodeScreen: View {
         .onTapGesture { dismissKeyboard() }
         .track("Change Zipcode")
     }
-    
+
     private func loadOriginalZipcode() {
         originalZipcode = authSession.user?.zipcode ?? ""
         zipcode = originalZipcode
     }
-    
+
     @MainActor
     private func handleSave() {
         errorMessage = nil
@@ -59,7 +59,7 @@ struct ChangeZipcodeScreen: View {
             withAnimation { errorMessage = "Please enter a valid zipcode." }
             return
         }
-        
+
         Task {
             await authSession.updateAttribute(attributeName: .address, value: "{\"zipcode\":\"\(zipcode)\"}")
             authSession.user?.zipcode = zipcode

@@ -3,10 +3,10 @@ import SwiftUI
 struct OnboardingStack: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    @State private var currentScreen: OnboardingScreen? = nil
+    @State private var currentScreen: OnboardingScreen?
     @State var didPurchase: Bool = false
     @AppStorage("onboardingScreen") var onboardingScreen: OnboardingScreen?
-    
+
     enum OnboardingScreen: String {
         case intentCollection
         case upsellValue
@@ -17,7 +17,7 @@ struct OnboardingStack: View {
         case preparingExperience
         case postPurchaseSurvey
     }
-    
+
     func getPostNotificationScreen() -> OnboardingScreen {
         if !(authSession.user?.profileCompleted ?? false) {
             return .profileCompletion
@@ -25,14 +25,14 @@ struct OnboardingStack: View {
             return .preparingExperience
         }
     }
-    
+
     private func transitionScreen(to screen: OnboardingScreen) {
         onboardingScreen = screen
         withAnimation {
             currentScreen = screen
         }
     }
-    
+
     var body: some View {
         ZStack {
             switch currentScreen {
@@ -69,17 +69,17 @@ struct OnboardingStack: View {
                         transitionScreen(to: .preparingExperience)
                     }
                 )
-                
+
             case .preparingExperience:
                 PreparingExperienceScreen(onComplete: {
                     if didPurchase {
                         transitionScreen(to: .postPurchaseSurvey)
-                        
+
                     } else {
                         await authSession.updateAttribute(attributeName: .custom("profile_completed"), value: "true")
                         await authSession.populateUserAttributes()
                     }
-                    
+
                 })
             case .postPurchaseSurvey:
                 PostPurchaseSurveyScreen(

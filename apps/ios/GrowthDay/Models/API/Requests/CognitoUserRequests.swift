@@ -13,7 +13,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<CognitoUser>(
             document: document,
             variables: [

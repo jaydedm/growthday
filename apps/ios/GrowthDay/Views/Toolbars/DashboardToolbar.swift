@@ -9,10 +9,10 @@ extension Toolbars {
                 let name = nameFormatter.personNameComponents(from: fullName ?? "")
                 return name?.givenName ?? "Striver"
             }
-            
+
             let dayPart = Calendar.dayPart()
             let greeting = "Good \(dayPart)"
-            
+
             NavigationLink {
                 UserProfileView()
             } label: {
@@ -22,12 +22,12 @@ extension Toolbars {
                         .frame(width: UIDevice.isIPad ? 40 : 24, height: UIDevice.isIPad ? 40 : 24)
                         .padding(.leading, 4)
                         .padding(.trailing, 2)
-                    
+
                     Text("\(greeting), \(name)!")
                 }.foregroundColor(.textPrimary)
             }
         }
-        
+
         ToolbarItem(placement: .navigationBarTrailing) {
             HStack {
                 Button( action: { isShowingBrendonAI.wrappedValue = true }) {
@@ -39,7 +39,7 @@ extension Toolbars {
                 .locked([.mastery], for: .brendonAI)
                 .foregroundColor(.textPrimary)
                 .fullScreenCover(isPresented: isShowingBrendonAI) { BrendonAIWebView() }
-                
+
 //                NavigationLink {
 //                    NotificationsScreen()
 //                } label: {

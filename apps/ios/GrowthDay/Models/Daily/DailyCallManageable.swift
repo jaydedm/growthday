@@ -14,7 +14,7 @@ public protocol DailyCallManageable {
     func setUsername(_ username: String?)
     func join(url: URL, token: String)
     func leave()
-    func muteRemoteParticipant(_ id:  Daily.ParticipantID) async
-    func removeRemoteParticipant(_ id:  Daily.ParticipantID) async
+    func muteRemoteParticipant(_ id: Daily.ParticipantID) async
+    func removeRemoteParticipant(_ id: Daily.ParticipantID) async
 
 }

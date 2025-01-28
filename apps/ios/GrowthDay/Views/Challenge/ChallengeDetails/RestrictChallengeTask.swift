@@ -8,9 +8,9 @@ struct RestrictChallengeTask: View {
     @State private var loading = false
     @State private var restrictionState: RestrictionState?
     @Environment(ChallengeViewModel.self) var viewModel
-    
+
     var content: AnyView
-    
+
     var body: some View {
       let isLocked = restrictionState.map { state in
           switch state.type {
@@ -22,7 +22,7 @@ struct RestrictChallengeTask: View {
               return true
           }
       } ?? false
-        
+
         ZStack(alignment: .center) {
             if isLocked {
                 VStack {
@@ -58,7 +58,7 @@ struct RestrictChallengeTask: View {
                 }
                 .zIndex(1)
             }
-            
+
             content
                 .disabled(isLocked)
                 .blur(radius: isLocked ? 4 : 0)
@@ -68,7 +68,7 @@ struct RestrictChallengeTask: View {
             restrictionState = viewModel.calculateRestrictionState(dayIndex: dayIndex, taskIndex: taskIndex, dayProgress: dayProgress)
         }
     }
-    
+
     @MainActor
     private func joinChallengeAndUpdateState() async {
         await viewModel.joinChallenge()

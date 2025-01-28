@@ -42,16 +42,16 @@ struct LearnCard: View {
             }
         }
     }
-    
+
     private func handlePress() async {
         await RevenueCatService.setAttributes(["content_id": item.id])
-        
+
         if await shouldShowOneTimePurchasePaywall() {
             await showPaywall()
         } else {
             await item.action(context: SearchContext(player: player))
         }
-        
+
         Analytics.track(event: Click(
             id: item.id,
             type: .card,
@@ -61,15 +61,15 @@ struct LearnCard: View {
             name: item.title
         ))
     }
-    
+
     private func shouldShowOneTimePurchasePaywall() async -> Bool {
         guard let entitlements = item.requiredEntitlements?.compactMap({ Entitlement(rawValue: $0 ?? "") }) else { return false }
         let hasValidEntitlement = await RevenueCatService.hasValidEntitlement(entitlements)
         let hasOneTimeOffer = await RevenueCatService.hasOneTimeOffer(entitlements)
-        
+
         return !hasValidEntitlement && hasOneTimeOffer
     }
-    
+
     private func showPaywall() async {
         if let offering = await RevenueCatService.currentOffering(for: .learnCard) {
             currentOffering = offering

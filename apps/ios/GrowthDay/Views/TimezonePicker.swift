@@ -4,22 +4,21 @@ struct TimezonePicker: View {
     @Binding var selectedTimezone: String
     @State private var searchText = ""
     @FocusState private var fieldIsFocused: Bool
-    
-    
+
     var body: some View {
         VStack {
             // Search Bar
             HStack {
                 Image(systemName: "magnifyingglass")
                     .foregroundStyle(.neutral800)
-                
+
                 TextField("Search", text: $searchText)
                     .disableAutocorrection(true)
                     .focused($fieldIsFocused)
                     .keyboardType(.default)
                     .submitLabel(.done)
                     .textFieldStyle(PlainTextFieldStyle())
-                
+
                 if !searchText.isEmpty {
                     Button(action: {
                         searchText = ""
@@ -36,7 +35,7 @@ struct TimezonePicker: View {
                     .foregroundStyle(fieldIsFocused ? .accent : .neutral200)
             )
             .padding()
-            
+
             // Timezone List
             ScrollView {
                 LazyVStack(spacing: 0) {
@@ -59,14 +58,14 @@ struct TimezonePicker: View {
                             .background(selectedTimezone == key ? Color.neutral100 : Color.clear)
                         }
                         .buttonStyle(PlainButtonStyle())
-                        
+
                         Divider()
                     }
                 }
             }
         }
     }
-    
+
     private func filteredTimezones() -> [(key: String, value: (offset: String, name: String, code: String))] {
         let filtered = TimezoneList.filter { key, value in
             searchText.isEmpty ||
@@ -93,7 +92,6 @@ struct TimezonePicker_Previews: PreviewProvider {
         }
     }
 }
-
 
 let TimezoneList: [String: (offset: String, name: String, code: String)] = [
     "Pacific/Midway": ("GMT-11:00", "Midway Island, Samoa", "SST"),
@@ -176,4 +174,3 @@ let TimezoneList: [String: (offset: String, name: String, code: String)] = [
     "Pacific/Auckland": ("GMT+13:00", "Auckland, Wellington", "NZDT"),
     "Pacific/Tongatapu": ("GMT+13:00", "Nuku'alofa", "TOT")
 ]
-

@@ -4,11 +4,11 @@ import Lottie
 struct AttendingMeetupView: View {
     @Environment(AlertPopupModel.self) private var alertPopup
     var meetup: Meetup
-    var onClose: (() -> Void)? = nil
-    
+    var onClose: (() -> Void)?
+
     var body: some View {
         VStack(spacing: 16) {
-           
+
             VStack {
                 LottieView(animation: .named("checkCelebration"))
                     .playing(loopMode: .playOnce)
@@ -34,12 +34,12 @@ struct AttendingMeetupView: View {
             }
 
             Button(action: {
-                Task{
+                Task {
 
-                    if await CalendarEvent(id: meetup.id, title: meetup.title, startDate: meetup.startTime.foundationDate, endDate:  meetup.startTime.foundationDate.addingTimeInterval(TimeInterval(meetup.duration * 60.0)), description: meetup.agenda).requestCalendarAccess(){
+                    if await CalendarEvent(id: meetup.id, title: meetup.title, startDate: meetup.startTime.foundationDate, endDate: meetup.startTime.foundationDate.addingTimeInterval(TimeInterval(meetup.duration * 60.0)), description: meetup.agenda).requestCalendarAccess() {
                         alertPopup.message = "Event Added"
                         onClose?()
-                    }else{
+                    } else {
                         alertPopup.message = "Enable calendar access in Settings."
                     }
                 }
@@ -50,7 +50,6 @@ struct AttendingMeetupView: View {
                 }
             }
             .buttonStyle(.primary)
-
 
             if let shareUrl = meetup.shareUrl {
                 ShareLink(item: URL(string: shareUrl)!, preview: SharePreview(meetup.title, image: SwiftUI.Image("GrowthDayOrangLogo"))) {
@@ -70,12 +69,10 @@ struct AttendingMeetupView: View {
                     )
                 }
 
-
             }
             Spacer()
         }
         .padding()
     }
-
 
 }

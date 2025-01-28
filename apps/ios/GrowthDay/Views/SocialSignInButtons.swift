@@ -15,7 +15,7 @@ struct SocialSignInButtons: View {
             type: .button,
             name: "Continue with \(providerName)"
         ))
-        
+
         // Find the key window for presenting the authentication UI
         guard let window = UIApplication.shared.connectedScenes
             .compactMap({ $0 as? UIWindowScene })

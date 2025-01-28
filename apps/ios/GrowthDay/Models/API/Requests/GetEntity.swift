@@ -41,7 +41,7 @@ extension GraphQLRequest {
               }
             }
         """
-            
+
         return GraphQLRequest<EntityWithoutChildren>(
             document: document,
             variables: ["id": id],
@@ -73,4 +73,3 @@ struct EntityWithoutChildren: Codable {
     var requiredEntitlements: [String?]?
     var enforceEntitlementsAt: Int?
 }
-

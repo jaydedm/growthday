@@ -4,7 +4,7 @@ import Lottie
 struct AttendingEventView: View {
     @Environment(AlertPopupModel.self) private var alertPopup
     var event: EventEntity
-    var onClose: (() -> Void)? = nil
+    var onClose: (() -> Void)?
 
     var body: some View {
         VStack(spacing: 16) {
@@ -32,14 +32,14 @@ struct AttendingEventView: View {
 
             }
 
-            if let startTime = event.startTime, let duration = event.duration{
+            if let startTime = event.startTime, let duration = event.duration {
                 Button(action: {
-                    Task{
+                    Task {
 
-                        if await CalendarEvent(id: event.id, title: event.title, startDate: startTime.foundationDate, endDate: startTime.foundationDate.addingTimeInterval(TimeInterval(duration * 60.0)), description: event.description ?? "" ).requestCalendarAccess(){
+                        if await CalendarEvent(id: event.id, title: event.title, startDate: startTime.foundationDate, endDate: startTime.foundationDate.addingTimeInterval(TimeInterval(duration * 60.0)), description: event.description ?? "" ).requestCalendarAccess() {
                             alertPopup.message = "Event Added"
                             onClose?()
-                        }else{
+                        } else {
                             alertPopup.message = "Enable calendar access in Settings."
                         }
                     }
@@ -50,7 +50,6 @@ struct AttendingEventView: View {
                     }
                 }
                 .buttonStyle(.primary)
-
 
             }
             if let shareUrl = event.shareUrl {
@@ -70,7 +69,6 @@ struct AttendingEventView: View {
                             .stroke(.tint, lineWidth: 1)
                     )
                 }
-
 
             }
             Spacer()

@@ -18,11 +18,11 @@ final class SignInE2ETests: XCTestCase {
         }
         try super.tearDownWithError()
     }
-    
+
     private func isSignedIn(app: XCUIApplication) -> Bool {
         return app.tabBars.buttons[Identifiers.MainTabNavigator.you].exists
     }
-    
+
     private func signOut(app: XCUIApplication) {
         let signOutButton = app.collectionViews.staticTexts[Identifiers.Screens.Menu.signOutButton]
         if app.tabBars.buttons[Identifiers.MainTabNavigator.you].exists {
@@ -39,7 +39,7 @@ final class SignInE2ETests: XCTestCase {
         let signInEmailField = app.textFields[Identifiers.Screens.SignIn.emailField]
         let signInPasswordField = app.secureTextFields[Identifiers.Screens.SignIn.passwordField]
         let signInSubmitButton = app.buttons[Identifiers.Screens.SignIn.submitButton]
-        
+
         // Act
         signInNavLink.tap()
         signInEmailField.tap()
@@ -61,13 +61,13 @@ final class SignInE2ETests: XCTestCase {
         let signInButton = app.buttons["welcome-page-sign-in-button"]
         let passwordField = app.secureTextFields["sign-in-password-input"]
         let signInSubmitButton = app.buttons["sign-in-button"]
-        
+
         // Act
         signInButton.tap()
         passwordField.tap()
         passwordField.typeText("Te$t1234")
         signInSubmitButton.tap()
-        
+
         // Assert
         let errorMessage = app.staticTexts["Please enter an email"]
         let predicate = NSPredicate(format: "exists==true")
@@ -81,13 +81,13 @@ final class SignInE2ETests: XCTestCase {
         let signInButton = app.buttons["welcome-page-sign-in-button"]
         let emailField = app.textFields["sign-in-email-input"]
         let signInSubmitButton = app.buttons["sign-in-button"]
-        
+
         // Act
         signInButton.tap()
         emailField.tap()
         emailField.typeText("cole+elrond_dev@growthday.com")
         signInSubmitButton.tap()
-        
+
         // Assert
         let errorMessage = app.staticTexts["Please enter a password"]
         let predicate = NSPredicate(format: "exists==true")
@@ -102,7 +102,7 @@ final class SignInE2ETests: XCTestCase {
         let emailField = app.textFields["sign-in-email-input"]
         let passwordField = app.secureTextFields["sign-in-password-input"]
         let signInSubmitButton = app.buttons["sign-in-button"]
-        
+
         // Act
         signInButton.tap()
         emailField.tap()
@@ -110,7 +110,7 @@ final class SignInE2ETests: XCTestCase {
         passwordField.tap()
         passwordField.typeText("BadPassword\n")
         signInSubmitButton.tap()
-        
+
         // Assert
         let errorMessage = app.staticTexts["Incorrect username or password."]
         let predicate = NSPredicate(format: "exists==true")
@@ -122,8 +122,8 @@ final class SignInE2ETests: XCTestCase {
     func testSkip_shouldActivateSignInButtonWhenFieldsArePopulated() throws {
         throw XCTSkip("Skipping the test for activating sign-in button when fields are populated.")
         // Check if the sign-in button becomes active when both the username and password fields are populated
-                
-        //NOTE: This isn't currently how it's implemented, it shows an error message when either password/email
+
+        // NOTE: This isn't currently how it's implemented, it shows an error message when either password/email
         // are empty, notifying the user to enter one. Sign-in button is always enabled
     }
 
@@ -132,7 +132,7 @@ final class SignInE2ETests: XCTestCase {
         let samplePassword = "ShowPassword"
         let signInButton = app.buttons["welcome-page-sign-in-button"]
         let securePasswordField = app.secureTextFields["sign-in-password-input"]
-        
+
         // Act
         signInButton.tap()
         securePasswordField.tap()
@@ -152,10 +152,10 @@ final class SignInE2ETests: XCTestCase {
         let signInButton = app.buttons["welcome-page-sign-in-button"]
         let forgotPasswordLink = app.buttons["Forgot Password?"]
         let signUpLink = app.staticTexts["Start your free trial"]
-        
+
         // Act
         signInButton.tap()
-        
+
         // Assert
         XCTAssert(forgotPasswordLink.exists)
         XCTAssert(signUpLink.exists)
@@ -166,7 +166,7 @@ final class SignInE2ETests: XCTestCase {
         measure(metrics: [XCTApplicationLaunchMetric()]) {
             app = XCUIApplication()
             app.launch()
-            
+
             // Assert
             let signInNavLink = app.buttons[Identifiers.Screens.Welcome.SignInButton]
             XCTAssert(signInNavLink.waitForExistence(timeout: 3), "The sign-in page should load within acceptable time")
@@ -180,13 +180,13 @@ final class SignInE2ETests: XCTestCase {
             "iPhone 11": CGRect(x: 0, y: 0, width: 828, height: 1792),
             "iPad Pro (12.9-inch) (5th generation)": CGRect(x: 0, y: 0, width: 1024, height: 1366)
         ]
-        
+
         for (device, _) in devices {
             // Arrange
             XCUIDevice.shared.orientation = .portrait
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", device]
             app.launch()
-            
+
             // Act and Assert
             let signInNavLink = app.buttons[Identifiers.Screens.Welcome.SignInButton]
             XCTAssert(signInNavLink.waitForExistence(timeout: 3), "The sign-in page should load within acceptable time on \(device)")
@@ -197,24 +197,24 @@ final class SignInE2ETests: XCTestCase {
         let socialMediaButtons = [
             "Continue With Google",
             "Continue With Facebook"
-            //Identifiers.Screens.SignIn.googleSignInButton,
-            //Identifiers.Screens.SignIn.facebookSignInButton
+            // Identifiers.Screens.SignIn.googleSignInButton,
+            // Identifiers.Screens.SignIn.facebookSignInButton
         ]
 
         app/*@START_MENU_TOKEN@*/.buttons["welcome-page-sign-in-button"]/*[[".buttons[\"Sign In\"]",".buttons[\"welcome-page-sign-in-button\"]"],[[[-1,1],[-1,0]]],[0]]@END_MENU_TOKEN@*/.tap()
-                
+
         for buttonIdentifier in socialMediaButtons {
             // Arrange
             let socialMediaButton = app.buttons[buttonIdentifier]
             XCTAssert(socialMediaButton.exists, "\(buttonIdentifier) should exist")
-            
+
             // Act
             socialMediaButton.tap()
-            
+
             // Assert
             let webView = app.webViews.firstMatch
             XCTAssertTrue(webView.waitForExistence(timeout: 5), "Web view should appear for \(buttonIdentifier)")
-            
+
             let cancelButton = app.buttons["Cancel"].firstMatch
             if cancelButton.exists {
                 cancelButton.tap()
@@ -227,23 +227,23 @@ final class SignInE2ETests: XCTestCase {
     }
 
     func testShouldBeCompatibleWithScreenReaders() throws {
-        //Arrange
+        // Arrange
         let signInButton = app.buttons["welcome-page-sign-in-button"]
         let signUpLink = app.staticTexts["Start your free trial"]
         let signInSubmitButton = app.buttons[Identifiers.Screens.SignIn.submitButton]
-        
+
         // Act
         signInButton.tap()
-        
+
         // Assert
         // TODO: Currently fails
         XCTAssertTrue(signInSubmitButton.exists, "Sign in button should exist")
         XCTAssertEqual(signInSubmitButton.label, "Sign In")
-        //XCTAssertEqual(signInSubmitButton.accessibilityTraits, .button)
-        
+        // XCTAssertEqual(signInSubmitButton.accessibilityTraits, .button)
+
         XCTAssertTrue(signUpLink.exists, "Sign up link should exist")
         XCTAssertEqual(signUpLink.label, "Start your free trial")
-        //XCTAssertEqual(signUpLink.accessibilityTraits, .link)
+        // XCTAssertEqual(signUpLink.accessibilityTraits, .link)
     }
 
     func testShouldTrackInteractionsAndEventsOnLoginPage() throws {
@@ -252,7 +252,7 @@ final class SignInE2ETests: XCTestCase {
         let signInEmailField = app.textFields[Identifiers.Screens.SignIn.emailField]
         let signInPasswordField = app.secureTextFields[Identifiers.Screens.SignIn.passwordField]
         let signInSubmitButton = app.buttons[Identifiers.Screens.SignIn.submitButton]
-        
+
         // Act
         signInNavLink.tap()
         signInEmailField.tap()
@@ -260,7 +260,7 @@ final class SignInE2ETests: XCTestCase {
         signInPasswordField.tap()
         signInPasswordField.typeText("password")
         signInSubmitButton.tap()
-        
+
         // Assert
         // TODO: Verify if interactions are tracked by checking if certain elements are present in the debug logs
         // Note: This is an assumption and would need appropriate hooks to validate in real scenarios, unclear

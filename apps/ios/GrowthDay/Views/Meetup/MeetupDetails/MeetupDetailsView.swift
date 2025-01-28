@@ -7,13 +7,13 @@ struct MeetupDetailsView: View {
 
     var body: some View {
         HStack {
-            if let meetup = viewModel.meetup{
+            if let meetup = viewModel.meetup {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(meetup.title)
                             .typography(.heading3)
                             .foregroundColor(.textPrimary)
-                    HStack{
-                        if meetup.liveState == .live{
+                    HStack {
+                        if meetup.liveState == .live {
                             Text("Live")
                                 .typography(.caption)
                                 .foregroundStyle(.white)
@@ -34,17 +34,16 @@ struct MeetupDetailsView: View {
                             .font(.system(size: 16))
                             .fontWeight(.light)
                             .onTapGesture {
-                                Task{
-                                    if await CalendarEvent(id: meetup.id, title: meetup.title, startDate: meetup.startTime.foundationDate, endDate:  meetup.startTime.foundationDate.addingTimeInterval(TimeInterval(meetup.duration * 60.0)), description: meetup.agenda).requestCalendarAccess(){
+                                Task {
+                                    if await CalendarEvent(id: meetup.id, title: meetup.title, startDate: meetup.startTime.foundationDate, endDate: meetup.startTime.foundationDate.addingTimeInterval(TimeInterval(meetup.duration * 60.0)), description: meetup.agenda).requestCalendarAccess() {
                                         alertPopup.message = "Event Added"
-                                    }else{
+                                    } else {
                                         alertPopup.message = "Enable calendar access in Settings."
                                     }
                                 }
                             }
 
                     }
-
 
                     Divider()
                     MeetupAuthorAndJoinCount(item: meetup, showHostLabel: true, avatarSize: 30)
@@ -54,7 +53,7 @@ struct MeetupDetailsView: View {
                     Divider()
 
                     if  !meetup.agenda.isEmpty {
-                        HStack{
+                        HStack {
                             Image(systemName: "note.text")
                                 .font(.system(size: 16))
                                 .foregroundColor(.textPrimary)
@@ -64,7 +63,7 @@ struct MeetupDetailsView: View {
                                 .foregroundColor(.textPrimary)
                         }
                         .padding(.top, 16)
-                   
+
                         HTMLTextView(.constant(meetup.agenda), contentHeight: $webViewHeight)
                              .frame(height: webViewHeight)
                             .padding(.bottom, 4)

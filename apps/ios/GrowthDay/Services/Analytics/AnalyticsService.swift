@@ -9,12 +9,12 @@ struct Analytics {
         logger.info("Analytics Configuration Begin")
         let dataPlaneUrl = StatsigService.store(for: .rudderstackUrl, defaultValue: "")
         let writeKey = StatsigService.store(for: .rudderstackKey, defaultValue: "")
-        
+
         let builder: RSConfigBuilder = RSConfigBuilder()
             .withDataPlaneUrl(dataPlaneUrl)
-        
+
         RSClient.getInstance(writeKey, config: builder.build())
-        
+
         ATTrackingManager.requestTrackingAuthorization { status in
             DispatchQueue.main.async {
                 switch status {
@@ -33,23 +33,23 @@ struct Analytics {
         }
         logger.info("Analytics Configuration Finish")
     }
-    
+
     static let logger = Logger(subsystem: "Analytics", category: "Observability")
-    
+
     static func track(event: Trackable) {
         logger.info("Track Event: \(event.eventName) - \(event.properties)")
         RSClient.sharedInstance()?.track(event.eventName, properties: event.properties)
     }
-    
+
     static func screen(_ screenName: String) {
         logger.info("Screen Event: \(screenName) \n \n")
         RSClient.sharedInstance()?.screen(screenName)
     }
-    
+
     static func identify(userId: String) {
         RSClient.sharedInstance()?.identify(userId)
     }
-    
+
     static func reset() {
       // Clear the anonymousId in addition to other user properties stored locally
       RSClient.sharedInstance()?.reset(true)

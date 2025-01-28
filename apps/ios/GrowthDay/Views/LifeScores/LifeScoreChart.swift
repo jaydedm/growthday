@@ -3,7 +3,7 @@ import Charts
 
 struct LifeScoreChart: View {
     @Binding var data: [ChartData]
-    
+
     var body: some View {
         Chart {
             ForEach(data, id: \.date) { item in
@@ -13,8 +13,7 @@ struct LifeScoreChart: View {
                 )
                 .interpolationMethod(.linear)
                 .foregroundStyle(.blue)
-                
-                
+
                 AreaMark(
                     x: .value("Date", item.date),
                     y: .value("Lifescore", item.score)
@@ -25,7 +24,7 @@ struct LifeScoreChart: View {
                                    startPoint: .top, endPoint: .bottom
                                   )
                 )
-                
+
                 if data.count == 1 {
                     PointMark(
                         x: .value("Date", item.date),
@@ -44,7 +43,7 @@ struct LifeScoreChart: View {
                     }
                 }
             }
-            
+
         }
         .chartYAxis {
             AxisMarks(

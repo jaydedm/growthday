@@ -43,7 +43,7 @@ protocol Filterable {
 struct FilterBarPreviewWrapper: View {
     @State var selectedItem: Filterable = PreviewFilterItems.first
     @State var previewFilterItems: [any Filterable] = PreviewFilterItems.allCases
-    
+
     var body: some View {
         FilterBar(selectedItem: $selectedItem, filterItems: $previewFilterItems)
     }
@@ -61,7 +61,7 @@ enum PreviewFilterItems: Filterable, CaseIterable {
     case third
     case fourth
     case fifth
-    
+
     var text: String {
         switch self {
         case .first:
@@ -76,7 +76,7 @@ enum PreviewFilterItems: Filterable, CaseIterable {
             return "Fifth"
         }
     }
-    
+
     var iconName: String? {
         switch self {
         case .first:

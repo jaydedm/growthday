@@ -2,23 +2,22 @@ import SwiftUI
 import Kingfisher
 import Amplify
 
-
 struct CommunityFeedEntityDetails: View {
     var item: CommunityItem
     var navigateToEntity: () -> Void
-    
+
     @State private var image: URL?
     var body: some View {
-        if let entityInfo = item.entityInfo{
-            HStack{
-                switch( entityInfo.entityType){
-                case "CHALLENGE", "CHALLENGE_TASK_ITEM", "CHALLENGE_TASK_JOURNAL", "CHALLENGE_TASK_SHARE" :
+        if let entityInfo = item.entityInfo {
+            HStack {
+                switch entityInfo.entityType {
+                case "CHALLENGE", "CHALLENGE_TASK_ITEM", "CHALLENGE_TASK_JOURNAL", "CHALLENGE_TASK_SHARE":
                     challengeCard(entityInfo: entityInfo)
                 case "DAILYFIRE":
                     dailyFireCard(entityInfo: entityInfo)
                 default:
                     mediaCard(entityInfo: entityInfo)
-                    
+
                 }
             }
             .frame(maxWidth: .infinity)
@@ -27,12 +26,12 @@ struct CommunityFeedEntityDetails: View {
             }
             .contentShape(Rectangle())
         }
-        
+
     }
-    
-    private func challengeCard(entityInfo: CommunityItemEntityInfo) -> some View{
+
+    private func challengeCard(entityInfo: CommunityItemEntityInfo) -> some View {
         HStack(alignment: .center) {
-            if let title = entityInfo.title{
+            if let title = entityInfo.title {
                 Text(title)
                     .typography(.heading5)
                     .lineLimit(2)
@@ -43,10 +42,10 @@ struct CommunityFeedEntityDetails: View {
         }
         .padding(12)
     }
-    
-    private func mediaCard(entityInfo: CommunityItemEntityInfo) -> some View{
+
+    private func mediaCard(entityInfo: CommunityItemEntityInfo) -> some View {
         HStack(alignment: .center) {
-            
+
             if let image = image {
                 KFImage(image)
                     .resizable()
@@ -62,18 +61,18 @@ struct CommunityFeedEntityDetails: View {
                     .padding(.trailing, 4)
             }
             VStack(alignment: .leading) {
-                
-                if let title = entityInfo.title{
+
+                if let title = entityInfo.title {
                     Text(title)
                         .typography(.heading5)
                         .lineLimit(2)
                         .foregroundColor(.textPrimary)
                         .multilineTextAlignment(.leading)
                 }
-                
+
             }
             Spacer()
-            
+
         }
         .padding(12)
         .overlay(
@@ -82,16 +81,15 @@ struct CommunityFeedEntityDetails: View {
         )
         .onFirstAppear {
             if let imageUrl = item.entityInfo?.images?.first??.url, !imageUrl.isEmpty {
-                if let url = URL(string: imageUrl){
+                if let url = URL(string: imageUrl) {
                     self.image = url
                 }
             }
         }
-        
-        
+
     }
-    
-    private func dailyFireCard(entityInfo: CommunityItemEntityInfo) -> some View{
+
+    private func dailyFireCard(entityInfo: CommunityItemEntityInfo) -> some View {
         ZStack {
             GeometryReader { geometry in
                 Rectangle()
@@ -122,10 +120,10 @@ struct CommunityFeedEntityDetails: View {
                     .clipped()
                     .contentShape(Rectangle())
             }
-            
+
             VStack(alignment: .leading) {
                 VStack(alignment: .leading) {
-                    
+
                     HStack(alignment: .top) {
                         VStack(alignment: .leading) {
                             HStack {
@@ -138,15 +136,15 @@ struct CommunityFeedEntityDetails: View {
                             Text(entityInfo.title ?? "")
                                 .typography(.heading4)
                         }
-                        
+
                         Spacer()
-                        
+
                     }
                     .padding(12)
                 }
                 .clipped()
                 .contentShape(Rectangle())
-                
+
             }
             .foregroundColor(.white)
         }
@@ -154,6 +152,5 @@ struct CommunityFeedEntityDetails: View {
         .clipped()
         .contentShape(Rectangle())
     }
-    
-}
 
+}

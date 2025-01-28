@@ -3,7 +3,7 @@ import Foundation
 
 extension RichTextEditorController: Aztec.FormatBarDelegate {
     func formatBarTouchesBegan(_ formatBar: FormatBar) {}
-    
+
     func formatBar(_ formatBar: FormatBar, didChangeOverflowState state: FormatBarOverflowState) {
         switch state {
         case .hidden:
@@ -15,5 +15,5 @@ extension RichTextEditorController: Aztec.FormatBarDelegate {
     @objc func dismissKeyboard() {
         richTextView.resignFirstResponder()
     }
-    
+
 }

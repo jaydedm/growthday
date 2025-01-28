@@ -2,5 +2,5 @@ import Foundation
 
 @Observable
 class ChecklistSnackbarModel {
-    var title: String? = nil
+    var title: String?
 }

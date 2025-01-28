@@ -1,6 +1,5 @@
 import SwiftUI
 
-
 extension ScrollView {
     func trackScrolling(for coordinateSpace: String) -> some View {
         return self

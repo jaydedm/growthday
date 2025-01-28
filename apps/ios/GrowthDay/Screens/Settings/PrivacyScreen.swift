@@ -3,7 +3,7 @@ import SwiftUI
 struct PrivacyScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openUrl
-    
+
     var body: some View {
         List {
             Section {
@@ -14,7 +14,7 @@ struct PrivacyScreen: View {
                     .padding(.vertical, 8)
                 }
             }
-            
+
             Section {
                 Button(action: {
                     openUrl(URL(string: "https://www.growthday.com/privacy")!)
@@ -23,11 +23,11 @@ struct PrivacyScreen: View {
                         Text("For more information, read our")
                             .typography(.bodySmall)
                             .foregroundStyle(.textSecondary)
-                        
+
                         Text("Privacy Policy")
                             .typography(.bodySmall)
                             .foregroundStyle(.blue)
-                        
+
                         Spacer()
                     }
                 }
@@ -50,11 +50,10 @@ struct PrivacyScreen: View {
     }
 }
 
-
 enum PrivacyScreens: CaseIterable {
     case protect
     case profile
-    
+
     var label: String {
         switch self {
         case .protect:
@@ -63,7 +62,7 @@ enum PrivacyScreens: CaseIterable {
             "Choose a new profile name"
         }
     }
-    
+
     var content: [String] {
         switch self {
         case .protect:
@@ -76,7 +75,7 @@ enum PrivacyScreens: CaseIterable {
             [""]
         }
     }
-    
+
     @ViewBuilder
     func destination() -> some View {
         switch self {
@@ -92,13 +91,13 @@ struct ProtectionView: View {
     var title: String
     var content: [String]
     @Environment(\.dismiss) private var dismiss
-    
+
     var body: some View {
         List {
             Section {
                 Text(title)
                     .typography(.heading2)
-                
+
                 ForEach(content, id: \.self) { text in
                     HStack(alignment: .top) {
                         Image(systemName: "circle.fill")

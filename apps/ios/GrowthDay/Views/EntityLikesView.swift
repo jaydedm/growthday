@@ -4,18 +4,18 @@ struct EntityLikesView: View {
     let socialProofModel: SocialProofModel
     let entityLikesViewModel: EntityLikesViewModel
     @State var themeVariant: EntityLikesThemeVariant = .normal
-    @State var lastLikeTap: Date? = nil
-    
+    @State var lastLikeTap: Date?
+
     func handleLike() {
         lastLikeTap = Date()
-        
+
         withAnimation {
             if entityLikesViewModel.userLikesEntity {
                 entityLikesViewModel.likesCount -= 1
             } else {
                 entityLikesViewModel.likesCount += 1
             }
-            
+
             entityLikesViewModel.userLikesEntity.toggle()
 
             DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
@@ -37,7 +37,7 @@ struct EntityLikesView: View {
             }
         }
     }
-    
+
     var body: some View {
         Button(action: handleLike) {
             SwiftUI.Image(systemName: entityLikesViewModel.userLikesEntity ? "heart.fill" : "heart")
@@ -54,7 +54,7 @@ struct EntityLikesView: View {
                 entityLikesViewModel.getLikesCount(socialProof)
                 entityLikesViewModel.subscribe(socialProof.parentId)
             }
-        }.onDisappear{
+        }.onDisappear {
             entityLikesViewModel.onUpdateSubscription?.cancel()
         }
     }

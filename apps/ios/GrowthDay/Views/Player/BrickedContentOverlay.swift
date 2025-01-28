@@ -8,7 +8,7 @@ struct BrickedContentOverlay: View {
     @Environment(MediaPlayerViewState.self) private var viewState
     @Query private var media: [BrickedMedia]
     @State var offering: RevenueCat.Offering?
-    
+
     var body: some View {
         if player.mode == .bricked {
             VStack {
@@ -21,13 +21,13 @@ struct BrickedContentOverlay: View {
                     }) {
                         SwiftUI.Image(systemName: "xmark").tint(.iconPrimary)
                     }
-                    
+
                     Spacer()
                 }
                 .padding(.horizontal, 16)
-                
+
                 Spacer()
-                
+
                 Text("Feeling Inspired?")
                     .typography(.heading3)
                     .foregroundStyle(.textPrimary)
@@ -40,7 +40,7 @@ struct BrickedContentOverlay: View {
                     getOfferings()
                 }
                 .buttonStyle(.primarySmall)
-                
+
                 Spacer()
             }
             .frame(
@@ -54,7 +54,7 @@ struct BrickedContentOverlay: View {
             }
         }
     }
-    
+
     private func getOfferings() {
         Task {
             offering = await RevenueCatService.currentOffering(for: .mediaPlayer)

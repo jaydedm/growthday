@@ -3,7 +3,7 @@ import SwiftUI
 struct SkeletonCardView: View {
     let primaryColor = Color(.init(gray: 0.9, alpha: 1.0))
     let secondaryColor = Color(.init(gray: 0.8, alpha: 1.0))
-    
+
     var body: some View {
         HStack(alignment: .top, spacing: 16) {
             SkeletonView(color: secondaryColor)
@@ -14,11 +14,11 @@ struct SkeletonCardView: View {
                 SkeletonView(color: secondaryColor)
                     .frame(height: 20)
                     .cornerRadius(4)
-                
+
                 SkeletonView(color: primaryColor)
                     .frame(height: 20)
                     .cornerRadius(4)
-                
+
                 SkeletonView(color: primaryColor)
                     .frame(width: 94, height: 15)
                     .cornerRadius(4)
@@ -29,7 +29,7 @@ struct SkeletonCardView: View {
 
 struct SkeletonImageView: View {
     let secondaryColor = Color(.init(gray: 0.8, alpha: 1.0))
-    
+
     var body: some View {
         SkeletonView(color: secondaryColor)
             .frame(width: 114, height: 60)

@@ -13,34 +13,33 @@ struct ConfirmPasswordScreen: View {
         VStack {
             Spacer()
             LogoView()
-            
+
             TitleView(
                 title: "Enter the 6-digit code",
                 subtitle: "Check \(form.email) for a verification code"
             )
             .padding(.bottom, 12)
-            
+
             if form.hasError {
                 ErrorTextView(errorMessage: form.errorMessage)
             }
-            
-            
+
             VStack(spacing: 16) {
                 CodeInputField(code: $form.code)
                     .padding(.bottom, 24)
-                
+
                 PasswordInputField(
                     password: $form.newPassword,
                     shouldShowPassword: $shouldShowPassword,
                     placeholder: "New Password"
                 )
-                
+
                 ConfirmPasswordInputField(
                     password: $form.confirmNewPassword)
             }
-            
+
             Spacer()
-            
+
             ActionButton(
                 text: "Next",
                 color: Color(
@@ -52,7 +51,7 @@ struct ConfirmPasswordScreen: View {
             ) {
                 ChangePasswordCompleteScreen(form: $form)
             }
-            
+
             ResendCodeButton(action: resendCode)
                 .padding(.bottom, 20)
 

@@ -5,7 +5,7 @@ import OSLog
 
 struct GrowthDayAPI {
     static let logger = Logger(subsystem: "GrowthDayAPI", category: "Network Requests")
-    
+
     static func query<R: Decodable>(request: GraphQLRequest<R>) async -> R? {
         do {
             let response = try await Amplify.API.query(request: request)

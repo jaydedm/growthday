@@ -2,12 +2,10 @@ import SwiftUI
 
 struct CommunityFeedLike: View {
     let item: CommunityItem
-    @State var lastLikeTap: Date? = nil
-    @State var commentLike: CommentLike? = nil
+    @State var lastLikeTap: Date?
+    @State var commentLike: CommentLike?
     @Environment(CommunityFeedListViewModel.self) var model
     @State private var isProcessing = false
-
-   
 
     var body: some View {
         Button(action: handleLike) {
@@ -16,12 +14,8 @@ struct CommunityFeedLike: View {
                     .foregroundStyle(.orange)
                     .fontWeight(.light)
                     .imageScale(.medium)
-               
-                let count = (item.likesCount ?? 0)
-                Text(count > 0 ? "\(count) Like\(count > 1 ? "s" : "")" : "Like")
-                    .foregroundStyle(.textSecondary)
-                    .typography(.caption)
-             
+
+                likeText
             }
             .frame(minWidth: 36, minHeight: 36)
             .contentShape(Rectangle())
@@ -37,13 +31,23 @@ struct CommunityFeedLike: View {
         }
     }
     
+    @ViewBuilder
+    var likeText: some View {
+        let count = item.likesCount ?? 0
+        let content = count == 1 ? "Like" : "Likes"
+        
+        Text(content)
+            .foregroundStyle(.textSecondary)
+            .typography(.caption)
+    }
+
     private func handleLike() {
         guard !isProcessing else { return }
         isProcessing = true
-        
+
         Task {
             defer { isProcessing = false }
-            
+
             if let id = commentLike?.id {
                 await model.unlike(id: id, item: item)
                 commentLike = nil

@@ -7,10 +7,10 @@ struct CommunityFeedItemActions: View {
     @Binding var selectedCommentForReply: CommunityItem?
     var navigateToEntity: () -> Void
     var isReply: Bool
-    
+
     @Environment(MediaPlayerModel.self) private var player
     @Environment(CommunityFeedListViewModel.self) private var viewModel
-    
+
     init(
         item: Binding<CommunityItem>,
         navigateToEntity: @escaping () -> Void,
@@ -22,43 +22,41 @@ struct CommunityFeedItemActions: View {
         self.navigateToEntity = navigateToEntity
         self.isReply = isReply
     }
-    
+
     var body: some View {
         HStack(alignment: .center) {
             Spacer()
-            
+
             CommunityFeedLike(item: item)
-            
+
             Spacer()
-            
-            NavigationLink(destination:  CommunityFeedItemDetail(item: $item)
+
+            NavigationLink(destination: CommunityFeedItemDetail(item: $item)
                 .environment(player)
                 .environment(viewModel)
-            ){
+            ) {
                 HStack(alignment: .center) {
                     Image(systemName: "bubble.left")
                         .imageScale(.medium)
-                    let count = (item.commentsCount ?? 0)
-                    Text(count > 0 ? "\(count) Comment\(count > 1 ? "s" : "")" : "Comment")
-                        .typography(.caption)
                     
+                    commentText
                 }
-                
+
             }
             .foregroundStyle(.textSecondary)
             .buttonStyle(.borderless)
             .disabled(isReply)
-            
+
             Spacer()
-            
+
             if item.entityInfo?.entityType != "FEATURED_VIDEO" {
                 Button(action: {
                     navigateToEntity()
                 }) {
-                    HStack(alignment: .center){
+                    HStack(alignment: .center) {
                         if let entity = item.entityInfo {
-                            switch( entity.entityType){
-                            case "CHALLENGE", "CHALLENGE_TASK_ITEM", "CHALLENGE_TASK_JOURNAL", "CHALLENGE_TASK_SHARE" :
+                            switch entity.entityType {
+                            case "CHALLENGE", "CHALLENGE_TASK_ITEM", "CHALLENGE_TASK_JOURNAL", "CHALLENGE_TASK_SHARE":
                                 Image(systemName: "trophy")
                                     .imageScale(.medium)
                                 Text("Join Challenge")
@@ -80,10 +78,19 @@ struct CommunityFeedItemActions: View {
                     .buttonStyle(.borderless)
                 }
                 .disabled(viewModel.isNavigating)
-                    
+
                 Spacer()
             }
         }
     }
+    
+    @ViewBuilder
+    var commentText: some View {
+        let count = item.commentsCount ?? 0
+        let content = count == 1 ? "Comment" : "Comments"
+        
+        Text(content)
+            .foregroundStyle(.textSecondary)
+            .typography(.caption)
+    }
 }
-

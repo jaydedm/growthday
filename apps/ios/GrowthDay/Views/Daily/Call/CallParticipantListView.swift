@@ -22,7 +22,7 @@ struct CallParticipantListView: View {
             Image(systemName: participant.hasAudio ? "mic.fill" : "mic.slash.fill")
                 .foregroundColor(participant.hasAudio ? .primary : .red)
 
-            if !participant.isLocal && ( isLocalParticipantOwner || isLocalParticipantAdmin){
+            if !participant.isLocal && ( isLocalParticipantOwner || isLocalParticipantAdmin) {
                 Menu {
                     if participant.hasAudio {
                         Button(action: {

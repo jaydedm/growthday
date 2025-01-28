@@ -36,4 +36,3 @@ struct UserProfileView: View {
         .track("User Profile")
     }
 }
-

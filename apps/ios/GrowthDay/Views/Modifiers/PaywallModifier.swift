@@ -7,8 +7,8 @@ struct PaywallModifier: ViewModifier {
     let placement: OfferPlacement
     let fetchPolicy: CacheFetchPolicy
     @Binding var isPresenting: Bool
-    @State var offering: RevenueCat.Offering? = nil
-    
+    @State var offering: RevenueCat.Offering?
+
     func body(content: Content) -> some View {
         content
             .onAppear(perform: {
@@ -22,10 +22,10 @@ struct PaywallModifier: ViewModifier {
                     .track("Paywall")
             }
     }
-    
+
     private func getOfferings(for placement: OfferPlacement) {
         guard isPresenting else { return }
-        
+
         Task {
             if await !RevenueCatService.hasValidEntitlement(entitlements, cachePolicy: fetchPolicy) {
                 offering = await RevenueCatService.currentOffering(for: placement)

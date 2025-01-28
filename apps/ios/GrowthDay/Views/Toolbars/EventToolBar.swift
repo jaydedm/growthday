@@ -16,10 +16,10 @@ extension Toolbars {
             }
             .navigationBarBackButtonHidden()
         }
-        if isMoreOptionVisible{
+        if isMoreOptionVisible {
             ToolbarItem(placement: .topBarTrailing) {
                 MeetupToolbarActions(isOptionsModalPresented: isOptionsModalPresented)
-                
+
             }
         }
     }

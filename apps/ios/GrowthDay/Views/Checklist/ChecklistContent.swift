@@ -9,11 +9,11 @@ struct ChecklistContent: View {
     @FocusState private var focusedChecklistItem: String?
     @State private var newItemIndex: Int?
     @State private var scrollTarget: ChecklistItem?
-    
+
     var body: some View {
         VStack(spacing: 0) {
             if checklistModel.isLoading {
-                if isMiniView{
+                if isMiniView {
                     ProgressView()
                 } else {
                     ProgressView().frame(maxHeight: .infinity)
@@ -21,9 +21,9 @@ struct ChecklistContent: View {
             } else if isMiniView {
                 ChecklistItems
                 PlaceholderItems
-                
+
                 Spacer(minLength: 24)
-                
+
                 AddNewItemButton
             } else {
                 ScrollViewReader { proxy in
@@ -37,7 +37,7 @@ struct ChecklistContent: View {
                     .scrollIndicators(.hidden)
                     .refreshable {
                         Task {
-                            await checklistModel.refreshChecklistItems()                            
+                            await checklistModel.refreshChecklistItems()
                         }
                     }
                     .onChange(of: scrollTarget) {
@@ -49,7 +49,7 @@ struct ChecklistContent: View {
                     }
                     .listStyle(PlainListStyle())
                 }
-               
+
             }
         }
         .onChange(of: calendarModel.selectedDate) {
@@ -59,7 +59,7 @@ struct ChecklistContent: View {
             checklistModel.preparePlaceholderItems()
         }
     }
-    
+
     @ViewBuilder
     private var ChecklistItems: some View {
         ForEach(checklistModel.sortedCompletableItems, id: \.checklistItem.id) { item in
@@ -98,7 +98,7 @@ struct ChecklistContent: View {
             .padding(.bottom, 8)
         }
     }
-    
+
     @ViewBuilder
     private var AddNewItemButton: some View {
         Button(action: {
@@ -110,12 +110,12 @@ struct ChecklistContent: View {
         .locked(for: .checklist)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
-    
+
     private func removeFocus() {
         focusedChecklistItem = nil
         newItemIndex = nil
     }
-    
+
     private func addPlaceholderItem() {
         let newPlaceholder = checklistModel.addPlaceholderItem()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {

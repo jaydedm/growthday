@@ -6,7 +6,7 @@ struct PlayerTopControls: View {
     private var socialProofModel = SocialProofModel()
 
     var body: some View {
-        if (player.mode == .minimized) { EmptyView() } else {
+        if player.mode == .minimized { EmptyView() } else {
             VStack {
                 HStack {
                     if player.mode != .landscapeFocused {
@@ -28,11 +28,11 @@ struct PlayerTopControls: View {
                                 Text("Your Daily")
                                     .typography(.heading4)
                                     .padding(.trailing, -4)
-                                
+
                                 Text("🔥")
                                     .baselineOffset(6)
                             }
-                            
+
                             if let title = player.currentItem?.title {
                                 Text(title)
                                     .typography(.body)
@@ -42,9 +42,8 @@ struct PlayerTopControls: View {
 
                     Spacer()
 
-                    HStack {                        
-                        if let shareUrl = player.currentItem?.shareUrl, let entityId = player.currentItem?.entityId
-                        {
+                    HStack {
+                        if let shareUrl = player.currentItem?.shareUrl, let entityId = player.currentItem?.entityId {
                             ShareLink(item: URL(string: shareUrl)!, preview: SharePreview(player.currentItem?.title ?? shareUrl, image: SwiftUI.Image("GrowthDayOrangLogo"))) {
                                 ShareIcon()
                                     .stroke(.white)
@@ -60,7 +59,7 @@ struct PlayerTopControls: View {
                 .foregroundStyle(.white)
                 .padding([.leading, .trailing], 16)
                 .padding([.top, .bottom], 12)
-                
+
                 Spacer()
             }
         }
@@ -91,5 +90,3 @@ struct PlayerTopControls: View {
         }
     }
 }
-
-

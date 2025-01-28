@@ -11,22 +11,22 @@ struct ReferralStep1: View {
                 .typography(.captionSemibold)
                 .foregroundColor(.accent)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            
+
             Text("Enter your PayPal email address so we can pay you.")
                 .typography(.subHeading1)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            
+
             VStack(alignment: .leading, spacing: 8) {
                 Text("Email Address")
                     .font(.caption)
                     .foregroundColor(.textSecondary)
-                
+
                 TextField("Enter your PayPal email", text: $paypalEmail)
                     .fieldStyle(.primary, bottomPadding: 0)
                     .keyboardType(.emailAddress)
                     .autocapitalization(.none)
             }
-            
+
             Button(action: submitEmail) {
                 if isUpdating {
                     ProgressView()
@@ -39,7 +39,7 @@ struct ReferralStep1: View {
             }
             .buttonStyle(.primary, isDisabled: isUpdating || paypalEmail == initialPaypalEmail)
             .disabled(isUpdating || paypalEmail == initialPaypalEmail)
-            
+
             Spacer()
         }
         .multilineTextAlignment(.leading)
@@ -47,14 +47,14 @@ struct ReferralStep1: View {
         .background(Color(UIColor.systemBackground))
         .cornerRadius(8)
     }
-    
+
     private func submitEmail() {
         Task {
             isUpdating = true
             defer { isUpdating = false }
 
             let response = await GrowthDayAPI.query(request: .getReferralProfile())
-            
+
             if let existingProfile = response {
                 await GrowthDayAPI.mutate(request: .updateReferralProfile(paypalEmail: paypalEmail, referralCode: existingProfile.referralCode))
             } else {
@@ -63,7 +63,7 @@ struct ReferralStep1: View {
         }
         dismissKeyboard()
     }
-    
+
 }
 
 struct ReferralStep1_Previews: PreviewProvider {

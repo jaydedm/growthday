@@ -18,7 +18,7 @@ final class DashboardE2ETests: XCTestCase {
         throw XCTSkip("Skipping the test for loading the dashboard page.")
         // Verify that the dashboard page loads successfully
     }
-    
+
     // Test for basic navigation
     func testSkip_shouldHaveClearlyLabeledSectionsForDailyFireAndFeaturedVideoContent() throws {
         throw XCTSkip("Skipping the test for clearly labeled sections for daily fire and featured video content.")

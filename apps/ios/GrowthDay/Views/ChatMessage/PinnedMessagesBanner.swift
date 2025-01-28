@@ -29,7 +29,7 @@ struct PinnedMessagesBanner: View {
                 .frame(width: 14, height: 14)
                 .foregroundColor(.white)
                 .rotationEffect(.degrees(45))
-            
+
             Text("\(pinnedMessages.count)")
                 .typography(.body)
                 .foregroundColor(.white)
@@ -59,7 +59,7 @@ struct PinnedMessagesBanner: View {
                     id: \.id
                 ) { message in
                     VStack(alignment: .leading) {
-                        
+
                         MessageItemView(message: message)
                             .id("pinned-\(message.id)")
                             .padding(.vertical, 4)
@@ -72,6 +72,5 @@ struct PinnedMessagesBanner: View {
         }
         .frame(maxHeight: 180)
     }
-
 
 }

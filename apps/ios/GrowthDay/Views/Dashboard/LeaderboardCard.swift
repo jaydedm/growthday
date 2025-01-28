@@ -3,7 +3,7 @@ import SwiftUI
 struct LeaderboardCard: View {
     @State private var leaderboards = Leaderboards()
     @Environment(Streaks.self) private var streaks
-    
+
     var body: some View {
         var streakCount: Int {
             if streaks.activeCount > leaderboards.ownerLeaderboard?.highestStreakCount ?? 0 {
@@ -12,7 +12,7 @@ struct LeaderboardCard: View {
                 leaderboards.ownerLeaderboard?.highestStreakCount ?? 0
             }
         }
-        
+
         NavigationLink(destination: { LeaderboardScreen() }) {
             VStack {
                 HStack {
@@ -20,22 +20,22 @@ struct LeaderboardCard: View {
                         .typography(.heading5)
                         .fontWeight(.bold)
                         .foregroundStyle(.textPrimary)
-                    
+
                     Spacer()
-                    
+
                     Image(systemName: "arrow.right")
                         .resizable()
                         .frame(width: 18, height: 14)
                         .foregroundColor(.blue)
                 }
-                
+
                 HStack {
                     HStack {
                         Text("\(streakCount)")
                             .typography(.heading3)
                             .fontWeight(.bold)
                             .foregroundStyle(.textPrimary)
-                        
+
                         Image(systemName: "flame.fill")
                             .resizable()
                             .frame(width: 16, height: 20)
@@ -47,19 +47,19 @@ struct LeaderboardCard: View {
                         RoundedRectangle(cornerRadius: 6)
                             .stroke(.neutral300, lineWidth: 1)
                     }
-                    
+
                     VStack(alignment: .leading) {
                         Text("Highest Streak This Month")
                             .typography(.body)
                             .fontWeight(.bold)
                             .foregroundStyle(.textPrimary)
-                        
+
                         Text("Complete your next daily growth streak!")
                             .typography(.caption)
                             .fontWeight(.bold)
                             .foregroundStyle(.textSecondary)
                     }
-                    
+
                     Spacer()
                 }
             }

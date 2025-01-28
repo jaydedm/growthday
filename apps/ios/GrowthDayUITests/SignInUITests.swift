@@ -16,7 +16,7 @@ final class SignInUITests: XCTestCase {
         app = nil
         tattle.clearTales()
     }
-    
+
     func testSignInSuccess() throws {
         // Arrange
         app.launch()
@@ -24,7 +24,7 @@ final class SignInUITests: XCTestCase {
         let signInEmailField = app.textFields[Identifiers.Screens.SignIn.emailField]
         let signInPasswordField = app.secureTextFields[Identifiers.Screens.SignIn.passwordField]
         let signInSubmitButton = app.buttons[Identifiers.Screens.SignIn.submitButton]
-        
+
         // Act
         signInNavLink.tap()
         signInEmailField.tap()
@@ -32,12 +32,12 @@ final class SignInUITests: XCTestCase {
         signInPasswordField.tap()
         signInPasswordField.typeText(MockSuccessCreds.password+"\n")
         signInSubmitButton.tap()
-        
+
         // Assert
         let welcomeMessage = app.buttons[Identifiers.Screens.Dashboard.welcomeMessage]
         XCTAssert(welcomeMessage.exists, "On sign-in success, user should be taken to dashboard")
     }
-    
+
     func testSignInFailure() throws {
         // Arrange
         app.launch()
@@ -45,7 +45,7 @@ final class SignInUITests: XCTestCase {
         let signInEmailField = app.textFields[Identifiers.Screens.SignIn.emailField]
         let signInPasswordField = app.secureTextFields[Identifiers.Screens.SignIn.passwordField]
         let signInSubmitButton = app.buttons[Identifiers.Screens.SignIn.submitButton]
-        
+
         // Act
         signInNavLink.tap()
         signInEmailField.tap()
@@ -53,14 +53,14 @@ final class SignInUITests: XCTestCase {
         signInPasswordField.tap()
         signInPasswordField.typeText("badPassword"+"\n")
         signInSubmitButton.tap()
-        
+
         // Assert
         let welcomeMessage = app.buttons[Identifiers.Screens.Dashboard.welcomeMessage]
         XCTAssertFalse(welcomeMessage.exists)
         XCTAssert(signInEmailField.exists)
         XCTAssert(signInPasswordField.exists, "On sign-in failure, user should remain on sign in screen")
     }
-    
+
     func testSignOut() throws {
         // Arrange
         app.launchEnvironment = ["--isSignedIn": "1"]
@@ -69,11 +69,11 @@ final class SignInUITests: XCTestCase {
         let signUpNavLink = app.buttons[Identifiers.Screens.Welcome.PickPlanButton]
         let signInNavLink = app.buttons[Identifiers.Screens.Welcome.SignInButton]
         let menuButton = app.tabBars.buttons[Identifiers.MainTabNavigator.you]
-        
+
         // Act
         menuButton.tap()
         signOutButton.tap()
-        
+
         // Assert
         XCTAssert(signUpNavLink.exists)
         XCTAssert(signInNavLink.exists)

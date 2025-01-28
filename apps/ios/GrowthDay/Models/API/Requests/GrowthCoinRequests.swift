@@ -46,7 +46,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listGrowthCoinTransactionBySourceEventAndCreatedAt(
         sourceEvent: String,
         createdAt: String,
@@ -88,7 +88,7 @@ extension GraphQLRequest {
             }
         }
         """
-        
+
         let variables: [String: Any] = [
             "owner": owner,
             "sourceEventCreatedAt": ["ge": ["sourceEvent": sourceEvent, "createdAt": createdAt]],
@@ -96,7 +96,7 @@ extension GraphQLRequest {
             "limit": limit as Any,
             "filter": ["sourceEvent": ["eq": sourceEvent]]
         ]
-        
+
         return GraphQLRequest<Items<GrowthCoinTransaction>>(
             document: document,
             variables: variables,

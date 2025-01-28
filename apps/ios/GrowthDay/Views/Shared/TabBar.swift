@@ -4,14 +4,14 @@ import SwiftUI
 struct TabBar: View {
     @Binding var selectedTab: TabBarItem
     var tabBarItems: [TabBarItem]
-    
+
     var body: some View {
         ZStack {
             GeometryReader {
                 let width = $0.size.width
                 let borderWidth = width / CGFloat(tabBarItems.count)
                 let selectedTabIndex = CGFloat(tabBarItems.firstIndex(where: { $0.text == selectedTab.text }) ?? 0)
-                
+
                 /// Tab items
                 VStack {
                     HStack(alignment: .center, spacing: 0) {
@@ -20,7 +20,7 @@ struct TabBar: View {
                             let textColor = isSelected ? Color(.textPrimary) : Color(.textSecondary)
 
                             Spacer()
-                            
+
                             Button(action: {
                                 withAnimation(.snappy) {
                                     selectedTab = tabBarItem
@@ -33,12 +33,12 @@ struct TabBar: View {
                             }
                             .locked(tabBarItem.requiredEntitlements)
                             .buttonStyle(.plain)
-                            
+
                             Spacer()
                         }
                     }
                 }
-                
+
                 /// Thick Divider that changes with currently selected tab
                 VStack {
                     Spacer()
@@ -48,7 +48,7 @@ struct TabBar: View {
                         .offset(x: borderWidth * selectedTabIndex, y: 0.5)
                         .edgesIgnoringSafeArea(.horizontal)
                 }
-                
+
                 /// Divider aligned to bottom of View
                 VStack {
                     Spacer()
@@ -66,16 +66,16 @@ struct TabBar: View {
 struct TabBarItem: Hashable {
     var text: String
     var requiredEntitlements: [Entitlement]
-    
+
     init(text: String, requiredEntitlements: [Entitlement] = []) {
         self.text = text
         self.requiredEntitlements = requiredEntitlements
     }
-    
+
     static func == (lhs: TabBarItem, rhs: TabBarItem) -> Bool {
         lhs.text == rhs.text
     }
-    
+
     func hash(into hasher: inout Hasher) {
         hasher.combine(text)
     }

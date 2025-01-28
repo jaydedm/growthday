@@ -20,7 +20,7 @@ extension GraphQLRequest {
                         pinnedState
                         createdAt
                         owner
-                    
+
                 }
               }
           """

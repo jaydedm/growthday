@@ -6,26 +6,26 @@ struct ChangePasswordScreen: View {
     @State var form = ForgotPasswordForm()
     @State var shouldShowPassword = false
     @State var isPasswordChanged = false
-    
+
     @FocusState var isCurrentPasswordFocused
     @FocusState var isNewPasswordFocused
     @FocusState var isConfirmedNewPasswordFocused
-    
+
     @Environment(\.dismiss) private var dismiss
     @Environment(AlertPopupModel.self) private var alertPopup
-    
+
     var body: some View {
         VStack {
             Form {
-                if (form.hasError) {
+                if form.hasError {
                     Text(form.errorMessage)
                         .typography(.bodySmall)
                         .foregroundStyle(.red)
                 }
-                
+
                 ZStack(alignment: .trailingLastTextBaseline) {
                     Group {
-                        if (shouldShowPassword) {
+                        if shouldShowPassword {
                             TextField("Current Password", text: $form.oldPassword)
                                 .fieldStyle(.primary)
                         } else {
@@ -40,27 +40,27 @@ struct ChangePasswordScreen: View {
                             .accentColor(.gray)
                     }.padding(.trailing, 16)
                 }
-                
+
                 HStack {
                     Spacer()
-                    
+
                     NavigationLink("Forgot Password?") {
                         ForgotPasswordScreen(form: form)
                     }
                     .buttonStyle(.inline)
                 }
                 .padding(.bottom, 24)
-                
+
                 SecureField("New Password", text: $form.newPassword)
                     .fieldStyle(.primary)
                     .focused($isNewPasswordFocused)
                     .padding(.bottom, 12)
-                
+
                 SecureField("Confirm New Password", text: $form.confirmNewPassword)
                     .fieldStyle(.primary)
                     .focused($isNewPasswordFocused)
             }.formStyle(.columns)
-            
+
             Spacer()
         }
         .padding(.horizontal, 16)
@@ -70,14 +70,14 @@ struct ChangePasswordScreen: View {
         }
         .track("Change Password")
     }
-    
+
     @MainActor
     private func handleSave() {
         form.resetValidations()
         form.validateUpdatePassword()
-        
+
         guard !form.hasError else { return }
-        
+
         Task {
             do {
                 try await Amplify.Auth.update(oldPassword: form.oldPassword, to: form.newPassword)
@@ -97,6 +97,6 @@ struct ChangePasswordScreen: View {
 
 #Preview {
     NavigationStack {
-        ChangePasswordScreen()        
+        ChangePasswordScreen()
     }
 }

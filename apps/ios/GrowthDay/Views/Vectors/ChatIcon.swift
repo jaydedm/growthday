@@ -1,7 +1,6 @@
 import Foundation
 import SwiftUI
 
-
 struct ChatIcon: Shape {
     func path(in rect: CGRect) -> Path {
         var path = Path()

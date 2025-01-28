@@ -4,17 +4,17 @@ struct CommunityChat: View {
     @FocusState.Binding var focusedField: MediaActionsTextInputs?
     @State var chatTabs: [any Filterable] = CommunityChatTabs.allCases
     @State var selectedTab: Filterable = CommunityChatTabs.general
-    
+
     @State var isChpcChatLocked = true
     @State var isUltraChatLocked = true
-    
+
     var body: some View {
         VStack {
             if focusedField != .comments {
                 FilterBar(selectedItem: $selectedTab, filterItems: $chatTabs)
                     .padding(.bottom, 8)
             }
-            
+
             switch selectedTab {
                 case CommunityChatTabs.general:
                     generalChat
@@ -28,7 +28,7 @@ struct CommunityChat: View {
         }
         .padding(.bottom, 8)
         .track("Community Chat")
-        .task{
+        .task {
             if await RevenueCatService.hasValidEntitlement([.chpcNew, .chpcActive]) {
                 isChpcChatLocked = false
             }
@@ -37,7 +37,7 @@ struct CommunityChat: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var generalChat: some View {
         CommentListView(focusedField: $focusedField, parentId: "general-community-chat", parentType: .communityChat, openReplyInSheet: true, defaultScrollAnchor: .bottom)
@@ -45,7 +45,7 @@ struct CommunityChat: View {
                 focusedField = nil
             }
     }
-    
+
     @ViewBuilder
     private var chpcChat: some View {
         if isChpcChatLocked {
@@ -60,7 +60,7 @@ struct CommunityChat: View {
                 }
         }
     }
-    
+
     @ViewBuilder
     private var ultraChat: some View {
         if isUltraChatLocked {
@@ -75,26 +75,26 @@ struct CommunityChat: View {
                 }
         }
     }
-    
+
     @ViewBuilder
     private func lockedChatView(message: String, url: URL) -> some View {
         VStack(spacing: 20) {
             Image(systemName: "lock.circle.fill")
                 .font(.system(size: 50))
                 .foregroundColor(.neutral400)
-            
+
             Text(message)
                 .typography(.subHeading1)
                 .foregroundColor(.textSecondary)
                 .multilineTextAlignment(.center)
-            
+
             Link("Learn more", destination: url)
                 .foregroundStyle(Color.white)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
                 .background(Color.blue)
                 .cornerRadius(25)
-            
+
         }
         .padding()
         Spacer()
@@ -103,7 +103,7 @@ struct CommunityChat: View {
 
 enum CommunityChatTabs: Filterable, CaseIterable {
     case general, chpc, ultra
-    
+
     var text: String {
         switch self {
         case .general: return "General"
@@ -111,7 +111,7 @@ enum CommunityChatTabs: Filterable, CaseIterable {
         case .ultra: return "ULTRA"
         }
     }
-    
+
     var iconName: String? {
         return nil
     }

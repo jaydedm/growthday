@@ -13,7 +13,7 @@ struct MediaActionsTabView: View {
          player.currentItem?.liveState == EntityLiveState.onDemand.rawValue ||
          player.currentItem?.liveState == EntityLiveState.ended.rawValue)
     }
-    
+
     func handleFocusChange(_ value: MediaActionsTextInputs?) {
         switch value {
         case .comments:
@@ -37,21 +37,21 @@ struct MediaActionsTabView: View {
             TabBar()
 
             TabView(selection: viewState.activeTabBinding) {
-                if (player.currentItem?.entityType == .courseLesson) {
+                if player.currentItem?.entityType == .courseLesson {
                     CourseOutlineView()
                         .id(player.currentItem?.entityId)
                         .tag(MediaActions.outline)
                 }
-                if isChatVisible{
+                if isChatVisible {
                     MediaChatView(focusedField: $focusedField)
                         .tag(MediaActions.chats)
-                }else{
+                } else {
                     MediaCommentView(focusedField: $focusedField)
                         .tag(MediaActions.comments)
-                }              
+                }
                 NotesView()
                     .tag(MediaActions.notes)
-              
+
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             .onChange(of: viewState.activeTab) { handleTabChange(viewState.activeTab) }
@@ -82,7 +82,6 @@ struct MediaActionsTabView: View {
     func TabBar() -> some View {
         ZStack {
             GeometryReader {
-              
 
                 let tabs: [MediaActions] =  isChatVisible ? [.chats, .notes]: [.outline, .comments, .notes]
 
@@ -129,7 +128,7 @@ struct MediaActionsTabView: View {
                                             focusedField = nil
                                         }
                                     }
-                                    .onFirstAppear{
+                                    .onFirstAppear {
                                         if tab == MediaActions.chats {
                                             viewState.activeTab = .chats
                                         }

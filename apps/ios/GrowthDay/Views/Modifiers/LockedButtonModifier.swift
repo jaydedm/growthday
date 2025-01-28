@@ -9,17 +9,17 @@ struct LockedButtonModifier: ViewModifier {
     @Environment(AuthSessionModel.self) private var authSession
     @State var isLocked: Bool = true
     @State var offering: RevenueCat.Offering?
-    
+
     func authorize(_ cachePolicy: CacheFetchPolicy = .notStaleCachedOrFetched) async {
         guard let user = authSession.user else { return }
-        
+
         if user.isInGroup(.dev) {
             return isLocked = false
         }
-        
+
         isLocked = await !RevenueCatService.hasValidEntitlement(entitlements, cachePolicy: cachePolicy)
     }
-    
+
     func body(content: Content) -> some View {
         Group {
             if isLocked {
@@ -46,7 +46,7 @@ struct LockedButtonModifier: ViewModifier {
                 .track("Paywall")
         }
     }
-    
+
     private func getOfferings(for placement: OfferPlacement) {
         Task {
             if await !RevenueCatService.hasValidEntitlement(entitlements) {

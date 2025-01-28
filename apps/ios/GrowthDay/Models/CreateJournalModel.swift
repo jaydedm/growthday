@@ -66,13 +66,12 @@ class CreateJournalModel {
         currentQuestionIndex = 0
     }
 
-
     func saveJournal(viewModel: ListJournalModel) async {
         isSubmitting = true
         let owner = await AuthSessionModel.getCurrentUser()?.userId
         var customPrompts: [String] = []
 
-        if selectedJournalType == .growthPrompt || selectedJournalType == .custom  {
+        if selectedJournalType == .growthPrompt || selectedJournalType == .custom {
             if let firstQuestion = questions.first {
                 customPrompts.append(firstQuestion)
             }
@@ -101,7 +100,6 @@ class CreateJournalModel {
         questions = journal.questions
         responses = journal.responses?.map { $0 ?? "" } ?? [""]
         imageInputs = []
-
 
     }
 

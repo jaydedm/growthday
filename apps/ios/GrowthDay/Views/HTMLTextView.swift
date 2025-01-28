@@ -6,14 +6,14 @@ struct HTMLTextView: UIViewRepresentable {
     @Binding var contentHeight: CGFloat
     private var foregroundColor: UIColor
     private var linkColor: UIColor
-    
+
     init(_ htmlString: Binding<String>, contentHeight: Binding<CGFloat>, foregroundColor: UIColor? = nil, linkColor: UIColor? = nil) {
         self._htmlString = htmlString
         self._contentHeight = contentHeight
         self.foregroundColor = foregroundColor ?? UIColor.label
         self.linkColor = linkColor ?? UIColor.link
     }
-    
+
     func makeUIView(context: Context) -> WKWebView {
         let webView = WKWebView(frame: .zero)
         webView.navigationDelegate = context.coordinator
@@ -24,7 +24,7 @@ struct HTMLTextView: UIViewRepresentable {
         webView.scrollView.backgroundColor = .clear
         return webView
     }
-    
+
     func updateUIView(_ uiView: WKWebView, context: Context) {
         let styledHTMLString = """
         <html>
@@ -77,23 +77,23 @@ struct HTMLTextView: UIViewRepresentable {
         </body>
         </html>
         """
-        
-        uiView.loadHTMLString(styledHTMLString, baseURL: URL(string:"https://app.growthday.com/"))
+
+        uiView.loadHTMLString(styledHTMLString, baseURL: URL(string: "https://app.growthday.com/"))
     }
-    
+
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
     }
-    
+
     class Coordinator: NSObject, WKNavigationDelegate {
         var parent: HTMLTextView
-        
+
         init(_ parent: HTMLTextView) {
             self.parent = parent
         }
-        
+
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            webView.evaluateJavaScript("document.body.scrollHeight") { [weak self] result, error in
+            webView.evaluateJavaScript("document.body.scrollHeight") { [weak self] result, _ in
                 if let height = result as? CGFloat {
                     DispatchQueue.main.async {
                         self?.parent.contentHeight = height
@@ -111,9 +111,9 @@ extension UIColor {
         var green: CGFloat = 0
         var blue: CGFloat = 0
         var alpha: CGFloat = 0
-        
+
         self.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-        
+
         let rgb = (Int(red * 255) << 16) | (Int(green * 255) << 8) | Int(blue * 255)
         return String(format: "#%06x", rgb)
     }

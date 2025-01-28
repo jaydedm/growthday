@@ -11,7 +11,7 @@ struct UserProfileBioSection: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            if !disabled{
+            if !disabled {
                 HStack {
                     Text("Bio")
                         .typography(.subHeading2)

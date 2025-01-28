@@ -7,7 +7,7 @@ struct ChecklistItemView: View {
     var setFocus: () -> Void
     @Binding var isEditing: Bool
     var isMiniView: Bool
-    
+
     @State private var title = ""
     @State private var complete = false
     @State var isPresentingDeleteDialog = false
@@ -17,20 +17,20 @@ struct ChecklistItemView: View {
     @Environment(GrowthLoop.self) private var growthLoop
     @FocusState private var isfieldFocused: Bool
     @State var isOptionsModalPresented = false
-    
+
     var body: some View {
         if isMiniView {
             SwipeView {
                 ItemContentView
-            } trailingActions : { context in
+            } trailingActions: { context in
                 trailingActionsContent(context: context)
             }
             .swipeActionWidth(56)
             .swipeActionCornerRadius(0)
             .swipeSpacing(0)
             .swipeActionsMaskCornerRadius(0)
-            
-        }else{
+
+        } else {
             ItemContentView
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                     DeleteTaskButton
@@ -43,11 +43,10 @@ struct ChecklistItemView: View {
                         }
                     }
                 }
-            
+
         }
     }
-    
-    
+
     @ViewBuilder
     private var ItemContentView: some View {
         HStack {
@@ -122,51 +121,50 @@ struct ChecklistItemView: View {
             isPresentingDeleteDialog.toggle()
         }
     }
-    
+
     @ViewBuilder
     private var DeleteTaskButton: some View {
-        Button() {
+        Button {
             onDelete()
         } label: {
             Label("Delete", systemImage: "trash")
         }
         .tint(.red)
     }
-    
-    
+
     @ViewBuilder
     private var SetTaskRecurrenceButton: some View {
-        Button() {
+        Button {
             onStartRecurrence()
         } label: {
             Label("Repeat Daily", systemImage: "repeat")
         }
     }
-    
+
     @ViewBuilder
     private var RemoveTaskRecurrenceButton: some View {
-        Button() {
+        Button {
            onStopRecurrence()
         } label: {
             Label("Stop repeating", systemImage: "stop")
         }
     }
-    
+
     @ViewBuilder
     private var EditTaskDialog: some View {
-        Button() {
+        Button {
             snackbarModel.title = "Task saved"
             checklistModel.changeTaskTitle(
-                itemId:item.checklistItem.id,
+                itemId: item.checklistItem.id,
                 newTitle: title
             )
         } label: {
             Text("Save for Today only")
         }
-        Button() {
+        Button {
             snackbarModel.title = "Recurring task saved"
             checklistModel.changeTaskTitle(
-                itemId:item.checklistItem.id,
+                itemId: item.checklistItem.id,
                 newTitle: title,
                 includeAllFutureInstances: true
             )
@@ -177,7 +175,7 @@ struct ChecklistItemView: View {
             isPresentingEditDialog.toggle()
         }
     }
-    
+
     @ViewBuilder
     private var TaskTitle: some View {
         TextField(item.checklistItem.title, text: $title, axis: .vertical)
@@ -203,14 +201,14 @@ struct ChecklistItemView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var SaveTaskTitleButton: some View {
         Button("Save", action: onSave)
         .foregroundColor(.blue)
         .disabled(title.isEmpty)
     }
-    
+
     @ViewBuilder
     private var Checkbox: some View {
         RoundedRectangle(cornerRadius: 6)
@@ -241,45 +239,44 @@ struct ChecklistItemView: View {
                 }
             }
     }
-    
+
     @ViewBuilder
     private func trailingActionsContent(context: SwipeContext) -> some View {
         Group {
-            SwipeAction(systemImage: "trash", backgroundColor: .red){
+            SwipeAction(systemImage: "trash", backgroundColor: .red) {
                 onDelete()
                 context.state.wrappedValue = .closed
             }
             .foregroundColor(.white)
-            
+
             if canEditRecurringTask && item.checklistItem.endDate == nil {
                 if item.checklistItem.frequency == .none {
-                    SwipeAction(systemImage: "repeat", backgroundColor: .gray){
+                    SwipeAction(systemImage: "repeat", backgroundColor: .gray) {
                         onStartRecurrence()
                         context.state.wrappedValue = .closed
                     }
                     .foregroundColor(.white)
                 }
                 if item.checklistItem.frequency == .daily {
-                    SwipeAction(systemImage: "stop", backgroundColor: .gray){
+                    SwipeAction(systemImage: "stop", backgroundColor: .gray) {
                         onStopRecurrence()
                         context.state.wrappedValue = .closed
                     }
                     .foregroundColor(.white)
                 }
             }
-            
-        }.onChange(of: isfieldFocused){
+
+        }.onChange(of: isfieldFocused) {
             if isfieldFocused {
                 context.state.wrappedValue = .closed
             }
         }
     }
-    
-    
+
     private var canEditRecurringTask: Bool {
         return Calendar.current.isDate(checklistModel.selectedDate, inSameDayAs: Date())
     }
-    
+
     private func onDelete() {
         if item.checklistItem.frequency != .none && canEditRecurringTask && item.checklistItem.endDate == nil {
             isPresentingDeleteDialog.toggle()
@@ -287,7 +284,7 @@ struct ChecklistItemView: View {
             checklistModel.delete(itemId: item.checklistItem.id)
         }
     }
-    
+
     private func onStartRecurrence() {
         snackbarModel.title = "Task set to recur daily"
         checklistModel.setItemRecurrence(
@@ -295,12 +292,12 @@ struct ChecklistItemView: View {
             frequency: .daily
         )
     }
-    
+
     private func onStopRecurrence() {
         snackbarModel.title = "Cancelled daily recurrence"
         checklistModel.removeItemRecurrence(itemId: item.checklistItem.id)
     }
-    
+
     private func onSave() {
         removeFocus()
         if item.checklistItem.frequency != .none && canEditRecurringTask && item.checklistItem.endDate == nil {

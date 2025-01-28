@@ -2,19 +2,19 @@ import SwiftUI
 
 struct DailyCallJoinView: View {
     @Environment(DailyCallViewModel.self) var model
-    
+
     var body: some View {
         ZStack {
             VStack(spacing: 16) {
                 DailyCallPreviewView()
-                if model.roomURL != nil{
+                if model.roomURL != nil {
                     buttonView
                 }
                 Spacer()
             }
         }
     }
-    
+
     private var buttonView: some View {
         Button("Start") {
             model.joinButtonTapped()
@@ -26,4 +26,3 @@ struct DailyCallJoinView: View {
         .disabled(model.isJoining)
     }
 }
-

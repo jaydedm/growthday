@@ -9,7 +9,7 @@ let journalPromptQuestions: [JournalType: [String]] = [
         "One thing I could do today that is a little outside of my comfort zone is ...(try, ask for, express something,take a big step, etc)...",
         "If I was a high performance coach looking at my life from a high level, I would tell myself to remember that ...",
         "The big projects I have to keep in mind that I want to take on, even if I can't act toward them today, are ...",
-        "I would know that today was a great success if at the end of the day I did, said, or felt ...",
+        "I would know that today was a great success if at the end of the day I did, said, or felt ..."
     ],
     .eveningReview: [
         "A moment that I really appreciated today was ...",
@@ -17,7 +17,7 @@ let journalPromptQuestions: [JournalType: [String]] = [
         "Something I realized or learned today was ...",
         "I could have made today even better if I ...",
         "Something that could have helped me feel more connected to others today would have been ...",
-        "If I was my own high performance coach, I would tell myself this today ...",
+        "If I was my own high performance coach, I would tell myself this today ..."
     ],
     .growthPrompt: [
         "What are your intentions for today? What received most of your focus?",
@@ -96,14 +96,14 @@ let journalPromptQuestions: [JournalType: [String]] = [
         "A fitness or health goal that have right now is to ... One way that I can set up my environment to be less tempting and to help me achieve my goals is to . . .",
         "A productivity goal that have right now is to ... One way that I can set up my environment to be less distracting and to help me achieve my goals is to . . .",
         "A fitness or health goal that have right now is to ... One way that I can set up my environment to be more motivating and to help me achieve my goals is to . . .",
-        "A productivity goal that have right now is to ... One way that I can set up my environment to be more motivating and to help me achieve my goals is to . . .",
+        "A productivity goal that have right now is to ... One way that I can set up my environment to be more motivating and to help me achieve my goals is to . . ."
     ],
     .weeklyReview: [
         "3 great things that happened to me last week were ...",
         "The main struggle I faced this past week was... and if I were advising or mentoring someone dealing with the same struggle, I'd advise them to...",
         "2 things I learned about myself this past week include ...",
         "2 things I learned about others – partner, loved ones, friends, team, customers, etc. – include ...",
-        "One decision that I could have made last week to make my life better or to move ahead faster would have been ...",
+        "One decision that I could have made last week to make my life better or to move ahead faster would have been ..."
     ],
     .monthlyReview: [
         "3 great things that I made happen this past month were ...",
@@ -112,7 +112,7 @@ let journalPromptQuestions: [JournalType: [String]] = [
         "My gratitude list for this past month includes these moments...",
         "The main thing I could have done better this past month was ...",
         "Someone I really connected to this past month was (describe the memory briefly) ...",
-        "The biggest decision I made this past month that I need to stick to was ...",
+        "The biggest decision I made this past month that I need to stick to was ..."
     ],
     .custom: [
         ""

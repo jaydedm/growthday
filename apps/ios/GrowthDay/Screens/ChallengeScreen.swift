@@ -39,8 +39,8 @@ struct ChallengeScreen: View {
                     ChallengeBottomBar()
                     .padding(.bottom, 16)
                 }
-                .onChange(of: viewModel.growthCoin?.coinsAdded) { coinsAdded in
-                    if let coinsAdded {
+                .onChange(of: viewModel.growthCoin?.coinsAdded) {
+                    if viewModel.growthCoin?.coinsAdded != nil {
                         growthCoinSnackBar.title = "Tasks Completed!"
                         growthCoinSnackBar.transaction = viewModel.growthCoin
                     }

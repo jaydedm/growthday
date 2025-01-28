@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 
 extension Button {
-    func buttonStyle(_ buttonVariant: ButtonVariant, isDisabled : Bool = false) -> some View {
+    func buttonStyle(_ buttonVariant: ButtonVariant, isDisabled: Bool = false) -> some View {
         switch buttonVariant {
         case .primary:
             return AnyView(self.buttonStyle(PrimaryButtonStyle(isDisabled: isDisabled)))
@@ -15,13 +15,12 @@ extension Button {
         case .primarySmall:
             return AnyView(self.buttonStyle(PrimarySmallButtonStyle(isDisabled: isDisabled)))
         }
-        
+
     }
 }
 
-
 extension NavigationLink {
-    func buttonStyle(_ buttonVariant: ButtonVariant, isDisabled : Bool = false) -> some View {
+    func buttonStyle(_ buttonVariant: ButtonVariant, isDisabled: Bool = false) -> some View {
         switch buttonVariant {
         case .primary:
             return AnyView(self.buttonStyle(PrimaryButtonStyle(isDisabled: isDisabled)))

@@ -19,7 +19,7 @@ extension GraphQLRequest {
               }
             }
         """
-            
+
         return GraphQLRequest<NoteEntity>(
             document: document,
             variables: ["id": id],
@@ -35,6 +35,3 @@ struct NoteEntity: Codable {
     var title: String
     var images: [EntityImage?]?
 }
-
-
-

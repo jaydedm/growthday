@@ -3,7 +3,7 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    
+
     // Request for Fetching Referral Profile
     static func getReferralProfile() -> GraphQLRequest<ReferralProfile> {
         let operationName = "getReferralProfile"

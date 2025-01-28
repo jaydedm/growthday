@@ -3,17 +3,17 @@ import SwiftUI
 
 struct BrendonAIWebView: View {
     @Environment(\.dismiss) private var dismiss
-    @State var token: String? = nil
+    @State var token: String?
     @State var isLoading: Bool = true
     var showToolbar: Bool = true
-    
+
     var body: some View {
         NavigationView {
             VStack {
                 if isLoading {
                     ProgressView()
                 }
-                
+
                 if let token {
                     CustomWebView(
                         urlString: "https://www.delphi.ai/embeddable/config/748d68ab-2f87-45fe-af40-d1dbeb5bf269",
@@ -44,23 +44,23 @@ struct CustomWebView: UIViewRepresentable {
     let urlString: String
     let customUserAgent: String
     let token: String
-    
+
     func makeUIView(context: Context) -> WKWebView {
         let preferences = WKPreferences()
         preferences.javaScriptEnabled = true
-        
+
         let configuration = WKWebViewConfiguration()
         configuration.preferences = preferences
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
         configuration.userContentController.add(context.coordinator, name: "console")
-        
+
         let js = """
             // Redirect console.log to our native handler
             console.log = function(message) {
                 window.webkit.messageHandlers.console.postMessage(message);
             };
-            
+
             // Implementation docs: https://github.com/delphi-ai/embed-sso-example?tab=readme-ov-file#best-practices
             class DelphiEmbed {
               constructor(iframeId, token) {
@@ -179,7 +179,7 @@ struct CustomWebView: UIViewRepresentable {
                 });
               }
             }
-        
+
             document.addEventListener("DOMContentLoaded", () => {
                 const delphi = new DelphiEmbed("delphi-frame", "\(token)");
                 delphi
@@ -188,37 +188,37 @@ struct CustomWebView: UIViewRepresentable {
                   .catch((error) =>
                     console.error("[DelphiEmbed] Initialization failed:", error)
                   );
-            }) 
+            })
         """
-        
+
         let userScript = WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: false)
         configuration.userContentController.addUserScript(userScript)
-        
+
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.customUserAgent = customUserAgent
         webView.uiDelegate = context.coordinator
-        
+
         if let url = URL(string: urlString) {
             let request = URLRequest(url: url)
             webView.load(request)
         }
-        
+
         return webView
     }
-    
+
     func updateUIView(_ uiView: WKWebView, context: Context) {}
-    
+
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
     }
-    
+
     class Coordinator: NSObject, WKUIDelegate, WKScriptMessageHandler, WKNavigationDelegate {
         var parent: CustomWebView
-        
+
         init(_ parent: CustomWebView) {
             self.parent = parent
         }
-        
+
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             if message.name == "console" {
                 print("WebView console: \(message.body)")

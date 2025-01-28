@@ -3,10 +3,10 @@ import SwiftUI
 struct EditCommentModal: View {
     @Binding var editedText: String
     var onSave: () -> Void
-    
+
     var body: some View {
         VStack {
-            HStack{
+            HStack {
                 Spacer()
                 Button(action: {
                     onSave()
@@ -18,12 +18,11 @@ struct EditCommentModal: View {
             }
             .padding(.bottom, 16)
 
-        
             ZStack(alignment: .leading) {
                 RichTextEditorView(content: $editedText)
                     .typography(.body)
                     .frame(height: 100)
-            
+
             }
             .background(
                 RoundedRectangle(cornerRadius: 10)
@@ -32,14 +31,12 @@ struct EditCommentModal: View {
             .padding(.horizontal, 4)
             .overlay(
                 RoundedRectangle(cornerRadius: 10)
-                    .stroke( Color.blue , lineWidth: 1)
+                    .stroke( Color.blue, lineWidth: 1)
             )
-            
-            
+
             Spacer()
         }
-        
+
     }
-    
-    
+
 }

@@ -13,7 +13,7 @@ public struct ChatMessage: Model {
     public var updatedAt: Temporal.DateTime?
 }
 
-public struct ChatMessageUserProfile: Model{
+public struct ChatMessageUserProfile: Model {
     public let owner: String?
     public var displayName: String?
     public var publicProfileId: String?

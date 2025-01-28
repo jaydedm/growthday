@@ -7,12 +7,11 @@ struct MeetupList: View {
     let width = UIScreen.main.bounds.width - 32
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
-    
     var body: some View {
         List {
             FilterBar(selectedItem: $viewModel.selectedTab, filterItems: $meetupTabs)
                 .padding(.bottom, 8)
-            
+
             if viewModel.isLoading {
                 loadingState
             } else if viewModel.meetupItems.isEmpty {
@@ -22,39 +21,39 @@ struct MeetupList: View {
                     MeetupCard(item: meetup, going: viewModel.goingMeetupIds.contains(meetup.id))
                         .padding(.bottom, 8)
                         .onAppear {
-                            if let lastMeetupId = viewModel.meetupItems.last?.id  {
+                            if let lastMeetupId = viewModel.meetupItems.last?.id {
                                 if lastMeetupId == meetup.id {
-                                    Task{
+                                    Task {
                                         await viewModel.loadMeetups()
                                     }
                                 }
-                                
+
                             }
                         }
                         .swipeActions {
-                            if  meetup.liveState == .upcoming  && !viewModel.goingMeetupIds.contains(meetup.id){
+                            if  meetup.liveState == .upcoming  && !viewModel.goingMeetupIds.contains(meetup.id) {
                                 Button("RSVP") {
-                                    Task{
-                                        if let owner = userProfileViewModel.userProfile?.owner,  let publicProfileId = userProfileViewModel.userProfile?.publicProfileId{
+                                    Task {
+                                        if let owner = userProfileViewModel.userProfile?.owner, let publicProfileId = userProfileViewModel.userProfile?.publicProfileId {
                                             await viewModel.createMeetupRSVP(meetup: meetup, owner: owner, publicProfileId: publicProfileId)
                                         }
-                                        
+
                                     }
                                 }
                                 .tint(.blue)
                             }
                         }
-                        
+
                 }
                 if viewModel.isLoadingMore {
                     loadingState
                 }
             }
         }
-        .sheet(isPresented: Binding(get: { viewModel.rsvpMeetup != nil }, set: {val in
+        .sheet(isPresented: Binding(get: { viewModel.rsvpMeetup != nil }, set: {_ in
             viewModel.rsvpMeetup = nil
-        })){
-            if let meetup = viewModel.rsvpMeetup{
+        })) {
+            if let meetup = viewModel.rsvpMeetup {
                 AttendingMeetupView(meetup: meetup, onClose: {
                     viewModel.rsvpMeetup = nil
                 })
@@ -66,15 +65,15 @@ struct MeetupList: View {
         .refreshable {
             await viewModel.search()
         }
-        .onAppear{
-            Task{
+        .onAppear {
+            Task {
                 await viewModel.search()
             }
         }
         .listStyle(.plain)
         .onFirstAppear {
             Task {
-                if let owner = userProfileViewModel.userProfile?.owner{
+                if let owner = userProfileViewModel.userProfile?.owner {
                     viewModel.owner = owner
                 }
                 await viewModel.loadMeetups()
@@ -91,7 +90,7 @@ struct MeetupList: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var emptyState: some View {
         VStack(alignment: .center, spacing: 8) {
@@ -101,7 +100,5 @@ struct MeetupList: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical)
     }
-    
-    
-}
 
+}

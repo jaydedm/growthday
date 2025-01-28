@@ -1,7 +1,6 @@
 import Foundation
 import AVFoundation
 
-
 struct ChallengeTask: Codable, Identifiable, Playable {
     var entityType: EntityType
     var description: String?
@@ -15,10 +14,10 @@ struct ChallengeTask: Codable, Identifiable, Playable {
     var playbackPercentage: Double?
     var imageUrl: URL?
     var shareUrl: String?
-    
+
     var mediaAsset: Asset? {
         guard let assets = self.assets?.items else { return nil }
-        
+
         if let audioAsset = assets.first(where: { $0.assetType == .audioUrl }) {
             return audioAsset
         }
@@ -26,7 +25,7 @@ struct ChallengeTask: Codable, Identifiable, Playable {
         if let videoAsset = assets.first(where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }) {
             return videoAsset
         }
-        
+
         return nil
     }
 
@@ -44,19 +43,18 @@ struct ChallengeTask: Codable, Identifiable, Playable {
 
         return metadataItems
     }
-    
+
     func asAVPlayerItem(_ playbackMedia: PlaybackMedia) async -> AVPlayerItem? {
-        if let url = URL(string: playbackMedia.src)
-        {
+        if let url = URL(string: playbackMedia.src) {
             return AVPlayerItem(url: url)
         }
-        
+
         return nil
     }
-    
+
     func getPlaybackMedia() async -> PlaybackMedia? {
         guard let mediaAsset else { return nil }
-        
+
         return await GrowthDayAPI.query(request: .getPlaybackMedia(
             locator: mediaAsset.locator,
             assetType: mediaAsset.assetType

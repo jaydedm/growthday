@@ -17,7 +17,7 @@ struct EventScreen: View {
                     Spacer()
                     EventBottomBar()
                         .frame(maxWidth: .infinity)
-                }.onAppear{
+                }.onAppear {
                     if let redirectId =  event.redirectId, event.liveState == .redirect {
                         processEventRedirection(redirectId: redirectId)
                     }
@@ -44,9 +44,9 @@ struct EventScreen: View {
         .task {
             await loadEventData()
         }
-        .onChange(of: userProfileViewModel.userProfile?.publicProfileId){
-            if userProfileViewModel.userProfile?.publicProfileId != nil && viewModel.event == nil{
-                Task{
+        .onChange(of: userProfileViewModel.userProfile?.publicProfileId) {
+            if userProfileViewModel.userProfile?.publicProfileId != nil && viewModel.event == nil {
+                Task {
                     await loadEventData()
                 }
             }

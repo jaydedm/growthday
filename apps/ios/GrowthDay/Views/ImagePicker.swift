@@ -6,12 +6,11 @@ struct ImagePicker: View {
     var onChange: ([ImageInput]) -> Void
     var featureName: String
     var access: StorageAccessLevel
-    var onProcessingStateChange: ((Bool) -> Void)? = nil
+    var onProcessingStateChange: ((Bool) -> Void)?
     var maxSelectionCount = 10
     @State private var selectedItems: [PhotosPickerItem] = []
     @State private var isLoading = false
-    var label: AnyView? = nil
-
+    var label: AnyView?
 
     var body: some View {
         VStack {
@@ -54,7 +53,7 @@ struct ImagePicker: View {
             for item in newItems {
                 if let data = try? await item.loadTransferable(type: Data.self),
                    let uiImage = UIImage(data: data) {
-                    if let resizedImage = ResizeImage(image: uiImage, maxDimension: 1080){
+                    if let resizedImage = ResizeImage(image: uiImage, maxDimension: 1080) {
                         if let urls = await AmplifyImageService.upload(images: [resizedImage], featureName: featureName, access: access) {
                             for url in urls {
                                 let imageInput = ImageInput(

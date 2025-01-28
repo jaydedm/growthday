@@ -10,7 +10,7 @@ extension Toolbars {
                     .foregroundStyle(.textPrimary)
             }
         }
-        
+
         ToolbarItem(placement: .navigationBarTrailing) {
             HStack {
                 Button( action: { isShowingBrendonAI.wrappedValue = true }) {
@@ -26,4 +26,3 @@ extension Toolbars {
         }
     }
 }
-

@@ -4,10 +4,10 @@ struct EditMessageModal: View {
     var message: ChatMessage
     @Binding var editedText: String
     var onSave: () -> Void
-    
+
     var body: some View {
         VStack {
-            HStack{
+            HStack {
                 Spacer()
                 Button(action: {
                     onSave()
@@ -19,13 +19,11 @@ struct EditMessageModal: View {
             }
             .padding(.bottom, 16)
 
-        
-            
             ZStack(alignment: .leading) {
                 TextEditor(text: $editedText)
                     .typography(.body)
                     .frame(height: 100)
-                
+
             }
             .background(
                 RoundedRectangle(cornerRadius: 10)
@@ -34,14 +32,12 @@ struct EditMessageModal: View {
             .padding(.horizontal, 4)
             .overlay(
                 RoundedRectangle(cornerRadius: 10)
-                    .stroke( Color.blue , lineWidth: 1)
+                    .stroke( Color.blue, lineWidth: 1)
             )
-            
-            
+
             Spacer()
         }
-        
+
     }
-    
-    
+
 }

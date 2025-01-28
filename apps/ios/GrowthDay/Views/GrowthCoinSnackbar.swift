@@ -3,7 +3,7 @@ import SwiftUI
 struct GrowthCoinSnackbarView: View {
     let title: String?
     let coinCount: Int?
-    
+
     var body: some View {
         HStack(spacing: 8) {
             if let title {
@@ -12,11 +12,11 @@ struct GrowthCoinSnackbarView: View {
                     .foregroundColor(.white)
                     .padding(.trailing, 4)
             }
-            
+
             Image("growthcoin")
                 .resizable()
                 .frame(width: 20, height: 20)
-            
+
             if let coinCount {
                 Text("+\(coinCount)")
                     .font(.system(size: 16, weight: .medium))

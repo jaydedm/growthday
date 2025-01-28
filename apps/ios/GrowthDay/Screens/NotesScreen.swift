@@ -2,13 +2,11 @@ import SwiftUI
 import Combine
 import Amplify
 
-
-
 struct SearchNotesView: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var viewModel = SearchNoteModel()
     @FocusState var fieldIsFocused: Bool
-    
+
     private var isEmptyState: Bool {
         return viewModel.notes.isEmpty &&
         !viewModel.isLoading &&
@@ -16,20 +14,20 @@ struct SearchNotesView: View {
         viewModel.selectedEntityType == nil &&
         !viewModel.showPinned
     }
-    
+
     var body: some View {
-        VStack() {
+        VStack {
             SearchBar()
                 .padding(.horizontal, 16)
                     .onTapGesture {
                         dismissKeyboard()
                     }
-            
+
             EntityTypeSelector()
                 .onTapGesture {
                     dismissKeyboard()
                 }
-            
+
             if isEmptyState {
                 VStack(alignment: .center) {
                     Spacer()
@@ -46,11 +44,11 @@ struct SearchNotesView: View {
                 if viewModel.isLoading && viewModel.notes.isEmpty {
                     VStack(alignment: .center) {
                         SkeletonCardView()
-                        Divider().padding(.vertical,16)
+                        Divider().padding(.vertical, 16)
                         SkeletonCardView()
-                        Divider().padding(.vertical,16)
+                        Divider().padding(.vertical, 16)
                         SkeletonCardView()
-                    }.padding(.horizontal,16).padding(.top,8)
+                    }.padding(.horizontal, 16).padding(.top, 8)
                 } else if viewModel.notes.isEmpty {
                     VStack(alignment: .center) {
                         Spacer()
@@ -65,7 +63,7 @@ struct SearchNotesView: View {
                     }.navigationTitle("Notes")
                 } else {
                     NotesList()
-                    
+
                     if viewModel.isLoading && !viewModel.notes.isEmpty {
                         SkeletonCardView()
                     }
@@ -77,7 +75,7 @@ struct SearchNotesView: View {
         .environmentObject(viewModel)
         .onAppear {
             let refetchNote = UserDefaults.standard.bool(forKey: "refetch-note")
-            
+
             if refetchNote {
                 Task {
                     await viewModel.searchNotes()
@@ -97,12 +95,12 @@ struct SearchNotesView: View {
 struct SearchBar: View {
     @EnvironmentObject var viewModel: SearchNoteModel
     @FocusState var fieldIsFocused: Bool
-    
+
     var body: some View {
         HStack {
             SwiftUI.Image(systemName: "magnifyingglass")
                 .foregroundStyle(.neutral800)
-            
+
             TextField("Search", text: $viewModel.query, onCommit: {
                 Task {
                     await viewModel.searchNotes()
@@ -111,7 +109,7 @@ struct SearchBar: View {
                 .keyboardType(.default)
                 .submitLabel(.search)
                 .textFieldStyle(PlainTextFieldStyle())
-            
+
             if !viewModel.query.isEmpty {
                 Button(action: {
                     Task {
@@ -134,23 +132,23 @@ struct SearchBar: View {
 
 struct EntityTypeSelector: View {
     @EnvironmentObject var viewModel: SearchNoteModel
-    
+
     private let allEntityTypes: [EntityType] = [
         .dailyfire, .replay, .courseLesson
     ]
-    
+
     private let entityTypeMap: [EntityType: String] = [
         .dailyfire: "Daily fire",
         .replay: "Events",
         .courseLesson: "Courses"
     ]
-    
+
     var body: some View {
         ZStack(alignment: .leading) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
                     Spacer().frame(width: 50)
-                    
+
                     Button(action: {
                         Task {
                             viewModel.selectedEntityType = nil
@@ -164,7 +162,7 @@ struct EntityTypeSelector: View {
                             .foregroundColor(viewModel.selectedEntityType == nil ? Color(UIColor.systemBackground) : .primary)
                             .cornerRadius(6)
                     }
-                    
+
                     ForEach(allEntityTypes, id: \.self) { entityType in
                         Button(action: {
                             Task {
@@ -189,7 +187,7 @@ struct EntityTypeSelector: View {
 }
 struct NotesList: View {
     @EnvironmentObject var viewModel: SearchNoteModel
-    
+
     var body: some View {
         List($viewModel.notes) { $note in
             NoteCard(note: $note)
@@ -211,15 +209,14 @@ struct NotesList: View {
     }
 }
 
-
 struct NoteFilterView: View {
     @EnvironmentObject var viewModel: SearchNoteModel
     @State private var showFilterSheet = false
-    
+
     var body: some View {
         HStack {
             Spacer()
-            
+
             Button(action: {
                 showFilterSheet.toggle()
             }) {
@@ -239,23 +236,23 @@ struct NoteFilterView: View {
             .sheet(isPresented: $showFilterSheet) {
                 FilterSheetView(viewModel: viewModel, isPresented: $showFilterSheet)
             }
-        }.padding(.horizontal,8)
+        }.padding(.horizontal, 8)
     }
 }
 
 struct FilterSheetView: View {
     @ObservedObject var viewModel: SearchNoteModel
     @Binding var isPresented: Bool
-    
+
     var body: some View {
         VStack {
             HStack {
                 Text("Filter")
                     .typography(.heading5)
                     .padding()
-                
+
                 Spacer()
-                
+
                 Button(action: {
                     isPresented = false
                 }) {
@@ -263,15 +260,15 @@ struct FilterSheetView: View {
                         .padding().foregroundColor(Color.gray)
                 }
             }
-            
+
             Toggle("Show only pinned", isOn: $viewModel.showPinned)
                 .padding()
-                .onChange(of:  viewModel.showPinned) {
+                .onChange(of: viewModel.showPinned) {
                     Task {
-                        await viewModel.searchNotes()                        
+                        await viewModel.searchNotes()
                     }
                 }
-            
+
             Spacer()
         }.presentationDetents([.height(200)])
     }

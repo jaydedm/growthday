@@ -19,16 +19,15 @@ struct ViewAllScreen: View {
             return ""
         }
     }
-    
+
     func fetchEntities() async {
         if allItemsFetched { return }
-        
+
         if let response = await GrowthDayAPI.query(request: .browseEntity(for: entityType, tags: tag == .none ? [] : [tag.rawValue], pageSize: pageSize, pageStart: pageStart  )),
-           let hits = response.hits
-        {
+           let hits = response.hits {
             pageStart += response.hits!.count
             total = response.total
-            
+
             let items: [any Searchable] = hits.compactMap {
                 switch $0?._source?.entityType {
                 case .replay:
@@ -45,15 +44,15 @@ struct ViewAllScreen: View {
                     nil
                 }
             }
-        
+
             feedItems.append(contentsOf: items)
         }
-        
+
         if feedItems.count == total {
             allItemsFetched = true
         }
     }
-    
+
     var body: some View {
         ScrollView(showsIndicators: false) {
             LazyVStack(alignment: .leading) {

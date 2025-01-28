@@ -24,7 +24,7 @@ extension GraphQLRequest {
         return GraphQLRequest<Items<ChatRoom>>(
             document: document,
             variables: [
-                "entityId": entityId,
+                "entityId": entityId
             ],
             responseType: Items<ChatRoom>.self,
             decodePath: operationName,
@@ -123,7 +123,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listChatMessageByRoomIdAndPinnedState(
         roomId: String,
         pinnedState: MessagePinnedState,
@@ -376,9 +376,9 @@ extension GraphQLRequest {
         var input: [String: Any] = [
             "id": id,
             "content": content
-            
+
         ]
-        
+
         if let pinnedState {
             input["pinnedState"] = pinnedState.rawValue
         }
@@ -415,7 +415,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func onChatMessageDeleteSubscription(roomId: String) -> GraphQLRequest<DeleteChatMessageResponse> {
             let operationName = "onDeleteMessage"
             let document = """

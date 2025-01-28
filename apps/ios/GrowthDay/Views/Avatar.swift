@@ -3,7 +3,7 @@ import Kingfisher
 
 struct AvatarView: View {
     var name: String
-    var imageInput: ImageInput? = nil
+    var imageInput: ImageInput?
     var size: CGFloat = 100
     var foreground: Color = .white
     var background: Color = .gray

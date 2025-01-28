@@ -14,7 +14,7 @@ struct VideoPlayerInlineView: View {
     var body: some View {
         ZStack {
             VideoPlayerInlineUIControllerView(player: playerHolder.player)
-            
+
             Button(action: {
                 togglePlayback()
             }) {

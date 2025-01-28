@@ -5,19 +5,19 @@ struct Click: Trackable {
     var id: String
     var type: ElementType
     var index: Int? = 0
-    var parentId: String? = nil
-    var parentName: String? = nil
+    var parentId: String?
+    var parentName: String?
     var interactionSessionId: String?
     var taskId: String?
     var tasksCompleted: Int?
     var streakCount: Int?
     var name: String
-    var value: String? = nil
-    var context: Any? = nil
+    var value: String?
+    var context: Any?
     var properties: [String: Any] {
         return buildRudderProperties()
     }
-    
+
     func buildRudderProperties() -> [String: Any] {
         var eventProperties = [String: Any]()
         eventProperties["element_id"] = id

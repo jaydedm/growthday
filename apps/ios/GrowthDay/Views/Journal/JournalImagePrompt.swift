@@ -4,7 +4,7 @@ import Kingfisher
 struct JournalImagePrompt: View {
     var label: String
     var imageUrl: String
-    
+
     var body: some View {
         VStack {
             RichTextReaderView(

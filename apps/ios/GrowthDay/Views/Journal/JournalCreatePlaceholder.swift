@@ -8,7 +8,7 @@ struct JournalCreatePlaceholder: View {
     @State private var isPrivacyModalPresented: Bool = false
     @Environment(\.colorScheme) var colorScheme
     @State private var navigationPath: [JournalNavigationItem] = []
-    
+
     var body: some View {
         NavigationStack(path: $navigationPath) {
             VStack {
@@ -20,7 +20,7 @@ struct JournalCreatePlaceholder: View {
                     }
                 )
                 .padding(.horizontal, 16)
-                
+
                 ZStack {
                     VStack(alignment: .leading) {
                         ZStack(alignment: .topLeading) {
@@ -30,7 +30,7 @@ struct JournalCreatePlaceholder: View {
                         .opacity(0.3)
                         .padding(.horizontal, 16)
                         .frame(height: 60)
-                        
+
                         HStack {
                             Image(systemName: "photo.badge.plus")
                                 .resizable()
@@ -74,7 +74,7 @@ struct JournalPromptBar: View {
     var selectedPrompt: JournalType?
     var backgroundColor: Color
     var action: (_ prompt: JournalType) -> Void?
-    
+
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
@@ -96,9 +96,9 @@ struct JournalPromptButton: View {
     let backgroundColor: Color
     let isSelected: Bool
     let action: (_ prompt: JournalType) -> Void?
-    
+
     var body: some View {
-        if journalType != .custom{
+        if journalType != .custom {
             Button(action: { action(journalType) }) {
                 HStack {
                     if let iconName = journalType.iconName {
@@ -129,12 +129,10 @@ struct JournalPromptButton: View {
     }
 }
 
-
 struct JournalNavigationItem: Hashable {
     let path: String
     let journalType: JournalType
 }
-
 
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {

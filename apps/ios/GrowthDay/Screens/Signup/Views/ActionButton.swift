@@ -3,12 +3,12 @@ import SwiftUI
 struct ActionButton: View {
     var text: String
     var color: Color
-    var syncAction: (() -> Void)? = nil
-    var asyncAction: (() async -> Void)? = nil
+    var syncAction: (() -> Void)?
+    var asyncAction: (() async -> Void)?
     var isEnabled: Bool = true
-    
+
     @State private var isPending: Bool = false
-    
+
     var body: some View {
         Button(action: {
             if let syncAction = syncAction {

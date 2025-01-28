@@ -10,7 +10,7 @@ protocol Playable {
     var assets: Items<Asset>? { get }
     var playbackPercentage: Double? { get }
     var shareUrl: String? { get }
-    
+
     func asAVPlayerItem() -> AVPlayerItem?
 }
 
@@ -26,7 +26,7 @@ extension Playable {
         playerItem.externalMetadata = externalMetadata()
         return playerItem
     }
-    
+
     /// Creates AVMetadataItems for Playable Models
     func externalMetadata() -> [AVMetadataItem] {
         return defaultMetadata()
@@ -38,52 +38,49 @@ extension Playable {
         titleMetadataItem.identifier = .commonIdentifierTitle
         titleMetadataItem.value = title as NSString
         titleMetadataItem.extendedLanguageTag = "und"
-        
+
         /// ID Metadata
         let idMetadataItem = AVMutableMetadataItem()
         idMetadataItem.identifier = .commonIdentifierAssetIdentifier
         idMetadataItem.value = id as NSString
         idMetadataItem.extendedLanguageTag = "und"
-        
+
         /// Entity Type Metadata
         let entityTypeMetadataItem = AVMutableMetadataItem()
         entityTypeMetadataItem.identifier = .commonIdentifierType
         entityTypeMetadataItem.value = entityType.rawValue as NSString
         entityTypeMetadataItem.extendedLanguageTag = "und"
-        
+
         /// Share Metadata
         let shareUrlMetadataItem = AVMutableMetadataItem()
         shareUrlMetadataItem.key = "shareUrl" as (NSCopying & NSObjectProtocol)?
         shareUrlMetadataItem.keySpace = .common
         shareUrlMetadataItem.value = shareUrl as (NSCopying & NSObjectProtocol)?
         shareUrlMetadataItem.locale = Locale.current
-        
+
         /// Description Metadata
         let descriptionMetadataItem = AVMutableMetadataItem()
         descriptionMetadataItem.identifier = .commonIdentifierDescription
-        
+
         if let description = description {
             descriptionMetadataItem.value = description as NSString
         }
         descriptionMetadataItem.extendedLanguageTag = "und"
-        
-        
+
         /// Playback Percentage Metadata
         let playbackPercentageMetadataItem = AVMutableMetadataItem()
         playbackPercentageMetadataItem.key = "playbackPercentage" as (NSCopying & NSObjectProtocol)?
         playbackPercentageMetadataItem.keySpace = .common
         playbackPercentageMetadataItem.value = (playbackPercentage ?? 0) as NSNumber
         playbackPercentageMetadataItem.locale = Locale.current
-        
-        
+
         let artworkMetadataItem = AVMutableMetadataItem()
         artworkMetadataItem.identifier = .commonIdentifierArtwork
         if let imageUrlString = imageUrl?.absoluteString {
             artworkMetadataItem.value = imageUrlString as NSString
         }
         artworkMetadataItem.extendedLanguageTag = "und"
-        
-        
+
         /// Resource URLs Metadata
         let resourceUrlsMetadataItem = AVMutableMetadataItem()
         resourceUrlsMetadataItem.key = "resourceUrls" as (NSCopying & NSObjectProtocol)?
@@ -94,8 +91,7 @@ extension Playable {
             .joined(separator: ", ")
         resourceUrlsMetadataItem.value = (validUrls ?? "") as NSString
         resourceUrlsMetadataItem.locale = Locale.current
-    
-        
+
         return [titleMetadataItem, entityTypeMetadataItem, descriptionMetadataItem, shareUrlMetadataItem, idMetadataItem, playbackPercentageMetadataItem, artworkMetadataItem, resourceUrlsMetadataItem]
     }
 }

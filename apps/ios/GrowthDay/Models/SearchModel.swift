@@ -8,24 +8,24 @@ class SearchModel: ObservableObject {
     @Published var resultCount: Int = 0
     @Published var status: SearchStatus = .noQuery
     var total: Int?
-    
+
     init() {
         $query
             .debounce(for: .seconds(0.3), scheduler: DispatchQueue.main)
             .assign(to: &$debouncedQuery)
     }
-    
+
     func search(query: String, limit: Int? = 30) async {
         if let searchResponse = await GrowthDayAPI.query(request: .searchEntities(query: query, pageStart: 0, pageSize: limit)) {
             DispatchQueue.main.async { [weak self] in
                 guard searchResponse.hits != nil, let hits = searchResponse.hits else { return }
-                
+
                 if hits.isEmpty {
                     self?.trackSearch(query: query, resultCount: 0)
                     self?.status = .noResults
                     return
                 }
-                
+
                 self?.searchResults = hits.compactMap {
                     switch $0?._source.entityType {
                     case .replay:
@@ -42,7 +42,7 @@ class SearchModel: ObservableObject {
                         return nil
                     }
                 }
-                
+
                 self?.total = searchResponse.total
                 self?.status = .success
                 self?.trackSearch(query: query, resultCount: searchResponse.total!)
@@ -54,11 +54,11 @@ class SearchModel: ObservableObject {
             }
         }
     }
-    
+
     func nextPage(query: String, limit: Int? = 15) async {
-        if (self.total == self.searchResults.count) { return }
+        if self.total == self.searchResults.count { return }
         let response = await GrowthDayAPI.query(request: .searchEntities(query: query, pageStart: resultCount, pageSize: limit))
-        
+
         if let searchResponse = response {
             DispatchQueue.main.async { [weak self] in
                 searchResponse.hits?.forEach {
@@ -77,7 +77,7 @@ class SearchModel: ObservableObject {
                         return
                     }
                 }
-                
+
                 self?.total = searchResponse.total
                 self?.resultCount += limit ?? 15
                 self?.status = .success
@@ -85,11 +85,11 @@ class SearchModel: ObservableObject {
             }
         }
     }
-    
+
     func trackSearch(query: String, resultCount: Int) {
         Analytics.track(event: Search(queryContent: query, resultCount: resultCount))
     }
-    
+
     func trackResults(results: [SearchHits?]) {
         guard !results.isEmpty else { return }
         results.enumerated().forEach { index, result in
@@ -104,7 +104,7 @@ class SearchModel: ObservableObject {
             )
         }
     }
-    
+
     func reset() {
         self.query = ""
         self.debouncedQuery = ""

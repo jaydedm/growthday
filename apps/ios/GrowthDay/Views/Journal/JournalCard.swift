@@ -6,8 +6,8 @@ struct JournalCard: View {
     @Binding var journal: Journal
     @Environment(ListJournalModel.self) var viewModel
     var showTypeChip = true
-    var label: String? = nil
-    var imageUrl: String? = nil
+    var label: String?
+    var imageUrl: String?
     private var questions: [String] {
         if let customPrompts = journal.customPrompts, !customPrompts.isEmpty {
             return customPrompts.compactMap { $0?.trimmingCharacters(in: .whitespaces) }
@@ -18,16 +18,16 @@ struct JournalCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             headerView
-            
+
             if showTypeChip {
                 JournalPromptButton(journalType: journal.journalType, backgroundColor: .neutral50, isSelected: false, action: { _ in })
             }
-            
+
             if let imageUrl, let label {
                 JournalImagePrompt(label: label, imageUrl: imageUrl)
                     .padding(.vertical, 8)
             }
-            
+
             JournalResponseListView(
                 questions: questions,
                 responses: journal.responses?.compactMap { $0
@@ -44,7 +44,6 @@ struct JournalCard: View {
         .padding(.vertical, 4)
         .foregroundColor(.primary)
     }
-
 
     private var headerView: some View {
         HStack {
@@ -89,13 +88,13 @@ struct JournalImageGalleryView: View {
                 ZStack(alignment: .center) {
                     ImagePicker(
                         onChange: { inputs in
-                            if inputs.count > 0{
+                            if !inputs.isEmpty {
                                 let newImages = inputs.map { input in
                                     JournalImage(height: input.height, width: input.width, s3Key: input.URL)
                                 }
                                 Task {
                                     journal.images?.append(contentsOf: newImages)
-                                    await viewModel?.update(journal: journal)                                    
+                                    await viewModel?.update(journal: journal)
                                 }
                             }
                         },
@@ -113,16 +112,14 @@ struct JournalImageGalleryView: View {
     }
 }
 
-
-
 struct JournalResponseListView: View {
     var questions: [String]
     var responses: [String]
-    var lineLimit: Int? = nil
+    var lineLimit: Int?
     var hideEmpty: Bool = false
     var onResponseTap: () -> Void = {}
     var showQuestion: Bool = true
-    
+
     var body: some View {
         ForEach(questions.indices, id: \.self) { index in
             if !(hideEmpty && (responses[safe: index] ?? "").isEmpty) {

@@ -5,14 +5,14 @@ struct ChallengeViewAllScreen: View {
     @State private var viewModel = ChallengeListViewModel()
     @State var challengeTabs: [any Filterable] = ChallengeListTabs.allCases
     let width = UIScreen.main.bounds.width - 32
-    
+
     var body: some View {
         ScrollView(showsIndicators: false) {
             LazyVStack(alignment: .leading) {
                 headerSection
                 FilterBar(selectedItem: $viewModel.selectedTab, filterItems: $challengeTabs)
                     .padding(.bottom, 16)
-                
+
                 contentSection
             }
             .padding()
@@ -29,7 +29,7 @@ struct ChallengeViewAllScreen: View {
         .navigationTitle("Challenges")
         .track("Challenges View All")
     }
-    
+
     @ViewBuilder
     private var headerSection: some View {
         VStack(spacing: 12) {
@@ -37,7 +37,7 @@ struct ChallengeViewAllScreen: View {
                 .typography(.heading3)
                 .multilineTextAlignment(.center)
                 .padding(.bottom, 12)
-            
+
             Text("Challenges are a great way to build healthy habits. Take part with the community and earn rewards when you stay on track!")
                 .typography(.body)
                 .foregroundColor(.textSecondary)
@@ -46,7 +46,7 @@ struct ChallengeViewAllScreen: View {
                 .padding(.bottom, 16)
         }
     }
-    
+
     @ViewBuilder
     private var contentSection: some View {
         if viewModel.isLoading {
@@ -57,7 +57,7 @@ struct ChallengeViewAllScreen: View {
             challengeList
         }
     }
-    
+
     @ViewBuilder
     private var loadingState: some View {
         VStack(alignment: .center, spacing: 10) {
@@ -69,7 +69,7 @@ struct ChallengeViewAllScreen: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var emptyState: some View {
         VStack(alignment: .center, spacing: 8) {
@@ -87,7 +87,7 @@ struct ChallengeViewAllScreen: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical)
     }
-    
+
     @ViewBuilder
     private var challengeList: some View {
         ForEach(Array(viewModel.challengeItems.enumerated()), id: \.element.id) { index, item in
@@ -106,7 +106,7 @@ struct ChallengeViewAllScreen: View {
 
 enum ChallengeListTabs: Filterable, CaseIterable {
     case all, completed
-    
+
     var text: String {
         switch self {
         case .all:
@@ -115,7 +115,7 @@ enum ChallengeListTabs: Filterable, CaseIterable {
             return "Completed"
         }
     }
-    
+
     var iconName: String? {
         return nil
     }

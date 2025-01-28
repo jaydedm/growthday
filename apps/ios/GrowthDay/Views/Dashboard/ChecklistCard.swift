@@ -5,12 +5,12 @@ struct ChecklistCard: View {
     @State var checklistModel = ChecklistViewModel(source: .dashboard)
     @State var snackbarModel = ChecklistSnackbarModel()
     @Environment(GrowthLoop.self) private var growthLoop
-    
+
     var body: some View {
             VStack(alignment: .leading) {
                 NavigationLink(destination: ChecklistScreen()) {
                     VStack(alignment: .leading) {
-                        HStack{
+                        HStack {
                             Text("Checklist")
                                 .typography(.heading5)
                                 .fontWeight(.regular)

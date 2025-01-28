@@ -2,17 +2,17 @@ import SwiftUI
 
 struct LeaderboardMonthPicker: View {
     @Environment(Leaderboards.self) private var leaderboards
-    
+
     private var availableMonths: [Date] {
         let calendar = Calendar.current
         let currentDate = Date()
-        
+
         return [
             currentDate,
-            calendar.date(byAdding: .month, value: -1, to: currentDate)!        
+            calendar.date(byAdding: .month, value: -1, to: currentDate)!
         ]
     }
-    
+
     var body: some View {
         Menu {
             ForEach(availableMonths, id: \.self) { date in
@@ -35,6 +35,6 @@ struct LeaderboardMonthPicker: View {
             .foregroundStyle(.textPrimary)
         }
     }
-    
+
     private let calendar = Calendar.current
 }

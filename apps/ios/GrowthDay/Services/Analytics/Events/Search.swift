@@ -7,7 +7,7 @@ struct Search: Trackable {
     var properties: [String: Any] {
         return buildRudderProperties()
     }
-    
+
     func buildRudderProperties() -> [String: Any] {
         var eventProperties = [String: Any]()
         eventProperties["query_content"] = queryContent

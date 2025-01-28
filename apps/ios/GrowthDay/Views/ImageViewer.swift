@@ -8,22 +8,21 @@ struct ImageViewer: View {
     var width: CGFloat
     var enableFullScreen: Bool? = false
     var showDeleteIcon: Bool? = false
-    var onDelete: ((ImageInput) -> Void)? = nil
-    var cornerRadius: Double? = nil
+    var onDelete: ((ImageInput) -> Void)?
+    var cornerRadius: Double?
     @State private var isFullScreen = false
-    @State private var image: UIImage? = nil
-    
-    
+    @State private var image: UIImage?
+
     private var isValidImageURL: Bool {
         guard let url = URL(string: imageInput.URL) else { return false }
         guard let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else {
             return false
         }
-        
+
         let validExtensions = ["jpg", "jpeg", "png", "webp"]
         return validExtensions.contains(url.pathExtension.lowercased())
     }
-    
+
     var body: some View {
         ZStack(alignment: .topTrailing) {
             // Full-screen button if enabled
@@ -39,7 +38,7 @@ struct ImageViewer: View {
             } else {
                 content
             }
-            
+
             // Delete button if enabled
             if showDeleteIcon == true {
                 Button(action: {
@@ -63,7 +62,7 @@ struct ImageViewer: View {
             loadImage()
         }
     }
-    
+
     // Content view for the image or a progress view
     @ViewBuilder
     private var content: some View {
@@ -86,16 +85,15 @@ struct ImageViewer: View {
                 .frame(width: width, height: height)
         }
     }
-    
+
     // Function to load the image
     private func loadImage() {
-        if !isValidImageURL{
+        if !isValidImageURL {
             Task {
                 self.image = await AmplifyImageService.download(path: imageInput.URL)
-                
+
             }
         }
-        
+
     }
 }
-

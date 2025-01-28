@@ -16,14 +16,13 @@ struct PlayerContainer<Content: View>: View {
             }
         }
 
-
         let now = Date()
         viewState.lastVideoPlayerTap = now
 
         withAnimation {
             viewState.isShowingControls.toggle()
         }
-        
+
         guard player.currentItem?.entityType != EntityType.dailyfire else {
             return viewState.isShowingControls = true
         }
@@ -44,7 +43,6 @@ struct PlayerContainer<Content: View>: View {
         withAnimation {
             viewState.isShowingControls = true
         }
-
 
         let now = Date()
         viewState.lastVideoPlayerTap = now

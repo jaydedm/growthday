@@ -30,7 +30,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<SearchEntitiesResponse>(
             document: document,
             variables: [

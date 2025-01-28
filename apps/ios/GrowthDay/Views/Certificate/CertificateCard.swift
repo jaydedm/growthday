@@ -6,9 +6,9 @@ struct CertificateCard: View {
     @State var showCertificateSheet = false
     @State var courseTitle = ""
     var body: some View {
-        VStack{
+        VStack {
             VStack(alignment: .leading, spacing: 8) {
-                if let createdAt = certificate.createdAt{
+                if let createdAt = certificate.createdAt {
                     Text(
                         "Earned Certificate of Completion • \(createdAt.formattedAsMMMDDYYYY)"
                     )
@@ -18,7 +18,7 @@ struct CertificateCard: View {
                 Text(courseTitle)
                     .typography(.heading5)
                     .foregroundStyle(.textPrimary)
-                
+
                 if let imageUrl = certificate.image.url, let url = URL(string: imageUrl) {
                     AsyncImage(url: url) { image in
                         image
@@ -35,7 +35,7 @@ struct CertificateCard: View {
                 showCertificateSheet = true
             }
             .onFirstAppear {
-                Task{
+                Task {
                     if let entity = await GrowthDayAPI.query(
                         request: .getEntity(id: certificate.entityId)
                     ) {
@@ -50,7 +50,6 @@ struct CertificateCard: View {
                 .presentationDragIndicator(.visible)
         }
         .padding(.horizontal, 16)
-        
+
     }
 }
-

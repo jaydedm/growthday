@@ -24,4 +24,3 @@ extension GraphQLRequest {
 struct DelphiTokenResponse: Codable {
     var token: String
 }
-

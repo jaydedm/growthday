@@ -8,7 +8,7 @@ struct ChallengeJournalTask: View {
     var onCreate: () -> Void
     @State private var viewModel: ListJournalModel
     @State private var isPrivacyModalPresented: Bool = false
-    
+
     init(parentId: String, question: String?, isReadOnly: Bool, onCreate: @escaping () -> Void) {
         self.parentId = parentId
         self.question = question
@@ -16,7 +16,7 @@ struct ChallengeJournalTask: View {
         self.onCreate = onCreate
         _viewModel = State(initialValue: ListJournalModel(source: .challengeTask, parentId: parentId))
     }
-    
+
     var body: some View {
         @Bindable var viewModel = viewModel
 
@@ -24,7 +24,7 @@ struct ChallengeJournalTask: View {
             if viewModel.isLoading {
                 ProgressView()
             }
-            
+
             if !viewModel.journals.isEmpty {
                 ForEach($viewModel.journals) { $journal in
                     NavigationLink(destination: JournalDetail(journal: $journal, viewModel: viewModel)) {
@@ -39,7 +39,7 @@ struct ChallengeJournalTask: View {
                     .buttonStyle(.plain)
                 }
             }
-            
+
             if !isReadOnly {
                 NavigationLink(
                     destination: JournalCreate(
@@ -54,8 +54,7 @@ struct ChallengeJournalTask: View {
                     .toolbar {
                         Toolbars.journalCreateToolbar(title: "Create Entry", isPrivacyModalPresented: $isPrivacyModalPresented)
                     }
-                )
-                {
+                ) {
                     Text("Write Journal Entry")
                 }
                 .buttonStyle(.primary)
@@ -68,7 +67,7 @@ struct ChallengeJournalTask: View {
         }
         .onAppear {
             Task {
-                await viewModel.refetchIfNeeded()                
+                await viewModel.refetchIfNeeded()
             }
         }
         .environment(viewModel)

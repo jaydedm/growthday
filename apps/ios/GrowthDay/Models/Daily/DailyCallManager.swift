@@ -2,7 +2,6 @@ import AVFoundation
 import UIKit
 import Daily
 
-
 public final class DailyCallManager: DailyCallManageable {
     public static let live: DailyCallManager = .init()
     private var store: DailyCallClientState
@@ -25,7 +24,7 @@ public final class DailyCallManager: DailyCallManageable {
     required init(callClient: CallClient) {
         self.callClient = callClient
         self.participantsBuilder = DailyCallParticipants.Builder(callClient)
-        
+
         let initialParticipants = participantsBuilder.build()
         self.store = DailyCallClientState(
             url: callClient.url,
@@ -34,7 +33,7 @@ public final class DailyCallManager: DailyCallManageable {
             microphone: DailyCallMicrophone(callClient.inputs.microphone),
             participants: initialParticipants
         )
-        
+
         self.previousVisibleParticipants = initialParticipants.visible
         callClient.delegate = self
 
@@ -190,5 +189,3 @@ extension DailyCallManager: CallClientDelegate {
         buildAndStabilizeVisibleParticipants()
     }
 }
-
-

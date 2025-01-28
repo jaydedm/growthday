@@ -68,12 +68,12 @@ struct UserProfileProfileImageUpload: View {
                 Button(action: {
                     if var profile = viewModel.userProfile {
                         Task {
-                            if let cdnId = profile.profileImage?.cdnId{
+                            if let cdnId = profile.profileImage?.cdnId {
                                 await GrowthDayAPI.mutate(request: .deleteCdnImage(id: cdnId))
                             }
                             profile.profileImage = nil
                             await viewModel.save(profile)
-                            
+
                         }
                     }
                 }) {

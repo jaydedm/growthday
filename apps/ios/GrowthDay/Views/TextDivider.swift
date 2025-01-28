@@ -2,7 +2,7 @@ import SwiftUI
 
 struct TextDivider: View {
     var text: String
-    
+
     var body: some View {
         HStack {
             Spacer()

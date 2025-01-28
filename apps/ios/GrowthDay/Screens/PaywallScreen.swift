@@ -6,9 +6,8 @@ struct PaywallScreen: View {
     let entitlements: [Entitlement]
     let offeringIdentifier: String
     @Environment(\.dismiss) var dismiss
-    @State var offering: RevenueCat.Offering? = nil
-    
-    
+    @State var offering: RevenueCat.Offering?
+
     var body: some View {
         ScrollView {
             if let offering {
@@ -25,7 +24,7 @@ struct PaywallScreen: View {
         }
         .track("Paywall")
     }
-    
+
     private func getOfferings(for identifier: String) {
         Task {
             if await !RevenueCatService.hasValidEntitlement(entitlements) {

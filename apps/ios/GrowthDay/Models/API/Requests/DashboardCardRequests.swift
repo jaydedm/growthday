@@ -5,7 +5,6 @@ extension GraphQLRequest {
     static func getDashboardCard() -> GraphQLRequest<DashboardCard> {
         let operationName = "getDashboardCard"
         let date = Date().formattedAsYYYYMMDD
-        
 
         var document: String {
           """
@@ -34,7 +33,7 @@ extension GraphQLRequest {
               }
           """
         }
-        
+
         return GraphQLRequest<DashboardCard>(
             document: document,
             variables: ["date": date],

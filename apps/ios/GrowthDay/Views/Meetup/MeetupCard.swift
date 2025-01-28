@@ -29,11 +29,11 @@ struct MeetupCard: View {
 
             if isHost {
                 meetupHostBadgeView
-            }else if going {
+            } else if going {
                 meetupRSVPBadgeView
             }
 
-            NavigationLink(destination:  MeetupScreen(meetupId: item.id)
+            NavigationLink(destination: MeetupScreen(meetupId: item.id)
                 .toolbar(.hidden, for: .tabBar)) {
                 EmptyView()
             }
@@ -42,7 +42,7 @@ struct MeetupCard: View {
 
     }
 
-    private func getHost(){
+    private func getHost() {
         Task {
             do {
                 guard let hostUser = try await item.author else {
@@ -100,7 +100,6 @@ struct MeetupCard: View {
         .padding(.vertical, 8)
     }
 
-    
     @ViewBuilder
     private var meetupRSVPBadgeView: some View {
         HStack {
@@ -119,7 +118,7 @@ struct MeetupCard: View {
         .padding(.trailing, 4)
         .padding(.bottom, -14)
     }
-    
+
     @ViewBuilder
     private var meetupHostBadgeView: some View {
         HStack {

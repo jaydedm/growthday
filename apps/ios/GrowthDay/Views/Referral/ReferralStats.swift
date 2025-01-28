@@ -3,7 +3,7 @@ import SwiftUI
 struct ReferralStats: View {
     @State private var earningsSummary: ReferralEarningsSummary?
     @State private var isLoading = true
-    
+
     var body: some View {
         VStack {
             if isLoading {
@@ -23,7 +23,7 @@ struct ReferralStats: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private func summaryView(summary: ReferralEarningsSummary) -> some View {
         List {
@@ -48,7 +48,7 @@ struct ReferralStats: View {
         .listStyle(InsetGroupedListStyle())
         .padding(.bottom, 0)
     }
-    
+
     @ViewBuilder
     private func statView(title: String, value: String) -> some View {
         HStack {
@@ -61,7 +61,7 @@ struct ReferralStats: View {
         }
         .padding(.vertical, 5)
     }
-    
+
     @ViewBuilder
     private func transactionView(transactions: [ReferralTransactionDetail]) -> some View {
         ForEach(transactions, id: \.transactionMonth.formattedAsMMMYYYY) { transaction in
@@ -81,14 +81,14 @@ struct ReferralStats: View {
             .padding(.vertical, 5)
         }
     }
-    
+
     @ViewBuilder
     private func emptyStateView() -> some View {
         VStack {
             Text("Referral Rewards")
                 .typography(.heading3)
                 .padding(.bottom, 16)
-            
+
             Text("Track the number of people who signed up for GrowthDay with your link and get paid!")
                 .typography(.body)
                 .foregroundColor(.textSecondary)
@@ -97,12 +97,12 @@ struct ReferralStats: View {
         .padding(.horizontal, 20)
         .padding(.top)
     }
-    
+
     private func loadEarningsSummary() async {
         earningsSummary = await GrowthDayAPI.query(request: .getReferralEarningsSummary())
         isLoading = false
     }
-    
+
     private func formatCurrency(_ amount: Double?) -> String {
         guard let amount = amount else { return "$0.00" }
         return String(format: "$%.2f", amount)

@@ -6,10 +6,10 @@ struct LeaderboardReferralsView: View {
     @State var referralProfile: ReferralProfile?
     @State var referralEarningsSummary: ReferralEarningsSummary?
     @State var isProfileLoaded: Bool = false
-    
+
     var body: some View {
         @Bindable var leaderboardBinding = leaderboards
-        
+
         ScrollView {
             headerContent
 
@@ -51,14 +51,13 @@ struct LeaderboardReferralsView: View {
                 Text("Get 50% commission for referring anyone to GrowthDay via your link! You will need a Paypal account to receive commissions. Enter it below.")
                     .multilineTextAlignment(.leading)
                     .typography(.caption)
-                
 
                 HStack {
                     VStack(alignment: .leading) {
                         Text("Ambassadors Link")
                             .typography(.bodySmall)
                             .foregroundColor(.textPrimary)
-                        
+
                         Text(verbatim: "https://app.growthday.com/signup/referral/\(referralProfile?.referralCode ?? "")")
                             .typography(.bodySmall)
                             .foregroundColor(.textSecondary)
@@ -71,9 +70,9 @@ struct LeaderboardReferralsView: View {
                         RoundedRectangle(cornerRadius: 8)
                             .fill(.elevation1)
                     }
-                    
+
                     Spacer()
-                    
+
                     Button("Copy Link") {
                         UIPasteboard.general.string = "https://app.growthday.com/signup/referral/\(referralProfile?.referralCode ?? "")"
                         alertPopup.message = "Link copied to clipboard!"
@@ -81,10 +80,9 @@ struct LeaderboardReferralsView: View {
                     }
                     .buttonStyle(.primarySmall)
                 }
-                
+
                 if referralProfile?.paypalEmail == nil,
-                   isProfileLoaded
-                {
+                   isProfileLoaded {
                     HStack {
                         TextField("Enter paypal email address", text: .constant(""))
                             .typography(.body)
@@ -93,9 +91,9 @@ struct LeaderboardReferralsView: View {
                                 RoundedRectangle(cornerRadius: 8)
                                     .fill(.elevation1)
                             }
-                        
+
                         Spacer()
-                        
+
                         Button("Save") {
                             submitEmail()
                         }
@@ -103,7 +101,7 @@ struct LeaderboardReferralsView: View {
                     }
                 }
             }
-            
+
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
                     Text("This Month")
@@ -114,7 +112,7 @@ struct LeaderboardReferralsView: View {
                     }
                     .buttonStyle(.inline)
                 }
-                
+
                 LazyVGrid(columns: [
                     GridItem(.flexible()),
                     GridItem(.flexible())
@@ -124,7 +122,7 @@ struct LeaderboardReferralsView: View {
                     StatBox(value: "\(referralEarningsSummary?.totalCustomerCount ?? 0)", label: "Paid Subscribers")
                     StatBox(value: "$\(referralEarningsSummary?.currentMonthEarnings ?? 0)", label: "Next Payout")
                 }
-                
+
                 if let payDay = referralEarningsSummary?.nextPayDay {
                     StatBox(value: payDay.foundationDate.formatted(as: "dd MMMM"), label: "Payout Date")
                 }
@@ -132,11 +130,11 @@ struct LeaderboardReferralsView: View {
         }
         .padding()
     }
-    
+
     private func submitEmail() {
         Task {
             let response = await GrowthDayAPI.query(request: .getReferralProfile())
-            
+
             if let existingProfile = response {
                 if let response = await GrowthDayAPI.mutate(
                     request: .updateReferralProfile(
@@ -151,12 +149,12 @@ struct LeaderboardReferralsView: View {
             } else if let email = referralProfile?.paypalEmail {
                 if let response = await GrowthDayAPI.mutate(request: .joinReferralProgram(paypalEmail: email)) {
                     withAnimation {
-                        referralProfile = response                        
+                        referralProfile = response
                     }
                 }
             }
         }
-        
+
         dismissKeyboard()
     }
 }
@@ -164,7 +162,7 @@ struct LeaderboardReferralsView: View {
 struct StatBox: View {
     let value: String
     let label: String
-    
+
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(value)

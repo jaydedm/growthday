@@ -24,20 +24,20 @@ struct DashboardScreen: View {
         GridItem(.fixed(20), spacing: 16),
         GridItem(.flexible())
     ]
-    
+
     var body: some View {
         @Bindable var growthLoopBinding: GrowthLoop = growthLoop
-        
+
         GeometryReader { proxy in
             ScrollView {
                 LazyVStack {
                     Spacer(minLength: proxy.safeAreaInsets.top + 24)
-                    
+
                     ScrollViewReader { _scrollViewProxy in
                         HeroCarousel()
                         Spacer(minLength: 24)
                             .id("spacer")
-                        
+
                         VStack(alignment: .leading) {
                             HStack {
                                 Text("Your Daily Growth Streak")
@@ -50,11 +50,11 @@ struct DashboardScreen: View {
                         .onAppear {
                             scrollViewProxy = _scrollViewProxy
                         }
-                        
+
                         Spacer(minLength: 24)
-                        
+
                         LazyVGrid(columns: columns) {
-                            
+
                             /// Daily Fire
                             StreakIndicator(
                                 status: $growthLoopBinding.completionStatus[.dailyFire]
@@ -62,16 +62,16 @@ struct DashboardScreen: View {
                             DailyFirePlayer(dailyFire: $dashboardScreenModel.dailyFire)
                                 .padding(.bottom, 20)
                                 .frame(minHeight: 220)
-                            
+
                             /// Journal Prompt
                             StreakIndicator(status: $growthLoopBinding.completionStatus[.morningMindset])
                             MindsetJournalCard(status: growthLoop.completionStatus[.morningMindset])
-                            
+
                             /// Checklist
                             StreakIndicator(status: $growthLoopBinding.completionStatus[.checklist])
                             ChecklistCard()
                                 .padding(.bottom, 20)
-                            
+
                             /// Featured Vid
                             if let featuredVideo = dashboardScreenModel.featuredVideo {
                                 StreakIndicator(
@@ -80,20 +80,20 @@ struct DashboardScreen: View {
                                 FeaturedVideoCard(featuredVideo: featuredVideo)
                                     .frame(minHeight: 140)
                             }
-                            
+
                             /// Evening Reflection
                             StreakIndicator(status: $growthLoopBinding.completionStatus[.evening])
                             EveningReflectionCard(status: growthLoop.completionStatus[.evening])
                                 .frame(minHeight: 112)
-                            
+
                         }
                         .padding(.horizontal, 16)
                         .padding(.bottom, 20)
                         .frame(width: UIScreen.main.bounds.width)
-                        
+
                         LeaderboardCard()
                             .padding(.horizontal, 16)
-                        
+
                         Spacer(minLength: 32)
                     }
                     .onScrolled(coordinateSpace: "dashboardList") {
@@ -171,22 +171,22 @@ struct DashboardScreen: View {
             .track("Dashboard")
         }
     }
-    
+
     private func handleDeepLink(url: URL) {
         guard let action = url.host() else { return }
         guard DeepLinks.allCases.contains(where: { $0.rawValue == action }) else { return }
-        
+
         mainTabNavigator.selectedTab = .home
-        
+
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             withAnimation {
                 scrollViewProxy?.scrollTo(action, anchor: .center)
             }
         }
     }
-    
-    private func syncDashboard(force: Bool = false)  {
-        Task{
+
+    private func syncDashboard(force: Bool = false) {
+        Task {
             let today = Date().formattedAsDDMMYYYY()
             if let dashboardCardDate, dashboardCardDate != today {
                 await growthLoop.syncDashboardCards()
@@ -195,14 +195,14 @@ struct DashboardScreen: View {
                 streaks.updateWeeklyStreakStatus()
                 return
             }
-            if force{
+            if force {
                 await growthLoop.syncDashboardProgress()
                 await streaks.updateStreaks()
                 streaks.updateWeeklyStreakStatus()
             }
         }
     }
-    
+
 }
 
 #Preview {
@@ -210,4 +210,3 @@ struct DashboardScreen: View {
         .environment(AuthSessionModel())
         .environment(UserProfileViewModel())
 }
-

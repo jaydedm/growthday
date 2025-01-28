@@ -20,7 +20,7 @@ class CourseLesson: Searchable, Playable {
         }
         return nil
     }
-    var requiredEntitlements: [String?]? = nil
+    var requiredEntitlements: [String?]?
     init(from entity: EntityWithoutChildren) {
         self.id = entity.id
         self.title = entity.title
@@ -147,7 +147,6 @@ class CourseLesson: Searchable, Playable {
             if images == nil {
                 self.images = instance.images
             }
-
 
             /// Make the tapped course lesson the first in the playlist
             let index = lessons.firstIndex(where: { $0.id == id })

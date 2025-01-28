@@ -11,25 +11,25 @@ struct PlaceholderCheckListItem: View {
     var removeFocus: () -> Void
     var setFocus: () -> Void
     @FocusState private var isfieldFocused: Bool
-    
+
     var body: some View {
         HStack {
             Checkbox
                 .padding(.trailing, 8)
             PlacholderTitle
-            
+
             Spacer()
         }
         .locked(for: .checklist)
         .padding(.vertical, 2)
         .frame(minHeight: 30)
         .onChange(of: $isEditing.wrappedValue) {
-            if (!isEditing && !title.isEmpty) {
+            if !isEditing && !title.isEmpty {
                 saveTask()
             }
         }
     }
-    
+
     @ViewBuilder
     private var Checkbox: some View {
         RoundedRectangle(cornerRadius: 6)
@@ -37,7 +37,7 @@ struct PlaceholderCheckListItem: View {
             .fill(.neutral200)
             .frame(width: 24, height: 24)
     }
-    
+
     private var PlacholderTitle: some View {
         TextField("Add a task", text: $title, axis: .vertical)
             .multilineTextAlignment(.leading)
@@ -63,7 +63,7 @@ struct PlaceholderCheckListItem: View {
                 growthLoop.trackTaskProgress(.checklist, status: .taskStart)
             })
     }
-    
+
     private func saveTask() {
         var checklistItem = placeholderItem
         checklistItem.title = title

@@ -6,7 +6,7 @@ struct Toolbars {
         self.backButton(dismiss: dismiss)
         self.title(content: title)
     }
-    
+
     @ToolbarContentBuilder
     static func secondary(_ title: String? = nil, dismiss: @escaping () -> Void) -> some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
@@ -18,7 +18,7 @@ struct Toolbars {
                     .navigationBarBackButtonHidden()
                     .padding(.trailing, 8)
                     .onTapGesture { dismiss() }
-                
+
                 if let title {
                     Text(title)
                         .typography(.heading3)
@@ -27,7 +27,7 @@ struct Toolbars {
             }
         }
     }
-    
+
     @ToolbarContentBuilder
     static func backButton(dismiss: DismissAction) -> some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
@@ -41,7 +41,7 @@ struct Toolbars {
 //            .navigationBarBackButtonHidden()
         }
     }
-    
+
     @ToolbarContentBuilder
     static func title(content: String?) -> some ToolbarContent {
         ToolbarItem(placement: .principal) {

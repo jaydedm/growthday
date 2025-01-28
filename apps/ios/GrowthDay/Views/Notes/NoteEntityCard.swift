@@ -12,15 +12,14 @@ struct NoteEntityCard: View {
     @State private var isLoading: Bool = true
     @State private var image: URL?
     @Environment(MediaPlayerModel.self) private var player
-    
-    
+
     let entityTypeBadgeMap: [EntityType: String] = [
         .dailyfire: "DAILY FIRE",
         .replay: "EVENT",
         .courseLesson: "COURSE",
         .course: "COURSE"
     ]
-    
+
     var body: some View {
         VStack(alignment: .leading) {
             if isLoading {
@@ -42,7 +41,7 @@ struct NoteEntityCard: View {
                                 .cornerRadius(8)
                                 .padding(.trailing, 4)
                         }
-                        
+
                         VStack(alignment: .leading) {
                             HStack {
                                 Text(entityTypeBadgeMap[entity.entityType] ?? entity.entityType.rawValue)
@@ -51,7 +50,7 @@ struct NoteEntityCard: View {
                                     .foregroundColor(Color(.systemGray))
                                     .background(Color(.systemGray6))
                                     .cornerRadius(2)
-                                
+
                                 if showPin {
                                     Spacer()
                                     if note.pinnedState == .pinned {
@@ -65,12 +64,12 @@ struct NoteEntityCard: View {
                             HStack(spacing: 2) {
                                 Text(course?.title ?? entity.title)
                                     .typography(.subHeading1)
-                                if showChevron{
+                                if showChevron {
                                     Image(systemName: "chevron.right")
                                     .fontWeight(.medium)}
                             }
                             .padding(.bottom, 0.5)
-                            
+
                             if course != nil {
                                 Text(entity.title)
                                     .typography(.buttonSmall).foregroundColor(.secondary)
@@ -92,12 +91,12 @@ struct NoteEntityCard: View {
             fetchEntity()
         }
     }
-    
+
     private func onEntityTap() async {
         guard let entity = await GrowthDayAPI.query(request: .getEntity(id: note.entityId)) else { return }
-        
+
         let context = SearchContext(player: player)
-        
+
         switch entity.entityType {
         case .replay:
             let replay = Replay(from: entity)
@@ -121,7 +120,7 @@ struct NoteEntityCard: View {
             print("unable to play entity with type \(entity.entityType)")
         }
     }
-    
+
     private func fetchEntity() {
         Task {
             if let fetchedEntity = await GrowthDayAPI.query(request: .getNoteEntity(id: note.entityId)) {
@@ -143,7 +142,7 @@ struct NoteEntityCard: View {
             }
         }
     }
-    
+
     private func fetchCourse(rootEntityId: String) {
         Task {
             if let fetchedCourse = await GrowthDayAPI.query(request: .getNoteEntity(id: rootEntityId)) {
@@ -159,5 +158,3 @@ struct NoteEntityCard: View {
         }
     }
 }
-
-

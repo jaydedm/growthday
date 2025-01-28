@@ -11,7 +11,7 @@ struct CourseChapter {
     var images: [EntityImage?]?
     var rootEntityId: String?
     var children: CourseChildrenRelationship?
-    
+
     init(_ courseEntity: CourseEntity) {
         self.id = courseEntity.id
         self.title = courseEntity.title
@@ -22,7 +22,7 @@ struct CourseChapter {
         self.children = courseEntity.children
         self.order = courseEntity.order
     }
-    
+
     var lessons: [CourseLesson] {
         guard let children = children?.entities.items else { return [] }
         return children.map {

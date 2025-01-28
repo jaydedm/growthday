@@ -22,14 +22,14 @@ struct ChangePasswordCompleteScreen: View {
     var body: some View {
         VStack {
             Spacer()
-            
+
             LogoView()
 
             TitleView(
                 title: "Your Password Has Been Changed",
                 subtitle: "tagline"
             )
-            
+
             Spacer()
 
             // Normally this would redirect back to login
@@ -40,7 +40,7 @@ struct ChangePasswordCompleteScreen: View {
                 syncAction: handleContinue
             )
             .padding(.bottom, 24)
-            
+
             //                    .navigationDestination(isPresented: $isPasswordChangeComplete) {
             //                        ChangePasswordCompleteScreen(form: $form)
             //                    }

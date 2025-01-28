@@ -1,6 +1,5 @@
 import SwiftUI
 
-
 struct UtlraBadgeView: View {
     var body: some View {
         Text("ULTRA")
@@ -26,7 +25,6 @@ struct CHPCBadgeView: View {
             .cornerRadius(4)
     }
 }
-
 
 struct TeamBadgeView: View {
     var body: some View {

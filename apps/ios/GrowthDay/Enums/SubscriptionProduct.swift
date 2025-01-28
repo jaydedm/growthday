@@ -34,7 +34,7 @@ enum SubscriptionProduct: String {
     case confidenceMasterclass1 = "com.growthday.app.confidence_masterclass1"
     case standardMonthly = "com.growthday.app.standard.monthly"
     case influencerBusiness = "com.growthday.app.Influencerbusiness"
-    
+
     var displayName: String {
         switch self {
         case .audiobooksUpgradeRecurring:

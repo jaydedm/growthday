@@ -14,7 +14,6 @@ struct ParticipantView: View {
         self.showPortraitTile = showPortraitTile
     }
 
-
     var body: some View {
         ZStack {
 
@@ -23,7 +22,7 @@ struct ParticipantView: View {
                     Image(systemName: "video.slash.fill")
                         .frame(width: 40, height: 40)
                         .foregroundColor(.neutral900)
-                }else{
+                } else {
                     Text(initials)
                         .font(.system(size: 24))
                         .foregroundColor(.white)
@@ -63,12 +62,11 @@ struct ParticipantView: View {
 
                 HStack(spacing: 0) {
                     HStack {
-                        if isScreen{
+                        if isScreen {
                             Text("\(participant.username)'s screen")
                                 .font(.system(size: 12))
                                 .padding(.trailing, 4)
-                        }
-                        else{
+                        } else {
                             Image(systemName: participant.hasAudio ? "mic.fill" : "mic.slash")
                                 .frame(width: 24, height: 24)
 
@@ -85,7 +83,6 @@ struct ParticipantView: View {
                     .foregroundStyle(.white)
                     .background(.black.opacity(0.3))
 
-                    
                 }
             }
         }

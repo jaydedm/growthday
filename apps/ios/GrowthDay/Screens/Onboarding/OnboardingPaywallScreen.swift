@@ -5,11 +5,11 @@ import SwiftUI
 struct OnboardingPaywallScreen: View {
     var onComplete: () -> Void
     var onDismiss: () -> Void
-    
+
     var body: some View {
         ZStack {
             Color.white.ignoresSafeArea()
-            VStack(alignment: .center){
+            VStack(alignment: .center) {
                 Spacer()
                 ProgressView()
                 Spacer()
@@ -23,18 +23,18 @@ struct OnboardingPaywallScreen: View {
             }
             .padding(.all, 16)
         }
-        .onAppear{
-            if RevenueCatService.isConfigured == false{
+        .onAppear {
+            if RevenueCatService.isConfigured == false {
                 onDismiss()
             }
         }
         .track("Onboarding Paywall")
         .presentPaywallIfNeeded(
             requiredEntitlementIdentifier: "01_MASTERY",
-            purchaseCompleted: { customerInfo in
+            purchaseCompleted: { _ in
                 onComplete()
             },
-            restoreCompleted: { customerInfo in
+            restoreCompleted: { _ in
                 onComplete()
             },
             onDismiss: onDismiss

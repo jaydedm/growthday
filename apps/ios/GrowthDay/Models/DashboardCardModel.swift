@@ -16,7 +16,7 @@ class DashboardCardItemModel {
     var assessmentType: DashboardCardItemAssessmentType?
     var createdAt: Date?
     var updatedAt: Date?
-    
+
     init(id: String, order: Int, type: DashboardCardItemType? = nil, image: CdnImage? = nil, entityId: String? = nil, customPrompt: String? = nil, assessmentType: DashboardCardItemAssessmentType? = nil, createdAt: Temporal.DateTime? = nil, updatedAt: Temporal.DateTime? = nil) {
         self.id = id
         self.order = order
@@ -28,7 +28,7 @@ class DashboardCardItemModel {
         self.createdAt = createdAt?.foundationDate ?? .now
         self.updatedAt = updatedAt?.foundationDate ?? .now
     }
-    
+
     init(from dashboardCardItem: DashboardCardItem) {
         self.id = dashboardCardItem.id
         self.order = dashboardCardItem.order

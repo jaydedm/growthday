@@ -60,7 +60,7 @@ struct JournalCreateInput: View {
                 UIPageControl.appearance().pageIndicatorTintColor = UIColor.lightGray
                 loadFromLocalStorage()
             }
-            .onChange(of: model.currentQuestionIndex) { newValue in
+            .onChange(of: model.currentQuestionIndex) { _ in
                 model.isFocused[model.currentQuestionIndex] = true
             }
         }

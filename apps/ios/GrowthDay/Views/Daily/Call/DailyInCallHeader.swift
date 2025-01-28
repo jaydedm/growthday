@@ -10,11 +10,11 @@ struct DailyInCallHeader: View {
                     Image(systemName: "person.2.fill")
                         .typography(.body)
                         .foregroundColor(.textSecondary)
-                    
+
                     Text("\(model.participantsCount)")
                         .typography(.body)
                         .foregroundColor(.textSecondary)
-                    
+
                 }
                 .onTapGesture {
                     isParticipantListPresented = true
@@ -24,10 +24,10 @@ struct DailyInCallHeader: View {
                 .background(.background)
                 .cornerRadius(8)
             }
-            
+
             Spacer()
-            
-            HStack{
+
+            HStack {
                 if model.duration != 0 {
                     TimerView(secondsToStart: model.duration )
                         .typography(.body)
@@ -37,6 +37,6 @@ struct DailyInCallHeader: View {
         }
         .padding(.horizontal, 16)
         .background(.neutral50)
-        
+
     }
 }

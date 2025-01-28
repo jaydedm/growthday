@@ -28,7 +28,7 @@ struct ChallengeIntroductionView: View {
     @ViewBuilder
     private var joinButtonSection: some View {
         if viewModel.challengeProgress == nil {
-            Button(action: { 
+            Button(action: {
                 isJoining = true
                 Task { await viewModel.joinChallenge() }
                 isJoining = false

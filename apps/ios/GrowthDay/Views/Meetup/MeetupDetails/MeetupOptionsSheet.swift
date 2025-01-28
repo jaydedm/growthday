@@ -4,19 +4,19 @@ struct MeetupOptionsSheet: View {
     @Environment(MeetupViewModel.self) var viewModel
 
     var body: some View {
-        VStack (spacing: 16) {
+        VStack(spacing: 16) {
             MeetupGuidelinesView()
 
             if viewModel.meetupRSPV != nil {
                 Button(action: {
-                    Task{
+                    Task {
                         await viewModel.deleteMeetupRSVP()
                     }
-                }){
+                }) {
                     HStack {
                         Image(systemName: "xmark")
                             .foregroundStyle(.red)
-                        
+
                         Text("Cancel RSVP")
                             .foregroundStyle(.red)
                     }
@@ -35,4 +35,3 @@ struct MeetupOptionsSheet: View {
         .presentationDragIndicator(.visible)
     }
 }
-

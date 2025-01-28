@@ -10,14 +10,14 @@ struct MeetupHeaderView: View {
                 meetupImageView
                 VStack(alignment: .leading) {
                     Spacer()
-                    HStack{
+                    HStack {
                         if viewModel.isHost ?? false {
                             meetupHostBadgeView
                         } else if viewModel.meetupRSPV != nil {
                             meetupRSVPBadgeView
                         }
                        Spacer()
-                        if viewModel.meetup?.visibility == .private{
+                        if viewModel.meetup?.visibility == .private {
                             HStack {
                                 Image(systemName: "shield")
                                     .typography(.caption)

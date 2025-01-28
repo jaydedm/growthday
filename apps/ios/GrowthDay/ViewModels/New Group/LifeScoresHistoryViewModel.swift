@@ -8,16 +8,16 @@ extension LifeScoresHistoryScreen {
         /// All LifeScores in the past 365 days
         var dailyScores: [DailyLifescore] = []
         var monthlyScores: [MonthlyLifescore] = []
-        
+
         /// LifeScores filtered by date and/or specific field
         var filteredDailyLifeScoresData: [ChartData] = []
         var filteredMonthlyLifeScoresData: [ChartData] = []
-        
+
         var selectedTab: TabBarItem = TabBarItem(text: "Daily Habits")
         var selectedFilterItem: Filterable = AssessmentPrompt.all
         var lifeScoresPeriod: LifeScoresPeriods = .week
         var filterItems: [any Filterable] = []
-        
+
         func onAppear() {
             if dailyScores.isEmpty || monthlyScores.isEmpty {
                 Task {
@@ -25,36 +25,36 @@ extension LifeScoresHistoryScreen {
                 }
             }
         }
-        
+
         func getLifeScores() async {
             let dailyResponse = await GrowthDayAPI.query(request: .listDailyLifeScoresByOwnerAndCreatedAt(365, nextToken: nil))
             let monthlyResponse = await GrowthDayAPI.query(request: .listMonthlyLifeScoresByOwnerAndCreatedAt(365, nextToken: nil))
-            
+
             if let newScores = dailyResponse {
                 withAnimation {
-                    dailyScores.append(contentsOf: newScores)                    
+                    dailyScores.append(contentsOf: newScores)
                 }
             }
-            
+
             if let newMonthlyScores = monthlyResponse {
                 withAnimation {
-                    monthlyScores.append(contentsOf: newMonthlyScores)                    
+                    monthlyScores.append(contentsOf: newMonthlyScores)
                 }
             }
         }
-        
+
         func getAverage(scores: [Int], maxScore: Int) -> Int {
             guard !scores.isEmpty else { return 0 }
-            
+
             let sum = scores.reduce(0) { $0 + $1 }
             let average = Double(sum) / Double(maxScore) * 100
             return Int(average)
         }
-        
+
         func filterDailyLifeScoresData() {
             let filter = selectedFilterItem as! AssessmentPrompt
             let dataWithinSelectedTimePeriod = filterDailyLifescores(withinLastDays: lifeScoresPeriod.rawValue, from: dailyScores)
-            
+
             let _filteredDailyLifeScoresData = dataWithinSelectedTimePeriod.map {
                 switch filter {
                 case .clarity:
@@ -112,15 +112,15 @@ extension LifeScoresHistoryScreen {
                         date: $0.createdAt.foundationDate,
                         score: $0.averageScorePercentage
                     )
-                    
+
                 }
             }
-            
+
             withAnimation(.snappy) {
                 filteredDailyLifeScoresData = _filteredDailyLifeScoresData
             }
         }
-        
+
         private func filterDailyLifescores(withinLastDays days: Int, from list: [DailyLifescore]) -> [DailyLifescore] {
             let calendar = Calendar.current
             let currentDate = Date()
@@ -130,7 +130,7 @@ extension LifeScoresHistoryScreen {
                 return dailyLifescore.createdAt.foundationDate >= startDate
             }
         }
-        
+
         private func filterMonthlyLifescores(withinLastDays days: Int, from list: [MonthlyLifescore]) -> [MonthlyLifescore] {
             let calendar = Calendar.current
             let currentDate = Date()
@@ -140,11 +140,11 @@ extension LifeScoresHistoryScreen {
                 return dailyLifescore.createdAt.foundationDate >= startDate
             }
         }
-        
+
         func filterMonthlyLifeScoresData() {
             let filter = selectedFilterItem as! AssessmentPrompt
             let dataWithinSelectedTimePeriod = filterMonthlyLifescores(withinLastDays: lifeScoresPeriod.rawValue, from: monthlyScores)
-            
+
             let _filteredMonthlyLifeScoresData = dataWithinSelectedTimePeriod.map {
                 switch filter {
                 case .health:
@@ -204,21 +204,21 @@ extension LifeScoresHistoryScreen {
                     )
                 }
             }
-            
+
             withAnimation(.snappy) {
                 filteredMonthlyLifeScoresData = _filteredMonthlyLifeScoresData
             }
         }
-        
+
         func updateFilters() {
             selectedFilterItem = AssessmentPrompt.all
-            
+
             withAnimation(.snappy) {
                 if selectedTab.text == "Daily Habits" {
                     filterItems = AssessmentPrompt.dailyFilters
                 } else {
                     filterItems = AssessmentPrompt.wholeLifeFilters
-                }                
+                }
             }
         }
     }
@@ -235,7 +235,7 @@ enum LifeScoresPeriods: Int, CaseIterable {
     case quarter = 90
     case semiAnnual = 180
     case annual = 365
-    
+
     var text: String {
         switch self {
         case .week:
@@ -251,4 +251,3 @@ enum LifeScoresPeriods: Int, CaseIterable {
         }
     }
 }
-

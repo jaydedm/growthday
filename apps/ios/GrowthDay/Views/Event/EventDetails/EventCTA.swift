@@ -15,19 +15,19 @@ struct EventCTA: View {
                 switch event.liveState {
                 case .upcoming:
                     if viewModel.eventRSPV == nil {
-                        actionButton(title: "RSVP"){
-                            Task{
+                        actionButton(title: "RSVP") {
+                            Task {
                                 await viewModel.createEventRsvp()
                                 isAttendingViewModelPresented = true
                             }
                         }
                         .locked([.mastery], for: .eventRSVP)
-                    }else{
-                        actionButton(title: "Join Live", disabled: true){}
+                    } else {
+                        actionButton(title: "Join Live", disabled: true) {}
                     }
                 case .live:
-                    actionButton(title: "Join Live"){
-                        Task{
+                    actionButton(title: "Join Live") {
+                        Task {
                             viewModel.isLoading = true
                             await event.action(context: SearchContext(player: player))
                             viewModel.isLoading = false
@@ -35,8 +35,8 @@ struct EventCTA: View {
                         }
                     }
                 case .onDemand:
-                    actionButton(title: "Watch"){
-                        Task{
+                    actionButton(title: "Watch") {
+                        Task {
                             viewModel.isLoading = true
                             await event.action(context: SearchContext(player: player))
                             viewModel.isLoading = false
@@ -50,7 +50,7 @@ struct EventCTA: View {
                 }
 
             }
-            .sheet(isPresented: $isAttendingViewModelPresented){
+            .sheet(isPresented: $isAttendingViewModelPresented) {
                 AttendingEventView(event: event, onClose: {
                     isAttendingViewModelPresented = false
                 })
@@ -61,12 +61,11 @@ struct EventCTA: View {
         }
     }
 
-
     private func actionButton(title: String, disabled: Bool = false, action: @escaping () -> Void) -> some View {
         Button(title, action: {
             Task { action() }
         })
-        .buttonStyle(.primary, isDisabled:  disabled || viewModel.rsvpLoading)
+        .buttonStyle(.primary, isDisabled: disabled || viewModel.rsvpLoading)
         .disabled( disabled || viewModel.rsvpLoading)
     }
 

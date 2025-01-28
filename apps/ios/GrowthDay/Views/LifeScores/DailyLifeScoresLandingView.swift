@@ -7,12 +7,12 @@ struct DailyLifeScoresLandingView: View {
     @State private var numberOfScores: Int = 0
     @State var chartData: [ChartData] = []
     @Environment(LifeScoresLandingViewModel.self) private var viewModel
-    
+
     var body: some View {
         ZStack {
             ScrollView {
                 Spacer(minLength: 24)
-                
+
                 NavigationLink {
                     LifeScoresHistoryScreen()
                 } label: {
@@ -22,9 +22,9 @@ struct DailyLifeScoresLandingView: View {
                         numberOfScores: $numberOfScores
                     )
                 }
-                
+
                Spacer(minLength: 32)
-                
+
                 LifeScoreChart(
                     data: $chartData
                 )
@@ -32,10 +32,10 @@ struct DailyLifeScoresLandingView: View {
                 .frame(minHeight: 160)
             }
             .padding([.leading, .trailing], 16)
-            
+
             VStack {
                 Spacer()
-                
+
                 Button("Take Assessment") {
                     isTakingLifeScoreAssessment = true
                 }
@@ -50,11 +50,11 @@ struct DailyLifeScoresLandingView: View {
         .onChange(of: viewModel.dailyScores.count, updateDailyScoresData)
         .fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
             NavigationView {
-                LifeScoresAssessmentView(isAssessmentDaily: true, isIncludingReflection: false, reflectionContent: {})              
+                LifeScoresAssessmentView(isAssessmentDaily: true, isIncludingReflection: false, reflectionContent: {})
             }
         }
     }
-    
+
     private func refreshLifeScores() {
         Task {
             if !isTakingLifeScoreAssessment {
@@ -62,15 +62,15 @@ struct DailyLifeScoresLandingView: View {
             }
         }
     }
-    
+
     private func updateDailyScoresData() {
         numberOfScores = viewModel.dailyScores.count
-        
+
         progress = viewModel.getAverage(
             scores: viewModel.dailyScores.map { $0.averageScorePercentage },
             maxScore: viewModel.dailyScores.count * 100
         )
-        
+
         chartData = viewModel.dailyScores.map {
             ChartData(
                 date: $0.createdAt.foundationDate,
@@ -89,4 +89,3 @@ struct DailyLifeScoresLandingViewProvider: PreviewProvider {
         }
     }
 }
-

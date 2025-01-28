@@ -10,13 +10,12 @@ class MeetupViewModel {
     var rsvpLoading = false
     var isOptionsModalPresented = false
 
-    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<MeetupLiveStateResponse>>? = nil
+    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<MeetupLiveStateResponse>>?
     var onUpdateSubscriptionState: SubscriptionConnectionState = .disconnected
 
     var isHost: Bool?
     var owner: String?
     var publicProfileId: String?
-
 
     var dailyRoomUrl: URL?
     var dailyJoinToken: String?
@@ -68,13 +67,13 @@ class MeetupViewModel {
             print("Failed to fetch author data: \(error)")
         }
     }
-    
+
     func refreshMeetup() async {
-        if let meetupId = meetup?.id{
+        if let meetupId = meetup?.id {
             self.meetup = await GrowthDayAPI.query(request: .getMeetup(id: meetupId))
         }
     }
-    
+
     func getMeetupRSVP() async {
         guard let owner = owner, let meetupId = meetup?.id else { return }
         rsvpLoading = true
@@ -83,7 +82,7 @@ class MeetupViewModel {
     }
 
     func createMeetupRSVP() async {
-        guard let owner = owner , let publicProfileId = publicProfileId,  let meetupId = meetup?.id, let startTime = meetup?.startTime.iso8601String else { return }
+        guard let owner = owner, let publicProfileId = publicProfileId, let meetupId = meetup?.id, let startTime = meetup?.startTime.iso8601String else { return }
         rsvpLoading = true
         defer { rsvpLoading = false }
         meetupRSPV = await GrowthDayAPI.query(request:
@@ -122,7 +121,7 @@ class MeetupViewModel {
             dailyRoomUrl = URL(string: url)
         } else {
             meetup = await GrowthDayAPI.query(request: .getMeetup(id: meetupId))
-            if let url = meetup?.roomUrl  {
+            if let url = meetup?.roomUrl {
                 dailyRoomUrl = URL(string: url)
             } else {
                 rsvpLoading = false
@@ -160,6 +159,5 @@ class MeetupViewModel {
         }
         rsvpLoading = false
     }
-
 
 }

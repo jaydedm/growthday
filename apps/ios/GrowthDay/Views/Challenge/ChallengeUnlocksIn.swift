@@ -2,7 +2,7 @@ import SwiftUI
 
 struct ChallengeUnlocksIn: View {
     var secondsToStart: Int
-    var timeLimit: TimeInterval? = nil // Optional time limit
+    var timeLimit: TimeInterval? // Optional time limit
     var color: Color = .secondary
 
     var body: some View {

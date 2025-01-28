@@ -13,9 +13,9 @@ struct EventBottomBar: View {
 
     @ViewBuilder
     private var eventStartCountdownView: some View {
-        if let event = viewModel.event,let startTime = event.startTime , event.liveState == .upcoming  {
+        if let event = viewModel.event, let startTime = event.startTime, event.liveState == .upcoming {
             let timeToUnlock = startTime.foundationDate.timeIntervalSince(Date())
-            if timeToUnlock > 0 && timeToUnlock < 3600  {
+            if timeToUnlock > 0 && timeToUnlock < 3600 {
                 HStack {
                     Spacer()
                     HStack {
@@ -77,7 +77,7 @@ struct EventBottomBar: View {
         .foregroundColor(.textPrimary)
         .sheet(isPresented: $isNotesModalPresented) {
             if let entityId = viewModel.event?.id {
-                MediaNoteView(parentId: entityId, parentType: .entity , entityType: .event) { _ in }
+                MediaNoteView(parentId: entityId, parentType: .entity, entityType: .event) { _ in }
                     .presentationDragIndicator(.visible)
                     .padding(.top, 32)
             } else {

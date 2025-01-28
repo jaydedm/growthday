@@ -23,23 +23,23 @@ enum AssessmentPrompt: String, CaseIterable, Filterable {
     case learning
     case all
     case reflection
-    
+
     static var dailyFilters: [AssessmentPrompt] {
         [.all] + dailyPrompts
     }
-    
+
     static var wholeLifeFilters: [AssessmentPrompt] {
         [.all] + wholeLifePrompts
     }
-    
+
     static var dailyPrompts: [AssessmentPrompt] {
         [.clarity, .energy, .necessity, .productivity, .influence, .courage, .movement, .mood, .sleep, .nutrition]
     }
-    
+
     static var wholeLifePrompts: [AssessmentPrompt] {
         [.health, .mentalAndEmotional, .partnerAndLove, .family, .friends, .mission, .experience, .spirit, .finance, .learning]
     }
-    
+
     var text: String {
         switch self {
         case .all:
@@ -88,7 +88,7 @@ enum AssessmentPrompt: String, CaseIterable, Filterable {
             ""
         }
     }
-    
+
     var iconName: String? {
         switch self {
         case .clarity:
@@ -137,7 +137,7 @@ enum AssessmentPrompt: String, CaseIterable, Filterable {
             ""
         }
     }
-    
+
     var description: String {
         switch self {
         case .all:
@@ -186,12 +186,12 @@ enum AssessmentPrompt: String, CaseIterable, Filterable {
             ""
         }
     }
-    
+
     var maxValue: Int {
         if AssessmentPrompt.dailyPrompts.contains(self) {
             return 5
         }
-        
+
         return 10
     }
 }

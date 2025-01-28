@@ -5,8 +5,8 @@ import Amplify
 @Observable
 class MeetupStateViewModel {
     var meetup: Meetup?
-    
-    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<MeetupLiveStateResponse>>? = nil
+
+    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<MeetupLiveStateResponse>>?
     var onUpdateSubscriptionState: SubscriptionConnectionState = .disconnected
 
     deinit {
@@ -25,7 +25,6 @@ class MeetupStateViewModel {
         }
     }
 
-    
     func handleMeetupUpdateEvent(_ event: GraphQLSubscriptionEvent<MeetupLiveStateResponse>) {
         switch event {
         case .connection(let connectionState):
@@ -39,13 +38,11 @@ class MeetupStateViewModel {
             }
         }
     }
-    
-    
 
     func loadMeetup(meetupId: String) async {
         guard meetupId != meetup?.id else { return }
         self.meetup = await GrowthDayAPI.query(request: .getMeetup(id: meetupId))
 
     }
-    
+
 }

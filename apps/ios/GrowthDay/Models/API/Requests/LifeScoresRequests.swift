@@ -6,7 +6,7 @@ extension GraphQLRequest {
     static func getDailyLifeScore(by parentId: String) async -> GraphQLRequest<List<DailyLifescore>> {
         let userId = await AuthSessionModel.getCurrentUser()?.userId ?? ""
         let operationName = "listDailyLifescoreByParentIdAndOwner"
-        
+
         let document = """
             query ListDailyLifescoreByParentIdAndOwner($parentId: String!) {
               listDailyLifescoreByParentIdAndOwner(parentId: $parentId) {
@@ -32,7 +32,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<List<DailyLifescore>>(
             document: document,
             variables: ["parentId": parentId],
@@ -41,13 +41,13 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listDailyLifeScoresByOwnerAndCreatedAt(_ daysAgo: Int, nextToken: String?) async -> GraphQLRequest<List<DailyLifescore>> {
         let userId = await AuthSessionModel.getCurrentUser()?.userId ?? ""
         let operationName = "listDailyLifescoreByOwnerAndCreatedAt"
         let now = Date().toAWSDateTime()
         let daysAgo = Date(timeIntervalSinceNow: TimeInterval(-daysAgo).days).toAWSDateTime()
-        
+
         let document = """
             query ListDailyLifeScores($nextToken: String = null) {
                 \(operationName)(
@@ -77,7 +77,7 @@ extension GraphQLRequest {
                 }
             }
         """
-        
+
         return GraphQLRequest<List<DailyLifescore>>(
             document: document,
             variables: ["nextToken": nextToken as Any],
@@ -86,13 +86,13 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listMonthlyLifeScoresByOwnerAndCreatedAt(_ daysAgo: Int, nextToken: String?) async -> GraphQLRequest<List<MonthlyLifescore>> {
         let userId = await AuthSessionModel.getCurrentUser()?.userId ?? ""
         let operationName = "listMonthlyLifescoreByOwnerAndCreatedAt"
         let now = Date().toAWSDateTime()
         let daysAgo = Date(timeIntervalSinceNow: TimeInterval(-daysAgo).days).toAWSDateTime()
-        
+
         let document = """
             query ListMonthlyLifeScores($nextToken: String = null) {
                 \(operationName)(
@@ -122,7 +122,7 @@ extension GraphQLRequest {
                 }
             }
         """
-        
+
         return GraphQLRequest<List<MonthlyLifescore>>(
             document: document,
             variables: ["nextToken": nextToken as Any],
@@ -131,13 +131,13 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listDailyAndMonthlyLifeScores() async -> GraphQLRequest<JSONValue> {
         let userId = await AuthSessionModel.getCurrentUser()?.userId ?? ""
         let now = Date().toAWSDateTime()
         let thirtyDaysAgo = Date(timeIntervalSinceNow: TimeInterval(-30).days).toAWSDateTime()
         let sixMonthsAgo = Date(timeIntervalSinceNow: TimeInterval(-180).days).toAWSDateTime()
-        
+
         let document = """
             query listDailyAndMonthlyLifeScores {
               daily: listDailyLifescoreByOwnerAndCreatedAt(
@@ -186,7 +186,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<JSONValue>(
             document: document,
             responseType: JSONValue.self,
@@ -194,4 +194,3 @@ extension GraphQLRequest {
         )
     }
 }
-

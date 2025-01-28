@@ -13,27 +13,27 @@ struct DashboardJournalScreen: View {
     @State private var status: StreakIndicatorStatus
     @State var journal: WrappedStruct<Journal?> = WrappedStruct(withItem: nil)
     var step: GrowthLoopStep
-    var onComplete: (() -> Void)? = nil
-    
+    var onComplete: (() -> Void)?
+
     init(step: GrowthLoopStep, status: StreakIndicatorStatus, onComplete: (() -> Void)?) {
         let order = step.order
         let filter = #Predicate<DashboardCardItemModel> { card in
             card.order == order
         }
-        
+
         self.step = step
         self.status = status
         self.onComplete = onComplete
         _cards = Query(filter: filter)
     }
-    
+
     var body: some View {
         let label = cards.first?.customPrompt ?? "One thing I can get excited about today is ..."
         let imageUrl = cards.first?.image?.url
-        
+
         VStack(alignment: .leading) {
             ZStack {
-                if status != .complete || journal.item == nil  {
+                if status != .complete || journal.item == nil {
                     JournalCreate(
                         viewModel: listJournalModel,
                         isPromptSelectable: false,
@@ -48,8 +48,7 @@ struct DashboardJournalScreen: View {
 
                 } else {
                     if let imageUrl,
-                       var journalBinding = journal.item
-                    {
+                       var journalBinding = journal.item {
                         JournalUpdate(
                             journal: Binding(get: { journalBinding! }, set: { journalBinding = $0 }),
                             viewModel: listJournalModel,
@@ -71,14 +70,14 @@ struct DashboardJournalScreen: View {
         }
         .onChange(of: listJournalModel.journals) { getJournal() }
     }
-    
+
     private func getJournal() {
         if var _journal = listJournalModel.journals.first {
             _journal.parentId = listJournalModel.parentId
             self.journal.item = _journal
         }
     }
-    
+
     private func handleComplete() {
         growthLoop.complete(step)
     }
@@ -87,7 +86,7 @@ struct DashboardJournalScreen: View {
 @Observable
 class WrappedStruct<T> {
     var item: T?
-    
+
     init(withItem item: T?) {
         self.item = item
     }

@@ -3,22 +3,23 @@ import Statsig
 
 struct UserBackService {
     private static let contentTypeHeader = "application/x-www-form-urlencoded;charset=UTF-8"
-    
-    static func submitFeedback(subject: String, description: String, primaryCategory: String, secondaryCategory: String, type: String,name: String?, email: String?,  image: UIImage?, completion: @escaping (Result<Void, Error>) -> Void) async {
-        
+
+    // swiftlint:disable:next function_parameter_count
+    static func submitFeedback(subject: String, description: String, primaryCategory: String, secondaryCategory: String, type: String, name: String?, email: String?, image: UIImage?, completion: @escaping (Result<Void, Error>) -> Void) async {
+
         let config = Statsig.getConfig("elrond")
         let userBackKey = config.getValue(forKey: "userBackKey", defaultValue: "")
-        
+
         guard !userBackKey.isEmpty else {
             completion(.success(()))
             return
         }
-        
+
         async let user = AuthSessionModel.getCurrentUser()
         async let windowBounds = UIScreen.main.bounds
         async let screenBounds = UIScreen.main.nativeBounds
         async let userAgent = "\(UIDevice.current.model); iOS \(UIDevice.current.systemVersion)"
-        
+
         let encodedAttachment = image?.jpegData(compressionQuality: 0.75)?.base64EncodedString() ?? ""
         let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
         let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
@@ -60,11 +61,12 @@ struct UserBackService {
         if !encodedAttachment.isEmpty {
             userBackObject["attachment"] = "data:image/jpg;base64,\(encodedAttachment)"
         }
+
         guard let formData = encodeFormData(userBackObject) else {
             completion(.failure(URLError(.badURL)))
             return
         }
-        
+
         var request = URLRequest(url: URL(string: "https://api.userback.io/?postWidget")!)
         request.httpMethod = "POST"
         request.addValue(contentTypeHeader, forHTTPHeaderField: "Content-Type")
@@ -73,8 +75,8 @@ struct UserBackService {
         request.addValue("cross-site", forHTTPHeaderField: "sec-fetch-site")
         request.addValue("empty", forHTTPHeaderField: "sec-fetch-dest")
         request.httpBody = formData
-        
-        URLSession.shared.dataTask(with: request) { data, response, error in
+
+        URLSession.shared.dataTask(with: request) { _, _, error in
             if let error = error {
                 DispatchQueue.main.async {
                     completion(.failure(error))
@@ -86,7 +88,7 @@ struct UserBackService {
             }
         }.resume()
     }
-    
+
     private static func encodeFormData(_ params: [String: String]) -> Data? {
         let pairs = params.compactMap { key, value -> String? in
             guard let escapedKey = key.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
@@ -100,4 +102,3 @@ struct UserBackService {
         return pairs.isEmpty ? nil : pairs.joined(separator: "&").data(using: .utf8)
     }
 }
-

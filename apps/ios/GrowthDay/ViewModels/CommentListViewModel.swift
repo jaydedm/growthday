@@ -3,7 +3,7 @@ import Amplify
 
 @Observable class CommentListViewModel {
     var list: [CommentItem] = []
-    var onCreateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<CommentItem>>? = nil
+    var onCreateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<CommentItem>>?
     var onCreateSubscriptionState: SubscriptionConnectionState = .disconnected
 
     var onCommentUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<CommentItem>>?
@@ -14,7 +14,7 @@ import Amplify
 
     var imageInputs: [ImageInput] = []
     var isImageProcessing: Bool = false
-    var createdCommentIds : Set<String> = []
+    var createdCommentIds: Set<String> = []
     var isLoading: Bool = true
     var isModerator: Bool = false
 
@@ -25,11 +25,11 @@ import Amplify
     }
 
     var selfPublicProfileId = ""
-    var parentId:String? = nil
-    var threadId:String? = nil
-    var parentType:CommentParentType = .entity
-    var commentType:CommentType = .comment
-    private var nextToken: String? = nil
+    var parentId: String?
+    var threadId: String?
+    var parentType: CommentParentType = .entity
+    var commentType: CommentType = .comment
+    private var nextToken: String?
     var hasMoreData: Bool = true
     private var isFetching: Bool = false
 
@@ -95,8 +95,6 @@ import Amplify
         currentTask = nil
     }
 
-
-
     func subscribeToCommentCreateEvents() {
         guard let parentId else { return }
 
@@ -106,7 +104,6 @@ import Amplify
             onCreateSubscription = await GrowthDayAPI.subscribe(
                 request: .onCreateSubscription(parentId: parentId)
             )
-
 
             if let onCreateSubscription {
                 for try await subscriptionEvent in onCreateSubscription {
@@ -124,15 +121,15 @@ import Amplify
         Task {
             let htmlContent = "<p>\(content.replacingOccurrences(of: "\n", with: "<br>"))</p>"
             if let response = await GrowthDayAPI.mutate(
-                request: .createComment(content: htmlContent, parentId: parentId!, threadId: threadId!, imageInputs: imageInputs, parentType: parentType,  commentType: commentType)
-            ){
+                request: .createComment(content: htmlContent, parentId: parentId!, threadId: threadId!, imageInputs: imageInputs, parentType: parentType, commentType: commentType)
+            ) {
                 createdCommentIds.insert(response.id)
                 list.append(response)
             }
 
         }
     }
-    
+
     @MainActor
     func delete(_ comment: CommentItem) {
         guard let index = list.firstIndex(where: { $0.id == comment.id }) else { return }
@@ -149,7 +146,7 @@ import Amplify
     func deleteImage(_ comment: CommentItem) {
         guard let index = list.firstIndex(where: { $0.id == comment.id }) else { return }
         Task {
-            if let cdnId = comment.images?[0]?.cdnId{
+            if let cdnId = comment.images?[0]?.cdnId {
                 await GrowthDayAPI.mutate(request: .deleteCdnImage(id: cdnId))
             }
             var updatedComment = comment
@@ -172,7 +169,7 @@ import Amplify
             }
         }
     }
-    
+
     @MainActor
     func like(comment: CommentItem) async -> CommentLike? {
 
@@ -199,7 +196,6 @@ import Amplify
         }
     }
 
-
     @MainActor
     func handleCreationEvent(_ event: GraphQLSubscriptionEvent<CommentItem>) {
         switch event {
@@ -208,9 +204,9 @@ import Amplify
         case .data(let result):
             switch result {
             case .success(let comment):
-                if createdCommentIds.contains(comment.id){
+                if createdCommentIds.contains(comment.id) {
                     createdCommentIds.remove(comment.id)
-                }else{
+                } else {
                   list.append(comment)
                 }
             case .failure(let error):
@@ -261,7 +257,7 @@ import Amplify
     }
 
     func subscribeToCommentDeleteEvents() {
-        guard let parentId , onCommentDeleteSubscriptionState == .disconnected else { return }
+        guard let parentId, onCommentDeleteSubscriptionState == .disconnected else { return }
 
         Task {
             onCommentDeleteSubscription = await GrowthDayAPI.subscribe(
@@ -275,7 +271,7 @@ import Amplify
             }
         }
     }
-    
+
     @MainActor
     private func handleCommentDeletionEvent(_ event: GraphQLSubscriptionEvent<CommentItem>) {
         switch event {

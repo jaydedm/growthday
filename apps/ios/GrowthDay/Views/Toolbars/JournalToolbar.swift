@@ -7,9 +7,9 @@ extension Toolbars {
             Text("Journal")
                 .typography(.heading3)
         }
-        
+
         ToolbarItem(placement: .topBarTrailing) {
-            JournalEditActions(isPrivacyModalPresented: isPrivacyModalPresented)            
+            JournalEditActions(isPrivacyModalPresented: isPrivacyModalPresented)
         }
     }
 }

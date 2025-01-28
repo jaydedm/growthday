@@ -3,7 +3,7 @@ import AVKit
 
 struct AVPlayerView: UIViewControllerRepresentable {
     @Environment(MediaPlayerModel.self) private var player
-    
+
     func makeUIViewController(context: Context) -> AVPlayerViewController {
         let controller = AVPlayerViewController()
         controller.player = player.AVPlayerInstance
@@ -11,9 +11,9 @@ struct AVPlayerView: UIViewControllerRepresentable {
         controller.allowsVideoFrameAnalysis = false
         controller.allowsPictureInPicturePlayback = true
         controller.canStartPictureInPictureAutomaticallyFromInline = true
-        
+
         return controller
     }
-    
+
     func updateUIViewController(_ uiViewController: AVPlayerViewController, context: Context) {}
 }

@@ -8,7 +8,7 @@ final class DailyCallClientState {
     var camera: DailyCallCamera
     var microphone: DailyCallMicrophone
     var participants: DailyCallParticipants
-    
+
     init(
         url: URL? = nil,
         callState: CallState,

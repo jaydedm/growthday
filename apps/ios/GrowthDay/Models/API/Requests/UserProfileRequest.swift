@@ -3,7 +3,7 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    
+
     // Request for Fetching User Profile
     static func getUserProfile(owner: String) -> GraphQLRequest<UserProfile> {
         let operationName = "getUserProfile"
@@ -43,7 +43,7 @@ extension GraphQLRequest {
         }
         """
         let variables = ["owner": owner]
-        
+
         return GraphQLRequest<UserProfile>(
             document: document,
             variables: variables,
@@ -52,7 +52,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func getUserProfileByPublicProfileId(publicProfileId: String) -> GraphQLRequest<Items<UserProfile>> {
         let operationName = "listUserProfileByPublicProfileId"
         let document = """
@@ -95,8 +95,7 @@ extension GraphQLRequest {
            }
          }
          """
-        
-        
+
         return GraphQLRequest<Items<UserProfile>>(
             document: document,
             variables: ["publicProfileId": publicProfileId],
@@ -105,10 +104,10 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func updateUserProfile(profile: UserProfile) async -> GraphQLRequest<UserProfile>? {
         let owner = await AuthSessionModel.getCurrentUser()
-        
+
         let operationName = "updateUserProfile"
         let document = """
              mutation MyMutation($input: UpdateUserProfileInput!) {
@@ -141,9 +140,9 @@ extension GraphQLRequest {
                }
              }
          """
-        
-        var input: Any? = nil
-        
+
+        var input: Any?
+
         do {
             let data = try JSONEncoder().encode(UserProfileInput(from: profile))
             input = try JSONSerialization.jsonObject(with: data, options: [])
@@ -151,7 +150,7 @@ extension GraphQLRequest {
             print("Error updating User Profile: \(error.localizedDescription)")
             return nil
         }
-        
+
         return GraphQLRequest<UserProfile>(
             document: document,
             variables: ["input": input as Any],
@@ -166,7 +165,7 @@ struct UserProfileInput: Encodable {
     let owner: String
     let attributes: UserAttributes?
     let displayName: String?
-    
+
     init(from userProfile: UserProfile) {
         self.owner = userProfile.owner
         self.attributes = userProfile.attributes

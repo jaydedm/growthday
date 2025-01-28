@@ -7,10 +7,10 @@ struct DailyInCallBottomBar: View {
     @State private var isCommentsModalPresented: Bool = false
     @State private var isNotesModalPresented: Bool = false
 
-    var duration:Int?
+    var duration: Int?
     var body: some View {
 
-        HStack(alignment: .center ,spacing: 12) {
+        HStack(alignment: .center, spacing: 12) {
             Spacer()
             CameraControlsView()
             MicControlsView()
@@ -18,7 +18,7 @@ struct DailyInCallBottomBar: View {
                 isCommentsModalPresented = true
 
             } label: {
-                Image(systemName:"bubble")
+                Image(systemName: "bubble")
                     .font(.system(size: 24))
                     .foregroundStyle(Color.neutral900)
 
@@ -39,7 +39,7 @@ struct DailyInCallBottomBar: View {
             Button {
                 isNotesModalPresented = true
             } label: {
-                Image(systemName:"square.and.pencil")
+                Image(systemName: "square.and.pencil")
                     .font(.system(size: 24))
                     .foregroundStyle(Color.neutral900)
 
@@ -49,10 +49,10 @@ struct DailyInCallBottomBar: View {
             .cornerRadius(8)
             .sheet(isPresented: $isNotesModalPresented) {
                 if let entity = model.entity {
-                    MediaNoteView(parentId: entity.id, parentType: .entity , entityType: entity.entityType) { _ in }
+                    MediaNoteView(parentId: entity.id, parentType: .entity, entityType: entity.entityType) { _ in }
                         .presentationDragIndicator(.visible)
                         .padding(.top, 32)
-                }else if let meetup = model.meetup {
+                } else if let meetup = model.meetup {
                     MediaNoteView(parentId: meetup.id, parentType: .meetup) { _ in }
                         .presentationDragIndicator(.visible)
                         .padding(.top, 32)
@@ -61,11 +61,10 @@ struct DailyInCallBottomBar: View {
                 }
             }
 
-
             Button {
                 isOptionModalPresented = true
             } label: {
-                Image(systemName:"ellipsis")
+                Image(systemName: "ellipsis")
                     .font(.system(size: 24))
                     .foregroundStyle(Color.neutral900)
                     .rotationEffect(.degrees(-90))
@@ -74,14 +73,13 @@ struct DailyInCallBottomBar: View {
             .background(Color.neutral50)
             .cornerRadius(8)
             .sheet(isPresented: $isOptionModalPresented) {
-                VStack{
+                VStack {
                     DailyCallOptions()
                 }
                 .presentationDetents([.fraction(0.4)])
                 .presentationDragIndicator(.visible)
             }
             Spacer()
-
 
         }
         .padding(.horizontal, 32)

@@ -6,9 +6,9 @@ struct CommunityFeedComment: View {
     var item: CommunityItem
     var lineLimit: Int?
     var body: some View {
-        
-        VStack(alignment: .leading)  {
-            HStack(alignment: .center)  {
+
+        VStack(alignment: .leading) {
+            HStack(alignment: .center) {
                 Spacer()
                 if let images = item.images {
                     ForEach(images.compactMap { $0 }.map { ImageInput(height: $0.height, width: $0.width, URL: $0.url ?? "", cdnId: $0.cdnId) }) { imageInput in
@@ -28,22 +28,20 @@ struct CommunityFeedComment: View {
                 }
                 Spacer()
             }
-            if let content = item.content{
-                if lineLimit  == nil{
+            if let content = item.content {
+                if lineLimit  == nil {
                     RichTextReaderView(.constant(content))
                         .typography(.body)
                         .multilineTextAlignment(.leading)
-                }else{
+                } else {
                     RichTextReaderView(.constant(content))
                         .typography(.body)
                         .multilineTextAlignment(.leading)
                         .lineLimit(lineLimit)
                 }
             }
-            
+
         }
     }
-    
-    
-}
 
+}

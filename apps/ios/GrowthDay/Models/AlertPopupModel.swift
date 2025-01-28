@@ -2,6 +2,6 @@ import SwiftUI
 
 @Observable
 class AlertPopupModel {
-    var message: String? = nil
+    var message: String?
     var isError: Bool = false
 }

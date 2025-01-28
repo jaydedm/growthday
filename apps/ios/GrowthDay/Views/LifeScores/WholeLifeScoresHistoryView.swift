@@ -3,41 +3,41 @@ import SwiftUI
 struct WholeLifeScoresHistoryView: View {
     @State private var isTakingLifeScoreAssessment = false
     @Environment(LifeScoresHistoryScreen.ViewModel.self) private var viewModel
-    
+
     var body: some View {
         @Bindable var viewModelBinding = viewModel
-        
+
         ZStack {
             ScrollView {
                 Spacer(minLength: 20)
-                
+
                 FilterBar(selectedItem: $viewModelBinding.selectedFilterItem, filterItems: $viewModelBinding.filterItems, isShowingIcons: false)
-                
+
                 Spacer(minLength: 28)
-                
+
                 LifeScoreChart(data: $viewModelBinding.filteredMonthlyLifeScoresData)
                     .padding(.top, 8)
                     .padding([.leading, .trailing], 12)
                     .frame(minHeight: 160)
-                
+
                 Spacer(minLength: 32)
-                
+
                 if viewModel.monthlyScores.count > 2 {
                     let count = viewModel.monthlyScores.count
                     Insight(
                         mostRecentScore: viewModel.monthlyScores[count - 1].averageScorePercentage,
                         secondMostRecentScore: viewModel.monthlyScores[count - 2].averageScorePercentage
                     )
-                    
+
                     Spacer(minLength: 32)
                 }
-                
+
                 HStack {
                     Text("Score Activity")
                     Spacer()
                 }
                 .typography(.heading3)
-                
+
                 MonthlyActivityScores(monthlyLifeScores: viewModelBinding.monthlyScores)
                     .padding(.bottom, 24)
             }
@@ -50,7 +50,7 @@ struct WholeLifeScoresHistoryView: View {
         .onChange(of: viewModel.selectedFilterItem.text, viewModel.filterMonthlyLifeScoresData)
         .fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
             NavigationView {
-                LifeScoresAssessmentView(isAssessmentDaily: true, isIncludingReflection: false, reflectionContent: {})                
+                LifeScoresAssessmentView(isAssessmentDaily: true, isIncludingReflection: false, reflectionContent: {})
             }
         }
     }
@@ -64,7 +64,7 @@ struct MonthlyActivityScores: View {
         ForEach(0..<monthlyLifeScores.count, id: \.self) { index in
             let mostRecentScore = getMonthlyLifeScore(at: monthlyLifeScores.count - index - 1)
             let secondMostRecentScore = getMonthlyLifeScore(at: monthlyLifeScores.count - index - 2)
-            
+
             if let mostRecentScore {
                 Section(
                     isExpanded: isSectionExpanded(id: index),
@@ -195,21 +195,21 @@ struct MonthlyActivityScores: View {
             }
         }
     }
-    
+
     func getScoreDelta(score1: Int, score2: Int?) -> Int {
         guard score2 != nil else { return 0 }
-        
+
         let delta = Double(score1) / Double(score2!)
         return Int((delta - 1) * 100)
     }
-    
+
     private func isSectionExpanded(id: Int) -> Binding<Bool> {
         return Binding(
             get: { self.expandedSections[id] ?? false },
             set: { self.expandedSections[id] = $0 }
         )
     }
-    
+
     private func getMonthlyLifeScore(at position: Int) -> MonthlyLifescore? {
         guard position >= 0, position < monthlyLifeScores.count else { return nil }
         return monthlyLifeScores[position]

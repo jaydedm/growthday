@@ -4,13 +4,13 @@ struct TitleView: View {
     let title: String
     let subtitle: String?
     let color: Color
-    
+
     init(title: String, subtitle: String? = nil, color: Color = .white) {
         self.title = title
         self.subtitle = subtitle
         self.color = color
     }
-    
+
     var body: some View {
         VStack(spacing: 8) {
             Text(title)
@@ -18,7 +18,7 @@ struct TitleView: View {
                 .foregroundColor(color)
                 .fontWeight(.bold)
                 .multilineTextAlignment(.center)
-            
+
             if let subtitle = subtitle, !subtitle.isEmpty {
                 Text(subtitle)
                     .font(.subheadline)

@@ -2,14 +2,14 @@ import SwiftUI
 
 struct LearnShelf: View {
     var items: [any Searchable]
-    var title: String? = nil
-    var id: String? = nil
+    var title: String?
+    var id: String?
     var showAll: Bool = true
     var height: Double = 161
     var tag: LearnShelfTag  = .none
     @State var canOpen: Bool = false
     @State var isShowingUltraUpsell: Bool = false
-    
+
     var body: some View {
         VStack {
             if !items.isEmpty && (tag != .chpc || canOpen) {
@@ -18,7 +18,7 @@ struct LearnShelf: View {
                         if let title {
                             Text(title)
                                 .typography(.heading3)
-                            
+
                             Spacer()
                         }
                         if showAll, let entityType = items.first?.entityType {
@@ -27,7 +27,7 @@ struct LearnShelf: View {
                             }.buttonStyle(.inline)
                         }
                     }.padding([.leading, .trailing], 16)
-                    
+
                     ScrollView(.horizontal, showsIndicators: false) {
                         LazyHStack(spacing: 16) {
                             ForEach(items.indices, id: \.self) { index in
@@ -70,8 +70,6 @@ struct LearnShelf: View {
         }
     }
 }
-
-
 
 public enum LearnShelfTag: String {
   case masterclass = "masterclass"

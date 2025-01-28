@@ -15,7 +15,7 @@ struct MeetupBottomBar: View {
     private var meetupStartCountdownView: some View {
         if let meetup = viewModel.meetup, meetup.liveState != .ended && meetup.liveState != .canceled {
             let timeToUnlock = meetup.startTime.foundationDate.timeIntervalSince(Date())
-            if meetup.liveState == .upcoming && timeToUnlock > 0 && timeToUnlock < 3600  {
+            if meetup.liveState == .upcoming && timeToUnlock > 0 && timeToUnlock < 3600 {
                 HStack {
                     Spacer()
                     HStack {

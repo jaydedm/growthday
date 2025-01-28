@@ -98,7 +98,7 @@ struct ChallengeTaskView: View {
                         playbackMedia: playbackMedia
                     )
                 }
-            }){
+            }) {
                 HStack {
                     Image(systemName: "waveform")
                     Text("Play")
@@ -147,9 +147,9 @@ struct ChallengeTaskView: View {
            let challengeId = viewModel.challenge?.id,
            let dayId = day.id,
            let progressId = viewModel.challengeProgress?.id {
-            
+
             let parentId = "\(challengeId)#\(dayId)#\(challengeTask.id)#\(progressId)"
-            
+
             ChallengeJournalTask(
                 parentId: parentId,
                 question: challengeTask.description,

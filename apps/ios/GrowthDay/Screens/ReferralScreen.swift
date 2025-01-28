@@ -5,7 +5,7 @@ struct ReferralScreen: View {
     @Environment(\.dismiss) private var dismiss
 
     var isLeaderboardLinkVisible: Bool = true
-    
+
     var body: some View {
         VStack {
             ReferralTabs(isLeaderboardLinkVisible: isLeaderboardLinkVisible)

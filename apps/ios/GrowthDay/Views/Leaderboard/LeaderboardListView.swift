@@ -16,14 +16,14 @@ struct LeaderboardListView: View {
         components.second = 0
         return Calendar.current.date(from: components)!
     }()
-    
+
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
             listHeader
-            
+
             Divider()
-            
-            if leaderboard.count > 0 {
+
+            if !leaderboard.isEmpty {
                 leaderboardList
             } else {
                 emptyStateContent
@@ -35,19 +35,19 @@ struct LeaderboardListView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var listHeader: some View {
         HStack {
             Text("#")
                 .typography(.body)
                 .padding(.trailing, 24)
-            
+
             Text("Name")
                 .typography(.body)
-            
+
             Spacer()
-            
+
             if type.isMonthSelectable && Date() >= february1st2025 {
                 LeaderboardMonthPicker()
             } else {
@@ -59,28 +59,28 @@ struct LeaderboardListView: View {
         .padding(.vertical, 12)
         .background(.elevation1)
     }
-    
+
     @ViewBuilder
     private var leaderboardList: some View {
         Rectangle()
             .fill(.blue50)
             .frame(maxWidth: .infinity, maxHeight: 12)
-        
+
         ForEach(Array(leaderboard.enumerated()), id: \.element.owner) { index, item in
             if let name = item.profile?.displayName {
                 let itemBackgroundColor: Color = index < 10 ? .blue50 : .elevation1
-                
+
                 VStack {
                     HStack {
                         Text("\(index + 1)")
                             .typography(.body)
                             .padding(.trailing, 24)
-                        
+
                         Text(name)
                             .typography(.body)
-                        
+
                         Spacer()
-                        
+
                         switch type {
                         case .streaks:
                             Text("\(item.highestStreakCount)")
@@ -104,7 +104,7 @@ struct LeaderboardListView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     var emptyStateContent: some View {
         VStack(spacing: 24) {
@@ -113,13 +113,13 @@ struct LeaderboardListView: View {
                 .aspectRatio(contentMode: .fit)
                 .frame(height: 56)
                 .padding(.top, 60)
-            
+
             Text(type.emptyMessage)
                 .typography(.bodySmall)
                 .foregroundStyle(.textSecondary)
                 .padding(.horizontal, 24)
                 .multilineTextAlignment(.center)
-            
+
             Spacer()
         }
         .frame(height: 400)
@@ -129,7 +129,7 @@ struct LeaderboardListView: View {
 
 enum LeaderboardType {
     case streaks, coins, referrals
-    
+
     var isMonthSelectable: Bool {
         switch self {
         case .streaks:
@@ -140,7 +140,7 @@ enum LeaderboardType {
             false
         }
     }
-    
+
     var imageName: String {
         switch self {
         case .streaks:
@@ -151,7 +151,7 @@ enum LeaderboardType {
             "dollarSign"
         }
     }
-    
+
     var emptyMessage: String {
         switch self {
         case .streaks:

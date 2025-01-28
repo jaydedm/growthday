@@ -13,7 +13,7 @@ struct ForgotPasswordScreen: View {
     var body: some View {
         VStack {
             Spacer()
-            
+
             LogoView()
 
             TitleView(
@@ -30,9 +30,9 @@ struct ForgotPasswordScreen: View {
             EmailInputField(
                 email: $form.email, placeholder: "Email Address"
             )
-            
+
             Spacer()
-            
+
             ActionButton(
                 text: "Next",
                 color: Color(
@@ -52,11 +52,11 @@ struct ForgotPasswordScreen: View {
         }
         .track("Forgot Password")
     }
-    
+
     func handleResetPassword() async {
         form.resetValidations()
         guard form.validateEmail() else { return }
-        
+
         Task {
             do {
                 try await authSession.resetPassword(email: form.email)
@@ -73,15 +73,13 @@ struct ForgotPasswordScreen: View {
                 withAnimation { form.hasError = true }
 
                 if error.errorDescription.starts(
-                    with: "Exception migrating user")
-                {
+                    with: "Exception migrating user") {
                     form.errorMessage =
                         "A user with this email address was not found"
                     return
                 }
                 if error.errorDescription.contains(
-                     "validation error detected")
-                {
+                     "validation error detected") {
                     form.errorMessage = "Please enter a valid email address"
                     return
                 }

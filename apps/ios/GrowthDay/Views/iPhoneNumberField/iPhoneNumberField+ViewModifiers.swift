@@ -2,7 +2,7 @@ import SwiftUI
 import PhoneNumberKit
 
 public extension iPhoneNumberField {
-    
+
     /// Modifies the text field’s **font** from a `UIFont` object. 🔠🔡
     /// - Parameter font: The desired font 🅰️🆗
     /// - Returns: An updated text field using the desired font 💬
@@ -13,7 +13,7 @@ public extension iPhoneNumberField {
         view.font = font
         return view
     }
-    
+
     /// Modifies the **text color** 🎨 of the text field.
     /// - Parameter color: The desired text color 🌈
     /// - Returns: An updated text field using the desired text color 🚦
@@ -37,7 +37,7 @@ public extension iPhoneNumberField {
             return nilForegroundColor()
         }
     }
-    
+
     /// Modifies the **text color** 🎨 of the text field from an `UIColor` object.
     /// - Parameter color: The desired text color 🌈
     /// - Returns: An updated text field using the desired text color 🚦
@@ -48,13 +48,13 @@ public extension iPhoneNumberField {
         view.textColor = color
         return view
     }
-    
+
     private func nilForegroundColor() -> Self {
         var view = self
         view.textColor = nil
         return view
     }
-    
+
     /// Modifies the **placeholder color** 🌈 of the text field.
     /// - Parameter color: The placeholder color. 🎨
     /// - Returns: A phone number text field with updated placeholder color. 🚥🖍
@@ -64,7 +64,7 @@ public extension iPhoneNumberField {
             .numberPlaceholderColor(color)
             .countryCodePlaceholderColor(color)
     }
-    
+
     /// Modifies the **placeholder color** 🌈 of the text field.
     /// - Parameter color: The placeholder color. 🎨
     /// - Returns: A phone number text field with updated placeholder color. 🚥🖍
@@ -73,7 +73,7 @@ public extension iPhoneNumberField {
             .numberPlaceholderColor(color)
             .countryCodePlaceholderColor(color)
     }
-    
+
     /// Modifies the **placeholder color** 🌈 of the text field.
     /// - Parameter color: The placeholder color. 🎨
     /// - Returns: A phone number text field with updated number placeholder color. 🚥🖍
@@ -82,7 +82,7 @@ public extension iPhoneNumberField {
             .numberPlaceholderColor(color)
             .countryCodePlaceholderColor(color)
     }
-    
+
     /// Modifies the **number placeholder color** 🌈 of the text field.
     /// - Parameter color: The placeholder color. 🎨
     /// - Returns: A phone number text field with updated number placeholder color.
@@ -94,7 +94,7 @@ public extension iPhoneNumberField {
             return nilNumberPlaceholderColor()
         }
     }
-    
+
     /// Modifies the **number placeholder color** 🌈 of the text field.
     /// - Parameter color: The placeholder color. 🎨
     /// - Returns: A phone number text field with updated number placeholder color.
@@ -105,7 +105,7 @@ public extension iPhoneNumberField {
         view.numberPlaceholderColor = color
         return view
     }
-    
+
     /// Modifies the **number placeholder color** 🌈 of the text field.
     /// - Parameter color: The number placeholder color. 🎨
     /// - Returns: A phone number text field with updated number placeholder color.
@@ -118,7 +118,7 @@ public extension iPhoneNumberField {
             return nilNumberPlaceholderColor()
         }
     }
-    
+
     /// Modifies the **country code placeholder color** 🌈 of the text field.
     /// - Parameter color: The country code placeholder color 🎨
     /// - Returns: A phone number text field with updated country code placeholder color
@@ -130,7 +130,7 @@ public extension iPhoneNumberField {
             return nilCountryPlaceholderColor()
         }
     }
-    
+
     /// Modifies the **country code placeholder color** 🌈 of the text field.
     /// - Parameter color: The country code placeholder color 🎨
     /// - Returns: A phone number text field with updated country code placeholder color
@@ -141,7 +141,7 @@ public extension iPhoneNumberField {
         view.countryCodePlaceholderColor = color
         return view
     }
-    
+
     /// Modifies the **country code placeholder color** 🌈 of the text field.
     /// - Parameter color: The country code placeholder color 🎨
     /// - Returns: A phone number text field with updated country code placeholder color
@@ -154,7 +154,7 @@ public extension iPhoneNumberField {
             return nilCountryPlaceholderColor()
         }
     }
-    
+
     private func nilPlaceholderColor() -> Self {
         self
             .nilNumberPlaceholderColor()
@@ -170,7 +170,7 @@ public extension iPhoneNumberField {
         view.countryCodePlaceholderColor = nil
         return self
     }
-    
+
     /// Modifies the **text alignment** of a text field. ⬅️ ↔️ ➡️
     /// - Parameter alignment: The desired text alignment 👈👉
     /// - Returns: An updated text field using the desired text alignment ↩️↪️
@@ -186,7 +186,7 @@ public extension iPhoneNumberField {
         }
         return view
     }
-    
+
     /// Modifies the **clear-on-begin-editing** setting of a  text field. ❌▶️
     /// - Parameter shouldClear: Whether the text field should clear on editing beginning 📭🏁
     /// - Returns:  A text field with updated clear-on-begin-editing settings 🔁
@@ -195,7 +195,7 @@ public extension iPhoneNumberField {
         view.clearsOnBeginEditing = shouldClear
         return view
     }
-    
+
     /// Modifies the **clear-on-insertion** setting of a text field. 👆
     /// - Parameter shouldClear: Whether the text field should clear on insertion
     /// - Returns: A text field with updated clear-on-insertion settings
@@ -204,7 +204,7 @@ public extension iPhoneNumberField {
         view.clearsOnInsertion = shouldClear
         return view
     }
-    
+
     /// Modifies whether and when the text field **clear button** appears on the view. ⭕️ ❌
     /// - Parameter showsButton: Whether the clear button should be visible.
     /// - Returns: A text field with updated clear button settings.
@@ -213,7 +213,7 @@ public extension iPhoneNumberField {
         view.clearButtonMode = mode
         return view
     }
-    
+
     /// Modifies the style of the text field. ☑️
     /// - Parameter style: The text field style.
     /// - Returns: A text field with the updated style.
@@ -222,7 +222,7 @@ public extension iPhoneNumberField {
         view.borderStyle = style
         return view
     }
-    
+
     /// Modifies the maximum number of digits the text field allows. 🔟
     /// - Parameter max: The maximum number of digits in the text field.
     /// - Returns: A text field with the updated maximum digits settings.
@@ -231,7 +231,7 @@ public extension iPhoneNumberField {
         view.maxDigits = max
         return view
     }
-    
+
     /// Modifies whether the text field hides the country flag on the left. 🇦🇶
     /// - Parameter hidden: Whether the text field hides the flag.
     /// - Returns: A text field with the updated flag visibility.
@@ -240,7 +240,7 @@ public extension iPhoneNumberField {
         view.showFlag = !hidden
         return view
     }
-    
+
     /// Modifies whether the flag is selectable. 🇸🇮
     /// When set to `true`, tapping on the flag will pull up a sheet allowing the user to select a flag.
     /// - Parameter selectable: Whether the flag is selectable.
@@ -250,7 +250,7 @@ public extension iPhoneNumberField {
         view.selectableFlag = selectable
         return view
     }
-    
+
     /// Modifies whether the country code prefix should be hidden. ➕1️⃣
     /// - Parameter hidden: Whether the country code prefix should be hidden.
     /// - Returns: A text field with the updated prefix settings.
@@ -259,7 +259,7 @@ public extension iPhoneNumberField {
         view.previewPrefix = !hidden
         return view
     }
-    
+
     /// Modifies whether the country code prefix should be autofilled. ➕1️⃣
     /// - Parameter hidden: Whether the country code prefix should be hidden.
     /// - Returns: A text field with the updated prefix settings.
@@ -268,7 +268,7 @@ public extension iPhoneNumberField {
         view.autofillPrefix = autofill
         return view
     }
-    
+
     /// Modifies the default prefix of the number. ➕9️⃣8️⃣
     /// - Parameter region: The region that the textField uses to show the default number prefix. Defaulted to the device's current region.
     /// - Returns: A text field with the updated prefix settings.
@@ -278,51 +278,51 @@ public extension iPhoneNumberField {
         view.defaultRegion = region
         return view
     }
-    
+
     /// Modifies the function called when text editing **begins**. ▶️
     /// - Parameter action: The action to perform. If `action` is `nil`, the call has no effect.
     /// - Returns: An updated text field using the desired function called when text editing begins ➡️
-    func onEditingBegan(perform action: ((UIViewType) -> ())? = nil) -> Self {
+    func onEditingBegan(perform action: ((UIViewType) -> Void)? = nil) -> Self {
         var view = self
         if let action = action {
             view.onBeginEditingHandler = action
         }
         return view
     }
-    
+
     /// Modifies the function called when the user makes any **changes** to the text in the text field. 💬
     /// - Parameter action: The action to perform. If `action` is `nil`, the call has no effect.
     /// - Returns: An updated text field using the desired function called when the user makes any changes to the text in the text field 🔄
-    func onNumberChange(perform action: ((PhoneNumber?) -> ())? = nil) -> Self {
+    func onNumberChange(perform action: ((PhoneNumber?) -> Void)? = nil) -> Self {
         var view = self
         if let action = action {
             view.onPhoneNumberChangeHandler = action
         }
         return view
     }
-    
+
     /// Modifies the function called when the user makes any **changes** to the text in the text field. 💬
     /// - Parameter action: The action to perform. If `action` is `nil`, the call has no effect.
     /// - Returns: An updated text field using the desired function called when the user makes any changes to the text in the text field 🔄
-    func onEdit(perform action: ((UIViewType) -> ())? = nil) -> Self {
+    func onEdit(perform action: ((UIViewType) -> Void)? = nil) -> Self {
         var view = self
         if let action = action {
             view.onEditingChangeHandler = action
         }
         return view
     }
-    
+
     /// Modifies the function called when text editing **ends**. 🔚
     /// - Parameter action: The action to perform. If `action` is `nil`, the call has no effect.
     /// - Returns: An updated text field using the desired function called when text editing ends ✋
-    func onEditingEnded(perform action: ((UIViewType) -> ())? = nil) -> Self {
+    func onEditingEnded(perform action: ((UIViewType) -> Void)? = nil) -> Self {
         var view = self
         if let action = action {
             view.onEndEditingHandler = action
         }
         return view
     }
-    
+
     /// Modifies the function called when the user clears the text field. ❌
     /// - Parameter action: The action to perform. If `action` is `nil`, the call has no effect.
     /// - Returns: An updated text field using the desired function called when the user clears the text field.
@@ -333,7 +333,7 @@ public extension iPhoneNumberField {
         }
         return view
     }
-    
+
     /// Modifies the function called when the user presses return. ↪️
     /// - Parameter action: The action to perform. If `action` is `nil`, the call has no effect.
     /// - Returns: An updated text field using the desired function called when the user presses the return key.
@@ -344,7 +344,7 @@ public extension iPhoneNumberField {
         }
         return view
     }
-    
+
     /// Modifies whether the `text` binding is formatted as the user types.
     ///
     /// If `false`, the binding `String` will remain empty until a valid phone number is detected.
@@ -356,7 +356,7 @@ public extension iPhoneNumberField {
         view.formatted = formatted
         return view
     }
-    
+
     /// Our packages inherently voids the functionality of textContentType 🙃. As described by Apple 👩‍💻, "The textContentType property is designed to provide the keyboard with extra information about the semantic intent of the text document". However, in `iPhoneNumberField`'s case the semantic intent is always to write a phone number 😁☎
     /// - Parameter textContentType:
     /// - Returns: self

@@ -5,19 +5,19 @@ struct LifeScoresHistoryScreen: View {
     @State var initialTab: LifeScoreType = .daily
     @State var viewModel = ViewModel()
     @Environment(\.dismiss) private var dismiss: DismissAction
-    
+
     let tabBarItems = [
         TabBarItem(text: "Daily Habits"),
         TabBarItem(text: "Whole Life")
     ]
-    
+
     var body: some View {
         VStack {
             ZStack {
                 TabBar(selectedTab: $viewModel.selectedTab, tabBarItems: tabBarItems)
                     .tint(Color.blue)
             }
-            
+
             TabView(selection: $viewModel.selectedTab) {
                 DailyLifeScoresHistoryView()
                     .tag(tabBarItems[0])
@@ -30,7 +30,7 @@ struct LifeScoresHistoryScreen: View {
             }
             .onChange(of: viewModel.selectedTab, viewModel.updateFilters)
             .tabViewStyle(.page(indexDisplayMode: .never))
-            
+
             Spacer()
         }
         .environment(viewModel)
@@ -39,7 +39,7 @@ struct LifeScoresHistoryScreen: View {
         }
         .track("LifeScores History")
     }
-    
+
     private func initializeSelectedTab() {
         switch initialTab {
         case .daily:

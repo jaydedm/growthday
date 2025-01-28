@@ -8,7 +8,7 @@ struct EventCard: View {
     var width: CGFloat?
     var parentId: String?
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    @State var eventRSPV: EventRsvp? = nil
+    @State var eventRSPV: EventRsvp?
     @State var isRSVPLoading: Bool = true
     @State private var liveState: EntityLiveState?
     @State private var socialProofModel = SocialProofModel()
@@ -30,7 +30,7 @@ struct EventCard: View {
             if let url = item.imageUrl {
                 ZStack {
                     NavigationLink(value: LearnStackNavigationPath.eventDetail(eventId: item.id)) {
-                        VStack(alignment: .leading){
+                        VStack(alignment: .leading) {
                             eventHeader(url: url)
                             eventDetails
                                 .padding(.horizontal, 8)
@@ -104,7 +104,7 @@ struct EventCard: View {
                 .typography(.heading5)
                 .foregroundColor(.textPrimary)
                 .multilineTextAlignment(.leading)
-          
+
             Text("\(socialProofModel.socialProof?.rsvpCount ?? 0) attending")
                 .typography(.body)
                 .foregroundColor(.textPrimary)

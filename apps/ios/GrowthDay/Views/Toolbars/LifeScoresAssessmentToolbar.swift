@@ -2,7 +2,7 @@ import SwiftUI
 
 extension Toolbars {
     @ToolbarContentBuilder
-    static func lifeScoresAssessmentToolbar(dismiss: DismissAction)-> some ToolbarContent {
+    static func lifeScoresAssessmentToolbar(dismiss: DismissAction) -> some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             Button(action: { dismiss() }) {
                 Image(systemName: "xmark")

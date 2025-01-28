@@ -6,7 +6,7 @@ import OSLog
 
 struct DatadogService {
     static let logger = Logger(subsystem: "DataDog", category: "Observability")
-    
+
     static func configure() {
         logger.info("DataDogService configuration started")
         let appId = StatsigService.store(for: .datadogApplicationId, defaultValue: "")
@@ -20,7 +20,7 @@ struct DatadogService {
             ),
             trackingConsent: .granted
         )
-        
+
         CrashReporting.enable()
 
         RUM.enable(
@@ -30,10 +30,10 @@ struct DatadogService {
                 urlSessionTracking: RUM.Configuration.URLSessionTracking()
             )
         )
-        
+
         logger.info("DataDogService configuration complete")
     }
-    
+
     static func identify(_ user: User) {
         Datadog.setUserInfo(id: user.userId, email: user.email)
     }

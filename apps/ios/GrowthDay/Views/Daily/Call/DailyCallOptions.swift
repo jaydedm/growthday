@@ -23,7 +23,6 @@ struct DailyCallOptions: View {
         .padding()
     }
 
-
     @ViewBuilder
     private func shareButton(shareUrl: String) -> some View {
         ShareLink(item: URL(string: shareUrl)!,
@@ -86,7 +85,6 @@ struct DailyCallOptions: View {
         .padding()
     }
 
-
     @ViewBuilder
     private func actionButton(title: String, systemImage: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
@@ -104,5 +102,3 @@ struct DailyCallOptions: View {
     }
 
 }
-
-

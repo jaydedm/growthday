@@ -6,7 +6,7 @@ extension Date {
     func startOfDayUTC() -> Date {
         return Calendar.current.startOfDay(for: self)
     }
-    
+
     func formatted(as format: String) -> String {
         let formatter = DateFormatter()
         formatter.dateFormat =  format
@@ -19,26 +19,25 @@ extension Date {
         return formatter.string(from: self)
     }
 
-
     func formattedAsMMMYYYY() -> String {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "MMM, yyyy"
 
         return dateFormatter.string(from: self)
     }
-    
+
     func formattedAsDDMMYYYY() -> String {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "dd-MM-YYYY"
         return dateFormatter.string(from: self)
     }
-    
+
     var formattedAsYYYYMMDD: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
         return formatter.string(from: self)
     }
-    
+
     func formattedAsYYYYMM() -> String {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM"
@@ -66,7 +65,7 @@ extension Temporal.Date {
         formatter.dateFormat = "dd-MM-YYYY"
         return formatter.string(from: self.foundationDate)
     }
-    
+
     private var foundationDate: Date {
         let isoDateFormatter = ISO8601DateFormatter()
         isoDateFormatter.formatOptions = [.withFullDate]
@@ -89,7 +88,7 @@ extension Temporal.DateTime {
         formatter.dateFormat = "yyyy"
         return formatter.string(from: self.foundationDate)
     }
-    
+
     var formattedAsMMMDDYYYY: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMM dd, yyyy"
@@ -104,4 +103,3 @@ extension DateFormatter {
         return formatter
     }()
 }
-

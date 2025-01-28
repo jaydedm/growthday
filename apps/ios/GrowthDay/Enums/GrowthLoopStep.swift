@@ -4,7 +4,7 @@ enum GrowthLoopStep: CaseIterable {
     case checklist
     case featuredVideo
     case evening
-    
+
     init(from order: Int) {
         switch order {
         case 1: self = .dailyFire
@@ -15,7 +15,7 @@ enum GrowthLoopStep: CaseIterable {
         default: fatalError("Invalid order: \(order)")
         }
     }
-    
+
     var order: Int {
         switch self {
         case .dailyFire: return 1
@@ -25,7 +25,7 @@ enum GrowthLoopStep: CaseIterable {
         case .evening: return 5
         }
     }
-    
+
     var analyticsEventName: String {
         switch self {
         case .dailyFire:

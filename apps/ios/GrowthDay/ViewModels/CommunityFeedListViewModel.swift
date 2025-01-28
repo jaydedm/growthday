@@ -7,7 +7,7 @@ class CommunityFeedListViewModel {
     var isLoading: Bool = true
     var isLoadingMore: Bool = false
     var query: String = ""
-    var owner: String? = nil
+    var owner: String?
     var isNavigating: Bool = false
 
     @ObservationIgnored
@@ -17,25 +17,25 @@ class CommunityFeedListViewModel {
     @ObservationIgnored
     var hasMoreData: Bool = true
     @ObservationIgnored
-    private var nextToken: String? = nil
+    private var nextToken: String?
     var selfPublicProfileId = ""
-    
+
     @ObservationIgnored
-    private var currentTask: Task<Void, Never>? = nil
-    
+    private var currentTask: Task<Void, Never>?
+
     private func resetState() {
         communityItem = []
         hasMoreData = true
         isLoading = true
         nextToken = nil
     }
-    
+
     func search(selfPublicProfileId: String) async {
         self.selfPublicProfileId = selfPublicProfileId
         resetState()
         await loadCommunityItems()
     }
-    
+
     func loadCommunityItems() async {
         guard !isFetching, hasMoreData else { return }
 
@@ -82,14 +82,14 @@ class CommunityFeedListViewModel {
             }
         }
     }
-    
+
     func cancelCurrentTask() {
         currentTask?.cancel()
         currentTask = nil
     }
-    
+
     func like(item: CommunityItem) async -> CommentLike? {
-        
+
         if let response = await GrowthDayAPI.mutate(
             request: .createCommentLike(userProfileId: selfPublicProfileId, commentId: item.id, threadId: item.parentId ?? item.id)
         ) {
@@ -100,10 +100,9 @@ class CommunityFeedListViewModel {
         }
         return nil
     }
-    
-    
+
     func unlike(id: String, item: CommunityItem) async {
-        
+
         if let response = await GrowthDayAPI.mutate(
             request: .deleteCommentLike(id: id)
         ) {
@@ -112,20 +111,19 @@ class CommunityFeedListViewModel {
             }
         }
     }
-    
-    
+
     func deleteCommentImage(item: CommunityItem) async {
         guard communityItem.firstIndex(where: { $0.commentId == item.commentId }) != nil else { return }
-        
-        if let cdnId = item.images?[0]?.cdnId{
+
+        if let cdnId = item.images?[0]?.cdnId {
             await GrowthDayAPI.mutate(request: .deleteCdnImage(id: cdnId))
         }
         var updatedItem = item
         updatedItem.images = nil
         await editComment(item: updatedItem)
-        
+
     }
-    
+
     func editComment(item: CommunityItem) async {
         if let response = await GrowthDayAPI.mutate(
             request: .updateComment(id: item.commentId, content: item.content ?? "", imageInputs: item.images )
@@ -133,30 +131,30 @@ class CommunityFeedListViewModel {
             if let index = communityItem.firstIndex(where: { $0.commentId == item.commentId }) {
                 communityItem[index].content = response.content
                 communityItem[index].images = response.images
-                
+
             }
         }
     }
-    
+
     func deleteComment(id: String) async {
         guard let index = communityItem.firstIndex(where: { $0.commentId == id }) else { return }
-        
+
         let response = await GrowthDayAPI.mutate(
             request: .deleteComment(id: id)
         )
-        
+
         communityItem.remove(atOffsets: [index])
     }
-    
+
     func navigateToEntity(entityId: String?, player: MediaPlayerModel) async {
         guard let entityId else { return }
-        
+
         guard let entity = await GrowthDayAPI.query(request: .getEntity(id: entityId)) else { return }
         await MainActor.run {
             isNavigating = true
         }
         let context = SearchContext(player: player)
-        
+
         switch entity.entityType {
         case .replay:
             let replay = Replay(from: entity)
@@ -174,13 +172,13 @@ class CommunityFeedListViewModel {
                    .first(where: { $0.order == GrowthLoopStep.dailyFire.order }),
                let id = dailyFireCard.entityId,
                let dailyFire = await GrowthDayAPI.query(request: .getDailyFire(id: id)) {
-                
+
                 await dailyFire.action(context: context)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                    player.mode = .portrait
                 }
-              
-            }else{
+
+            } else {
                 if let url = URL(string: "\(ShareUrls.app_scheme_url)dailyfire"), await UIApplication.shared.canOpenURL(url) {
                     await UIApplication.shared.open(url, options: [:], completionHandler: nil)
                 }
@@ -202,12 +200,11 @@ class CommunityFeedListViewModel {
             isNavigating = false
         }
     }
-    
+
 }
 
-
-extension CommunityItem: Identifiable{
-    public var id:  String  {self.commentId}
+extension CommunityItem: Identifiable {
+    public var id: String {self.commentId}
 }
 
 extension CommunityItem: Equatable {
@@ -219,4 +216,3 @@ extension CommunityItem: Equatable {
         lhs.content == rhs.content
     }
 }
-

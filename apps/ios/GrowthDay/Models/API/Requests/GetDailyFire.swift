@@ -36,7 +36,7 @@ extension GraphQLRequest {
               }
           """
         }
-        
+
         return GraphQLRequest<DailyFire>(
             document: document,
             variables: ["id": id],

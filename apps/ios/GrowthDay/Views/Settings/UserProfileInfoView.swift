@@ -6,7 +6,7 @@ struct UserProfileInfoView: View {
     var body: some View {
         Section {
             NavigationLink(
-                destination: UserProfileView()){
+                destination: UserProfileView()) {
                     HStack {
                         if let userProfile = userProfileViewModel.userProfile {
                             AvatarView(

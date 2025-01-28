@@ -1,6 +1,5 @@
 import SwiftUI
 
-
 struct GridLayoutView: View {
     @Environment(DailyParticipantViewModel.self) private var model
     @Binding var isParticipantListPresented: Bool
@@ -16,7 +15,7 @@ struct GridLayoutView: View {
         }
         .animation(animation)
     }
-    
+
 }
 
 // Struct to represent grid layout properties based on the participant count

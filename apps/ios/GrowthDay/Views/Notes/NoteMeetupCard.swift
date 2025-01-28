@@ -10,8 +10,7 @@ struct NoteMeetupCard: View {
     @State private var meetup: Meetup?
     @State private var isLoading: Bool = true
     @State private var image: URL?
-    
-    
+
     var body: some View {
         NavigationLink(destination: MeetupScreen(meetupId: note.parentId)) {
             VStack(alignment: .leading) {
@@ -34,7 +33,7 @@ struct NoteMeetupCard: View {
                                     .cornerRadius(8)
                                     .padding(.trailing, 4)
                             }
-                            
+
                             VStack(alignment: .leading) {
                                 HStack {
                                     Text("MEETUP")
@@ -43,7 +42,7 @@ struct NoteMeetupCard: View {
                                         .foregroundColor(Color(.systemGray))
                                         .background(Color(.systemGray6))
                                         .cornerRadius(2)
-                                    
+
                                     if showPin {
                                         Spacer()
                                         if note.pinnedState == .pinned {
@@ -58,13 +57,13 @@ struct NoteMeetupCard: View {
                                     Text(meetup.title)
                                         .typography(.subHeading1)
                                         .foregroundColor(.textPrimary)
-                                    if showChevron{
+                                    if showChevron {
                                         Image(systemName: "chevron.right")
                                             .fontWeight(.medium)
                                     }
                                 }
                                 .padding(.bottom, 0.5)
-                                
+
                             }
                             Spacer()
                         }
@@ -76,11 +75,10 @@ struct NoteMeetupCard: View {
             .onFirstAppear {
                 fetchMeetup()
             }
-            
+
         }
     }
-    
-    
+
     private func fetchMeetup() {
         Task {
             if let meetup = await GrowthDayAPI.query(request: .getMeetup(id: note.parentId)) {
@@ -90,7 +88,7 @@ struct NoteMeetupCard: View {
                         self.image = URL(string: image)
                     }
                     self.isLoading = false
-                    
+
                 }
             } else {
                 DispatchQueue.main.async {
@@ -99,10 +97,5 @@ struct NoteMeetupCard: View {
             }
         }
     }
-    
-    
-    
-    
+
 }
-
-

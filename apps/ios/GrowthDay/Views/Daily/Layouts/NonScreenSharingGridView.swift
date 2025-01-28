@@ -6,19 +6,19 @@ struct NonScreenSharingGridView: View {
     @Binding var isParticipantListPresented: Bool
 
     private let animation: Animation = .default
-    var showPortraitTile: Bool  { model.participantsCount == 2 }
-    
+    var showPortraitTile: Bool { model.participantsCount == 2 }
+
     var body: some View {
         Group {
             let grid = calculateGrid()
-            
+
             ZStack {
                 gridContent(grid)
-                
+
                 if model.participantsCount > DailyVisibleParticipantlimit.nonScreenSharing {
-                    CallOtherParticipantsChip(count:  model.participantsCount - DailyVisibleParticipantlimit.nonScreenSharing, isParticipantListPresented: $isParticipantListPresented)
+                    CallOtherParticipantsChip(count: model.participantsCount - DailyVisibleParticipantlimit.nonScreenSharing, isParticipantListPresented: $isParticipantListPresented)
                 }
-                
+
                 if grid.shouldOverlayLocalParticipant {
                     overlayLocalParticipant()
                 }
@@ -27,7 +27,7 @@ struct NonScreenSharingGridView: View {
         }
         .background(Color(.systemBackground))
     }
-    
+
     @ViewBuilder
     private func gridContent(_ grid: GridProperties) -> some View {
         VStack(spacing: 8) {
@@ -35,20 +35,20 @@ struct NonScreenSharingGridView: View {
                 HStack(spacing: 8) {
                     ForEach(0 ..< grid.columnCount, id: \.self) { column in
                         let index = (row * grid.columnCount) + column
-                        
+
                         if model.participantsCount == 1 {
                             // Only Local Participant
                             ParticipantView(participant: model.localParticipant)
                                 .transition(.opacity.animation(animation))
                                 .aspectRatio(9 / 16, contentMode: .fit)
                                 .matchedGeometryEffect(id: model.localParticipant.id, in: namespace, properties: .size)
-                            
+
                         } else if index < model.visibleParticipants.count {
                             // Visible Participants
                             if let participant = model.visibleParticipants[index] {
                                 ParticipantView(participant: participant, showPortraitTile: showPortraitTile)
                                     .transition(.opacity.animation(animation))
-                                    .aspectRatio(showPortraitTile ? 9 / 16 : 1 , contentMode: .fit)
+                                    .aspectRatio(showPortraitTile ? 9 / 16 : 1, contentMode: .fit)
                                     .matchedGeometryEffect(id: participant.id, in: namespace, properties: .size)
                             }
                         } else if row == grid.rowCount - 1 && column == grid.columnCount - 1 && !grid.shouldOverlayLocalParticipant {
@@ -63,17 +63,15 @@ struct NonScreenSharingGridView: View {
             }
         }
     }
-    
-    
-    
+
     @ViewBuilder
     private func overlayLocalParticipant() -> some View {
         VStack {
             Spacer()
-            
+
             HStack {
                 Spacer()
-                
+
                 ParticipantView(participant: model.localParticipant, shouldShowName: false)
                     .aspectRatio(9 / 16, contentMode: .fit)
                     .frame(minHeight: 160, maxHeight: 200)
@@ -85,11 +83,11 @@ struct NonScreenSharingGridView: View {
             .padding([.bottom, .trailing], 16)
         }
     }
-    
+
     // MARK: - Grid Layout Calculation
     private func calculateGrid() -> GridProperties {
         let participantsCount = model.participantsCount
-        
+
         switch participantsCount {
         case 1:
             return GridProperties(rowCount: 1, columnCount: 1, shouldOverlayLocalParticipant: false)
@@ -106,4 +104,3 @@ struct NonScreenSharingGridView: View {
         }
     }
 }
-

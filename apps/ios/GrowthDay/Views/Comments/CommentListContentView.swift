@@ -3,24 +3,24 @@ import Amplify
 
 struct CommentListContentView: View {
     @Environment(CommentListViewModel.self) var commentModel
-    
+
     let parentComment: CommentItem?
     let showImagePicker: Bool
     let openReplyInSheet: Bool
-    
+
     @Binding var selectedCommentForReply: CommentItem?
     @Binding var selectedCommentForEdit: CommentItem?
     @Binding var editedCommentText: String
-    
+
     @Binding var isUserAtBottom: Bool
     @Binding var isLoadingOlderComments: Bool
     @Binding var scrollPositionID: String?
-    
+
     let defaultScrollAnchor: UnitPoint
-    
+
     var body: some View {
         ScrollView {
-            if isLoadingOlderComments{
+            if isLoadingOlderComments {
                 ProgressView()
             }
             if let parentComment {
@@ -32,7 +32,7 @@ struct CommentListContentView: View {
                 )
                 .padding(.leading, 8)
             }
-            
+
             LazyVStack(spacing: 0) {
                 ForEach(commentModel.list, id: \.id) { comment in
                     CommentItemView(
@@ -56,7 +56,7 @@ struct CommentListContentView: View {
                         })
                     }
                 }
-                
+
                 VStack {}
                     .id("bottom")
                     .frame(height: 8)
@@ -84,7 +84,7 @@ struct CommentListContentView: View {
         .defaultScrollAnchor(defaultScrollAnchor)
         .scrollPosition(id: $scrollPositionID)
     }
-    
+
     private func onCommentAppear(_ comment: CommentItem) {
         if let index = commentModel.list.firstIndex(of: comment) {
             if index == 2 || (commentModel.list.count < 3 && index == 0) {
@@ -92,22 +92,22 @@ struct CommentListContentView: View {
             }
         }
     }
-    
+
     private func loadOlderComments() {
         guard !isLoadingOlderComments,
               !commentModel.list.isEmpty,
               !isUserAtBottom
         else { return }
-        
+
         isLoadingOlderComments = true
         scrollPositionID = commentModel.list.first?.id
-        
+
         Task {
             await commentModel.loadMoreComments()
             isLoadingOlderComments = false
         }
     }
-    
+
     private func scrollToBottom() {
         if let last = commentModel.list.last {
             scrollPositionID = last.id

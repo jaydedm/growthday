@@ -15,7 +15,7 @@ public struct DailyCallClientProperty<T>: Equatable, Hashable {
     let metatype: T.Type
 }
 
-extension DailyCallClientProperty where T == Optional<URL> {
+extension DailyCallClientProperty where T == URL? {
     /// The ``URL`` for the current call.
     public static let url = DailyCallClientProperty(metatype: Optional<URL>.self)
 }
@@ -34,4 +34,3 @@ extension DailyCallClientProperty where T == DailyCallMicrophone {
     /// The state of the microphone for this device.
     public static let microphone = DailyCallClientProperty(metatype: DailyCallMicrophone.self)
 }
-

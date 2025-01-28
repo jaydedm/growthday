@@ -15,7 +15,7 @@ struct SearchCard: View {
     func handlePress() async {
         dismissKeyboard()
         let context = SearchContext(player: player)
-        
+
         if await shouldShowOneTimePurchasePaywall() {
             let contentId = item.rootEntityId != nil ? item.rootEntityId! : item.id
             await RevenueCatService.setAttributes(["content_id": contentId])
@@ -54,7 +54,7 @@ struct SearchCard: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private func cardContent(url: URL, title: String) -> some View {
         ZStack {
@@ -67,31 +67,31 @@ struct SearchCard: View {
                 .frame(width: 160, height: 90)
                 .clipShape(RoundedRectangle(cornerRadius: 8))
         }
-        
+
         Text(title)
             .typography(.heading6)
     }
-    
+
     private func shouldShowUltraPaywall() async -> Bool {
         var hasValidEntitlement = false
         var itemRequiresUltraEntitlement = false
-        
+
         if let entitlements = item.requiredEntitlements?.compactMap({ Entitlement(rawValue: $0 ?? "") }) {
             hasValidEntitlement = await RevenueCatService.hasValidEntitlement(entitlements)
             itemRequiresUltraEntitlement = entitlements.contains(.ultra)
         }
-        
+
         return !hasValidEntitlement && itemRequiresUltraEntitlement
     }
-    
+
     private func shouldShowOneTimePurchasePaywall() async -> Bool {
         guard let entitlements = item.requiredEntitlements?.compactMap({ Entitlement(rawValue: $0 ?? "") }) else { return false }
         let hasValidEntitlement = await RevenueCatService.hasValidEntitlement(entitlements)
         let hasOneTimeOffer = await RevenueCatService.hasOneTimeOffer(entitlements)
-        
+
         return !hasValidEntitlement && hasOneTimeOffer
     }
-    
+
     private func showPaywall() async {
         if let offering = await RevenueCatService.currentOffering(for: .searchCard) {
             currentOffering = offering

@@ -2,13 +2,13 @@ import SwiftUI
 
 struct PlayerCurrentTime: View {
     var currentTime: String
-    
+
     var body: some View {
         HStack(spacing: 4) {
             Circle()
                 .fill(Color.orange)
                 .frame(width: 8, height: 8)
-            
+
             Text(currentTime)
                 .foregroundColor(.white)
                 .typography(.caption)

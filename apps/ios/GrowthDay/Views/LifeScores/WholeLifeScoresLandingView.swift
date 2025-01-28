@@ -6,12 +6,12 @@ struct WholeLifesScoresLandingView: View {
     @State private var numberOfScores: Int = 0
     @State var chartData: [ChartData] = []
     @Environment(LifeScoresLandingViewModel.self) private var viewModel
-    
+
     var body: some View {
         ZStack {
             ScrollView {
                 Spacer(minLength: 24)
-                
+
                 NavigationLink(destination: { LifeScoresHistoryScreen(initialTab: .monthly) }) {
                     LifeScoresProgressView(
                         progress: $progress,
@@ -19,9 +19,9 @@ struct WholeLifesScoresLandingView: View {
                         numberOfScores: $numberOfScores
                     )
                 }
-                
+
                 Spacer(minLength: 32)
-                 
+
                  LifeScoreChart(
                      data: $chartData
                  )
@@ -29,10 +29,10 @@ struct WholeLifesScoresLandingView: View {
                  .frame(minHeight: 160)
             }
             .padding([.leading, .trailing], 16)
-            
+
             VStack {
                 Spacer()
-                
+
                 Button("Take Assessment") {
                     isTakingLifeScoreAssessment = true
                 }
@@ -51,7 +51,7 @@ struct WholeLifesScoresLandingView: View {
             }
         }
     }
-    
+
     private func refreshLifeScores() {
         Task {
             if !isTakingLifeScoreAssessment {
@@ -59,15 +59,15 @@ struct WholeLifesScoresLandingView: View {
             }
         }
     }
-    
+
     private func updateMonthlyScoresData() {
         numberOfScores = viewModel.monthlyScores.count
-        
+
         progress = viewModel.getAverage(
             scores: viewModel.monthlyScores.map { $0.averageScorePercentage },
             maxScore: viewModel.monthlyScores.count * 100
         )
-        
+
         chartData = viewModel.monthlyScores.map {
             ChartData(
                 date: $0.createdAt.foundationDate,
@@ -76,4 +76,3 @@ struct WholeLifesScoresLandingView: View {
         }
     }
 }
-

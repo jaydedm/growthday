@@ -20,7 +20,7 @@ final class DailyCallViewModel {
 
     private(set) var isJoining: Bool = false
 
-    init(manager: DailyCallManageable, entity: Entity? = nil,  meetup: Meetup? = nil, roomURL: URL? = nil, token: String = "", duration: Int = 0, isHost: Bool = false, shareUrl: String? = nil) {
+    init(manager: DailyCallManageable, entity: Entity? = nil, meetup: Meetup? = nil, roomURL: URL? = nil, token: String = "", duration: Int = 0, isHost: Bool = false, shareUrl: String? = nil) {
         self.manager = manager
         self.isInCall = [.joining, .joined].contains(manager.callState)
         self.participantsCount = manager.participants.count

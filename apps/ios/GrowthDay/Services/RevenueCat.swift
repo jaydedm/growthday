@@ -4,74 +4,74 @@ import RevenueCat
 import Swift
 import OSLog
 
-@Observable 
+@Observable
 class RevenueCatService {
     static let shared = RevenueCatService()
     static var isConfigured = false
 
     static let logger = Logger(subsystem: "RevenueCat Service", category: "Payments")
-    
+
     static func signIn(_ user: User) async {
-        let _ = try? await Purchases.shared.logIn(user.userId!)
+        _ = try? await Purchases.shared.logIn(user.userId!)
         if let firstName = user.firstName, let lastName = user.lastName {
             let name = "\(firstName) \(lastName)"
             Purchases.shared.attribution.setDisplayName(name)
         }
-        
+
         if let email = user.email {
             Purchases.shared.attribution.setEmail(email)
         }
-        
+
         if let phoneNumber = user.phoneNumber {
             Purchases.shared.attribution.setPhoneNumber(phoneNumber)
         }
     }
-    
+
     static func signOut() {
         Task {
             try? await Purchases.shared.logOut()
         }
     }
-    
+
     static func configure() {
         logger.info("RevenueCatService configuration started")
         let APIKey = StatsigService.store(for: .revenueCatApiKey, defaultValue: "")
-        
+
         Purchases.logLevel = .error
         isConfigured = !APIKey.isEmpty
         Purchases.configure(withAPIKey: APIKey)
         logger.info("RevenueCatService configuration complete")
     }
-    
+
     static func hasValidEntitlement(_ entitlements: [Entitlement], cachePolicy: CacheFetchPolicy = .notStaleCachedOrFetched) async -> Bool {
         guard entitlements != [] else { return true }
         do {
             let customerInfo = try await Purchases.shared.customerInfo(fetchPolicy: cachePolicy)
             let requiredEntitlements = Set(entitlements.map { $0.rawValue })
             let activeEntitlements = customerInfo.entitlements.active.keys
-            
-            let _hasValidEntitlement = Set(activeEntitlements).intersection(requiredEntitlements).count > 0
+
+            let _hasValidEntitlement = !Set(activeEntitlements).intersection(requiredEntitlements).isEmpty
             logger.info("Entitlement check complete - hasEntitlement: \(_hasValidEntitlement), allActiveEntitlements: \(activeEntitlements)")
             return _hasValidEntitlement
         } catch let error {
             logger.error("Error checking entitlements: \(error.localizedDescription)")
         }
-        
+
         return false
     }
-    
+
     static func hasOneTimeOffer(_ entitlements: [Entitlement]) async -> Bool {
         guard entitlements != [] else { return false }
-        
+
         let oneTimeOffers = entitlements.first(where: { Entitlement.oneTimeOffers.contains($0) })
-        
+
         if oneTimeOffers != nil {
             return true
         }
-        
+
         return false
     }
-    
+
     static func currentOffering(for placement: OfferPlacement = .onboarding) async -> RevenueCat.Offering? {
         do {
             let offerings = try await Purchases.shared.offerings()
@@ -80,10 +80,10 @@ class RevenueCatService {
         } catch let error {
             logger.error("Error fetching the current offering: \(error.localizedDescription)")
         }
-        
+
         return nil
     }
-    
+
     static func getOffering(by identifier: String) async -> RevenueCat.Offering? {
         do {
             let offerings = try await Purchases.shared.offerings()
@@ -91,30 +91,30 @@ class RevenueCatService {
         } catch let error {
             logger.error("Error fetching the current offering: \(error.localizedDescription)")
         }
-        
+
         return nil
     }
-    
+
     static var customerInfo: CustomerInfo? {
         Purchases.shared.cachedCustomerInfo
     }
-    
+
     static func customerInfo(_ fetchPolicy: CacheFetchPolicy = .notStaleCachedOrFetched) async -> CustomerInfo? {
         do {
             return try await Purchases.shared.customerInfo(fetchPolicy: fetchPolicy)
         } catch let error {
             logger.error("Error fetching customer info: \(error.localizedDescription)")
         }
-        
+
         return nil
     }
-  
-    static func setAttributes(_ attributes: [String:String]) async {
+
+    static func setAttributes(_ attributes: [String: String]) async {
         Purchases.shared.attribution.setAttributes(attributes)
-        let _ = try? await Purchases.shared.syncAttributesAndOfferingsIfNeeded()
+        _ = try? await Purchases.shared.syncAttributesAndOfferingsIfNeeded()
         logger.info("Setting attributes complete: \(attributes)")
     }
-    
+
     static func product(by id: String) async -> StoreProduct? {
         await Purchases.shared.products([id]).first
     }
@@ -166,23 +166,23 @@ enum Entitlement: String, CaseIterable {
     case nySuccessAccelerator = "02_NY_SUCCESS_ACCELERATOR"
     case performanceEdge = "02_PERFORMANCE_EDGE"
     case none
-    
+
     static var baseSubscription: [Entitlement] {
         [.starter, .pro, .mastery]
     }
-    
+
     static var chpcOrUltra: [Entitlement] {
         [.chpcActive, .chpcNew, .ultra]
     }
-    
+
     static var mediaPlayback: [Entitlement] {
         [.pro, .mastery]
     }
-    
+
     static var oneTimeOffers: [Entitlement] {
         [.nySuccessAccelerator, .selfDisciplineMasteryCollection, .performanceEdge]
     }
-    
+
     var displayName: String {
         switch self {
             case .starter: "Starter"

@@ -3,7 +3,7 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    
+
     static func getChecklistBy(date: Date) async -> GraphQLRequest<Checklist?> {
         let owner = await AuthSessionModel.getCurrentUser()?.userId ?? ""
         let dateString = date.toYearMonthDay()
@@ -27,7 +27,7 @@ extension GraphQLRequest {
                 }
             }
             """
-        
+
         return GraphQLRequest<Checklist?>(
             document: document,
             variables: ["owner": owner, "date": dateString],
@@ -36,8 +36,8 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
-    static func listRecurringItemsBy(frequency: ItemFrequency, nextToken: String?) async -> GraphQLRequest<Items<ChecklistItem>>{
+
+    static func listRecurringItemsBy(frequency: ItemFrequency, nextToken: String?) async -> GraphQLRequest<Items<ChecklistItem>> {
         let owner = await AuthSessionModel.getCurrentUser()?.userId ?? ""
         let operationName = "listChecklistItemByOwnerAndFrequencyAndWeekday"
         let frequencyString = frequency.rawValue
@@ -63,16 +63,16 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<Items<ChecklistItem>>(
             document: document,
-            variables: ["nextToken" : nextToken as Any],
+            variables: ["nextToken": nextToken as Any],
             responseType: Items<ChecklistItem>.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listNonRecurringItemsBy(date: Date) async -> GraphQLRequest<Items<ChecklistItem>> {
         let owner = await AuthSessionModel.getCurrentUser()?.userId ?? ""
         let operationName = "listChecklistItemByOwnerAndDate"
@@ -99,7 +99,7 @@ extension GraphQLRequest {
                 }
             }
         """
-        
+
         return GraphQLRequest<Items<ChecklistItem>>(
             document: document,
             responseType: Items<ChecklistItem>.self,
@@ -107,7 +107,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func update(checklistItem: ChecklistItem) -> GraphQLRequest<ChecklistItem>? {
         let operationName = "updateChecklistItem"
         var document: String {
@@ -125,9 +125,9 @@ extension GraphQLRequest {
             }
             """
         }
-        
-        var jsonObject: Any? = nil
-        
+
+        var jsonObject: Any?
+
         do {
             let data = try JSONEncoder().encode(UpdateChecklistItemInput(from: checklistItem))
             jsonObject = try JSONSerialization.jsonObject(with: data, options: [])
@@ -135,7 +135,7 @@ extension GraphQLRequest {
             print("Unexpected error in ChecklistRequests.update ChecklistItem: \(error.localizedDescription)")
             return nil
         }
-        
+
         return GraphQLRequest<ChecklistItem>(
             document: document,
             variables: ["input": jsonObject as Any],
@@ -144,7 +144,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func update(checklist: Checklist) -> GraphQLRequest<Checklist>? {
         let operationName = "updateChecklist"
         var document: String {
@@ -165,9 +165,9 @@ extension GraphQLRequest {
             }
             """
         }
-        
-        var jsonObject: Any? = nil
-        
+
+        var jsonObject: Any?
+
         do {
             let data = try JSONEncoder().encode(UpdateChecklistInput(from: checklist))
             jsonObject = try JSONSerialization.jsonObject(with: data, options: [])
@@ -175,10 +175,10 @@ extension GraphQLRequest {
             print("Unexpected error in ChecklistRequests.update Checklist: \(error.localizedDescription)")
             return nil
         }
-        
+
         return GraphQLRequest<Checklist>(
             document: document,
-            variables: ["input" : jsonObject as Any],
+            variables: ["input": jsonObject as Any],
             responseType: Checklist.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
@@ -193,7 +193,7 @@ struct UpdateChecklistItemInput: Encodable {
     let id: String
     var title: String
     var weekday: DayOfWeek
-    
+
     init(from checkListItem: ChecklistItem) {
         self.date = checkListItem.date
         self.endDate = checkListItem.endDate
@@ -210,7 +210,7 @@ struct UpdateChecklistInput: Encodable {
     let date: String
     var items: [ItemCompletion?]?
     let owner: String
-    
+
     init(from checklist: Checklist) {
         self.completed = checklist.completed
         self.started = checklist.started

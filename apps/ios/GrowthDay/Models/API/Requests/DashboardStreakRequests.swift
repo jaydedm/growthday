@@ -19,7 +19,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<List<DashboardStreak>>(
             document: document,
             variables: ["owner": owner!],
@@ -28,7 +28,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listDashboardStreaks(lastActiveDate: String) async -> GraphQLRequest<List<DashboardStreak>> {
         let owner = await AuthSessionModel.getCurrentUser()?.userId
         let document = """
@@ -45,7 +45,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<List<DashboardStreak>>(
             document: document,
             variables: ["lastActiveDate": lastActiveDate, "owner": owner!],
@@ -55,5 +55,3 @@ extension GraphQLRequest {
         )
     }
 }
-
-

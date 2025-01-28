@@ -6,7 +6,7 @@ import UserNotifications
 
 @Observable
 class BrazeService {
-    static var shared: Braze? = nil
+    static var shared: Braze?
     static let logger = Logger(subsystem: "Braze Service", category: "Vendors")
 
     @MainActor
@@ -14,7 +14,7 @@ class BrazeService {
         let environment = AppEnvironment.load()
         var apiKey: String = "c7ccd743-01f8-4fc5-9046-0a9c1656d9d4"
         var endpoint: String = "sdk.iad-07.braze.com"
-        
+
         if environment == .dev {
             apiKey = "a31ec993-2737-4970-a4f6-c0fe181f389a"
             endpoint = "sdk.iad-07.braze.com"
@@ -59,7 +59,7 @@ class BrazeService {
 
         // Request notification permissions
         let authorizationOptions: UNAuthorizationOptions = [
-            .alert, .sound, .badge,
+            .alert, .sound, .badge
         ]
         do {
             let granted = try await notificationCenter.requestAuthorization(
@@ -69,8 +69,7 @@ class BrazeService {
 
                 // Retrieve device token from Braze once available
                 if let braze = BrazeService.shared,
-                    let token = braze.notifications.deviceToken
-                {
+                    let token = braze.notifications.deviceToken {
                     braze.notifications.register(deviceToken: token)
                     logger.info("Device token registered with Braze: \(token)")
                 }

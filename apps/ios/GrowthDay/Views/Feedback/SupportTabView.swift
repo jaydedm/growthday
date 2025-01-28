@@ -39,7 +39,7 @@ struct SupportTabView: View {
             growthCoinSnackBar.title = "Feedback Submitted"
             growthCoinSnackBar.transaction = viewModel.growthCoin
         }
-        .onAppear{
+        .onAppear {
             viewModel.email = authSession.user?.email
             viewModel.name = userProfileViewModel.userProfile?.displayName
             viewModel.type = "Support"

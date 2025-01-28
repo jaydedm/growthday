@@ -3,7 +3,7 @@ import SwiftUI
 struct EmailInputField: View {
     @Binding var email: String
     var placeholder: String
-    var onFocus: (() -> Void)? = nil
+    var onFocus: (() -> Void)?
 
     @FocusState private var isFocused: Bool
 

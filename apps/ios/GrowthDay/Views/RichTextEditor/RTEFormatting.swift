@@ -26,7 +26,7 @@ extension Header.HeaderType {
         case .h6: return .header6
         }
     }
-    
+
     var description: String {
         switch self {
         case .none: return NSLocalizedString("Default", comment: "Paragraph")
@@ -38,7 +38,7 @@ extension Header.HeaderType {
         case .h6: return "Heading 6"
         }
     }
-    
+
     var iconImage: UIImage? {
         formattingIdentifier.iconImage
     }
@@ -59,7 +59,7 @@ extension FormattingIdentifier {
         default: return UIImage(systemName: "info")!
         }
     }
-    
+
     var accessibilityIdentifier: String {
         switch self {
         case .bold: return "formatToolbarToggleBold"
@@ -79,7 +79,7 @@ extension FormattingIdentifier {
         default: return ""
         }
     }
-    
+
     var accessibilityLabel: String {
         switch self {
         case .bold: return NSLocalizedString("Bold", comment: "Button to toggle bold formatting.")

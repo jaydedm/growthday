@@ -4,7 +4,7 @@ import Amplify
 
 extension GraphQLRequest {
 
-    static func searchJournals(query: String, journalType: [String]? = nil, from: Int? = 0, size: Int? = 10, sortDirections: [String]? = ["DESC"], sortFields:[String]? = ["datetime"]) -> GraphQLRequest<[Journal]> {
+    static func searchJournals(query: String, journalType: [String]? = nil, from: Int? = 0, size: Int? = 10, sortDirections: [String]? = ["DESC"], sortFields: [String]? = ["datetime"]) -> GraphQLRequest<[Journal]> {
         let operationName = "searchJournals"
         let document = """
         query ($query: String, $journalType: [String], $sortFields: [String], $sortDirections: [String], $from: Int, $size: Int) {
@@ -36,7 +36,7 @@ extension GraphQLRequest {
             "from": from as Any,
             "size": size as Any,
             "sortDirections": sortDirections as Any,
-            "sortFields": sortFields as Any,
+            "sortFields": sortFields as Any
         ]
 
         if let journalType = journalType {
@@ -89,7 +89,7 @@ extension GraphQLRequest {
         """
 
         let variables: [String: Any] = [
-            "owner":  "\(user?.userId ?? "")" as Any,
+            "owner": "\(user?.userId ?? "")" as Any,
             "sortDirection": sortDirection as Any,
             "limit": limit as Any,
             "nextToken": nextToken as Any
@@ -103,7 +103,6 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-
 
     static func listJournalByOwnerAndParentId(
            parentId: String,
@@ -145,7 +144,7 @@ extension GraphQLRequest {
            """
 
            let variables: [String: Any] = [
-               "owner":  "\(user?.userId ?? "")" as Any,
+               "owner": "\(user?.userId ?? "")" as Any,
                "parentId": [
                 "eq": parentId
                ],

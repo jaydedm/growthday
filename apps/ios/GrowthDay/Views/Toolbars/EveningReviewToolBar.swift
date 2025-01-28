@@ -12,10 +12,10 @@ extension Toolbars {
                     .navigationBarBackButtonHidden()
                     .padding(.trailing, 8)
                     .onTapGesture { dismiss() }
-                
+
                 Text("Evening Review")
                     .typography(.heading3)
-                    .foregroundStyle(.textPrimary)                
+                    .foregroundStyle(.textPrimary)
             }
         }
 

@@ -7,22 +7,22 @@ class FeedbackViewModel {
     var secondaryCategory: String = ""
     var title: String = ""
     var description: String = ""
-    var image: UIImage? = nil
+    var image: UIImage?
     var isSubmitting: Bool = false
     var selectedImageItems: [PhotosPickerItem] = []
     var isLoading: Bool = false
     var growthCoin: GrowthCoinTransaction?
-    var name: String? = nil
-    var email: String? = nil
+    var name: String?
+    var email: String?
     var type: String = ""
 
     let feedbackFeatureCategories = [
          "Home", "Journal", "Life Scores", "Checklists", "Challenges", "Learn",
-         "Community", "Profile",  "Notes",  "Notifications", "Other issue"
+         "Community", "Profile", "Notes", "Notifications", "Other issue"
     ]
 
     func submitFeedback(onSuccess: @escaping () -> Void) {
-        guard !primaryCategory.isEmpty,!title.isEmpty, !description.isEmpty else {
+        guard !primaryCategory.isEmpty, !title.isEmpty, !description.isEmpty else {
             return
         }
         isSubmitting = true

@@ -5,13 +5,3 @@ protocol Trackable {
     var properties: [String: Any] { get }
     func buildRudderProperties() -> [String: Any]
 }
-
-
-
-
-
-
-
-
-
-

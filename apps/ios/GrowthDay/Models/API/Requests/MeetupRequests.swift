@@ -72,7 +72,7 @@ extension GraphQLRequest {
         ]
 
         if let liveState {
-            variables["liveState"] = liveState.map{item in item.rawValue.trim()}
+            variables["liveState"] = liveState.map {item in item.rawValue.trim()}
         }
 
         if hosting ?? false {
@@ -87,7 +87,6 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-
 
     static func getMeetup(id: String) -> GraphQLRequest<Meetup> {
         let document = """
@@ -144,11 +143,11 @@ extension GraphQLRequest {
                       \(operationName)(filter: {slugId: {eq: $slugId}}) {
                            slugId
                            liveState
-                           
+
                       }
                     }
         """
-        
+
         return GraphQLRequest<MeetupLiveStateResponse>(
             document: document,
             variables: ["slugId": id],
@@ -157,7 +156,6 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-
 
     static func startMeetup(id: String) -> GraphQLRequest<StartMeetupResponse> {
         let operationName = "startMeetup"
@@ -177,7 +175,6 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-
 
     static func joinMeetup(id: String) -> GraphQLRequest<JoinMeetupResponse> {
         let operationName = "joinMeetup"
@@ -210,7 +207,7 @@ extension GraphQLRequest {
         let input: [String: Any] = [
             "slugId": id,
             "liveState": "ENDED"
-            
+
         ]
         return GraphQLRequest<MeetupLiveStateResponse>(
             document: document,
@@ -223,9 +220,7 @@ extension GraphQLRequest {
 
 }
 
-
 struct MeetupLiveStateResponse: Codable, Model {
     var slugId: String
     var liveState: MeetupLiveState
 }
-

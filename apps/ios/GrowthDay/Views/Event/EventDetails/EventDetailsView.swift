@@ -7,13 +7,13 @@ struct EventDetailsView: View {
 
     var body: some View {
         HStack {
-            if let event = viewModel.event{
+            if let event = viewModel.event {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(event.title)
                             .typography(.heading3)
                             .foregroundColor(.textPrimary)
-                    HStack{
-                        if event.liveState == .live{
+                    HStack {
+                        if event.liveState == .live {
                             Text("Live")
                                 .typography(.caption)
                                 .foregroundStyle(.white)
@@ -23,23 +23,23 @@ struct EventDetailsView: View {
 
                         }
 
-                        if event.liveState == .upcoming{
+                        if event.liveState == .upcoming {
                             Text(event.formattedTime)
                                 .typography(.body)
                                 .foregroundColor(event.dateTextColor)
 
                             Spacer()
-                            if let startTime = event.startTime, let duration = event.duration{
-                                
+                            if let startTime = event.startTime, let duration = event.duration {
+
                                 Image(systemName: "calendar")
                                     .foregroundColor(.textSecondary)
                                     .font(.system(size: 16))
                                     .fontWeight(.light)
                                     .onTapGesture {
-                                        Task{
-                                        if await CalendarEvent(id: event.id, title: event.title, startDate: startTime.foundationDate, endDate: startTime.foundationDate.addingTimeInterval(TimeInterval(duration * 60.0)), description: event.description ?? "" ).requestCalendarAccess(){
+                                        Task {
+                                        if await CalendarEvent(id: event.id, title: event.title, startDate: startTime.foundationDate, endDate: startTime.foundationDate.addingTimeInterval(TimeInterval(duration * 60.0)), description: event.description ?? "" ).requestCalendarAccess() {
                                             alertPopup.message = "Event Added"
-                                        }else{
+                                        } else {
                                             alertPopup.message = "Enable calendar access in Settings."
                                         }
                                         }
@@ -49,11 +49,10 @@ struct EventDetailsView: View {
 
                     }
 
-
                     Divider()
 
                     if  let description  = event.description {
-                        HStack{
+                        HStack {
                             Image(systemName: "note.text")
                                 .font(.system(size: 16))
                                 .foregroundColor(.textPrimary)

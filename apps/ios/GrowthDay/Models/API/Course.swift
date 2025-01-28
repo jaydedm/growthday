@@ -17,7 +17,7 @@ struct Course: Searchable, Playable {
     var playbackPercentage: Double?
     var recommendationId: String?
     var shareUrl: String? { nil }
-    var requiredEntitlements: [String?]? = nil
+    var requiredEntitlements: [String?]?
 
     /// Initializer for a full Course with Chapters and Lessons.
     init(from entity: CourseEntity, recentlyPlayedLessons: [RecentlyPlayedChild?]? = []) {
@@ -48,7 +48,7 @@ struct Course: Searchable, Playable {
         self.order = entity.order
         self.requiredEntitlements = entity.requiredEntitlements
     }
-    
+
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
         self.visibility = recommendedItem.visibility ?? EntityVisibility.public
         self.id = recommendedItem.id
@@ -61,7 +61,7 @@ struct Course: Searchable, Playable {
         self.order = recommendedItem.order ?? 0
         self.requiredEntitlements = recommendedItem.requiredEntitlements
     }
-    
+
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
         self.visibility = searchEntity.visibility ?? EntityVisibility.public
         self.id = searchEntity.id
@@ -74,7 +74,7 @@ struct Course: Searchable, Playable {
         self.order = searchEntity.order ?? 0
         self.requiredEntitlements = searchEntity.requiredEntitlements
     }
-    
+
     var lessons: [CourseLesson] {
         guard entityType == .course else { return [] }
         guard let children else { return [] }
@@ -100,10 +100,10 @@ struct Course: Searchable, Playable {
                 print("default: \(child) \(child.entityType)")
             }
         }
-        
+
         return lessons.sorted(by: { $0.order < $1.order })
     }
-    
+
     /// Returns AVPlayerItems for a course starting at a single lesson.
     /// Used when changing course lessons from the outline
     func AVPlayerItems(from lesson: CourseLesson) -> [AVPlayerItem] {
@@ -144,7 +144,7 @@ struct Course: Searchable, Playable {
                 player.errorMessage = "Course not found"
                 return
             }
-            
+
             if let progress = await GrowthDayAPI.query(request: .getRecentlyPlayed(entityId: id)) {
                 let instance = Course(from: entity, recentlyPlayedLessons: progress.items.first?.children)
                 player.add(instance.AVPlayerItems)

@@ -29,16 +29,14 @@ extension AttributedString {
                 """.data(using: .utf8)!,
                 options: [
                     .documentType: NSAttributedString.DocumentType.html,
-                    .characterEncoding: String.Encoding.utf8.rawValue,
+                    .characterEncoding: String.Encoding.utf8.rawValue
                 ],
                 documentAttributes: nil
             ) else {
                 return AttributedString(html)
             }
-            
+
             let mutableAttributedString = NSMutableAttributedString(attributedString: nsAttributedString)
-
-
 
             mutableAttributedString.enumerateAttributes(in: NSRange(location: 0, length: mutableAttributedString.length), options: []) { attributes, range, _ in
                 if attributes[.link] != nil {
@@ -47,7 +45,7 @@ extension AttributedString {
                     mutableAttributedString.addAttribute(.foregroundColor, value: foregroundColor, range: range)
                 }
             }
-            
+
             return AttributedString(mutableAttributedString)
         }.value
     }

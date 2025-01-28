@@ -4,12 +4,12 @@ struct MeetupCTA: View {
     @State private var isNotesModalPresented: Bool = false
     @Environment(MeetupViewModel.self) var viewModel
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    
+
     @State private var isDailyCallScreenPresented: Bool = false
     @AppStorage("MeetupGuidelinesAccepted") private var guidelinesAccepted = false
     @State var isGuidelinesModelPresented = false
     @State var isAttendingViewModelPresented = false
-    
+
     var body: some View {
         if let meetup = viewModel.meetup {
             HStack {
@@ -19,17 +19,17 @@ struct MeetupCTA: View {
                 case .canceled:
                     EmptyView()
                 case .live:
-                    actionButton(title: "Join"){
+                    actionButton(title: "Join") {
                         if guidelinesAccepted {
                             Task {
                                 await viewModel.joinMeetup()
                                 isDailyCallScreenPresented = true
                             }
-                        }else{
+                        } else {
                             isGuidelinesModelPresented = true
                         }
                     }
-                    AcceptMeetupGuidelinesView(isGuidelinesModelPresented: $isGuidelinesModelPresented, label: "Accept and Join"){
+                    AcceptMeetupGuidelinesView(isGuidelinesModelPresented: $isGuidelinesModelPresented, label: "Accept and Join") {
                         Task {
                             isGuidelinesModelPresented = false
                             await viewModel.joinMeetup()
@@ -38,18 +38,18 @@ struct MeetupCTA: View {
                     }
                 default:
                     if viewModel.isHost ?? false {
-                        actionButton(title: "Start"){
+                        actionButton(title: "Start") {
                             if guidelinesAccepted {
                                 Task {
                                     await viewModel.startMeetup()
                                     isDailyCallScreenPresented = true
                                 }
-                            }else{
+                            } else {
                                 isGuidelinesModelPresented = true
                             }
                         }
-                        
-                        AcceptMeetupGuidelinesView(isGuidelinesModelPresented: $isGuidelinesModelPresented, label: "Accept and Start"){
+
+                        AcceptMeetupGuidelinesView(isGuidelinesModelPresented: $isGuidelinesModelPresented, label: "Accept and Start") {
                             Task {
                                 isGuidelinesModelPresented = false
                                 await viewModel.startMeetup()
@@ -57,18 +57,18 @@ struct MeetupCTA: View {
                             }
                         }
                     } else if viewModel.meetupRSPV == nil {
-                        actionButton(title: "RSVP"){
+                        actionButton(title: "RSVP") {
                             if guidelinesAccepted {
                                 Task {
                                     await viewModel.createMeetupRSVP()
                                     isAttendingViewModelPresented = true
                                 }
-                            }else{
+                            } else {
                                 isGuidelinesModelPresented = true
                             }
                         }
-                        
-                        AcceptMeetupGuidelinesView(isGuidelinesModelPresented: $isGuidelinesModelPresented,  label: "Accept and RSVP"){
+
+                        AcceptMeetupGuidelinesView(isGuidelinesModelPresented: $isGuidelinesModelPresented, label: "Accept and RSVP") {
                             Task {
                                 isGuidelinesModelPresented = false
                                 await viewModel.createMeetupRSVP()
@@ -76,16 +76,14 @@ struct MeetupCTA: View {
                             }
                         }
                     } else {
-                        NavigationLink(destination: DailyCallPreviewScreen()){
+                        NavigationLink(destination: DailyCallPreviewScreen()) {
                             Text("Test video")
                         }.buttonStyle(.primary)
                     }
                 }
-                
-                
-                
-                if let url = viewModel.dailyRoomUrl, let token = viewModel.dailyJoinToken{
-                    
+
+                if let url = viewModel.dailyRoomUrl, let token = viewModel.dailyJoinToken {
+
                     NavigationLink(destination: DailyCallScreen(
                         entity: nil,
                         meetup: viewModel.meetup,
@@ -95,15 +93,14 @@ struct MeetupCTA: View {
                         isHost: viewModel.isHost ?? false,
                         shareUrl: meetup.shareUrl,
                         onleave: { endCall in
-                            Task{
+                            Task {
                                 await viewModel.onLeave(endCall: endCall)
                             }
-                        }), isActive: $isDailyCallScreenPresented  ){EmptyView()}
+                        }), isActive: $isDailyCallScreenPresented  ) {EmptyView()}
                 }
-                
-                
+
             }
-            .sheet(isPresented: $isAttendingViewModelPresented){
+            .sheet(isPresented: $isAttendingViewModelPresented) {
                 AttendingMeetupView(meetup: meetup, onClose: {
                     isAttendingViewModelPresented = false
                 })
@@ -113,14 +110,13 @@ struct MeetupCTA: View {
             }
         }
     }
-    
-    
+
     private func actionButton(title: String, action: @escaping () -> Void) -> some View {
         Button(title, action: {
             Task { action() }
         })
-        .buttonStyle(.primary, isDisabled:  viewModel.rsvpLoading)
+        .buttonStyle(.primary, isDisabled: viewModel.rsvpLoading)
         .disabled( viewModel.rsvpLoading)
     }
-    
+
 }

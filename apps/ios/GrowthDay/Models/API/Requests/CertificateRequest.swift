@@ -27,7 +27,7 @@ extension GraphQLRequest {
             "entityId": entityId,
             "owner": "\(user?.userId ?? "")"
         ]
-        
+
         return GraphQLRequest<CourseCertificate>(
             document: document,
             variables: variables,
@@ -36,7 +36,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     /// Request to list course certificates by owner
     static func listCourseCertificateByOwner(
         limit: Int? = 10,
@@ -69,7 +69,7 @@ extension GraphQLRequest {
             "limit": limit as Any,
             "nextToken": nextToken as Any
         ]
-        
+
         return GraphQLRequest<Items<CourseCertificate>>(
             document: document,
             variables: variables,
@@ -78,7 +78,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     /// Mutation to generate a course certificate
     static func generateCourseCertificate(entityId: String, fullName: String) -> GraphQLRequest<CourseCertificate> {
         let document = """
@@ -94,7 +94,7 @@ extension GraphQLRequest {
           }
         }
         """
-        
+
         return GraphQLRequest<CourseCertificate>(
             document: document,
             variables: [

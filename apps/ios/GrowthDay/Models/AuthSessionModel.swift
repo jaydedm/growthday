@@ -10,8 +10,8 @@ class AuthSessionModel {
         return TestingHelper.isTesting ? MockAuthService() : Amplify.Auth
     }
     var authStatus: AuthStatus = .initializing
-    var user: User? = nil
-    var authUser: AuthUser? = nil
+    var user: User?
+    var authUser: AuthUser?
 
     func onAppear() async {
         self.user = User()
@@ -19,9 +19,9 @@ class AuthSessionModel {
         Task {
             do {
                 let session = try await authService.fetchAuthSession(options: nil)
-                
+
                     if session.isSignedIn {
-                        let _ = try await authService.getCurrentUser()
+                        _ = try await authService.getCurrentUser()
                         await populateUserAttributes()
                         withAnimation { authStatus = .signedIn }
                     } else {
@@ -41,18 +41,18 @@ class AuthSessionModel {
         )
         let optionsWithMetadata = AWSAuthSignInOptions(
             metadata: [
-                "password": password,
+                "password": password
             ],
             authFlowType: .userPassword
         )
-        
+
         do {
             let signInResult = try await authService.signIn(
                 username: email,
                 password: password,
                 options: AuthSignInRequest.Options(pluginOptions: options)
             )
-            
+
             if signInResult.isSignedIn {
                 await populateUserAttributes()
                 withAnimation { authStatus = .signedIn }
@@ -64,7 +64,7 @@ class AuthSessionModel {
                     password: password,
                     options: AuthSignInRequest.Options(pluginOptions: optionsWithMetadata)
                 )
-                
+
                 if signInResult.isSignedIn {
                     await populateUserAttributes()
                     withAnimation { authStatus = .signedIn }
@@ -113,8 +113,7 @@ class AuthSessionModel {
     /// Updates the specified user attribute.
     @MainActor
     func updateAttribute(attributeName: AuthUserAttributeKey, value: String)
-        async
-    {
+        async {
         do {
             let updateResult = try await authService.update(
                 userAttribute: AuthUserAttribute(attributeName, value: value),
@@ -142,7 +141,7 @@ class AuthSessionModel {
         phoneNumber: String
     ) async {
         // Call the completProfile appSync handler
-        let _ = await GrowthDayAPI.mutate(
+        _ = await GrowthDayAPI.mutate(
             request:
                 .completeProfile(
                     familyName: lastName,

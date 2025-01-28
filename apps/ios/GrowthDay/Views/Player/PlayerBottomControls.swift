@@ -21,18 +21,17 @@ struct PlayerBottomControls: View {
     }
 
     var body: some View {
-        if player.mode == .minimized { EmptyView() }
-        else if player.currentItem?.mediaType != .text  {
+        if player.mode == .minimized { EmptyView() } else if player.currentItem?.mediaType != .text {
             VStack {
                 Spacer()
                 HStack {
                     if isLiveEvent {
-                        HStack(spacing:16){
+                        HStack(spacing: 16) {
                            HStack(spacing: 4) {
                                Circle()
                                    .fill(.white)
                                    .frame(width: 8, height: 8)
-                               
+
                                Text("LIVE")
                                    .foregroundColor(.white)
                                    .typography(.caption)
@@ -55,16 +54,16 @@ struct PlayerBottomControls: View {
                                 .foregroundStyle(.white.opacity(0.5))
                         }
                     }
-                    
+
                     Spacer()
-                    
+
                     if player.currentItem?.mediaType != .text {
                         AirPlayButton()
                             .frame(width: 24, height: 24)
                             .tint(.white)
                             .padding(.trailing, 20)
                     }
-                    
+
                     if !isLiveEvent {
                         Button(action: { viewState.isShowingSettings.toggle() }) {
                             SwiftUI.Image(systemName: "gearshape")
@@ -76,7 +75,7 @@ struct PlayerBottomControls: View {
                                 .tint(.iconPrimary)
                         }
                     }
-                    
+
                     if player.mode != .landscapeFocused && player.currentItem?.mediaType != .audio {
                         Button(action: toggleFullscreen) {
                             SwiftUI.Image(systemName: "viewfinder")
@@ -92,7 +91,7 @@ struct PlayerBottomControls: View {
                 .padding(.bottom, player.currentItem?.entityType == .event ? 12: 0)
                 .typography(.caption)
 
-                if player.currentItem?.entityType != .event{
+                if player.currentItem?.entityType != .event {
                     PlayerSlider()
                 }
 

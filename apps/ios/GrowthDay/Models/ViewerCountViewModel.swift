@@ -3,7 +3,7 @@ import Amplify
 
 @Observable
 class ViewerCountViewModel {
-    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<SocialProof>>? = nil
+    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<SocialProof>>?
     private var onUpdateSubscriptionState: SubscriptionConnectionState = .disconnected
     var viewerCount = 0
     deinit {

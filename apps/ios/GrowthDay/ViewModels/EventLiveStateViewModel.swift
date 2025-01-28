@@ -5,8 +5,8 @@ import Amplify
 @Observable
 class EventLiveStateViewModel {
     var event: EventEntity?
-    
-    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<EventEntityLiveStateResponse>>? = nil
+
+    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<EventEntityLiveStateResponse>>?
     var onUpdateSubscriptionState: SubscriptionConnectionState = .disconnected
 
     deinit {
@@ -39,12 +39,11 @@ class EventLiveStateViewModel {
         }
     }
 
-
     func loadEvent(eventId: String) async {
         guard eventId != event?.id else { return }
         self.event = await GrowthDayAPI.query(request: .getEvent(id: eventId))
     }
-    
+
     func refresh() async {
         if let eventId = event?.id {
             self.event = await GrowthDayAPI.query(request: .getEvent(id: eventId))

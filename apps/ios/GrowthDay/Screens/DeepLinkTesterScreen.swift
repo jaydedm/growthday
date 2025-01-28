@@ -3,11 +3,11 @@ import SwiftUI
 struct DeepLinkTesterScreen: View {
     @State private var deeplinkPath: String = ""
     @Environment(\.dismiss) private var dismiss
-    
+
     var body: some View {
         VStack(spacing: 20) {
             Spacer()
-            
+
             HStack {
                 Text("growthday://")
                     .typography(.body)
@@ -21,8 +21,7 @@ struct DeepLinkTesterScreen: View {
                     .fill(.elevation1)
                     .stroke(.neutral300, lineWidth: 2)
             }
-            
-            
+
             Button("Test Deeplink") {
                 let fullURL = "growthday://\(deeplinkPath)"
                 if let url = URL(string: fullURL) {
@@ -30,7 +29,7 @@ struct DeepLinkTesterScreen: View {
                 }
             }
             .buttonStyle(.primary)
-            
+
             Spacer()
         }
         .padding()

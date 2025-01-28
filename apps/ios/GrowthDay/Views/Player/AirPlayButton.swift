@@ -8,6 +8,6 @@ struct AirPlayButton: UIViewRepresentable {
         routePickerView.activeTintColor = UIColor.white
         return routePickerView
     }
-    
+
     func updateUIView(_ uiView: AVRoutePickerView, context: Context) {}
 }

@@ -2,13 +2,13 @@ import SwiftUI
 
 struct DailyInCallView: View {
     var onleave: (_ endCall: Bool) -> Void
-    
+
     @Environment(DailyCallViewModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    
+
     @State var isLeaveActionSheetPresented = false
     @State var isParticipantListPresented = false
-    
+
     var body: some View {
         VStack(spacing: 8) {
             DailyInCallHeader(isParticipantListPresented: $isParticipantListPresented)
@@ -16,11 +16,11 @@ struct DailyInCallView: View {
             GridLayoutView(isParticipantListPresented: $isParticipantListPresented)
             Spacer()
             DailyInCallBottomBar()
-            if let meetupId = model.meetup?.id{
-                MeetupStateView(meetupId: meetupId , onleave: leaveCall)
+            if let meetupId = model.meetup?.id {
+                MeetupStateView(meetupId: meetupId, onleave: leaveCall)
             }
         }
-        .alert("Ready to finish the meetup?", isPresented:  $isLeaveActionSheetPresented) {
+        .alert("Ready to finish the meetup?", isPresented: $isLeaveActionSheetPresented) {
             Button("Leave Quietly", role: .cancel) {
                 leaveCall()
             }
@@ -39,9 +39,7 @@ struct DailyInCallView: View {
                 }
                 .navigationBarBackButtonHidden(true)
     }
-    
-    
-    
+
     private var callToolbar: some ToolbarContent {
         Toolbars.DailyCallToolbar(title: model.entity?.title ?? model.meetup?.title ?? "Meetup", onLeave: {
             if model.isHost == true {
@@ -51,12 +49,11 @@ struct DailyInCallView: View {
             }
         })
     }
-    
+
     private func leaveCall(endCall: Bool = false) {
         model.leaveButtonTapped()
         onleave(endCall)
         dismiss()
     }
-    
-    
+
 }

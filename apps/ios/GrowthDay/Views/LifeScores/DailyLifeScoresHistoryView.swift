@@ -3,41 +3,41 @@ import SwiftUI
 struct DailyLifeScoresHistoryView: View {
     @State private var isTakingLifeScoreAssessment = false
     @Environment(LifeScoresHistoryScreen.ViewModel.self) private var viewModel
-    
+
     var body: some View {
         @Bindable var viewModelBinding = viewModel
-        
+
         ZStack {
             ScrollView {
                 Spacer(minLength: 20)
-                
+
                 FilterBar(selectedItem: $viewModelBinding.selectedFilterItem, filterItems: $viewModelBinding.filterItems, isShowingIcons: false)
-                
+
                 Spacer(minLength: 28)
-                
+
                 LifeScoreChart(data: $viewModelBinding.filteredDailyLifeScoresData)
                     .padding(.top, 8)
                     .padding([.leading, .trailing], 12)
                     .frame(minHeight: 160)
-                
+
                 Spacer(minLength: 32)
-                
+
                 if viewModel.dailyScores.count > 2 {
                     let count = viewModel.dailyScores.count
                     Insight(
                         mostRecentScore: viewModel.dailyScores[count - 1].averageScorePercentage,
                         secondMostRecentScore: viewModel.dailyScores[count - 2].averageScorePercentage
                     )
-                    
+
                     Spacer(minLength: 32)
                 }
-                
+
                 HStack {
                     Text("Score Activity")
                     Spacer()
                 }
                 .typography(.heading3)
-                
+
                 DailyActivityScores(dailyLifeScores: $viewModelBinding.dailyScores)
                     .padding(.bottom, 24)
             }
@@ -50,7 +50,7 @@ struct DailyLifeScoresHistoryView: View {
         .onChange(of: viewModel.selectedFilterItem.text, viewModel.filterDailyLifeScoresData)
         .fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
             NavigationView {
-                LifeScoresAssessmentView(isAssessmentDaily: true, isIncludingReflection: false, reflectionContent: {})                
+                LifeScoresAssessmentView(isAssessmentDaily: true, isIncludingReflection: false, reflectionContent: {})
             }
         }
     }
@@ -104,14 +104,14 @@ struct DailyActivityScores: View {
             }
         }
     }
-    
+
     private func isSectionExpanded(id: Int) -> Binding<Bool> {
         return Binding(
             get: { self.expandedSections[id] ?? false },
             set: { self.expandedSections[id] = $0 }
         )
     }
-    
+
     private func getDailyLifeScore(at position: Int) -> DailyLifescore? {
         guard position >= 0, position < dailyLifeScores.count else { return nil }
         return dailyLifeScores[position]
@@ -121,7 +121,7 @@ struct DailyActivityScores: View {
 struct DailyActivityScoreListView: View {
     var mostRecentScore: DailyLifescore
     var secondMostRecentScore: DailyLifescore?
-    
+
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
@@ -211,10 +211,10 @@ struct DailyActivityScoreListView: View {
         }
         .padding(.bottom, 32)
     }
-    
+
     func getScoreDelta(score1: Int, score2: Int?) -> Int {
         guard score2 != nil else { return 0 }
-        
+
         let delta = Double(score1) / Double(score2!)
         return Int((delta - 1) * 100)
     }
@@ -225,30 +225,30 @@ struct ScoresListItem: View {
     @State var text: String
     @State var delta: Int
     var maxScore: Int = 5
-    
+
     var body: some View {
         let scorePercentage = Double(score) / Double(maxScore) * 100
         VStack {
             VStack {
                 Spacer()
-                
+
                 Text("\(Int(scorePercentage))%")
                     .typography(.heading2)
                     .foregroundStyle(.textPrimary)
-                
+
                 Spacer()
             }
             .frame(minHeight: 64)
-            
+
             Divider()
-            
+
             VStack {
                 Spacer()
-                 
+
                 Text(text)
                     .typography(.heading6)
                     .multilineTextAlignment(.center)
-                
+
                 if delta == 0 {
                     Text("+0%")
                         .foregroundStyle(.textSecondary)
@@ -281,23 +281,23 @@ struct ActivityScoreSectionHeader: View {
     @State var text: String
     @State var progress: Int
     @Binding var isExpanded: Bool
-    
+
     var body: some View {
         HStack {
             ProgressCircle(progress: progress)
-            
+
             VStack(alignment: .leading) {
                 Text(header)
                     .typography(.overline)
                     .foregroundStyle(.textSecondary)
-                
+
                 Text(text)
                     .typography(.heading5)
                     .foregroundStyle(.textPrimary)
             }
-            
+
             Spacer()
-            
+
             Image(systemName: $isExpanded.wrappedValue ? "chevron.down" : "chevron.right")
                 .fontWeight(.thin)
                 .foregroundStyle(.blue)
@@ -312,27 +312,27 @@ struct Insight: View {
     @State var secondMostRecentScore: Int
     @State var header = "AVG SCORE"
     @State var text = ""
-    
+
     private func createText() {
         let delta = Double(mostRecentScore) / Double(secondMostRecentScore)
         let deltaAsInt = Int((delta - 1) * 100)
-        
+
         if deltaAsInt > 0 {
             text = "Your scores have improved \(deltaAsInt)% since the last time."
         } else {
             text = "Your scores have decreased \(deltaAsInt)% since the last time."
         }
     }
-    
+
     var body: some View {
         HStack {
             ProgressCircle(progress: mostRecentScore)
-            
+
             VStack(alignment: .leading) {
                 Text(header)
                     .typography(.overline)
                     .foregroundStyle(.textSecondary)
-                
+
                 Text(text)
                     .typography(.heading5)
                     .foregroundStyle(.textPrimary)
@@ -350,18 +350,18 @@ struct Insight: View {
 
 struct ProgressCircle: View {
     @State var progress: Int
-    
+
     var body: some View {
         ZStack {
             Circle()
                 .stroke(Color.black.opacity(0.12), style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-            
+
             Circle()
                 .trim(from: 0.0, to: Double(progress) / Double(100))
                 .stroke(Color.blue, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-            
+
             Text("\(Int(progress))%")
                 .typography(.subHeading1)
                 .foregroundStyle(.blue)

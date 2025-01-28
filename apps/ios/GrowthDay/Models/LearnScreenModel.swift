@@ -16,68 +16,68 @@ import Amplify
     var ultra: [any Searchable] = []
     var ultraReplays: [any Searchable] = []
     var recommendationId: String?
-    
+
     func onAppear() {
         Task {
             await fetchRecentlyPlayed()
         }
-        
+
         Task {
             await fetchInitialLearnScreenEntities()
         }
-        
+
         Task {
             await fetchDeferredLearnScreenEntities()
         }
     }
-    
+
     func fetchInitialLearnScreenEntities() async {
         let response = await GrowthDayAPI.query(request: .getInitialLearnScreenEntities())
-        
+
         if let courseResults = response?.courses {
             courses = getConcreteModels(for: courseResults)
         }
-        
+
         if let replayResults = response?.replays {
             replays = getConcreteModels(for: replayResults)
         }
-        
+
         if let eventResults = response?.events {
             events = getConcreteModels(for: eventResults)
         }
     }
-    
+
     func fetchDeferredLearnScreenEntities() async {
         let response = await GrowthDayAPI.query(request: .getDeferredLearnScreenEntities())
-        
+
         if let topPicksResults = response?.topPicks {
             topPicks = getConcreteModels(for: topPicksResults)
         }
-        
+
         if let trendingResults = response?.trending {
             trending = getConcreteModels(for: trendingResults)
         }
-        
+
         if let popularResults = response?.popular {
             popular = getConcreteModels(for: popularResults)
         }
-        
+
         if let masterclassResults = response?.masterclass {
             masterclass = getConcreteModels(for: masterclassResults)
         }
-        
+
         if let challengeResults = response?.challenges {
             challenges = getConcreteModels(for: challengeResults)
         }
-        
+
         if let chpcResults = response?.chpc {
             chpc = getConcreteModels(for: chpcResults)
         }
-        
+
         if let chpcReplaysResults = response?.chpcReplays {
             chpcReplays = getConcreteModels(for: chpcReplaysResults)
         }
-        
+
         if let ultraResults = response?.ultra {
             ultra = getConcreteModels(for: ultraResults)
         }
@@ -85,10 +85,10 @@ import Amplify
             ultraReplays = getConcreteModels(for: ultraReplaysResults)
         }
     }
-    
+
     private func getConcreteModels(for recommendedItems: RecommendedResult) -> [any Searchable] {
         guard let items = recommendedItems.items else { return [] }
-        
+
         return items.compactMap {
             switch $0?.entityType {
             case .replay:
@@ -108,10 +108,10 @@ import Amplify
             }
         }
     }
-    
+
     private func getConcreteModels(for searchResults: searchResults) -> [any Searchable] {
         guard let hits = searchResults.hits else { return [] }
-        
+
         return hits.compactMap {
             switch $0?._source?.entityType {
             case .replay:
@@ -131,7 +131,7 @@ import Amplify
             }
         }
     }
-    
+
     func fetchRecentlyPlayed() async {
         if let response = await GrowthDayAPI.query(request: .listRecentlyPlayed()) {
             recentlyPlayed = response.items

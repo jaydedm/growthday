@@ -4,7 +4,7 @@ struct FeedbackCategoryPicker: View {
     var title: String
     @Binding var selection: String
     var categories: [String]
-    
+
     var body: some View {
         HStack {
             Text(title)

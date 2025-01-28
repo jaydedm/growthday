@@ -8,7 +8,7 @@ struct DeviceRotationViewModifier: ViewModifier {
             .onAppear()
             .onReceive(NotificationCenter.default.publisher(for: UIDevice.orientationDidChangeNotification)) { _ in
                 if AppDelegate.orientationLock == .all {
-                    action(UIDevice.current.orientation)                    
+                    action(UIDevice.current.orientation)
                 }
             }
     }

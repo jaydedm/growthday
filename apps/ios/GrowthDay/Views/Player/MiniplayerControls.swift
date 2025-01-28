@@ -54,13 +54,13 @@ struct MiniplayerControls: View {
                 ZStack {
                      VStack {
                         Spacer()
-                        
+
                         if let duration = player.currentItem?.duration {
                             ProgressView(value: player.sliderPosition.wrappedValue, total: duration)
                                 .progressViewStyle(MiniPlayerProgressViewStyle())
                         }
                     }
-                }                
+                }
             }
         }
     }

@@ -6,7 +6,7 @@ struct DayView: View {
     let selectedDate: Date
     let handleTap: (Date) -> Void
     let currentDate = Date()
-    
+
     var body: some View {
         ZStack {
             Rectangle()
@@ -16,12 +16,12 @@ struct DayView: View {
                 Text(date.formatted(Date.FormatStyle().weekday(.short)))
                     .typography(.body)
                     .foregroundColor(dayTextColor)
-                
+
                 ZStack {
                     Circle()
                         .fill(bubbleColor)
                         .frame(width: 32, height: 32)
-                    
+
                     Text(String(Calendar.current.component(.day, from: date)))
                         .typography(.body)
                         .foregroundColor(numberColor)
@@ -31,28 +31,28 @@ struct DayView: View {
         .frame(maxHeight: .infinity)
         .disabled(!isActive)
         .onTapGesture {
-            if (isActive) {
+            if isActive {
                 handleTap(date)
             }
         }
     }
-    
+
     private var isActive: Bool {
         return DeveloperFeatureFlag.isEnabled(.futureChecklists) || !isFutureDate
     }
-    
+
     private var isCurrentDate: Bool {
         Calendar.current.isDate(currentDate, inSameDayAs: date)
     }
-    
+
     private var isSelected: Bool {
         Calendar.current.isDate(selectedDate, inSameDayAs: date)
     }
-    
+
     private var isFutureDate: Bool {
         Calendar.current.isDateAfterToday(date)
     }
-    
+
     private var dayTextColor: Color {
         if isSelected {
             return .accentColor
@@ -62,11 +62,11 @@ struct DayView: View {
             return .textSecondary.opacity(0.5)
         }
     }
-    
+
     private var bubbleColor: Color {
         isSelected ? .accentColor : .clear
     }
-    
+
     private var numberColor: Color {
         if isSelected {
             return .backgroundSecondary

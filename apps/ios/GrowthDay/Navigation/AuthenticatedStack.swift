@@ -21,7 +21,6 @@ struct AuthenticatedStack: View {
     @State var nestedTabRawValue: String = ""
     @Environment(\.modelContext) private var modelContext
 
-
     var body: some View {
         ZStack(alignment: .bottom) {
 
@@ -105,8 +104,8 @@ struct AuthenticatedStack: View {
                 .type(.floater(verticalPadding: 0, useSafeAreaInset: true))
                 .position(.top)
         }
-        .onAppear{
-            if let url = BranchService.url{
+        .onAppear {
+            if let url = BranchService.url {
                 handleDeeplink(url)
             }
         }
@@ -130,7 +129,7 @@ struct AuthenticatedStack: View {
               // User tapped on the currently active tab icon, clear the navigation paths if needed
               if tappedTab == self.mainTabNavigator.selectedTab {
                   navigationPath.removeLast(navigationPath.count)
-              }else{
+              } else {
                   // Set the current tab to the user selected tab
                   self.mainTabNavigator.selectedTab = tappedTab
                   navigationPath.removeLast(navigationPath.count)
@@ -212,8 +211,6 @@ enum AuthenticatedStackTab: Hashable {
     case community
     case you
 }
-
-
 
 #Preview {
     AuthenticatedStack(deepLinkManager: .init())

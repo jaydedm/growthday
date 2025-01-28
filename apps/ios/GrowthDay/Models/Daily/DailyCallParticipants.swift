@@ -5,7 +5,6 @@ public struct DailyCallParticipants: Equatable {
 
     public let local: DailyCallParticipant
 
-
     /// - Note: Iterating over this dictionary should be done with careful consideration of the performance
     /// impact in large calls.
     public let remote: [DailyCallParticipant.ID: DailyCallParticipant]
@@ -33,7 +32,7 @@ public struct DailyCallParticipants: Equatable {
     /// ```
     public let visible: [Int: DailyCallParticipant]
     public let screenSharingParticipant: DailyCallParticipant?
-    
+
     /// Makes a stabilized copy of the new visible participants.
     ///
     /// This method ensures existing participants from the current `visible` dictionary maintain a stable
@@ -48,25 +47,25 @@ public struct DailyCallParticipants: Equatable {
         newVisible: [Int: DailyCallParticipant]
     ) -> [Int: DailyCallParticipant] {
         let maxExistingIndex = min(currentVisible.count, newVisible.count) - 1
-        
+
         // Create a dictionary of the new visible participants by their ID
         let newVisibleByID = newVisible.reduce(into: [:]) { $0[$1.value.id] = $1.value }
-        
+
         // Filter current participants to retain stable positions for those who still exist in newVisible
         let existingEntries = currentVisible
             .filter { $0.key <= maxExistingIndex }
             .filter { newVisibleByID.keys.contains($0.value.id) }
             .compactMapValues { newVisibleByID[$0.id] }
-        
+
         // Create a set of IDs to track which participants are already placed in existing positions
         let placedParticipantIDs = Set(existingEntries.values.map(\.id))
-        
+
         // Iterator for new participants that were not in existing positions
         var unplacedParticipants = (0 ..< newVisible.count)
             .compactMap { newVisible[$0] }
             .filter { !placedParticipantIDs.contains($0.id) }
             .makeIterator()
-        
+
         // Build stabilized visible dictionary, retaining existing positions and filling gaps
         return (0 ..< newVisible.count).reduce(into: [:]) { result, index in
             result[index] = existingEntries[index] ?? unplacedParticipants.next()
@@ -80,7 +79,6 @@ extension DailyCallParticipants {
 
         /// The local participant.
         private(set) var local: DailyCallParticipant
-
 
         /// Makes a builder using the specified values.
         ///
@@ -234,7 +232,6 @@ extension DailyCallParticipants.Builder {
         self.init(local: DailyCallParticipant(callClient.participants.local, camera: callClient.inputs.camera))
     }
 }
-
 
 struct DailyVisibleParticipantlimit {
     static let nonScreenSharing: Int = 8

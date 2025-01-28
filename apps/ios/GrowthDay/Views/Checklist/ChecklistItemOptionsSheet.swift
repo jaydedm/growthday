@@ -1,30 +1,29 @@
 import SwiftUI
 
 struct ChecklistItemOptionsSheet: View {
-    
+
     @Binding var isPresented: Bool
-    
+
     var isRecurringOptionVisible: Bool
     var frequency: ItemFrequency
     var onDelete: () -> Void
     var onStartRecurrence: () -> Void
     var onStopRecurrence: () -> Void
-    
-    
+
     var body: some View {
         VStack {
             if isRecurringOptionVisible {
                 recurrenceButton
             }
-            
+
             deleteButton
-            
+
             Spacer()
-            
+
             dismissButton
         }
     }
-    
+
     @ViewBuilder
     private var recurrenceButton: some View {
         Button(action: handleRecurrence) {
@@ -43,7 +42,7 @@ struct ChecklistItemOptionsSheet: View {
             .cornerRadius(10)
         }
     }
-    
+
     @ViewBuilder
     private var deleteButton: some View {
         Button(action: handleDelete) {
@@ -62,7 +61,7 @@ struct ChecklistItemOptionsSheet: View {
             .cornerRadius(10)
         }
     }
-    
+
     @ViewBuilder
     private var dismissButton: some View {
         Button(action: { isPresented = false }) {
@@ -76,7 +75,7 @@ struct ChecklistItemOptionsSheet: View {
         }
 
     }
-    
+
     private func handleRecurrence() {
         if frequency == .none {
             onStartRecurrence()
@@ -85,7 +84,7 @@ struct ChecklistItemOptionsSheet: View {
         }
         isPresented = false
     }
-    
+
     private func handleDelete() {
         onDelete()
         isPresented = false

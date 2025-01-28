@@ -64,7 +64,7 @@ struct MediaPlayerView: View {
                               }
                               .aspectRatio(contentMode: .fill)
                               .zIndex(3)
-                          }else if let image = player.progress.course?.images?.first, let url = URL(
+                          } else if let image = player.progress.course?.images?.first, let url = URL(
                             string: image?.url ?? "") {
                               KFImage(url)
                                   .resizable()
@@ -94,7 +94,6 @@ struct MediaPlayerView: View {
                     y: viewState.playerContainerOffset.height
                 )
 
-
                 /// Player Details
                 ZStack(alignment: .top) {
                     VStack {
@@ -103,7 +102,7 @@ struct MediaPlayerView: View {
                                 .typography(.bodySmall)
                                 .foregroundStyle(.red)
                         }
-                        if player.currentItem?.entityType == .event{
+                        if player.currentItem?.entityType == .event {
                             EventLiveStateView()
                         }
                         PlayerSettings()
@@ -136,9 +135,9 @@ struct MediaPlayerView: View {
             })
             .onRotate { newOrientation in
                 viewState.orientation = newOrientation
-                if newOrientation == .portraitUpsideDown{
+                if newOrientation == .portraitUpsideDown {
                     player.mode = .portraitFocused
-                }else if newOrientation.isLandscape {
+                } else if newOrientation.isLandscape {
                     player.mode = .landscapeFocused
                 } else if newOrientation.isPortrait && player.mode == .landscapeFocused {
                     player.mode = .portraitFocused

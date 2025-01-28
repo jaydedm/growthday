@@ -1,6 +1,5 @@
 import SwiftUI
 
-
 struct DailyCallScreen: View {
     var url: URL
     var token: String
@@ -10,15 +9,14 @@ struct DailyCallScreen: View {
     var meetup: Meetup?
     var duration: Int
     var isHost: Bool
-    
-    
+
     private var dailyCallViewModel: DailyCallViewModel
     private var dailyParticipantViewModel: DailyParticipantViewModel
-    
-    init(entity: Entity? = nil, meetup: Meetup? = nil, url: URL, token: String, duration: Int = 0, isHost: Bool = false,shareUrl: String? = nil, onleave: @escaping (_ endCall: Bool) -> Void) {
+
+    init(entity: Entity? = nil, meetup: Meetup? = nil, url: URL, token: String, duration: Int = 0, isHost: Bool = false, shareUrl: String? = nil, onleave: @escaping (_ endCall: Bool) -> Void) {
         let callManager = DailyCallManager.live
 
-        self.dailyCallViewModel = DailyCallViewModel(manager: callManager,  entity: entity, meetup: meetup, roomURL: url, token: token, duration: duration, isHost: isHost, shareUrl: shareUrl)
+        self.dailyCallViewModel = DailyCallViewModel(manager: callManager, entity: entity, meetup: meetup, roomURL: url, token: token, duration: duration, isHost: isHost, shareUrl: shareUrl)
         self.dailyParticipantViewModel = DailyParticipantViewModel(manager: callManager)
 
         self.entity = entity

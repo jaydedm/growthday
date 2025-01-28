@@ -10,6 +10,10 @@ Next, generate models (Like amplifyconfiguration.json, these will also need to b
 npx amplify generate graphql-client-code --format=modelgen --model-target=swift --out=apps/ios
 ```
 
+### SwiftLint Setup
+Before running the app the first time, you'll need to install SwiftLint via homebrew by running:
+`brew install SwiftLint`
+
 #### Prod Environment
 The production environment app id is `dydv7v85qzfcy`
 

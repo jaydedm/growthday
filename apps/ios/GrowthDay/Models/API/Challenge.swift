@@ -20,7 +20,7 @@ struct Challenge: Searchable {
     var progress: ChallengeProgress?
     var socialProof: SocialProof?
     var recommendationId: String?
-    var requiredEntitlements: [String?]? = nil
+    var requiredEntitlements: [String?]?
 
     /// Initializer for showing shallow representations of a challenge in Search and Learn UI.
     init(from entity: EntityWithoutChildren) {
@@ -35,7 +35,7 @@ struct Challenge: Searchable {
         self.entityType = entity.entityType
         self.images = entity.images
     }
-    
+
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
         self.rootEntityId = recommendedItem.rootEntityId
         self.title = recommendedItem.title
@@ -48,7 +48,7 @@ struct Challenge: Searchable {
         self.images = recommendedItem.images
         self.recommendationId = recommendationId
     }
-    
+
     init(from searchEntity: SearchHitEntity_source) {
         self.rootEntityId = searchEntity.rootEntityId
         self.title = searchEntity.title
@@ -66,11 +66,9 @@ struct Challenge: Searchable {
     }
 }
 
-
 struct ChallengeDaysRelationship: Codable {
     var entities: Items<ChallengeDay>
 }
-
 
 struct ChallengeDay: Codable, Identifiable {
     var children: ChallengeTasksRelationship?
@@ -87,7 +85,6 @@ struct ChallengeDay: Codable, Identifiable {
         return children?.entities.items.sorted(by: { ($0.order ?? 0) < ($1.order ?? 0) }) ?? []
     }
 }
-
 
 extension Challenge {
     var isChallengeLive: Bool {
@@ -123,7 +120,6 @@ extension Challenge {
     }
 }
 
-
 extension ChallengeProgress {
     var completionTime: Temporal.DateTime? {
         if let completeTime = self.completeTime {
@@ -134,11 +130,11 @@ extension ChallengeProgress {
         }
         return nil
     }
-    
+
     var isComplete: Bool {
         return completionTime != nil
     }
-    
+
     var days: [ChallengeDayProgress] {
         return children?.compactMap { $0 } ?? []
     }

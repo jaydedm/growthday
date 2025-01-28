@@ -5,7 +5,7 @@ struct FeedbackDescriptionEditor: View {
     var placeholder: String
     var minHeight: CGFloat = 112
     var maxHeight: CGFloat = 140
-    
+
     var body: some View {
         ZStack(alignment: .leading) {
             TextEditor(text: $text)
@@ -20,7 +20,7 @@ struct FeedbackDescriptionEditor: View {
                     RoundedRectangle(cornerRadius: 6)
                         .stroke(Color.gray.opacity(0.3), lineWidth: 1)
                 )
-            
+
             if text.isEmpty {
                 VStack {
                     Text(placeholder)

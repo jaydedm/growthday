@@ -1,4 +1,4 @@
-struct ShareUrls{
+struct ShareUrls {
 
     static let webAppUrl = "https://app.growthday.com"
     static let checklist = "\(webAppUrl)/checklist"
@@ -9,7 +9,7 @@ struct ShareUrls{
     static let event = "\(webAppUrl)/events"
 
     static let privacy = "https://www.growthday.com/privacy"
-    
+
     static let app_scheme_url = "growthday://"
 
 }

@@ -4,23 +4,23 @@ import SwiftUI
 struct CourseOutlineView: View {
     @Environment(MediaPlayerModel.self) private var player
     @Environment(MediaPlayerViewState.self) private var viewState
-    @State private var courseEntity: CourseEntity? = nil
-    @State private var expandedSections: [String:Bool] = [:]
+    @State private var courseEntity: CourseEntity?
+    @State private var expandedSections: [String: Bool] = [:]
     @State var commentlist = CommentListViewModel()
-    
+
     /// Called `onAppear` to fetch the course based on the player state.
     func fetchCourse() async {
         guard let id = player.currentItem?.entityId else { return }
         let courseLesson = await GrowthDayAPI.query(request: .getCourse(id: id))
-        
+
         guard let courseId = courseLesson?.rootEntityId else { return }
         courseEntity = await GrowthDayAPI.query(request: .getCourse(id: courseId))
     }
-    
+
     func refreshOutline(proxy: ScrollViewProxy) {
         if let entityId = player.currentItem?.entityId {
             Task {
-                if (courseEntity == nil) {
+                if courseEntity == nil {
                     await fetchCourse()
                 }
                 expandActiveChapter(activeLessonId: entityId)
@@ -32,29 +32,29 @@ struct CourseOutlineView: View {
             }
         }
     }
-    
+
     func isSectionExpanded(id: String) -> Binding<Bool> {
         return Binding(
             get: { self.expandedSections[id] ?? false },
             set: { self.expandedSections[id] = $0 }
         )
     }
-    
+
     func expandActiveChapter(activeLessonId: String) {
         var chapterToExpand: String = ""
-        
+
         courseEntity?.children?.entities.items.forEach { child in
             let chapterHasActiveLesson = child.children?.entities.items.contains(where: { $0.id == activeLessonId }) ?? false
             if chapterHasActiveLesson {
                 chapterToExpand = child.id
             }
         }
-        
+
         if !chapterToExpand.isEmpty {
             expandedSections[chapterToExpand] = true
         }
     }
-    
+
     /// Change the currently playing lesson to the one that has been tapped.
     func handleLessonTap(_ lessonEntity: CourseEntity) {
         if let courseEntity {
@@ -63,12 +63,12 @@ struct CourseOutlineView: View {
             player.add(AVPlayerItems)
         }
     }
-    
+
     @ViewBuilder
     func buildLessonIcon(from lessonEntity: CourseEntity) -> some View {
-        
+
         if lessonEntity.assets?.items.first?.locator == nil {
-            
+
             let isComplete = player.progress.isCourseLessonComplete(id: lessonEntity.id)
 
             if isComplete {
@@ -76,13 +76,13 @@ struct CourseOutlineView: View {
                     .symbolRenderingMode(.monochrome)
                     .foregroundStyle(.green)
                     .font(.system(size: 28))
-            }else{
+            } else {
                 // text media case
                 ZStack {
                     // Background circle
                     Circle()
                         .fill(.blue.opacity(0.2))
-                    
+
                     // SF Symbol in the center
                     Image(systemName: "doc.plaintext")
                         .font(.system(size: 12))
@@ -90,31 +90,31 @@ struct CourseOutlineView: View {
                 }
                 .frame(width: 30, height: 30)
             }
-            
-        }else{
-            
+
+        } else {
+
             let isPlaying = player.currentItem?.entityId == lessonEntity.id
             let isComplete = player.progress.isCourseLessonComplete(id: lessonEntity.id)
-            
+
             if isPlaying {
                 @State var currentProgress: Double = {
                     guard player.currentItem?.duration ?? 0 > 1 else { return 0 }
                     return player.currentPosition / player.currentItem!.duration
                 }()
-                
+
                 ZStack {
                     // Background circle
                     Circle()
                         .fill(isComplete ? .green : .blue.opacity(0.2))
-                    
-                    if !isComplete{
+
+                    if !isComplete {
                         // Progress circle
                         Circle()
                             .trim(from: 0.0, to: currentProgress)
                             .stroke(Color.blue, style: StrokeStyle(lineWidth: 1, lineCap: .round))
                             .rotationEffect(.degrees(-90))
                     }
-                    
+
                     // SF Symbol in the center
                     Image(systemName: "pause.fill")
                         .font(.system(size: 12))
@@ -122,20 +122,20 @@ struct CourseOutlineView: View {
                 }
                 .frame(width: 30, height: 30)
             }
-            
+
             if !isPlaying && !isComplete {
                 let currentProgress = player.progress.forCourseLesson(id: lessonEntity.id)
                 ZStack {
                     // Background circle
                     Circle()
                         .fill(.blue.opacity(0.2))
-                    
+
                     // Progress stroke
                     Circle()
                         .trim(from: 0.0, to: currentProgress)
                         .stroke(Color.blue, style: StrokeStyle(lineWidth: 1, lineCap: .round))
                         .rotationEffect(.degrees(-90))
-                    
+
                     // SF Symbol in the center
                     Image(systemName: "play.fill")
                         .font(.system(size: 12))
@@ -143,7 +143,7 @@ struct CourseOutlineView: View {
                 }
                 .frame(width: 30, height: 30)
             }
-            
+
             if !isPlaying && isComplete {
                 Image(systemName: "checkmark.circle.fill")
                     .symbolRenderingMode(.monochrome)
@@ -152,7 +152,7 @@ struct CourseOutlineView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     func buildLesson(from lessonEntity: CourseEntity) -> some View {
         let isPlaying = player.currentItem?.entityId == lessonEntity.id
@@ -170,7 +170,7 @@ struct CourseOutlineView: View {
         .padding(.bottom, 24)
         .onTapGesture { handleLessonTap(lessonEntity) }
     }
-    
+
     @ViewBuilder
     func buildChapter(from chapterEntity: CourseEntity) -> some View {
         if let sortedLessons = chapterEntity.children?.entities.items.sorted(by: { $0.order < $1.order }) {
@@ -203,7 +203,7 @@ struct CourseOutlineView: View {
             }
         }
     }
-    
+
     var body: some View {
         ScrollViewReader { proxy in
             CourseCertificateView()

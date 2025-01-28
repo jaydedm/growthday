@@ -9,17 +9,17 @@ struct GrowthDayApp: App {
     let authSession: AuthSessionModel
 
     init() {
-        StatsigService.configure() {
+        StatsigService.configure {
             RevenueCatService.configure()
-            
+
             Task {
                 DatadogService.configure()
                 Analytics.configure()
                 BrazeService.configure()
                 BranchService.configure()
-            }            
+            }
         }
-        
+
         try? AmplifyConfiguration.configure()
         authSession = AuthSessionModel()
     }
@@ -54,9 +54,8 @@ extension EnvironmentValues {
 
 class AppDelegate: NSObject, UIApplicationDelegate {
     static var orientationLock = UIInterfaceOrientationMask.portrait
-    
+
     func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
         return AppDelegate.orientationLock
     }
 }
-

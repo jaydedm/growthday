@@ -30,7 +30,7 @@ struct EventViewAllScreen: View {
             await MainActor.run { hasMoreData = false }
         }
     }
-    
+
     var body: some View {
         ScrollView(showsIndicators: false) {
             LazyVStack(alignment: .center) {

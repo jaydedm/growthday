@@ -16,7 +16,6 @@ struct ReportIssueTabView: View {
                 TextField("Give your issue a title", text: $viewModel.title)
                     .fieldStyle(.primary, bottomPadding: 0)
 
-
                 FeedbackDescriptionEditor(text: $viewModel.description, placeholder: "Describe your issue")
 
                 FeedbackImage(image: $viewModel.image, isLoading: $viewModel.isLoading, selectedImageItems: $viewModel.selectedImageItems)
@@ -24,7 +23,7 @@ struct ReportIssueTabView: View {
                 FeedbackSubmitButton(isSubmitting: viewModel.isSubmitting, isDisabled: viewModel.title.isEmpty || viewModel.description.isEmpty) {
                     viewModel.submitFeedback {
                         dismissKeyboard()
-                        Task{
+                        Task {
                             await viewModel.rewardCoin(sourceEvent: .issueReported)
                             growthCoinSnackBar.title = "Feedback Submitted"
                             growthCoinSnackBar.transaction = viewModel.growthCoin
@@ -36,7 +35,7 @@ struct ReportIssueTabView: View {
             .onTapGesture {
                 dismissKeyboard()
             }
-            .onAppear{
+            .onAppear {
                 viewModel.email = authSession.user?.email
                 viewModel.name = userProfileViewModel.userProfile?.displayName
                 viewModel.type = "Bug"

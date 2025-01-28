@@ -7,7 +7,7 @@ class ListJournalModel {
     var isLoading: Bool = false
 
     var query: String = ""
-    var selectedJournalType: JournalType? = nil
+    var selectedJournalType: JournalType?
     var isLoadingMore: Bool = false
     var growthCoin: GrowthCoinTransaction?
     var parentId: String?
@@ -21,11 +21,11 @@ class ListJournalModel {
     @ObservationIgnored
     var hasMoreData: Bool = true
     @ObservationIgnored
-    private var nextToken: String? = nil
+    private var nextToken: String?
     @ObservationIgnored
     private var source: JournalViewSource
 
-    init(source: JournalViewSource, parentId: String? = nil, pageSize: Int  = 10){
+    init(source: JournalViewSource, parentId: String? = nil, pageSize: Int  = 10) {
         self.source = source
         self.parentId = parentId
         self.pageSize = pageSize
@@ -245,7 +245,7 @@ public static var allCases: [JournalType] {
     .eveningReview,
     .growthPrompt,
     .weeklyReview,
-    .monthlyReview,
+    .monthlyReview
   ]
 }
 var text: String {
@@ -264,7 +264,6 @@ var text: String {
     return "Custom"
   }
 }
-
 
 var iconName: String? {
   switch self {

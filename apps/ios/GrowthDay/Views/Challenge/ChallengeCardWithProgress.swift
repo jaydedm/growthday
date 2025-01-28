@@ -6,7 +6,7 @@ struct ChallengeCardWithProgress: View {
     var challenge: Challenge
     var progress: ChallengeProgress?
     let width = UIScreen.main.bounds.width - 32
-    
+
     var body: some View {
         VStack {
             if let url = challenge.imageUrl {
@@ -20,7 +20,7 @@ struct ChallengeCardWithProgress: View {
                             .aspectRatio(contentMode: .fill)
                             .frame(width: width, height: width * 0.5625)
                             .clipShape(RoundedRectangle(cornerRadius: 8))
-                        
+
                         VStack(alignment: .leading, spacing: 8) {
                             if let progress {
                                 joinedChallengeContent(progress: progress)
@@ -37,22 +37,21 @@ struct ChallengeCardWithProgress: View {
             }
         }
     }
-    
-    
+
     @ViewBuilder
     private func unJoinedchallengeContent() -> some View {
         ChallengeDayAndJoinCount(item: challenge)
             .typography(.body)
             .foregroundColor(.white)
-        
+
         if challenge.isInFuture {
             ChallengeUnlocksIn(secondsToStart: challenge.secondsToStart, color: .accentColor)
         }
     }
-    
+
     @ViewBuilder
     private func joinedChallengeContent(progress: ChallengeProgress) -> some View {
-        
+
         if progress.isComplete {
             HStack {
                 Image("growthcoin")
@@ -86,7 +85,7 @@ struct ChallengeCardWithProgress: View {
                 }
             }
         }
-        
+
         ChallengeProgressBar(
             totalTasksCount: progress.tasks.count,
             completedTasksCount: progress.completedTasksCount,
@@ -94,7 +93,5 @@ struct ChallengeCardWithProgress: View {
         )
         .padding(.top, 4)
     }
-    
-    
-    
+
 }

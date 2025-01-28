@@ -10,15 +10,15 @@ struct MindsetJournalCard: View {
     @State private var response: String?
     @State private var journal: Journal?
     var status: StreakIndicatorStatus
-    
+
     init(status: StreakIndicatorStatus?) {
         let order = GrowthLoopStep.morningMindset.order
         let filter = #Predicate<DashboardCardItemModel> { $0.order == order }
-        
+
         self.status = status ?? .inComplete
         _cards = Query(filter: filter)
     }
-    
+
     var body: some View {
         NavigationLink(
             destination: {
@@ -36,22 +36,22 @@ struct MindsetJournalCard: View {
                         .typography(.heading5)
                         .fontWeight(.regular)
                         .foregroundStyle(.black.opacity(0.87))
-                    
+
                     if status != .complete {
                         Text("Fill out today's prompt")
                             .multilineTextAlignment(.leading)
                             .typography(.bodySmall)
                             .foregroundStyle(.black.opacity(0.6))
-    
+
                         Spacer()
                     } else {
                         Text("Off to a great start!")
                             .multilineTextAlignment(.leading)
                             .typography(.bodySmall)
                             .foregroundStyle(.black.opacity(0.6))
-    
+
                         Spacer()
-                        
+
                         if let response {
                             RichTextReaderView(Binding(get: { response }, set: { _ in }))
                                 .foregroundStyle(.black.opacity(0.87))
@@ -66,7 +66,7 @@ struct MindsetJournalCard: View {
                         }
                     }
                 }
-    
+
                 Spacer()
             }
             .frame(maxWidth: .infinity)
@@ -86,7 +86,7 @@ struct MindsetJournalCard: View {
             }
             .onChange(of: cards) {
                 let parentId = "dashboard#\(Date().formattedAsYYYYMMDD)#\(cards.first?.id ?? "")"
-                listJournalModel = ListJournalModel(source: .dashboardMindset ,parentId: parentId)
+                listJournalModel = ListJournalModel(source: .dashboardMindset, parentId: parentId)
                 Task {
                     await listJournalModel?.search()
                 }

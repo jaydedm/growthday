@@ -2,7 +2,7 @@ import Foundation
 
 enum DaysOfWeekEnum: CaseIterable {
     case sunday, monday, tuesday, wednesday, thursday, friday, saturday
-    
+
     var abbreviation: String {
         switch self {
         case .monday: return "M"
@@ -14,4 +14,4 @@ enum DaysOfWeekEnum: CaseIterable {
         case .sunday: return "S"
         }
     }
-} 
+}

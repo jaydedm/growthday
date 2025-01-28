@@ -10,7 +10,7 @@ struct ChatMessageActions: View {
     @State var isUserBanned = false
 
     var body: some View {
-        VStack{
+        VStack {
             if viewModel.isBanned == false {
 
                 if isUserSelf {
@@ -20,7 +20,7 @@ struct ChatMessageActions: View {
                         Label("Edit", systemImage: "pencil")
                     }
                 }
-                if viewModel.isModerator == true{
+                if viewModel.isModerator == true {
                     Button(action: {
                         Task { await pinUnPinMessage(message) }
                     }) {
@@ -38,7 +38,7 @@ struct ChatMessageActions: View {
 
                 if viewModel.isModerator == true && !isUserBanned {
                     Button(role: .destructive, action: {
-                        if let publicProfileId = message.author?.publicProfileId{
+                        if let publicProfileId = message.author?.publicProfileId {
                             Task { await viewModel.banUser(profileId: publicProfileId)}
                         }
                     }) {
@@ -58,8 +58,6 @@ struct ChatMessageActions: View {
             }
         }
     }
-
-
 
     private func pinUnPinMessage(_ message: ChatMessage) async {
         var updatedMessage = message

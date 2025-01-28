@@ -95,8 +95,6 @@ class MediaPlayerModel {
         }
     }
 
-
-
     var playbackSpeed: Binding<Float> {
         Binding(
             get: {
@@ -165,7 +163,7 @@ class MediaPlayerModel {
         }
     }
 
-    func currentTimeInSeconds() -> Double  {
+    func currentTimeInSeconds() -> Double {
         return AVPlayerInstance.currentTime().seconds
     }
 
@@ -217,7 +215,7 @@ class MediaPlayerModel {
 
     /// Listen to `currentItem` status changes. Responsible for seeking to last progress on `currentItem` before playing.
     private func addCurrentItemStatusObserver() {
-        self.currentItemStatusObservation = AVPlayerInstance.observe(\.currentItem?.status, options: [.new]) {player, status in
+        self.currentItemStatusObservation = AVPlayerInstance.observe(\.currentItem?.status, options: [.new]) {player, _ in
             if player.currentItem?.status == .readyToPlay,
                let currentItem = player.currentItem,
                let duration = player.currentItem?.duration {
@@ -227,7 +225,7 @@ class MediaPlayerModel {
                 self.setUpRemoteTransportControls()
 
                 Task {
-                    if !self.isRestart{
+                    if !self.isRestart {
                         let time = await self.getAVPlayerItemStartTime(item: currentItem)
                         await self.AVPlayerInstance.seek(to: time)
                     }
@@ -238,7 +236,7 @@ class MediaPlayerModel {
 
     /// Update the `currentItem` when it changes in the player
     private func addCurrentItemObserver() {
-        self.currentItemObservation = AVPlayerInstance.observe(\.currentItem, options: [.new]) {item, change in
+        self.currentItemObservation = AVPlayerInstance.observe(\.currentItem, options: [.new]) {_, change in
             DispatchQueue.main.async {
                 guard let newItem = change.newValue as? AVPlayerItem else { return }
                 Task {
@@ -274,7 +272,7 @@ class MediaPlayerModel {
                     }
                     self.currentPosition = time.seconds
 
-                    if self.currentItem?.liveState == EntityLiveState.live.rawValue{
+                    if self.currentItem?.liveState == EntityLiveState.live.rawValue {
                         /// Update heartbeat every 30 seconds
                         guard Int(time.seconds) % 30 == 0 && Int(time.seconds) > 0 else { return }
                         Task {
@@ -313,15 +311,15 @@ class MediaPlayerModel {
 
 @Observable
 class CurrentItem {
-    var title: String? = nil
-    var description: String? = nil
+    var title: String?
+    var description: String?
     var duration = Double(1)
-    var shareUrl: String? = nil
-    var entityId: String? = nil
-    var entityType: EntityType? = nil
+    var shareUrl: String?
+    var entityId: String?
+    var entityType: EntityType?
     var mediaType: AVMediaType = .video
-    var liveState: String? = nil
-    var image: String? = nil
+    var liveState: String?
+    var image: String?
     var resourceUrls: [String] = []
 
     /// Empty initializer
@@ -387,4 +385,3 @@ enum PlayerMode {
     case bricked
     case hidden
 }
-

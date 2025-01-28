@@ -6,9 +6,9 @@ struct JournalInput: View {
     @Binding var responses: [String]
     @Binding var currentQuestionIndex: Int
     var saveToLocalStorage: (() -> Void)?
-    var label: String? = nil
+    var label: String?
     var imageUrl: String?
-    
+
     init(questions: [String], responses: Binding<[String]>, currentQuestionIndex: Binding<Int>, saveToLocalStorage: (() -> Void)? = nil, label: String? = nil, imageUrl: String? = nil) {
         self.questions = questions
         self._responses = responses
@@ -17,11 +17,11 @@ struct JournalInput: View {
         self.label = label
         self.imageUrl = imageUrl
     }
-    
+
     var body: some View {
         VStack(alignment: .leading) {
             ZStack {
-                
+
                 TabView(selection: $currentQuestionIndex) {
                     ForEach(Array(questions.enumerated()), id: \.offset) { index, question in
                         VStack(alignment: .leading) {
@@ -37,7 +37,7 @@ struct JournalInput: View {
                                 Text(question)
                                     .typography(.subHeading2)
                             }
-                            
+
                             ZStack(alignment: .topLeading) {
                                 RichTextEditorView(
                                     content: Binding(
@@ -53,7 +53,7 @@ struct JournalInput: View {
                                     ),
                                     autoFocus: index == currentQuestionIndex
                                 )
-                                
+
                                 if responses[safe: index]?.isEmpty ?? true {
                                     Text("Write your thoughts...")
                                         .typography(.body)
@@ -71,8 +71,8 @@ struct JournalInput: View {
                 }
                 .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
                 .padding(.bottom, 24)
-            
-                if questions.count > 1{
+
+                if questions.count > 1 {
                     VStack {
                         Spacer()
                         // Circle indicators
