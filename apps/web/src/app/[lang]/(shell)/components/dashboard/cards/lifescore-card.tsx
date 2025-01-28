@@ -233,7 +233,7 @@ export function LifescoreCard({
                 sx={{ height: '10rem', width: '100%', opacity: 0.5 }}
                 variant="rounded"
               />
-            ) : lifescore && journalParentId ? (
+            ) : lifescore && journal ? (
               <Stack direction="column" spacing={3}>
                 <LifescoreHistoryCard lifescoreType={lifescoreType} />
                 <JournalInlineEditor
@@ -250,6 +250,20 @@ export function LifescoreCard({
                     : {})}
                 />
               </Stack>
+            ) : lifescore ? (
+              <JournalInlineEditor
+                parentId={journalParentId}
+                customPrompt={card.customPrompt}
+                customPromptImage={card.image}
+                disableContentContainerStyles
+                {...(journal
+                  ? {
+                      hideDate: false,
+                      hideJournalPrompts: false,
+                      hideJournalCustomPrompt: true
+                    }
+                  : {})}
+              />
             ) : (
               <LifescoreCreateCard
                 lifescoreType={lifescoreType}
