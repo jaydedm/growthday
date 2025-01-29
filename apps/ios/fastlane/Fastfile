@@ -42,8 +42,7 @@ platform :ios do
     current_year = Date.today.year
     year = current_year - launch_year + starting_version
     current_week = Date.today.strftime('%U').to_i + 1
-    build_number = get_build_number(xcodeproj: "GrowthDay.xcodeproj")
-    new_version = "#{year}.#{current_week}.#{build_number}"
+    new_version = "#{year}.#{current_week}"
 
     update_xcodeproj(
       xcodeproj: 'GrowthDay.xcodeproj',
