@@ -305,10 +305,7 @@ describe('mapToBrazeCustomEvent', () => {
         commission_percentage: null,
         country_code: 'SK',
         currency: 'USD',
-        entitlement_ids: [
-          'com.growthday.app.standard.annual',
-          'rc_promo_01_MASTERY'
-        ],
+        entitlement_ids: ['com.growthday.app.standard.annual'],
         environment: 'SANDBOX',
         event_timestamp_ms: 1726503106884,
         expiration_at_ms: 1729094760000,

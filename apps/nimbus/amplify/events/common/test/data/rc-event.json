@@ -31,8 +31,7 @@
     "currency": "USD",
     "entitlementId": null,
     "entitlementIds": [
-      "com.growthday.app.standard.annual",
-      "rc_promo_01_MASTERY"
+      "com.growthday.app.standard.annual"
     ],
     "environment": "SANDBOX",
     "eventTimestampMs": 1726503106884,

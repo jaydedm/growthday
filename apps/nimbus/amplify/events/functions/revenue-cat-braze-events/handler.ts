@@ -14,7 +14,7 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { postBrazeUserTrack } from '../../common/client/braze-client';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
-import { addBadges } from './user-profile';
+import { addUserBadges } from './user-profile';
 
 const endpoint: string | undefined = getEnvVarBySuffix(
   process.env,
@@ -92,9 +92,7 @@ async function mapAndProcessEvent(event: RevenueCatEventBridgeEvent) {
   });
 
   if (rcEvent !== null) {
-    //TODO: temporary skip
-    //await addBadges(rcEvent);
-
+    await addUserBadges(rcEvent);
     return mapToBrazeTrackEvent(rcEvent);
   }
 

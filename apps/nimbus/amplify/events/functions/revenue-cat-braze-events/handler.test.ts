@@ -6,6 +6,7 @@ import {
   AWS_EVENT_BRIDGE_EVENT,
   SQS_EVENT
 } from '../../common/test/test-payloads';
+import { updateUserProfile } from '../../common/mutations/update-user-profile';
 
 jest.mock('axios');
 
@@ -77,7 +78,32 @@ jest.mock('../../common/client/nimbus-client', () => {
   };
 });
 
+jest.mock('../../common/mutations/update-user-profile', () => {
+  return {
+    updateUserProfile: jest.fn()
+  };
+});
+
+jest.mock('../../common/queries/get-user-profile', () => {
+  return {
+    getUserProfile: jest.fn().mockResolvedValue({
+      owner: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
+      badges: {
+        chpc: false,
+        growthday: false,
+        ultra: true
+      }
+    })
+  };
+});
+
 const USER_ID = '4c6a8c7d-825f-4c19-b783-de13d1af28e8';
+
+const userBadges = {
+  chpc: false,
+  growthday: false,
+  ultra: true
+};
 
 const attributes = {
   external_id: USER_ID,
@@ -112,6 +138,8 @@ describe('handler', () => {
       const sqsEvent = mockSqsRcEvent(rcEventType);
 
       const response = await handler(sqsEvent);
+
+      expect(updateUserProfile).not.toHaveBeenCalled();
 
       expect(postBrazeUserTrack).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -197,6 +225,8 @@ describe('handler', () => {
 
       const response = await handler(sqsEvent);
 
+      expect(updateUserProfile).not.toHaveBeenCalled();
+
       expect(postBrazeUserTrack).toHaveBeenCalledWith(
         expect.objectContaining({
           attributes: [
@@ -224,6 +254,8 @@ describe('handler', () => {
     const sqsEvent = mockSqsRcTransformEvent();
 
     const response = await handler(sqsEvent);
+
+    expect(updateUserProfile).not.toHaveBeenCalled();
 
     expect(postBrazeUserTrack).toHaveBeenCalledWith({
       attributes: [
@@ -264,15 +296,59 @@ describe('handler', () => {
 
     expect(response.statusCode).toBe(200);
   });
+
+  test.each([
+    {
+      rcEventType: 'NON_RENEWING_PURCHASE',
+      entitlement: '03_CHPC_ACTIVE',
+      badges: { chpc: true }
+    },
+    {
+      rcEventType: 'NON_RENEWING_PURCHASE',
+      entitlement: '06_ULTRA',
+      badges: { ultra: true }
+    },
+    {
+      rcEventType: 'EXPIRATION',
+      entitlement: '03_CHPC_ACTIVE',
+      badges: { chpc: false }
+    },
+    {
+      rcEventType: 'EXPIRATION',
+      entitlement: '06_ULTRA',
+      badges: { ultra: false }
+    }
+  ])(
+    'should set badge for $rcEventType and entitlement $entitlement',
+    async ({ rcEventType, entitlement, badges }) => {
+      const sqsEvent = mockSqsRcEvent(
+        rcEventType,
+        'PROMOTIONAL',
+        'PROMOTIONAL',
+        entitlement
+      );
+
+      const response = await handler(sqsEvent);
+
+      expect(updateUserProfile).toHaveBeenCalledWith({
+        owner: USER_ID,
+        badges: { ...userBadges, ...badges }
+      });
+
+      expect(response.statusCode).toBe(200);
+    }
+  );
 });
 
 function mockSqsRcEvent(
   rcEventType: string,
   periodType: string = 'NORMAL',
-  store: string = 'APP_STORE'
+  store: string = 'APP_STORE',
+  entitlementId: string = 'com.growthday.app.mastery.monthly'
 ): any {
   const rcEvent: RevenueCatEvent = jsonFromFile('rc-event.json');
   rcEvent.event = rcEventType;
+  rcEvent.properties.entitlementIds = [entitlementId];
   rcEvent.properties.periodType = periodType;
   rcEvent.properties.store = store;
 
