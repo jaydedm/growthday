@@ -55,7 +55,7 @@ struct UserBackService {
             "assignee": "0",
             "window_top": "0",
             "window_left": "0",
-            "custom_data": timezone,
+            "custom_data": timezone
         ]
         
         if !encodedAttachment.isEmpty {

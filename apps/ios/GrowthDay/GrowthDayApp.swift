@@ -1,12 +1,16 @@
 import SwiftUI
 import UIKit
 import BranchSDK
+import OSLog
 
 @main
 struct GrowthDayApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @Environment(\.scenePhase) private var scenePhase
     @State var player = MediaPlayerModel()
     let authSession: AuthSessionModel
+    let logger = Logger(subsystem: "GrowthDayApp", category: "GrowthDayApp")
+    let notificationCenter = UNUserNotificationCenter.current()
 
     init() {
         StatsigService.configure {
@@ -35,6 +39,18 @@ struct GrowthDayApp: App {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .orientationLock()
+                .onChange(of: scenePhase) {
+                    if scenePhase == .active {
+                        Task {
+                            do {
+                                try await notificationCenter.setBadgeCount(0)
+                                logger.info("Successfully set badge count to 0")
+                            } catch {
+                                logger.warning("Failed to set badge count to 0: \(error)")
+                            }
+                        }
+                    }
+                }
             }
             .environment(player)
         }
