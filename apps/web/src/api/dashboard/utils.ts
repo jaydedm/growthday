@@ -2,7 +2,10 @@ import {
   GrowthCoinTransactionSource,
   GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
-import type { useCreateGrowthCoinTransactionMutation } from '@/api/growth-coin-transactions/create';
+import {
+  ShouldNotAddCoinsCallback,
+  useCreateGrowthCoinTransactionMutation
+} from '@/api/growth-coin-transactions/create';
 import { keyBy } from 'lodash-es';
 import {
   DashboardCardItem,
@@ -56,6 +59,18 @@ export function getNewOrUpdatedProgress({
   return updatedProgress;
 }
 
+const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
+  mostRecentTransactionBySourceEvent
+}) => {
+  if (!mostRecentTransactionBySourceEvent) return false;
+
+  const mostRecentTransactionCreatedAt = dayjs(
+    mostRecentTransactionBySourceEvent.createdAt
+  );
+
+  return dayjs().isSame(mostRecentTransactionCreatedAt, 'day');
+};
+
 export const GROWTH_COINS_DASHBOARD_STREAK = 5;
 
 export function grantCoinsOnCompletion(
@@ -69,6 +84,7 @@ export function grantCoinsOnCompletion(
   // Complete time should not exist before, but only exist in current progress
   if (!previousProgress?.completeTime && currentProgress?.completeTime) {
     createGrowthCoinTransaction({
+      shouldNotAddCoinsCallback,
       coinsAdded: GROWTH_COINS_DASHBOARD_STREAK,
       source: GrowthCoinTransactionSource.DASHBOARD,
       sourceEvent: GrowthCoinTransactionSourceEvent.GROWTH_LOOP_COMPLETED,
