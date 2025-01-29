@@ -40,8 +40,6 @@ struct JournalCard: View {
         .padding()
         .background(Color(UIColor.systemBackground))
         .cornerRadius(8)
-        .padding(.horizontal)
-        .padding(.vertical, 4)
         .foregroundColor(.primary)
     }
 

@@ -19,37 +19,31 @@ struct JournalCreatePlaceholder: View {
                         navigationPath.append(JournalNavigationItem(path: "JournalCreate", journalType: selectedPrompt))
                     }
                 )
-                .padding(.horizontal, 16)
-
-                ZStack {
+                .padding(.top)
+                .padding(.bottom, 8)
+                
+                HStack {
                     VStack(alignment: .leading) {
-                        ZStack(alignment: .topLeading) {
-                            Text("What's on your mind?")
-                                .foregroundStyle(.textPrimary)
-                        }
-                        .opacity(0.3)
-                        .padding(.horizontal, 16)
-                        .frame(height: 60)
-
-                        HStack {
-                            Image(systemName: "photo.badge.plus")
-                                .resizable()
-                                .frame(width: 24, height: 20)
-                                .foregroundColor(.gray)
-                            Spacer()
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 2)
-                                .cornerRadius(8)
-                                .disabled(true)
-                        }
-                        .padding()
+                        Text("What's on your mind?")
+                            .typography(.body)
+                            .foregroundStyle(.textSecondary)
+                        
+                        Spacer()
+                        
+                        Image(systemName: "photo.badge.plus")
+                            .resizable()
+                            .frame(width: 24, height: 20)
+                            .foregroundColor(.gray)
                     }
-                    .allowsHitTesting(false)
-                    .background(Color(UIColor.systemBackground))
-                    .cornerRadius(8)
+                    
+                    Spacer()
                 }
+                .frame(maxWidth: .infinity)
+                .frame(height: 120)
+                .padding()
+                .background(Color(UIColor.systemBackground))
+                .cornerRadius(8)
                 .padding(.horizontal, 16)
-                .contentShape(Rectangle())
                 .onTapGesture {
                     selectedItem = .custom
                     navigationPath.append(JournalNavigationItem(path: "JournalCreate", journalType: .custom))
@@ -78,6 +72,8 @@ struct JournalPromptBar: View {
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
+                Spacer(minLength: 12)
+                
                 ForEach(JournalType.allCases, id: \.self) { type in
                     JournalPromptButton(
                         journalType: type,
@@ -88,6 +84,7 @@ struct JournalPromptBar: View {
                 }
             }
         }
+        .contentMargins(4, for: .scrollContent)
     }
 }
 
@@ -106,25 +103,24 @@ struct JournalPromptButton: View {
                             .font(.title3)
                     }
                     Text(journalType.text)
-                        .typography(.body)
+                        .typography(.bodySmall)
                     if isSelected {
                         Spacer()
                         Image(systemName: "xmark")
-                            .typography(.body)
+                            .typography(.bodySmall)
                             .foregroundColor(.white)
                             .onTapGesture {
                                 action(.custom)
                             }
                     }
                 }
-                .padding(.vertical, 8)
-                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .padding(.horizontal, 8)
                 .background(isSelected ? .blue : backgroundColor)
                 .foregroundColor(isSelected ? .white : .primary)
             }
             .buttonStyle(PlainButtonStyle())
             .cornerRadius(12)
-            .padding(.trailing, 8)
         }
     }
 }

@@ -17,6 +17,8 @@ struct JournalScreen: View {
             }
             .environment(viewModel)
             .toolbar { Toolbars.journalToolBar(isPrivacyModalPresented: $isPrivacyModalPresented) }
+            .toolbarBackground(.elevation1, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .track("Journal")
     }
 }

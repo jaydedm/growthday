@@ -10,7 +10,9 @@ struct JournalList: View {
         @Bindable var viewModel = viewModel
         List {
             journalCreationSection
+            
             activitySection
+            
             if viewModel.isLoading {
                 loadingSection
             } else if viewModel.journals.isEmpty {
@@ -18,22 +20,28 @@ struct JournalList: View {
                     .padding(.top, 50)
                     .applyListRowStyling()
             } else {
-                ForEach($viewModel.journals) { $journal in
-                    ZStack {
-                        NavigationLink(destination: JournalDetail(journal: $journal, viewModel: viewModel)) {
-                            EmptyView()
-                        }
-                        .opacity(0)
-
-                        JournalCard(journal: $journal)
-                            .task {
-                                if !viewModel.journals.isEmpty, journal == viewModel.journals.last {
-                                   await viewModel.loadMore()
-                                }
+                Section {
+                    ForEach($viewModel.journals) { $journal in
+                        ZStack {
+                            NavigationLink(destination: JournalDetail(journal: $journal, viewModel: viewModel)) {
+                                EmptyView()
                             }
+                            .opacity(0)
+                            
+                            JournalCard(journal: $journal)
+                                .padding(.bottom, 12)
+                                .task {
+                                    if !viewModel.journals.isEmpty, journal == viewModel.journals.last {
+                                        await viewModel.loadMore()
+                                    }
+                                }
+                        }
                     }
-                    .applyListRowStyling()
+                    .contentMargins(12, for: .scrollContent)
                 }
+                .applyListRowStyling()
+                .padding(.horizontal, 16)
+                
                 if viewModel.isLoadingMore {
                     loadingSection
                 }
@@ -50,9 +58,8 @@ struct JournalList: View {
             growthCoinSnackBar.transaction = viewModel.growthCoin
 
         }
-        .listStyle(PlainListStyle())
-        .padding(.top)
-        .background(.neutral50)
+        .background(.neutral100)
+        .listStyle(.plain)
     }
 
     @ViewBuilder
@@ -60,6 +67,7 @@ struct JournalList: View {
         Section {
           JournalCreatePlaceholder()
         }
+        .padding(.bottom, 16)
         .applyListRowStyling()
     }
 
@@ -72,12 +80,14 @@ struct JournalList: View {
                 Spacer()
                 journalTypeMenu
             }
-            .padding([.leading, .trailing])
+            
             if !(viewModel.journals.isEmpty && viewModel.query.isEmpty) {
                 JournalSearchBar()
             }
         }
         .applyListRowStyling()
+        .padding(.horizontal, 16)
+        .padding(.bottom, 16)
     }
 
     @ViewBuilder

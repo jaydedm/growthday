@@ -652,7 +652,6 @@
       }
     },
     "%lld Comment%@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -739,7 +738,6 @@
       }
     },
     "%lld Like%@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3973,7 +3971,6 @@
       }
     },
     "Comment" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {

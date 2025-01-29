@@ -55,12 +55,12 @@ struct JournalCreate: View {
 
                     JournalCreateAction(model: $model, viewModel: viewModel, saveToLocalStorage: saveToLocalStorage, onCreate: onCreate)
                 }
+                .padding(.horizontal, 16)
             }
 
             Spacer()
         }
         .background(Color(UIColor.systemBackground))
-        .padding(.horizontal, 16)
         .padding(.vertical, 8)
         .onAppear {
             loadFromLocalStorage()

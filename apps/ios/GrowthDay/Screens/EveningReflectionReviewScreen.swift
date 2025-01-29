@@ -45,6 +45,7 @@ struct EveningReflectionReviewScreen: View {
                             imageUrl: imageUrl
                         )
                         .environment(listJournalModel)
+                        .padding(.horizontal, 16)
                         .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
 
                     }
@@ -57,6 +58,7 @@ struct EveningReflectionReviewScreen: View {
                             imageUrl: imageUrl
                         )
                         .environment(listJournalModel)
+                        .padding(.horizontal, 16)
                         .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
                     }
                 }

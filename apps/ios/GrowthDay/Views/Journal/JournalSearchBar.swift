@@ -31,17 +31,15 @@ struct JournalSearchBar: View {
                     Image(systemName: "xmark.circle.fill").foregroundColor(.accentColor)
                 }
             }
-        }.padding()
-            .background(
-                RoundedRectangle(cornerRadius: 10)
-                    .strokeBorder()
-                    .foregroundColor(fieldIsFocused ? .accentColor : .backgroundSecondary)
-                    .background(Color(UIColor.systemBackground))
+        }
+        .padding()
+        .background(
+            RoundedRectangle(cornerRadius: 10)
+                .strokeBorder()
+                .foregroundColor(fieldIsFocused ? .accentColor : .backgroundSecondary)
+                .background(Color(UIColor.systemBackground))
 
-            )
-            .cornerRadius(8)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-
+        )
+        .cornerRadius(8)
     }
 }
