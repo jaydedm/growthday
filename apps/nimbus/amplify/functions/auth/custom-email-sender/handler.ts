@@ -38,6 +38,7 @@ const BRAZE_CAMPAIGN_ID =
   process.env.BRAZE_CAMPAIGN_ID || 'bf46a18e-c09f-4cb8-b4a2-54dea978fcd7';
 
 /**
+ * 
  * Handler for Cognito Custom Email Sender.
  */
 export async function handler(event: any): Promise<void> {
@@ -77,6 +78,7 @@ async function handleOtpEvent(event: any): Promise<void> {
   LOGGER.debug('Braze connection info', { brazeConnectionInfo });
 
   const email = event.request.userAttributes.email;
+  const userUuid = event['request']['userAttributes']['custom:uuid'];
   LOGGER.info('Looking up Braze user by email', { email });
 
   const brazeExportRequest: BrazeExportUserRequest = {
@@ -86,7 +88,9 @@ async function handleOtpEvent(event: any): Promise<void> {
 
   const brazeUser = await getBrazeUser(
     brazeExportRequest,
-    brazeConnectionInfo.apiKey
+    brazeConnectionInfo,
+    email,
+    userUuid,
   );
   LOGGER.debug('Braze user', { brazeUser });
   await sendOtpCode(brazeUser, brazeConnectionInfo, event);
@@ -104,13 +108,52 @@ async function handleUpdateUserAttributes(event: any) {
 
   const newEmail = event.request.userAttributes.email;
 
+  // potential edge case here
+  // where a user doesn't exist in braze but
+  // is changing their email
+  // we'll create the braze user with the new email
+  // and then try to update it to the same email
   const brazeUserInfo = await getBrazeUser(
     brazeExportUserRequest,
-    brazeConnectionInfo.apiKey
+    brazeConnectionInfo,
+    newEmail,
+    userUuid
   );
+
   LOGGER.debug('Braze user', { brazeUserInfo });
   await updateBrazeUserEmail(brazeUserInfo, newEmail, brazeConnectionInfo);
   await sendOtpCode(brazeUserInfo, brazeConnectionInfo, event);
+}
+
+/**
+ * 
+ * @param brazeConnectionInfo 
+ * @param emailAddress 
+ * @param userUuid 
+ * 
+ * Creates a braze user if they don't exist
+ */
+async function createBrazeUser(
+  brazeConnectionInfo: BrazeConnectionInfo,
+  emailAddress: string,
+  userUuid: string
+) {
+  LOGGER.info('Creating braze user', { emailAddress, userUuid })
+  const trackRequest: BrazeTrackRequest = {
+    attributes: [
+      {
+        external_id: userUuid,
+        _update_existing_only: false,
+        email: emailAddress,
+      }
+    ]
+  };
+  await sendBrazeRequest(
+    brazeConnectionInfo.baseUrl + '/users/track',
+    'POST',
+    trackRequest,
+    brazeConnectionInfo.apiKey
+  );
 }
 
 /**
@@ -195,19 +238,23 @@ async function sendBrazeRequest(
  */
 async function getBrazeUser(
   brazeUserRequest: BrazeExportUserRequest,
-  brazeApiKey: string
+  brazeConnectionInfo: BrazeConnectionInfo,
+  emailAddress: string,
+  userUuid: string
 ): Promise<BrazeUserInfo> {
   const exportResponse = await brazeExportUsers(
     brazeUserRequest,
     LOGGER,
-    brazeApiKey
+    brazeConnectionInfo.apiKey
   );
-  const brazeUser = extractBrazeUser(exportResponse.data);
+  let brazeUser = extractBrazeUser(exportResponse.data);
   if (!brazeUser?.braze_id && !brazeUser?.external_id) {
-    // TODO: In this case we cannot send an email so we need to create the user in Braze first?
-    // Lambdas need to fail loud to tell the service the invocation failed and get cloudwatch
-    // updated correctly
-    throw new Error(`User does not exist in Braze`);
+    LOGGER.info('Braze user not found, creating user', { userUuid });
+    await createBrazeUser(brazeConnectionInfo, emailAddress, userUuid);
+    brazeUser = {
+      external_id: userUuid,
+      braze_id: 'unknown' // not used
+    }
   }
   return {
     externalId: brazeUser?.external_id as any,
