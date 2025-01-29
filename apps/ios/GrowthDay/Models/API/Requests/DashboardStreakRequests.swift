@@ -22,7 +22,7 @@ extension GraphQLRequest {
 
         return GraphQLRequest<List<DashboardStreak>>(
             document: document,
-            variables: ["owner": owner!],
+            variables: ["owner": owner ?? ""],
             responseType: List<DashboardStreak>.self,
             decodePath: "listDashboardStreakByOwnerAndLastActiveDate",
             authMode: AWSAuthorizationType.amazonCognitoUserPools
@@ -48,7 +48,7 @@ extension GraphQLRequest {
 
         return GraphQLRequest<List<DashboardStreak>>(
             document: document,
-            variables: ["lastActiveDate": lastActiveDate, "owner": owner!],
+            variables: ["lastActiveDate": lastActiveDate, "owner": owner ?? ""],
             responseType: List<DashboardStreak>.self,
             decodePath: "listDashboardStreaks",
             authMode: AWSAuthorizationType.amazonCognitoUserPools
