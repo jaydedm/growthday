@@ -8,10 +8,10 @@ import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useEffect, useState } from 'react';
-import { isMeetupLive } from '@/app/[lang]/(shell)/meetups/utils/meetup-state';
 import { MeetupSelectedSet } from '../../api/get/query-options';
 import { useStreamMeetup } from '../../api/get/get-client';
 import { EntityType, NoteParentType } from '@/__generated__/API';
+import { meetupsStore } from '../../store/meetups-store';
 
 const RenderHTML = dynamic(
   () => import('@/libs/editor/html').then((mod) => mod.RenderHTML),
@@ -55,13 +55,13 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
     setValue(newValue);
   };
 
-  const isLive = isMeetupLive(meetup);
+  const isJoined = meetupsStore.useTracked.isJoined(meetup.slugId);
 
   useEffect(() => {
-    if (!isLive && value !== MeetupsTabEnum.Notes) {
+    if (!isJoined && value !== MeetupsTabEnum.Notes) {
       setValue(MeetupsTabEnum.Notes);
     }
-  }, [isLive, value]);
+  }, [isJoined, value]);
 
   return (
     <TabContext value={value}>
@@ -76,7 +76,7 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
         }}
       >
         <TabList onChange={handleChange}>
-          {isLive && (
+          {isJoined && (
             <Tab
               label={<Trans id="meetups.tabAgenda">Agenda</Trans>}
               value={MeetupsTabEnum.Agenda}
@@ -86,7 +86,7 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
             label={<Trans id="meetups.tabNotes">Notes</Trans>}
             value={MeetupsTabEnum.Notes}
           />
-          {isLive && (
+          {isJoined && (
             <Tab
               label={<Trans id="meetups.tabComments">Chat</Trans>}
               value={MeetupsTabEnum.Chat}
@@ -94,8 +94,8 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
           )}
         </TabList>
       </Box>
-      {isLive && (
-        <TabPanel sx={{ px: 0, padding: "12px" }} value={MeetupsTabEnum.Agenda}>
+      {isJoined && (
+        <TabPanel sx={{ px: 0, padding: '12px' }} value={MeetupsTabEnum.Agenda}>
           <RenderHTML>{meetup.agenda}</RenderHTML>
         </TabPanel>
       )}
@@ -108,7 +108,7 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
           fill
         />
       </TabPanel>
-      {isLive && (
+      {isJoined && (
         <TabPanel sx={{ p: 0 }} value={MeetupsTabEnum.Chat}>
           <LiveChat />
         </TabPanel>
