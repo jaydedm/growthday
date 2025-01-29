@@ -142,7 +142,7 @@ class LeaderboardViewModel @Inject constructor(
 
     fun upsertReferralProfile(
         paypalEmail: String,
-        referralCode: String
+        referralCode: String,
     ) {
         viewModelScope.launch {
             val updatedProfile = upsertReferralProfileUseCase.invoke(paypalEmail, referralCode)
@@ -238,9 +238,9 @@ class LeaderboardViewModel @Inject constructor(
                     newStreaks is SyncLeaderboardsState.Data &&
                     oldStreaks is SyncLeaderboardsState.Data
                 ) {
-                    val updatedItems = (oldStreaks.items + newStreaks.items).distinctBy {
-                        Pair(it.owner, it.month)
-                    }
+                    val updatedItems = (oldStreaks.items + newStreaks.items)
+                        .distinctBy { Pair(it.owner, it.month) }
+                        .take(LEADERBOARD_LIMIT)
                     SyncLeaderboardsState.Data(updatedItems)
                 } else {
                     oldStreaks
@@ -264,9 +264,9 @@ class LeaderboardViewModel @Inject constructor(
                 coinsLeaderboardState
             ) { newCoins, oldCoins ->
                 if (newCoins is SyncLeaderboardsState.Data && oldCoins is SyncLeaderboardsState.Data) {
-                    val updatedItems = (oldCoins.items + newCoins.items).distinctBy {
-                        Pair(it.owner, it.month)
-                    }
+                    val updatedItems = (oldCoins.items + newCoins.items)
+                        .distinctBy { Pair(it.owner, it.month) }
+                        .take(LEADERBOARD_LIMIT)
                     SyncLeaderboardsState.Data(updatedItems)
                 } else {
                     oldCoins
@@ -312,5 +312,9 @@ class LeaderboardViewModel @Inject constructor(
             brazeCardSubscriber,
             ContentCardsUpdatedEvent::class.java
         )
+    }
+
+    companion object {
+        const val LEADERBOARD_LIMIT = 100
     }
 }

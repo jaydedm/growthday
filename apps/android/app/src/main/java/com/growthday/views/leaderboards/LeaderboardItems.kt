@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.growthday.enums.LeaderboardType
+import com.growthday.models.LeaderboardViewModel.Companion.LEADERBOARD_LIMIT
 import com.growthday.models.SyncLeaderboard
 import com.growthday.models.state.SyncLeaderboardsState
 
@@ -43,10 +44,11 @@ fun LazyListScope.leaderboardItems(
             ) { index, item ->
                 val isTopTen = index < 10
                 val score = getScore(item)
-                val backgroundColor = if (isTopTen)
+                val backgroundColor = if (isTopTen) {
                     MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
-                else
+                } else {
                     MaterialTheme.colorScheme.surfaceVariant
+                }
 
                 itemContent(
                     index + 1,  // rank
@@ -56,7 +58,7 @@ fun LazyListScope.leaderboardItems(
                 )
 
                 // Load more items when reaching the end
-                if (index == items.size - 2) {
+                if (index == items.size - 2 && items.size < LEADERBOARD_LIMIT) {
                     fetchMoreItems()
                 }
             }
