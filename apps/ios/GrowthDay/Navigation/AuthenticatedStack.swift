@@ -106,15 +106,17 @@ struct AuthenticatedStack: View {
         }
         .onAppear {
             if let url = BranchService.url {
+                let sessionParams = BranchService.shared.getLatestReferringParams()
+                if let sessionParams = sessionParams as? [String: Any] {
+                    processDeepLink(sessionParams)
+                    return
+                }
                 handleDeeplink(url)
             }
         }
         .onReceive(Notification.deepLinkData.publisher()) { output in
             guard let params = output.object as? [String: Any] else { return }
-            if let urlParam = params["+non_branch_link"],
-               let validURL = URL(string: urlParam as! String) {
-                handleDeeplink(validURL)
-            }
+            processDeepLink(params)
         }
         .environment(\.openURL, OpenURLAction { url in
             handleDeeplink(url)
@@ -122,6 +124,35 @@ struct AuthenticatedStack: View {
         })
 
     }
+    
+    func processDeepLink(_ params: [String: Any]) {
+        // Define an array of possible deep link keys in priority order
+        let deepLinkKeys = ["$ios_deeplink_path", "$deeplink_path"]
+        
+        for key in deepLinkKeys {
+            if let path = params[key] as? String {
+                let formattedPath = path.hasPrefix("/") ? path : "/\(path)"
+                if let validURL = URL(string: "\(ShareUrls.webAppUrl)\(formattedPath)") {
+                    handleDeeplink(validURL)
+                    return
+                }
+            }
+        }
+        
+        // Handle $canonical_url
+        if let canonicalUrl = params["$canonical_url"] as? String,
+           let validURL = URL(string: canonicalUrl) {
+            handleDeeplink(validURL)
+            return
+        }
+        
+        // Handle +non_branch_link
+        if let nonBranchLink = params["+non_branch_link"] as? String,
+           let validURL = URL(string: nonBranchLink) {
+            handleDeeplink(validURL)
+        }
+    }
+    
     private func tabSelection() -> Binding<AuthenticatedStackTab> {
           Binding {
               self.mainTabNavigator.selectedTab
