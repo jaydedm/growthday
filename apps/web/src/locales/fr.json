@@ -1689,15 +1689,6 @@
       "sign-in-and-security": "Connexion et sécurité",
       "teams": "Équipes"
     },
-    "privacy": {
-      "policy": "Pour plus d'informations, consultez notre <0>Politique de confidentialité</0>.",
-      "protect-section-item-1": "Les employés de GrowthDay ne peuvent pas lire vos entrées de journal, vos notes ou vos scores personnels. Ces informations sont protégées par les plus hauts niveaux de cryptage et nous avons mis en place des processus de sécurité stricts pour notre personnel.",
-      "protect-section-item-2": "Aucun membre de la communauté GrowthDay, y compris nos coachs, ne peut voir aucune de vos activités en dehors des commentaires publics que vous faites.",
-      "protect-section-item-3": "Vous pouvez publier des commentaires aux entraîneurs et à la communauté GrowthDay sous n'importe quel nom.",
-      "protect-section-title": "Comment nous vous protégeons",
-      "subtitle": "Découvrez comment vos données sont utilisées et téléchargez-les à tout moment.",
-      "support": "Vous avez des questions supplémentaires, veuillez contacter <0>support@growthday.com</0>."
-    },
     "sign-in-and-security": {
       "login-info": {
         "code-dialog-cancel": "Annuler",
@@ -1809,6 +1800,11 @@
       "meta": {
         "title": "Équipes | Développement personnel de GrowthDay"
       }
+    },
+    "privacy": {
+      "policy": "En savoir plus sur nos <0>politiques et <1>conditions</1> de confidentialité</0>.",
+      "protect-section-item-1": "Vos entrées de journal, vos notes, vos listes de contrôle et vos scores personnels sont tous privés, sauf si vous choisissez de les partager. Ces informations sont cryptées. Vous pouvez également demander la suppression ou l'exportation de certaines de vos données en fonction de nos fonctionnalités actuelles, il vous suffit de nous faire part de vos préoccupations à l'<0>adresse support@growthday.com.</0>",
+      "protect-section-title": "Protégez votre parcours de croissance"
     }
   },
   "setup": {

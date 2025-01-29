@@ -429,7 +429,7 @@
   },
   "error-template": {
     "cta": "Retry",
-    "description": "Sorry, an unexpected error occurred.  Please try again later.",
+    "description": "Sorry, an unexpected error occurred. Please try again later.",
     "title": "Error"
   },
   "error": {
@@ -1690,13 +1690,9 @@
       "teams": "Teams"
     },
     "privacy": {
-      "policy": "For more information, read our <0>Privacy Policy</0>.",
-      "protect-section-item-1": "GrowthDay employees can't read your Journal entries, your notes, or your personal scores. This information is protected with the highest levels of encryption, and we have stringent security processes in place for our personnel.",
-      "protect-section-item-2": "No-one in the GrowthDay community, including our coaches, can see any of your activity apart from public comments you make.",
-      "protect-section-item-3": "You can post comments to coaches and the GrowthDay community under any name.",
-      "protect-section-title": "How we protect you",
-      "subtitle": "Learn how your data is used and download it any time.",
-      "support": "Have additional questions, please contact<0>support@growthday.com.</0>"
+      "policy": "Learn more about our<0>privacy policies</0>and<1>terms</1>.",
+      "protect-section-item-1": "Your journal entries and your notes, checklists, and personal scores are all private to you, unless you choose to share them. This information is encrypted.  You can also request to have some of your data deleted or exported depending on our current features, just let us know any concerns at<0>support@growthday.com.</0>",
+      "protect-section-title": "Protecting Your Growth Journey"
     },
     "sign-in-and-security": {
       "login-info": {
