@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import com.growthday.services.DataDogService
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
@@ -21,7 +22,14 @@ fun DeepLinkHandler(
     val uri by deepLinkFlow.collectAsState()
     uri?.path?.let {
         if (!excludedPaths.contains(it)) {
-            handle(it)
+            try {
+                handle(it)
+            } catch (e: Exception) {
+                DataDogService.logException(
+                    message = "Error handling deeplink",
+                    throwable = e
+                )
+            }
         }
     }
 }

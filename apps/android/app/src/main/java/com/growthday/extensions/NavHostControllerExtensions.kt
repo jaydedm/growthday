@@ -32,3 +32,12 @@ fun NavHostController.handleNavigation(deeplink: Uri) {
         }
     }
 }
+
+fun NavHostController.handleDeeplinkPath(route: String) {
+    if (currentDestination?.route != route) {
+        navigate(route) {
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+}

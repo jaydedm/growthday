@@ -27,7 +27,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -50,6 +53,7 @@ import com.growthday.extensions.getImageUrl
 import com.growthday.extensions.getMediaItems
 import com.growthday.extensions.getShareUrl
 import com.growthday.extensions.toHourMinSecString
+import com.growthday.models.DailyFirePlayerModel
 import com.growthday.models.EntityLikesViewModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.models.state.MediaPlayerUIState
@@ -74,9 +78,19 @@ import kotlinx.coroutines.launch
 val LocalDailyFire = compositionLocalOf<Entity?> { error("No Daily Fire provided") }
 
 @Composable
-fun DailyFirePlayerCard(dailyFire: Entity, autoplay: Boolean = false) {
+fun DailyFirePlayerCard(
+    dailyFire: Entity,
+    autoplay: Boolean = false,
+    dailyFireModel: DailyFirePlayerModel = viewModel()
+) {
     val playerModel = rememberPlayerViewModel()
     val isPlaying by playerModel.isPlaying.observeAsState(false)
+    val hasAutoplayStarted by dailyFireModel.hasAutoplayStarted
+    var shouldAutoplay by remember(autoplay, hasAutoplayStarted) {
+        mutableStateOf(
+            autoplay && !hasAutoplayStarted
+        )
+    }
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val mediaItemDuration by playerModel.mediaItemDuration.observeAsState(0)
     val mediaItemType: EntityType? = currentMediaItem?.getCustomMetadata()?.entityType
@@ -131,7 +145,12 @@ fun DailyFirePlayerCard(dailyFire: Entity, autoplay: Boolean = false) {
                         .fillMaxWidth()
                         .padding(8.dp)
                 ) {
-                    PlayPauseButton(mediaItemType, isPlaying, autoplay, dailyFire)
+                    PlayPauseButton(
+                        mediaItemType,
+                        isPlaying,
+                        dailyFire,
+                        shouldAutoplay,
+                        stopAutoplay = { dailyFireModel.setHasAutoplayStarted() })
                     DurationIndicator(mediaItemType, mediaItemDuration)
                 }
 
@@ -198,8 +217,9 @@ fun DailyFirePlayerCard(dailyFire: Entity, autoplay: Boolean = false) {
 private fun PlayPauseButton(
     currentMediaItemType: EntityType?,
     isPlaying: Boolean,
-    autoplay: Boolean = false,
     dailyFire: Entity,
+    autoplay: Boolean = false,
+    stopAutoplay: () -> Unit = {},
 ) {
     val playerModel = rememberPlayerViewModel()
     val paywallProvider = LocalPaywallProviderModel.current
@@ -226,8 +246,12 @@ private fun PlayPauseButton(
     }
 
     LaunchedEffect(autoplay) {
-        if (autoplay && RevenueCatService.hasValidEntitlement(requiredEntitlements)) {
+        if (autoplay && (requiredEntitlements.isEmpty() || RevenueCatService.hasValidEntitlement(
+                requiredEntitlements
+            ))
+        ) {
             handlePlayPause()
+            stopAutoplay()
         }
     }
 

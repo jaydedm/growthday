@@ -58,6 +58,7 @@ import com.growthday.R
 import com.growthday.enums.Entitlement
 import com.growthday.enums.LearnType
 import com.growthday.enums.PlayerMode
+import com.growthday.extensions.handleDeeplinkPath
 import com.growthday.extensions.handleNavigation
 import com.growthday.models.AuthenticatedViewModel
 import com.growthday.models.BottomSheetViewModel
@@ -619,7 +620,7 @@ fun AuthenticatedStack(
                 deepLinkFlow = authenticatedViewModel.branchDeeplinkUri,
                 excludedPaths = DeepLinks.Unauthenticated.entries.map { it.value }, // TEST WITH NAV ARGS
                 handle = { path ->
-                    navController.handleNavigation(path)
+                    navController.handleDeeplinkPath(path)
                     authenticatedViewModel.clearBranchEvent()
                 }
             )
