@@ -16,11 +16,6 @@ jobs:
     with:
       environment: dev
     secrets: inherit
-  wait-for-nimbus-prod:
-    uses: ./.github/workflows/wait-for-nimbus.yaml
-    with:
-      environment: prod
-    secrets: inherit
   web-deploy-dev:
     name: Deploy Web Dev
     needs: [wait-for-nimbus-dev]
@@ -31,9 +26,15 @@ jobs:
     with:
       environment: dev
     secrets: inherit
+  wait-for-nimbus-prod:
+    uses: ./.github/workflows/wait-for-nimbus.yaml
+    needs: [web-deploy-dev]
+    with:
+      environment: prod
+    secrets: inherit
   web-deploy-prod:
     name: Deploy Web Prod
-    needs: [web-deploy-dev, wait-for-nimbus-prod]
+    needs: [wait-for-nimbus-prod]
     concurrency:
       group: prod-web-deploy
       cancel-in-progress: false
