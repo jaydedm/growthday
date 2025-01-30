@@ -1,7 +1,6 @@
 'use client';
 
 import { useFetchStripePrices } from '@/api/payments/client';
-import { PurchaseOfferingProduct } from '@/api/purchase/types';
 import { Offering } from '@/entitlements/types';
 import { useCleanPathname } from '@/hooks/use-clean-pathname';
 import useStableCallback from '@/hooks/use-stable-callback';
@@ -261,7 +260,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
     <Box
       display="flex"
       flexDirection="column"
-      gap={{ xs: 1, sm: 2, md: 3 }}
+      gap={{ xs: 1, sm: 2 }}
       maxWidth={560}
       marginX="auto"
       pb={4}

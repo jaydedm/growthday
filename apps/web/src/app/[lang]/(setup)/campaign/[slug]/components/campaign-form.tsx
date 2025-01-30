@@ -236,7 +236,7 @@ export function CampaignForm({
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            gap: { xs: 1.5, sm: 2, md: 3 }
+            gap: { xs: 1.5, sm: 2 }
           }}
         >
           <TextFieldElement

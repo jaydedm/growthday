@@ -117,7 +117,7 @@ export function ProfileForm() {
 
   return (
     <FormContainer formContext={formContext} onSuccess={handleSubmit}>
-      <Stack direction="column" spacing={3}>
+      <Stack direction="column" spacing={3} p={3}>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3}>
           <TextFieldElement
             id="first-name-input"

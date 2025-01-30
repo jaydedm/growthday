@@ -122,7 +122,7 @@ export function OfferingUpsell({
       sx={{
         display: 'flex',
         flexDirection: 'column',
-        gap: { xs: 1, sm: 2, md: 3 },
+        gap: { xs: 1, sm: 2 },
         maxWidth: 560,
         marginX: 'auto',
         width: '100%',

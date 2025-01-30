@@ -11,7 +11,7 @@ export default async function SetupLayout({ children }: LayoutProps) {
     <Box
       sx={{
         px: { xs: 0, sm: 4 },
-        py: { xs: 0, sm: 8 },
+        py: { xs: 0, sm: 1.5 },
         position: 'relative'
       }}
     >
@@ -39,11 +39,9 @@ export default async function SetupLayout({ children }: LayoutProps) {
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            gap: { xs: 1, sm: 2, md: 3 },
+            gap: { xs: 1, sm: 2 },
             '&, &:last-child': {
-              px: 2,
-              pt: { xs: 2, sm: 4 },
-              pb: { xs: 2, sm: 4 }
+              p: 2
             }
           }}
         >

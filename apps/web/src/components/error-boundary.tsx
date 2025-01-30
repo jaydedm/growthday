@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Box, Button, Paper, Typography } from '@mui/material';
+import { Box, Button, Paper, PaperProps, Typography } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import Image from 'next/image';
 import errorIcon from '@/assets/icons/error.svg';
@@ -10,9 +10,14 @@ import { PageLayout } from '@/components/layouts/page-layout';
 export type ErrorBoundaryProps = {
   error: Error;
   reset: () => void;
+  PaperProps?: PaperProps;
 };
 
-export default function ErrorBoundary({ error, reset }: ErrorBoundaryProps) {
+export default function ErrorBoundary({
+  error,
+  reset,
+  PaperProps
+}: ErrorBoundaryProps) {
   useEffect(() => {
     console.error(error.name, error.message);
     if (window.datadogRum) {
@@ -22,7 +27,7 @@ export default function ErrorBoundary({ error, reset }: ErrorBoundaryProps) {
 
   return (
     <PageLayout maxWidth="md" sx={{ minHeight: 'calc(100vh - 80px)' }}>
-      <Paper sx={{ p: 5 }}>
+      <Paper sx={{ p: 5 }} {...PaperProps}>
         <Box
           display="flex"
           flexDirection="column"

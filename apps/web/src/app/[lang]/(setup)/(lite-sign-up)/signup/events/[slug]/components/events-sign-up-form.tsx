@@ -34,8 +34,7 @@ function EventPreview({ event }: EventPreviewProps) {
         borderWidth: 1,
         borderStyle: 'solid',
         borderRadius: 2,
-        p: { xs: 1.5, sm: 2, md: 3 },
-        mb: 3
+        p: { xs: 1.5, sm: 2, md: 3 }
       }}
     >
       {thumbnail?.url && (
@@ -79,8 +78,15 @@ export function EventsSignUpForm({ event }: EventsSignUpForm) {
   };
 
   return (
-    <Box maxWidth={'sm'} marginX="auto" pb={4}>
-      <Typography variant="h6" textAlign="center" mb={3}>
+    <Box
+      display="flex"
+      flexDirection="column"
+      gap={{ xs: 1, sm: 2 }}
+      maxWidth={560}
+      marginX="auto"
+      pb={4}
+    >
+      <Typography variant="h6" textAlign="center">
         <Trans id="event-sign-up.title">
           Create your free account to watch
         </Trans>
@@ -92,25 +98,21 @@ export function EventsSignUpForm({ event }: EventsSignUpForm) {
         afterSubmit={afterSignUp}
         formId={formId}
       />
-      <Box mt={3}>
-        <RenderHTML>{event.description}</RenderHTML>
-      </Box>
-      <Box mt={3}>
-        <LoadingButton
-          fullWidth
-          type="submit"
-          form={formId}
-          loading={isLoading}
-        >
-          <Trans id="event-sign-up.button">Create Account</Trans>
-        </LoadingButton>
-      </Box>
+      <LoadingButton
+        size="large"
+        fullWidth
+        type="submit"
+        form={formId}
+        loading={isLoading}
+      >
+        <Trans id="event-sign-up.button">Create Account</Trans>
+      </LoadingButton>
+      <RenderHTML>{event.description}</RenderHTML>
       <Typography
         textAlign="center"
         color="text.secondary"
         variant="caption"
         component={'p'}
-        mt={3}
       >
         <Trans id="event-sign-up.spam-warning">
           You&apos;re one step away from extraordinary growth in your life.

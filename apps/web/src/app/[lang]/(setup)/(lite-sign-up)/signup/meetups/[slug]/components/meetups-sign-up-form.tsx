@@ -29,8 +29,7 @@ function MeetupPreviewCard({ meetup }: MeetupsPreviewProps) {
         borderWidth: 1,
         borderStyle: 'solid',
         borderRadius: 2,
-        p: { xs: 1.5, sm: 2, md: 3 },
-        mb: 3
+        p: { xs: 1.5, sm: 2, md: 3 }
       }}
     >
       {thumbnail?.url && (
@@ -72,8 +71,15 @@ export function MeetupsSignUpForm({ meetup }: MeetupsSignUpForm) {
   };
 
   return (
-    <Box maxWidth={'sm'} marginX="auto" pb={4}>
-      <Typography variant="h6" textAlign="center" mb={3}>
+    <Box
+      display="flex"
+      flexDirection="column"
+      gap={{ xs: 1, sm: 2 }}
+      maxWidth={560}
+      marginX="auto"
+      pb={4}
+    >
+      <Typography variant="h6" textAlign="center">
         <Trans id="meetup-sign-up.title">
           Create your free account to watch
         </Trans>
@@ -85,25 +91,21 @@ export function MeetupsSignUpForm({ meetup }: MeetupsSignUpForm) {
         afterSubmit={afterSignUp}
         formId={formId}
       />
-      <Box mt={3}>
-        <RenderHTML>{meetup.agenda}</RenderHTML>
-      </Box>
-      <Box mt={3}>
-        <LoadingButton
-          fullWidth
-          type="submit"
-          form={formId}
-          loading={isLoading}
-        >
-          <Trans id="meetup-sign-up.button">Continue</Trans>
-        </LoadingButton>
-      </Box>
+      <LoadingButton
+        size="large"
+        fullWidth
+        type="submit"
+        form={formId}
+        loading={isLoading}
+      >
+        <Trans id="meetup-sign-up.button">Continue</Trans>
+      </LoadingButton>
+      <RenderHTML>{meetup.agenda}</RenderHTML>
       <Typography
         textAlign="center"
         color="text.secondary"
         variant="caption"
         component={'p'}
-        mt={3}
       >
         <Trans id="meetup-sign-up.spam-warning">
           You&apos;re one step away from extraordinary growth in your life.
