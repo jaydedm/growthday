@@ -1,8 +1,13 @@
 'use client';
 
+import { useFetchStripePrices } from '@/api/payments/client';
+import { PurchaseOfferingProduct } from '@/api/purchase/types';
+import { Offering } from '@/entitlements/types';
 import { useCleanPathname } from '@/hooks/use-clean-pathname';
+import useStableCallback from '@/hooks/use-stable-callback';
 import { trackSignup } from '@/libs/firstpromoter';
 import { safeJsonParse } from '@/utils/safe-json';
+import compact from 'lodash-es/compact';
 import { OfferingMain } from './offerings/offering-main';
 import { OfferingOrderBump } from './offerings/offering-order-bump';
 import { useAuthStore } from '@/stores/auth-store-provider';
@@ -20,11 +25,12 @@ import {
   skipOnboarding,
   isFreeOffering,
   getMarketingReferralCookie,
-  campaignRedirectUrl
+  campaignRedirectUrl,
+  isTrialOffering
 } from '../utils';
 import { useRouter } from '@/hooks/use-router';
 import { useEffect, useMemo, useState } from 'react';
-import { CampaignOfferingStack, Offering } from '../api/types';
+import { CampaignOfferingStack } from '../api/types';
 import { useGetOfferingStack, useStreamingGetCampaign } from '../api/get';
 
 export type CampaignPageContentProps = {
@@ -43,11 +49,13 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   const isSignedIn = authStore.useTracked.isSignedIn();
   const { i18n } = useLingui();
 
-  const offeringStack = campaign?.offeringStack as CampaignOfferingStack;
-  const mainOffering = offeringStack?.offering as Offering;
-  const orderBump = offeringStack?.orderBump as Offering;
+  const offeringStack: CampaignOfferingStack | undefined =
+    campaign?.offeringStack;
+  const mainOffering: Offering | undefined = offeringStack?.offering;
+  const orderBump: Offering | undefined = offeringStack?.orderBump;
   const isFree = isFreeOffering(mainOffering);
   const marketingData = getMarketingReferralCookie();
+  const fetchStripePrices = useFetchStripePrices();
 
   const userEmail = user?.email;
 
@@ -97,6 +105,19 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   );
 
   useEffect(() => {
+    analytics.track('Campaign Flow Entry', {
+      element_id: 'campaign-flow',
+      type: 'FLOW',
+      parent_id: analyticsParentId,
+      offering_id: analyticsContext.offering_id,
+      content_name: analyticsContext.offering_name,
+      campaign_id: analyticsContext.campaign_id,
+      context: analyticsContext
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     if (isFree) {
       setIsOptedIn();
     }
@@ -112,7 +133,9 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         element_id: 'campaign-flow',
         type: 'FLOW',
         parent_id: analyticsParentId,
-        content_name: analyticsContext?.offering_name,
+        offering_id: analyticsContext.offering_id,
+        content_name: analyticsContext.offering_name,
+        campaign_id: analyticsContext.campaign_id,
         context: {
           ...analyticsContext,
           has_upsell: !!campaign?.offeringStack.upsell,
@@ -134,12 +157,35 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
     }
   };
 
+  const postPurchaseEvent = useStableCallback(
+    async (orderBumpProduct: Product | undefined) => {
+      if (isOrderBumpSelected && orderBump && orderBumpProduct) {
+        const stripeIds = compact([
+          !isTrialOffering(orderBump) ? orderBumpProduct?.priceId : null
+        ]);
+        const stripePriceIdsMap = await fetchStripePrices(stripeIds);
+        const revenue = orderBumpProduct?.priceId
+          ? (stripePriceIdsMap[orderBumpProduct.priceId]?.amount ?? 0)
+          : 0;
+        analytics.track('Order Bump Purchase', {
+          element_id: 'campaign-flow',
+          type: 'FLOW',
+          parent_id: analyticsParentId,
+          offering_id: orderBump.id,
+          content_name: orderBump.readableTitle,
+          campaign_id: analyticsContext.campaign_id,
+          revenue: !isNaN(revenue) ? revenue / 100 : 0,
+          context: analyticsContext
+        });
+      }
+    }
+  );
+
   const handleAfterSubmit = async (
     stripePaymentMethodId: string,
-    offeringId: string,
     product: Product
   ) => {
-    if (campaign) {
+    if (campaign && mainOffering) {
       try {
         campaignStore.set.loading(true);
         const orderBumpProduct = orderBump?.products?.find(
@@ -148,11 +194,11 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
 
         await purchaseProducts({
           offeringProducts: [
-            { offeringId, product },
+            { offering: mainOffering, product },
             ...(isOrderBumpSelected && orderBump && orderBumpProduct
               ? [
                   {
-                    offeringId: orderBump.id,
+                    offering: orderBump,
                     product: orderBumpProduct
                   }
                 ]
@@ -162,6 +208,8 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
           offeringStackId: campaign.offeringStackId,
           paymentMethodId: stripePaymentMethodId
         });
+
+        postPurchaseEvent(orderBumpProduct);
 
         const latestUser = authStore.get.user();
 
@@ -189,6 +237,9 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
       element_id: `${linkType}-link`,
       type: 'BUTTON',
       parent_id: analyticsParentId,
+      offering_id: analyticsContext.offering_id,
+      content_name: analyticsContext.offering_name,
+      campaign_id: analyticsContext.campaign_id,
       context: analyticsContext
     });
   };

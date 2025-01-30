@@ -15,7 +15,7 @@ import { OfferingGql } from '../../api/types';
 
 export type OfferingUpsellProps = AnalyticsProps & {
   offering: OfferingGql;
-  onNext?: (offeringId: string, selectedProduct?: Product) => void;
+  onNext?: (selectedProduct?: Product) => void;
   disabled?: boolean;
 };
 
@@ -23,7 +23,7 @@ export function OfferingUpsell({
   offering,
   onNext,
   analyticsParentId,
-  analyticsContext,
+  analyticsContext = {},
   disabled
 }: OfferingUpsellProps) {
   const filteredProducts = useMemo(
@@ -43,6 +43,8 @@ export function OfferingUpsell({
       element_id: 'upsell-offering',
       type: 'CARD',
       parent_id: analyticsParentId,
+      campaign_id: analyticsContext.campaign_id,
+      offering_id: offering.id,
       context: {
         ...analyticsContext,
         offering_id: offering.id,
@@ -65,6 +67,8 @@ export function OfferingUpsell({
       element_id: 'upsell-product-option',
       type: 'RADIO_BUTTONS',
       parent_id: analyticsParentId,
+      campaign_id: analyticsContext.campaign_id,
+      offering_id: offering.id,
       context: {
         ...analyticsContext,
         offering_id: offering.id,
@@ -81,10 +85,13 @@ export function OfferingUpsell({
   };
 
   const handleResponse = (accept: boolean) => {
-    analytics.track('Click', {
+    const trackingData = {
       element_id: accept ? 'upsell-accept-button' : 'upsell-decline-button',
       type: 'BUTTON',
       parent_id: analyticsParentId,
+      campaign_id: analyticsContext.campaign_id,
+      offering_id: offering.id,
+      content_name: offering.readableTitle,
       context: {
         ...analyticsContext,
         offering_id: offering.id,
@@ -97,12 +104,16 @@ export function OfferingUpsell({
         selected_product_price_id: selectedProduct?.priceId,
         selected_product_is_membership: isMembershipProduct(selectedProduct)
       }
-    });
+    };
+
+    analytics.track('Click', trackingData);
 
     if (accept) {
-      onNext?.(offering.id, selectedProduct);
+      analytics.track('Upsell Accept', trackingData);
+      onNext?.(selectedProduct);
     } else {
-      onNext?.(offering.id);
+      analytics.track('Upsell Decline', trackingData);
+      onNext?.();
     }
   };
 

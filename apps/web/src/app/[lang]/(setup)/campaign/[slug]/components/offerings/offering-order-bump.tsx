@@ -1,9 +1,9 @@
+import { Offering } from '@/entitlements/types';
 import { isFreeOffering } from '../../utils';
 import { AnalyticsProps, Nullable } from '@/types';
 import { StyledCheckbox } from '../../../../../../../components/styled-checkbox';
 import { RenderHTML } from '@/libs/editor/html';
 import Box from '@mui/material/Box';
-import { Offering } from '../../api/types';
 import { ChangeEvent, useEffect } from 'react';
 
 export type OfferingOrderBumpProps = AnalyticsProps & {
@@ -13,7 +13,7 @@ export type OfferingOrderBumpProps = AnalyticsProps & {
 
 export function OfferingOrderBump({
   analyticsParentId,
-  analyticsContext,
+  analyticsContext = {},
   offering,
   onSelect
 }: OfferingOrderBumpProps) {
@@ -22,6 +22,9 @@ export function OfferingOrderBump({
       element_id: 'order-bump',
       type: 'CARD',
       parent_id: analyticsParentId,
+      offering_id: offering.id,
+      content_name: offering.readableTitle,
+      campaign_id: analyticsContext.campaign_id,
       context: {
         ...analyticsContext,
         offering_id: offering.id,
@@ -39,6 +42,9 @@ export function OfferingOrderBump({
       element_id: 'order-bump-checkbox',
       type: 'CHECKBOX',
       parent_id: analyticsParentId,
+      offering_id: offering.id,
+      content_name: offering.readableTitle,
+      campaign_id: analyticsContext.campaign_id,
       context: {
         ...analyticsContext,
         offering_id: offering.id,

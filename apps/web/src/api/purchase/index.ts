@@ -1,5 +1,6 @@
 'use client';
 
+import { useFetchStripePrices } from '@/api/payments/client';
 import {
   getPaymentMethodQueryKey,
   getStripeScheduledSubscriptionQueryKey,
@@ -8,6 +9,7 @@ import {
 } from '@/api/payments/query-options';
 import { PurchaseResult } from '@/api/payments/types';
 import { getPurchaseErrorMessage } from '@/api/purchase/purchase-error';
+import { isTrialOffering } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { getSubscriberInfoQueryKey } from '@/entitlements/api/query-options';
 import { useRefreshEntitlements } from '@/entitlements/hooks/use-refresh-entitlements';
 import useStableCallback from '@/hooks/use-stable-callback';
@@ -19,12 +21,15 @@ import { coerceArray } from '@/utils/coerce-array';
 import { useLingui } from '@lingui/react';
 import { Stripe } from '@stripe/stripe-js';
 import { useQueryClient } from '@tanstack/react-query';
+import { values } from 'lodash-es';
 import compact from 'lodash-es/compact';
+import sumBy from 'lodash-es/sumBy';
 import { useCallback } from 'react';
 import { ProcessPurchaseInput, useProcessPurchase } from './mutations';
 import { PurchaseOfferingProduct } from './types';
 import { handleSCAFlow } from './stripe/sca';
 import { isMembershipProduct } from './utils';
+import partition from 'lodash-es/partition';
 
 /**
  * Main purchase execution function
@@ -86,7 +91,7 @@ async function executePurchase({
  */
 export function usePurchaseProducts({
   analyticsParentId,
-  analyticsContext,
+  analyticsContext = {},
   marketingData
 }: AnalyticsProps & {
   marketingData?: string | null;
@@ -97,6 +102,7 @@ export function usePurchaseProducts({
   const queryClient = useQueryClient();
   const linguiCtx = useLingui();
   const refreshEntitlements = useRefreshEntitlements();
+  const fetchStripePrices = useFetchStripePrices();
 
   const postPurchaseInvalidations = useStableCallback(
     (requiredEntitlements: string[]) => {
@@ -115,6 +121,76 @@ export function usePurchaseProducts({
         );
       }
       refreshEntitlements(requiredEntitlements);
+    }
+  );
+
+  const postPurchaseEvent = useStableCallback(
+    async (offeringWithProducts: PurchaseOfferingProduct[]) => {
+      const [trialOfferingProducts, nonTrialOfferingProducts] = partition(
+        offeringWithProducts,
+        ({ product, offering }) =>
+          Boolean(product && offering && isTrialOffering(offering))
+      );
+
+      trialOfferingProducts.forEach(({ product, offering }) => {
+        if (product) {
+          // Track trial started
+          analytics.track(
+            'Trial Started',
+            {
+              element_id: 'purchase-flow',
+              type: 'FORM',
+              parent_id: analyticsParentId,
+              offering_id: offering.id,
+              content_name: offering.readableTitle,
+              campaign_id: analyticsContext.campaign_id,
+              context: {
+                ...analyticsContext,
+                product_id: product.id ?? '',
+                product_name: product.name ?? '',
+                product_description: product.description ?? '',
+                price_id: product.priceId ?? '',
+                billing_interval: product.billingInterval,
+                is_membership: isMembershipProduct(product)
+              }
+            },
+            analyticsContext.campaign_data
+          );
+        }
+      });
+
+      const stripeIds = compact(
+        nonTrialOfferingProducts.map(({ product }) => product?.priceId)
+      );
+
+      const stripePriceIdsMap = await fetchStripePrices(stripeIds);
+      const revenue = sumBy(values(stripePriceIdsMap), 'amount');
+
+      // Track successful purchase
+      analytics.track(
+        'Purchase Success',
+        {
+          element_id: 'purchase-flow',
+          type: 'FORM',
+          parent_id: analyticsParentId,
+          content_name: analyticsContext.offering_name,
+          campaign_id: analyticsContext.campaign_id,
+          revenue: !isNaN(revenue) ? revenue / 100 : 0,
+          context: {
+            ...analyticsContext,
+            products: offeringWithProducts.map((item) => ({
+              offering_id: item.offering.id,
+              product_id: item.product?.id ?? '',
+              product_name: item.product?.name ?? '',
+              product_description: item.product?.description ?? '',
+              price_id: item.product?.priceId ?? '',
+              billing_interval: item.product?.billingInterval,
+              is_membership: isMembershipProduct(item.product)
+            }))
+          }
+        },
+        analyticsContext.campaign_data
+      );
     }
   );
 
@@ -148,11 +224,12 @@ export function usePurchaseProducts({
               element_id: 'purchase-flow',
               type: 'FORM',
               parent_id: analyticsParentId,
-              content_name: analyticsContext?.offering_name,
+              content_name: analyticsContext.offering_name,
+              campaign_id: analyticsContext.campaign_id,
               context: {
                 ...analyticsContext,
                 products: offeringWithProducts.map((item) => ({
-                  offering_id: item.offeringId,
+                  offering_id: item.offering.id,
                   product_id: item.product?.id ?? '',
                   product_name: item.product?.name ?? '',
                   product_description: item.product?.description ?? '',
@@ -163,7 +240,7 @@ export function usePurchaseProducts({
                 }))
               }
             },
-            analyticsContext?.campaign_data
+            analyticsContext.campaign_data
           );
           const input = offeringWithProducts.reduce<ProcessPurchaseInput>(
             (prev, curr) => ({
@@ -177,7 +254,7 @@ export function usePurchaseProducts({
                 ...prev.subscriptionGroups,
                 curr.product.subscriptionGroup
               ],
-              offeringIds: [...prev.offeringIds, curr.offeringId]
+              offeringIds: [...prev.offeringIds, curr.offering.id]
             }),
             {
               priceIds: [],
@@ -200,30 +277,7 @@ export function usePurchaseProducts({
             paymentMethodId
           });
 
-          // Track successful purchase
-          analytics.track(
-            'Purchase Success',
-            {
-              element_id: 'purchase-flow',
-              type: 'FORM',
-              parent_id: analyticsParentId,
-              content_name: analyticsContext?.offering_name,
-              revenue: 0,
-              context: {
-                ...analyticsContext,
-                products: offeringWithProducts.map((item) => ({
-                  offering_id: item.offeringId,
-                  product_id: item.product?.id ?? '',
-                  product_name: item.product?.name ?? '',
-                  product_description: item.product?.description ?? '',
-                  price_id: item.product?.priceId ?? '',
-                  billing_interval: item.product?.billingInterval,
-                  is_membership: isMembershipProduct(item.product)
-                }))
-              }
-            },
-            analyticsContext?.campaign_data
-          );
+          postPurchaseEvent(offeringWithProducts);
 
           const requiredEntitlements = offeringWithProducts.flatMap(
             ({ product }) =>
@@ -238,11 +292,12 @@ export function usePurchaseProducts({
             element_id: 'purchase-flow',
             type: 'FORM',
             parent_id: analyticsParentId,
+            campaign_id: analyticsContext.campaign_id,
             context: {
               ...analyticsContext,
               error: error instanceof Error ? error.message : 'Unknown error',
               products: offeringProducts.map((item) => ({
-                offering_id: item.offeringId,
+                offering_id: item.offering.id,
                 product_id: item.product?.id ?? '',
                 product_name: item.product?.name ?? '',
                 product_description: item.product?.description ?? '',
@@ -252,7 +307,7 @@ export function usePurchaseProducts({
               }))
             }
           },
-          analyticsContext?.campaign_data
+          analyticsContext.campaign_data
         );
         console.error(error);
         const message = getPurchaseErrorMessage({
@@ -265,13 +320,14 @@ export function usePurchaseProducts({
       }
     },
     [
+      authStore.get,
       analyticsParentId,
       analyticsContext,
-      authStore.get,
+      marketingData,
       stripe,
       processPurchase,
+      postPurchaseEvent,
       postPurchaseInvalidations,
-      marketingData,
       linguiCtx.i18n
     ]
   );

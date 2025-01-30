@@ -1,12 +1,18 @@
+import { Offering } from '@/entitlements/types';
 import { User } from '@/types';
 import jsCookie from 'js-cookie';
 import urlJoin from 'proper-url-join';
-import { Offering, OfferingGql } from './api/types';
+import { OfferingGql } from './api/types';
 import { getCallbackRedirectUrl } from '@/utils/redirect';
 
 export function isFreeOffering(offering?: Offering | OfferingGql | null) {
-  // TODO: Add more conditions to free offerings
   return Boolean(offering?.overrides?.skipCreditCard);
+}
+
+export function isTrialOffering(offering?: Offering | OfferingGql | null) {
+  return Boolean(
+    offering?.overrides?.trialDuration && offering?.overrides?.trialFrequency
+  );
 }
 
 export function skipOnboarding() {

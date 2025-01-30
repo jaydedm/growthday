@@ -57,7 +57,10 @@ export const teamOfferingSelectionSet = [
   'products.product.description',
   'products.product.productNamespace',
   'products.product.priceId',
-  'cta'
+  'cta',
+  'overrides.skipCreditCard',
+  'overrides.trialDuration',
+  'overrides.trialFrequency'
 ] as const;
 
 export type TeamOffering = SelectionSet<

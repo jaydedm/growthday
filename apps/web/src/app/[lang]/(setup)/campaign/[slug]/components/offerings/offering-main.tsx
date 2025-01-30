@@ -1,18 +1,17 @@
 import { Product } from '@/api/payments/types';
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { OfferingMedia } from '@/entitlements/components/offerings/offering-media';
+import { Offering } from '@/entitlements/types';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { RenderHTML } from '@/libs/editor/html';
 import { AnalyticsProps } from '@/types';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { Collapse } from '@mui/material';
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
-import { Offering } from '../../api/types';
 import { campaignStore } from '../../store/campaign-store';
 import { CampaignForm, CampaignFormInput } from '../campaign-form';
-import { StyledRadio } from '../../../../../../../components/styled-radio';
+import { StyledRadio } from '@/components/styled-radio';
 
 export type OfferingMainProps = AnalyticsProps & {
   userEmail?: string;
@@ -22,11 +21,7 @@ export type OfferingMainProps = AnalyticsProps & {
   isFree: boolean;
   children?: ReactNode;
   formId: string;
-  afterSubmit?: (
-    stripePaymentMethodId: string,
-    offeringId: string,
-    product: Product
-  ) => void;
+  afterSubmit?: (stripePaymentMethodId: string, product: Product) => void;
   handleOptIn?: () => void;
 };
 
@@ -40,7 +35,7 @@ export function OfferingMain({
   afterSubmit,
   handleOptIn,
   analyticsParentId,
-  analyticsContext
+  analyticsContext = {}
 }: OfferingMainProps) {
   const loading = campaignStore.useTracked.loading();
   const filteredProducts = useMemo(
@@ -58,6 +53,9 @@ export function OfferingMain({
       element_id: 'main-offering',
       type: 'CARD',
       parent_id: analyticsParentId,
+      offering_id: analyticsContext.offering_id,
+      content_name: analyticsContext.offering_name,
+      campaign_id: analyticsContext.campaign_id,
       context: {
         ...analyticsContext,
         products:
@@ -77,6 +75,9 @@ export function OfferingMain({
       element_id: 'main-product-option',
       type: 'RADIO_BUTTONS',
       parent_id: analyticsParentId,
+      offering_id: analyticsContext.offering_id,
+      content_name: analyticsContext.offering_name,
+      campaign_id: analyticsContext.campaign_id,
       context: {
         ...analyticsContext,
         selected_product_name: product.name,
@@ -95,6 +96,9 @@ export function OfferingMain({
         element_id: 'main-offering-submit',
         type: 'BUTTON',
         parent_id: analyticsParentId,
+        offering_id: analyticsContext.offering_id,
+        content_name: analyticsContext.offering_name,
+        campaign_id: analyticsContext.campaign_id,
         context: {
           ...analyticsContext,
           selected_product_name: selectedProduct?.name,
@@ -115,7 +119,9 @@ export function OfferingMain({
           element_id: 'campaign-flow',
           type: 'FLOW',
           parent_id: analyticsParentId,
-          content_name: analyticsContext?.offering_name,
+          offering_id: analyticsContext.offering_id,
+          content_name: analyticsContext.offering_name,
+          campaign_id: analyticsContext.campaign_id,
           context: {
             ...analyticsContext,
             email: inputEmail
@@ -138,7 +144,9 @@ export function OfferingMain({
         element_id: 'email-open-in-button',
         type: 'FORM',
         parent_id: analyticsParentId,
-        content_name: analyticsContext?.offering_name,
+        offering_id: analyticsContext.offering_id,
+        content_name: analyticsContext.offering_name,
+        campaign_id: analyticsContext.campaign_id,
         context: {
           ...analyticsContext,
           email
@@ -195,7 +203,7 @@ export function OfferingMain({
         skipPaymentMethod={!isOptedIn || isFree}
         onSubmit={handleSubmit}
         afterSubmit={(stripePaymentMethodId) =>
-          afterSubmit?.(stripePaymentMethodId, offering.id, selectedProduct)
+          afterSubmit?.(stripePaymentMethodId, selectedProduct)
         }
         formId={formId}
       />

@@ -174,9 +174,7 @@ function UpsellOfferingPurchaseContent({
           }
         });
         await purchaseProducts({
-          offeringProducts: [
-            { offeringId: offering.id, product: selectedProduct }
-          ],
+          offeringProducts: [{ offering: offering, product: selectedProduct }],
           paymentMethodId: stripePaymentMethodId
         });
         onSuccess();

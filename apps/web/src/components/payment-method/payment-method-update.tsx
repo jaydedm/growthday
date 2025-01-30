@@ -55,7 +55,7 @@ function PaymentMethodForm({
   showOnlyCard,
   isLoading: isLoadingProp,
   existingPaymentMethod,
-  analyticsContext,
+  analyticsContext = {},
   analyticsParentId = 'Payment Method'
 }: PaymentMethodUpdateProps) {
   const authStore = useAuthStore();
@@ -113,6 +113,7 @@ function PaymentMethodForm({
           element_id: 'payment-method-submit',
           type: 'BUTTON',
           parent_id: analyticsParentId,
+          campaign_id: analyticsContext.campaign_id,
           context: {
             ...analyticsContext,
             is_update: !!existingPaymentMethod
@@ -148,6 +149,7 @@ function PaymentMethodForm({
               element_id: 'payment-method-form',
               type: 'FORM',
               parent_id: analyticsParentId,
+              campaign_id: analyticsContext.campaign_id,
               context: {
                 ...analyticsContext,
                 // last_4: stripeCard.card?.last4,
@@ -163,6 +165,7 @@ function PaymentMethodForm({
               element_id: 'payment-method-form',
               type: 'FORM',
               parent_id: analyticsParentId,
+              campaign_id: analyticsContext.campaign_id,
               context: {
                 ...analyticsContext,
                 // last_4: stripeCard.card?.last4,
@@ -212,6 +215,7 @@ function PaymentMethodForm({
               element_id: 'payment-name-input',
               type: 'INPUT',
               parent_id: analyticsParentId,
+              campaign_id: analyticsContext.campaign_id,
               context: analyticsContext
             });
           }}
@@ -230,6 +234,7 @@ function PaymentMethodForm({
             element_id: 'card-element-input',
             type: 'TEXT',
             parent_id: analyticsParentId,
+            campaign_id: analyticsContext.campaign_id,
             context: analyticsContext
           });
         }}
@@ -246,6 +251,7 @@ function PaymentMethodForm({
               element_id: 'payment-phone-input',
               type: 'TEXT',
               parent_id: analyticsParentId,
+              campaign_id: analyticsContext.campaign_id,
               context: analyticsContext
             });
           }}

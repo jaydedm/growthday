@@ -48,7 +48,9 @@ export const getOfferingSelectionSet = [
   'products.product.billingInterval',
   'products.product.priceId',
   'products.product.subscriptionGroup',
-  'overrides.skipCreditCard'
+  'overrides.skipCreditCard',
+  'overrides.trialDuration',
+  'overrides.trialFrequency'
 ] as const;
 
 export type Offering = SelectionSet<

@@ -58,6 +58,8 @@ export function getStripePriceQuery(
   const queryKey = getStripePriceQueryKey(stripePriceId);
   return {
     queryKey,
+    // stripe price is not going to change against a price id
+    staleTime: Infinity,
     queryFn: async () => {
       if (!stripePriceId) {
         return null;

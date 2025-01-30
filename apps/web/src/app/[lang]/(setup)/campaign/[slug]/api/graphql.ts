@@ -24,6 +24,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
             }
             description
             cta
+            overrides {
+              skipCreditCard
+              trialDuration
+              trialFrequency
+            }
             products {
               items {
                 product {
@@ -60,6 +65,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
               }
               description
               cta
+              overrides {
+                skipCreditCard
+                trialDuration
+                trialFrequency
+              }
               products {
                 items {
                   product {
@@ -96,6 +106,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 }
                 description
                 cta
+                overrides {
+                  skipCreditCard
+                  trialDuration
+                  trialFrequency
+                }
                 products {
                   items {
                     product {
@@ -132,6 +147,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                   description
                   cta
+                  overrides {
+                    skipCreditCard
+                    trialDuration
+                    trialFrequency
+                  }
                   products {
                     items {
                       product {
@@ -169,6 +189,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                   description
                   cta
+                  overrides {
+                    skipCreditCard
+                    trialDuration
+                    trialFrequency
+                  }
                   products {
                     items {
                       product {
@@ -207,6 +232,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 }
                 description
                 cta
+                overrides {
+                  skipCreditCard
+                  trialDuration
+                  trialFrequency
+                }
                 products {
                   items {
                     product {
@@ -243,6 +273,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                   description
                   cta
+                  overrides {
+                    skipCreditCard
+                    trialDuration
+                    trialFrequency
+                  }
                   products {
                     items {
                       product {
@@ -280,6 +315,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                   description
                   cta
+                  overrides {
+                    skipCreditCard
+                    trialDuration
+                    trialFrequency
+                  }
                   products {
                     items {
                       product {
@@ -319,6 +359,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
               }
               description
               cta
+              overrides {
+                skipCreditCard
+                trialDuration
+                trialFrequency
+              }
               products {
                 items {
                   product {
@@ -355,6 +400,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 }
                 description
                 cta
+                overrides {
+                  skipCreditCard
+                  trialDuration
+                  trialFrequency
+                }
                 products {
                   items {
                     product {
@@ -391,6 +441,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                   description
                   cta
+                  overrides {
+                    skipCreditCard
+                    trialDuration
+                    trialFrequency
+                  }
                   products {
                     items {
                       product {
@@ -428,6 +483,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                   description
                   cta
+                  overrides {
+                    skipCreditCard
+                    trialDuration
+                    trialFrequency
+                  }
                   products {
                     items {
                       product {
@@ -466,6 +526,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 }
                 description
                 cta
+                overrides {
+                  skipCreditCard
+                  trialDuration
+                  trialFrequency
+                }
                 products {
                   items {
                     product {
@@ -502,6 +567,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                   description
                   cta
+                  overrides {
+                    skipCreditCard
+                    trialDuration
+                    trialFrequency
+                  }
                   products {
                     items {
                       product {
@@ -539,6 +609,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                   description
                   cta
+                  overrides {
+                    skipCreditCard
+                    trialDuration
+                    trialFrequency
+                  }
                   products {
                     items {
                       product {

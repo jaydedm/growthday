@@ -1,5 +1,4 @@
 import type { Schema } from '@/schema';
-import { OverridePathToArray } from '@/types';
 import { SelectionSet } from 'aws-amplify/data';
 
 export const getCampaignSelectionSet = [
@@ -29,9 +28,13 @@ export const getCampaignSelectionSet = [
   'offeringStack.offering.products.product.priceId',
   'offeringStack.offering.products.product.subscriptionGroup',
   'offeringStack.offering.overrides.skipCreditCard',
+  'offeringStack.offering.overrides.trialDuration',
+  'offeringStack.offering.overrides.trialFrequency',
 
   // Order Bump
   'offeringStack.orderBump.id',
+  'offeringStack.orderBump.readableTitle',
+  'offeringStack.orderBump.redirectUrl',
   'offeringStack.orderBump.image.url',
   'offeringStack.orderBump.image.width',
   'offeringStack.orderBump.image.height',
@@ -51,6 +54,8 @@ export const getCampaignSelectionSet = [
   'offeringStack.orderBump.products.product.priceId',
   'offeringStack.orderBump.products.product.subscriptionGroup',
   'offeringStack.orderBump.overrides.skipCreditCard',
+  'offeringStack.orderBump.overrides.trialDuration',
+  'offeringStack.orderBump.overrides.trialFrequency',
 
   // Upsell
   'offeringStack.upsell.id'
@@ -62,8 +67,6 @@ export type Campaign = SelectionSet<
 >;
 
 export type CampaignOfferingStack = Campaign['offeringStack'];
-
-export type Offering = CampaignOfferingStack['offering'];
 
 export type OfferingGql = Omit<
   CampaignOfferingStack['offering'],

@@ -70,7 +70,7 @@ export function CampaignForm({
   onSubmit,
   email,
   analyticsParentId,
-  analyticsContext
+  analyticsContext = {}
 }: CampaignFormProps) {
   const authStore = useAuthStore();
   const popupState = usePopupState({
@@ -115,6 +115,7 @@ export function CampaignForm({
       element_id: 'campaign-submit-button',
       type: 'BUTTON',
       parent_id: analyticsParentId,
+      campaign_id: analyticsContext.campaign_id,
       context: {
         ...analyticsContext,
         email: data.email,
@@ -197,6 +198,7 @@ export function CampaignForm({
       element_id: 'campaign-form',
       type: 'FORM',
       parent_id: analyticsParentId,
+      campaign_id: analyticsContext.campaign_id,
       context: {
         ...analyticsContext,
         email: form.getValues().email
@@ -259,6 +261,7 @@ export function CampaignForm({
                 element_id: 'email-input',
                 type: 'TEXT',
                 parent_id: analyticsParentId,
+                campaign_id: analyticsContext.campaign_id,
                 context: analyticsContext
               });
             }}

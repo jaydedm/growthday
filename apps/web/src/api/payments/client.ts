@@ -8,6 +8,7 @@ import {
   UseInfiniteQueryOptions,
   useQueries,
   useQuery,
+  useQueryClient,
   UseQueryOptions,
   UseQueryResult,
   useSuspenseQuery
@@ -15,6 +16,7 @@ import {
 import groupBy from 'lodash-es/groupBy';
 import compact from 'lodash-es/compact';
 import partition from 'lodash-es/partition';
+import { useCallback } from 'react';
 import {
   getPaymentMethodQuery,
   getProductByIdQuery,
@@ -27,6 +29,7 @@ import {
 } from './list';
 import {
   GetPaymentMethodQueryKey,
+  getStripePriceQueryKey,
   getStripeScheduledSubscriptionQueryKey,
   ListStripeTransactionsQueryKey
 } from './query-options';
@@ -198,6 +201,36 @@ export function useListStripePrices(stripePriceIds: string[] = []) {
       return stripeIdsMap;
     }
   });
+}
+
+export function useFetchStripePrices() {
+  const graphqlClient = useGraphqlClient();
+  const queryClient = useQueryClient();
+
+  return useCallback(
+    async (stripePriceIds: string[] = []) => {
+      const stripeIdsMap: Record<string, StripePrice | null> = {};
+      const queryPromises: Promise<any>[] = [];
+      stripePriceIds.forEach((stripePriceId) => {
+        const queryKey = getStripePriceQueryKey(stripePriceId);
+        const cachedQueryData = queryClient.getQueryData<StripePrice>(queryKey);
+        if (cachedQueryData) {
+          stripeIdsMap[stripePriceId] = cachedQueryData;
+        } else {
+          queryPromises.push(
+            queryClient
+              .fetchQuery(getStripePriceQuery(graphqlClient, stripePriceId))
+              .then((result) => {
+                stripeIdsMap[stripePriceId] = result;
+              })
+          );
+        }
+      });
+      await Promise.allSettled(queryPromises);
+      return stripeIdsMap;
+    },
+    [queryClient, graphqlClient]
+  );
 }
 
 export function useGetStripeScheduledSubscription(scheduleId: string) {
