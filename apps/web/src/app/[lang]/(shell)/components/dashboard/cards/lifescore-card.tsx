@@ -161,18 +161,23 @@ export function LifescoreCard({
   );
   const journalParentId = lifescore ? `dashboard#${card.date}#${card.id}` : '';
 
-  const { data: journalList } = useListJournalsByParentId(
-    {
-      parentId: journalParentId
-    },
-    isIntersecting
-  );
+  const { data: journalList, isLoading: isJournalLoading } =
+    useListJournalsByParentId(
+      {
+        parentId: journalParentId
+      },
+      isIntersecting
+    );
 
   const journal = journalList?.[0];
 
   const title = (
     <Typography variant="h6" fontWeight={600}>
-      <Trans id="dashboard.lifescoreTitle">Score your day</Trans>
+      {lifescore && !journal && !isJournalLoading ? (
+        <Trans id="dashboard.dailyReflectionTitle">Daily Reflection</Trans>
+      ) : (
+        <Trans id="dashboard.lifescoreTitle">Score your day</Trans>
+      )}
     </Typography>
   );
 

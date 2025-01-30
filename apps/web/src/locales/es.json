@@ -308,6 +308,7 @@
     "checklistTitle": "Lista de verificación de hoy",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comentario} other {# Comentarios}}",
     "continueWatchingTab": "Continúe aprendiendo",
+    "dailyReflectionTitle": "Reflexión diaria",
     "dashboard-streak-title": "Su racha de crecimiento diaria",
     "journalTitle": "Complete el mensaje de mentalidad de hoy",
     "lifescoreSubheader": "Captura la gratitud y califica tus hábitos",
@@ -1689,6 +1690,11 @@
       "sign-in-and-security": "Inicio de sesión y seguridad",
       "teams": "Equipos"
     },
+    "privacy": {
+      "policy": "Obtenga más información sobre nuestras <0>políticas y <1>condiciones</1> de privacidad</0>.",
+      "protect-section-item-1": "Las entradas de tu diario y tus notas, listas de verificación y puntuaciones personales son privadas para ti, a menos que decidas compartirlas. Esta información está cifrada. También puedes solicitar que se eliminen o exporten algunos de tus datos, en función de nuestras funciones actuales. Solo tienes que comunicarnos cualquier duda a <0>support@growthday.com.</0>",
+      "protect-section-title": "Protegiendo su trayectoria de crecimiento"
+    },
     "sign-in-and-security": {
       "login-info": {
         "code-dialog-cancel": "Cancelar",
@@ -1800,11 +1806,6 @@
       "meta": {
         "title": "Equipos | Desarrollo personal de GrowthDay"
       }
-    },
-    "privacy": {
-      "policy": "Obtenga más información sobre nuestras <0>políticas y <1>condiciones</1> de privacidad</0>.",
-      "protect-section-item-1": "Las entradas de tu diario y tus notas, listas de verificación y puntuaciones personales son privadas para ti, a menos que decidas compartirlas. Esta información está cifrada. También puedes solicitar que se eliminen o exporten algunos de tus datos, en función de nuestras funciones actuales. Solo tienes que comunicarnos cualquier duda a <0>support@growthday.com.</0>",
-      "protect-section-title": "Protegiendo su trayectoria de crecimiento"
     }
   },
   "setup": {

@@ -308,6 +308,7 @@
     "checklistTitle": "Lista de verificação de hoje",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
     "continueWatchingTab": "Continue aprendendo",
+    "dailyReflectionTitle": "Reflexão diária",
     "dashboard-streak-title": "Sua sequência diária de crescimento",
     "journalTitle": "Preencha o aviso de mentalidade de hoje",
     "lifescoreSubheader": "Capture a gratidão e avalie seus hábitos",
@@ -1689,6 +1690,11 @@
       "sign-in-and-security": "Login e segurança",
       "teams": "Equipes"
     },
+    "privacy": {
+      "policy": "Saiba mais sobre nossas <0>políticas e <1>termos</1> de privacidade</0>.",
+      "protect-section-item-1": "Suas entradas de diário e suas notas, listas de verificação e pontuações pessoais são todas privadas para você, a menos que você opte por compartilhá-las. Essas informações são criptografadas. Você também pode solicitar que alguns de seus dados sejam excluídos ou exportados, dependendo de nossos recursos atuais, basta nos informar sobre qualquer dúvida em <0>support@growthday.com.</0>",
+      "protect-section-title": "Protegendo sua jornada de crescimento"
+    },
     "sign-in-and-security": {
       "login-info": {
         "code-dialog-cancel": "Cancelar",
@@ -1800,11 +1806,6 @@
       "meta": {
         "title": "Equipes | GrowthDay Personal Development"
       }
-    },
-    "privacy": {
-      "policy": "Saiba mais sobre nossas <0>políticas e <1>termos</1> de privacidade</0>.",
-      "protect-section-item-1": "Suas entradas de diário e suas notas, listas de verificação e pontuações pessoais são todas privadas para você, a menos que você opte por compartilhá-las. Essas informações são criptografadas. Você também pode solicitar que alguns de seus dados sejam excluídos ou exportados, dependendo de nossos recursos atuais, basta nos informar sobre qualquer dúvida em <0>support@growthday.com.</0>",
-      "protect-section-title": "Protegendo sua jornada de crescimento"
     }
   },
   "setup": {

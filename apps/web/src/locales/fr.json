@@ -308,6 +308,7 @@
     "checklistTitle": "Liste de contrôle du jour",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
     "continueWatchingTab": "Poursuivre l'apprentissage",
+    "dailyReflectionTitle": "Réflexion quotidienne",
     "dashboard-streak-title": "Votre rythme de croissance quotidien",
     "journalTitle": "Répondez à l'invite sur l'état d'esprit d'aujourd'hui",
     "lifescoreSubheader": "Capturez la gratitude et notez vos habitudes",
@@ -1689,6 +1690,11 @@
       "sign-in-and-security": "Connexion et sécurité",
       "teams": "Équipes"
     },
+    "privacy": {
+      "policy": "En savoir plus sur nos <0>politiques et <1>conditions</1> de confidentialité</0>.",
+      "protect-section-item-1": "Vos entrées de journal, vos notes, vos listes de contrôle et vos scores personnels sont tous privés, sauf si vous choisissez de les partager. Ces informations sont cryptées. Vous pouvez également demander la suppression ou l'exportation de certaines de vos données en fonction de nos fonctionnalités actuelles, il vous suffit de nous faire part de vos préoccupations à l'<0>adresse support@growthday.com.</0>",
+      "protect-section-title": "Protégez votre parcours de croissance"
+    },
     "sign-in-and-security": {
       "login-info": {
         "code-dialog-cancel": "Annuler",
@@ -1800,11 +1806,6 @@
       "meta": {
         "title": "Équipes | Développement personnel de GrowthDay"
       }
-    },
-    "privacy": {
-      "policy": "En savoir plus sur nos <0>politiques et <1>conditions</1> de confidentialité</0>.",
-      "protect-section-item-1": "Vos entrées de journal, vos notes, vos listes de contrôle et vos scores personnels sont tous privés, sauf si vous choisissez de les partager. Ces informations sont cryptées. Vous pouvez également demander la suppression ou l'exportation de certaines de vos données en fonction de nos fonctionnalités actuelles, il vous suffit de nous faire part de vos préoccupations à l'<0>adresse support@growthday.com.</0>",
-      "protect-section-title": "Protégez votre parcours de croissance"
     }
   },
   "setup": {
