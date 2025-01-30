@@ -1,11 +1,13 @@
 import type { GraphQLResult } from '@aws-amplify/api-graphql';
+import { GraphQLAuthMode } from '@aws-amplify/core/internals/utils';
 import { appsyncClient } from '../../../../functions/utils/appsync-client';
 import { Logger } from '@aws-lambda-powertools/logger';
 
 export async function runGraphqlQuery(
   query: string,
   logger: Logger,
-  variables: Record<string, any> = {}
+  variables: Record<string, any> = {},
+  authMode: GraphQLAuthMode = 'iam'
 ) {
   try {
     logger.debug(
@@ -13,10 +15,13 @@ export async function runGraphqlQuery(
       JSON.stringify({ query, variables }, null, 2)
     );
 
+    const apiKey = process.env.APPSYNC_API_KEY ?? '';
+
     const { data, errors } = (await appsyncClient.graphql({
       query,
       variables,
-      authMode: 'iam'
+      authMode,
+      apiKey
     })) as GraphQLResult<any>;
 
     logger.debug(

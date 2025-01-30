@@ -6,6 +6,7 @@ export const dataSyncSqsHandler = defineFunction({
   runtime: 20,
   timeoutSeconds: 120,
   environment: {
-    LOG_LEVEL: 'INFO'
+    LOG_LEVEL: 'INFO',
+    APPSYNC_API_KEY: process.env.APPSYNC_API_KEY ?? ''
   }
 });

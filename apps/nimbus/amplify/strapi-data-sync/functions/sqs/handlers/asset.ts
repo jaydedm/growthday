@@ -7,6 +7,7 @@ import {
   getAssetTypeFromType,
   getAssetTypeFromUrl
 } from '../utils/get-asset-type';
+import { isLibsynAsset, transformLibsynAsset } from '../utils/libsyn-asset';
 import { runGraphqlQuery } from '../utils/run-graphql-query';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 
@@ -88,14 +89,14 @@ export class AssetHandler extends SyncHandler {
     }
   }
 
-  /**
-   * Transforms an input entry into a structured `CreateAssetInput` object.
-   *
-   * @param entry - The raw input entry to transform.
-   * @returns A `CreateAssetInput` object with the required fields.
-   */
-  transform(entry: any): CreateAssetInput {
-    super.transform(entry);
+  getSlugId(entry: any) {
+    return uuidV5(
+      entry.parentId + entry.locator + entry.assetType,
+      UUID_NAMESPACE
+    );
+  }
+
+  async transformRawEntry(entry: any) {
     let locator =
       entry.url?.trim() ||
       entry.wistiaId ||
@@ -105,7 +106,7 @@ export class AssetHandler extends SyncHandler {
     let entryType: AssetType = entry.mime || entry.type;
     let assetType: AssetType = 'VIDEO_URL';
 
-    if (entry.url) {
+    if (entry.url?.trim()) {
     } else if (entry.wistiaId) {
       entryType = 'WISTIA_ID';
     } else if (entry.vimeoId) {
@@ -123,15 +124,37 @@ export class AssetHandler extends SyncHandler {
     }
 
     const fileName = locator ? path.basename(locator) : '';
-    const title = entry.title || entry.name || fileName || '';
-    const description = entry.description || '';
+
+    if (assetType === 'AUDIO_URL' && isLibsynAsset(locator)) {
+      locator = await transformLibsynAsset({ locator, fileName }, this.logger);
+    }
 
     return {
-      id: uuidV5(entry.parentId + locator + assetType, UUID_NAMESPACE),
+      ...entry,
+      fileName,
+      entryType,
       locator,
+      assetType
+    };
+  }
+
+  /**
+   * Transforms an input entry into a structured `CreateAssetInput` object.
+   *
+   * @param entry - The raw input entry to transform.
+   * @returns A `CreateAssetInput` object with the required fields.
+   */
+  transform(entry: any): CreateAssetInput {
+    super.transform(entry);
+
+    const title = entry.title || entry.name || entry.fileName || '';
+
+    return {
+      id: this.getSlugId(entry),
+      locator: entry.locator,
       title,
-      assetType,
-      description
+      assetType: entry.assetType,
+      description: entry.description || ''
     };
   }
 }

@@ -73,6 +73,7 @@ jobs:
         run: echo "LOG_LEVEL=DEBUG" >> $GITHUB_ENV
       - name: Deploy Amplify Backend Resources
         env:
+          APPSYNC_API_KEY: ${{vars.APPSYNC_API_KEY}}
           COGNITO_CUSTOM_DOMAIN: ${{vars.COGNITO_CUSTOM_DOMAIN}}
           COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN: ${{vars.COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN}}
           APP_URL: ${{vars.APP_URL}}
