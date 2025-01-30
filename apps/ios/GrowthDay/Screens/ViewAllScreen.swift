@@ -23,7 +23,16 @@ struct ViewAllScreen: View {
     func fetchEntities() async {
         if allItemsFetched { return }
 
-        if let response = await GrowthDayAPI.query(request: .browseEntity(for: entityType, tags: tag == .none ? [] : [tag.rawValue], pageSize: pageSize, pageStart: pageStart  )),
+        if let response = await GrowthDayAPI.query(
+            request:
+                    .browseEntity(
+                        for: entityType,
+                        tags: tag == .none ? [] : [tag.rawValue],
+                        pageSize: pageSize,
+                        pageStart: pageStart,
+                        sortField: entityType == EntityType.replay ? "startTime" : "publishAt"
+                    )
+        ),
            let hits = response.hits {
             pageStart += response.hits!.count
             total = response.total
