@@ -8,9 +8,9 @@ plugins {
   id("com.google.gms.google-services")
   id("org.jetbrains.kotlin.plugin.compose")
   id("org.jetbrains.kotlin.plugin.serialization")
-  id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.14.0"
-  id("com.google.dagger.hilt.android") version "2.54"
-  id("com.google.devtools.ksp") version "2.1.0-1.0.29"
+  id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.15.0"
+  id("com.google.dagger.hilt.android") version "2.55"
+  id("com.google.devtools.ksp") version "2.1.10-1.0.29"
   id("com.google.firebase.crashlytics")
 }
 
@@ -95,16 +95,19 @@ datadog {
 
 dependencies {
   implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.7")
-  implementation("androidx.recyclerview:recyclerview:1.3.2")
-  val composeBom = platform("androidx.compose:compose-bom:2024.12.01")
+  implementation("androidx.recyclerview:recyclerview:1.4.0")
+  val composeBom = platform("androidx.compose:compose-bom:2025.01.00")
+  val rcVersion = "8.11.0"
+  val brazeVersion = "34.0.0"
+  val amplifyVersion = "2.26.0"
   val navVersion = "2.8.5"
-  val hiltVersion = "2.54"
+  val hiltVersion = "2.55"
   val androidxHiltVersion = "1.2.0"
   val roomVersion = "2.6.1"
   val lottieVersion = "6.6.2"
 
   implementation("com.airbnb.android:lottie-compose:$lottieVersion")
-  implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+  implementation(platform("com.google.firebase:firebase-bom:33.8.0"))
   implementation("com.google.firebase:firebase-analytics")
   implementation("com.google.firebase:firebase-messaging")
   implementation("com.google.firebase:firebase-crashlytics")
@@ -140,15 +143,15 @@ dependencies {
   implementation("io.coil-kt:coil-compose:2.7.0")
   implementation("com.github.jeziellago:compose-markdown:0.5.6")
   implementation("com.google.accompanist:accompanist-swiperefresh:0.36.0")
-  implementation("androidx.datastore:datastore-preferences:1.1.1")
+  implementation("androidx.datastore:datastore-preferences:1.1.2")
   coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 
   // Amplify deps
-  implementation("com.amplifyframework:aws-api:2.25.1")
-  implementation("com.amplifyframework:aws-auth-cognito:2.25.1")
-  implementation("com.amplifyframework:aws-datastore:2.25.1")
-  implementation("com.amplifyframework:aws-storage-s3:2.25.1")
-  implementation("com.amplifyframework:core-kotlin:2.25.1")
+  implementation("com.amplifyframework:aws-api:$amplifyVersion")
+  implementation("com.amplifyframework:aws-auth-cognito:$amplifyVersion")
+  implementation("com.amplifyframework:aws-datastore:$amplifyVersion")
+  implementation("com.amplifyframework:aws-storage-s3:$amplifyVersion")
+  implementation("com.amplifyframework:core-kotlin:$amplifyVersion")
 
   // Core deps
   implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.1")
@@ -163,13 +166,13 @@ dependencies {
   implementation("androidx.media3:media3-ui:1.5.1")
   implementation("androidx.media3:media3-cast:1.5.1")
   implementation("com.google.android.gms:play-services-cast-framework:22.0.0")
-  implementation("androidx.activity:activity-compose:1.9.3")
+  implementation("androidx.activity:activity-compose:1.10.0")
   implementation("androidx.constraintlayout:constraintlayout:2.2.0")
   implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.7")
   implementation("androidx.navigation:navigation-ui-ktx:2.8.5")
   implementation("com.rudderstack.android.sdk:core:1.26.0")
-  implementation("com.revenuecat.purchases:purchases:8.10.7")
-  implementation("com.revenuecat.purchases:purchases-ui:8.10.7")
+  implementation("com.revenuecat.purchases:purchases:$rcVersion")
+  implementation("com.revenuecat.purchases:purchases-ui:$rcVersion")
   implementation("androidx.compose.material3:material3-window-size-class:1.3.1")
   implementation("com.github.statsig-io:android-sdk:4.37.0")
   implementation("com.datadoghq:dd-sdk-android-rum:2.17.0")
@@ -179,24 +182,24 @@ dependencies {
   implementation("androidx.compose.material:material-icons-extended:1.7.6")
   implementation("androidx.compose.material:material:1.7.6")
   implementation("androidx.work:work-runtime-ktx:2.10.0")
-  implementation("org.wordpress:aztec:1095-71f2112f1f20c26268be9117d7f6776f41361872")
+  implementation("org.wordpress:aztec:1096-424c60f712cb2855bcb74ff1ca76d0f4d19ac968")
   implementation("com.hbb20:ccp:2.7.3")
-  implementation("com.googlecode.libphonenumber:libphonenumber:8.13.52")
+  implementation("com.googlecode.libphonenumber:libphonenumber:8.13.53")
   implementation("co.daily:client:0.28.0")
   implementation("com.google.accompanist:accompanist-permissions:0.37.0")
   implementation("com.google.accompanist:accompanist-pager:0.36.0")
 
   // Braze deps
-  implementation("com.braze:android-sdk-ui:33.1.0")
-  implementation("com.braze:android-sdk-jetpack-compose:33.1.0")
-  implementation("com.braze:android-sdk-location:33.1.0")
+  implementation("com.braze:android-sdk-ui:$brazeVersion")
+  implementation("com.braze:android-sdk-jetpack-compose:$brazeVersion")
+  implementation("com.braze:android-sdk-location:$brazeVersion")
 
   // Unit test deps
   testImplementation("androidx.room:room-testing:$roomVersion")
   testImplementation("junit:junit:4.13.2")
   testImplementation("org.robolectric:robolectric:4.14.1")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.1")
-  testImplementation("io.mockk:mockk:1.13.14")
+  testImplementation("io.mockk:mockk:1.13.16")
   testImplementation("androidx.arch.core:core-testing:2.2.0")
 
   // Integration test deps
