@@ -18,6 +18,10 @@ export const cdnSchema = {
   CdnAssetDeleteResponse: a.customType({
     id: a.string().required()
   }),
+  CdnAudio: a.customType({
+    cdnUrl: a.url().required(),
+    id: a.id().required(),
+  }),
   createCdnImage: a
     .mutation()
     .arguments({
@@ -59,6 +63,21 @@ export const cdnSchema = {
       a.handler.custom({
         dataSource: 'CdnHttpDataSource',
         entry: '../resolvers/delete-cdn-image.js'
+      })
+    ),
+  createCdnAudio: a
+    .mutation()
+    .arguments({
+      partitionId: a.string().required(),
+      filename: a.string().required(),
+      url: a.string().required(),
+    })
+    .returns(a.ref('CdnAudio'))
+    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
+    .handler(
+      a.handler.custom({
+        dataSource: 'CdnHttpDataSource',
+        entry: '../resolvers/create-cdn-audio.js'
       })
     )
 };
