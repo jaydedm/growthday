@@ -173,11 +173,7 @@ export function LifescoreCard({
 
   const title = (
     <Typography variant="h6" fontWeight={600}>
-      {lifescore && !journal && !isJournalLoading ? (
-        <Trans id="dashboard.dailyReflectionTitle">Daily Reflection</Trans>
-      ) : (
-        <Trans id="dashboard.lifescoreTitle">Score your day</Trans>
-      )}
+      <Trans id="dashboard.dailyReflectionTitle">Daily Reflection</Trans>
     </Typography>
   );
 
