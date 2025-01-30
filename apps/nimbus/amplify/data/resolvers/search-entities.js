@@ -67,7 +67,7 @@ function getSearchParams(ctx) {
     bool: {
       must: {
         query_string: {
-          query: query
+          query: `"${query}"`
         }
       },
       filter: getCommonFilters(),
