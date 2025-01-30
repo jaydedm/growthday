@@ -21,6 +21,7 @@ import com.amplifyframework.auth.cognito.options.AuthFlowType
 import com.amplifyframework.auth.result.AuthSignUpResult
 import com.amplifyframework.auth.result.AuthUpdateAttributeResult
 import com.amplifyframework.kotlin.core.Amplify
+import com.growthday.R
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.services.BrazeService
 import com.growthday.services.DataDogService
@@ -30,10 +31,13 @@ import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.api.requests.hasOnboarded
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
 import com.growthday.services.api.requests.completeProfile as requestCompleteProfile
 
 @HiltViewModel
@@ -66,6 +70,9 @@ class AuthSessionModel @Inject constructor(
     val userUuid = MutableLiveData<String?>(null)
     val firstName = MutableLiveData<String?>(null)
     val lastName = MutableLiveData<String?>(null)
+    private var authGenericError = "An error occurred. Please try again!"
+    private var signInTimeoutError = "Sign-in is taking too long. Please try again!"
+    private var signUpTimeoutError = "Sign-up is taking too long. Please try again!"
 
     val isUserModerator = groups.map { groupsList ->
         groupsList?.any { group ->
@@ -97,6 +104,14 @@ class AuthSessionModel @Inject constructor(
                 Log.e(tag, "Failed to fetch auth session: $error") // NON-NLS
             }
         }
+
+        translateErrors()
+    }
+
+    private fun translateErrors() {
+        authGenericError = context.getString(R.string.auth_error_message)
+        signInTimeoutError = context.getString(R.string.sign_in_error_message)
+        signUpTimeoutError = context.getString(R.string.sign_up_error_message)
     }
 
     fun completeProfile(
@@ -185,10 +200,19 @@ class AuthSessionModel @Inject constructor(
         }
     }
 
+    private fun recordTimeoutException(e: TimeoutCancellationException) {
+        DataDogService.logException(
+            message = "AuthSessionModel - Timeout!",
+            throwable = e,
+            attributes = mapOf("userId" to email)
+        )
+    }
+
     fun signIn(
         email: String,
         password: String,
         migrationOptions: AWSCognitoAuthSignInOptions? = null,
+        retryCount: Int = 0, // Prevent infinite recursion
     ) {
         clearErrors()
 
@@ -196,9 +220,7 @@ class AuthSessionModel @Inject constructor(
             DataDogService.logException(
                 message = "AuthSessionModel - Failed to sign in.",
                 throwable = e,
-                attributes = mapOf(
-                    "userId" to email,
-                )
+                attributes = mapOf("userId" to email)
             )
         }
 
@@ -206,9 +228,7 @@ class AuthSessionModel @Inject constructor(
             DataDogService.logException(
                 message = "AuthSessionModel - Failed to authenticate migrated user.",
                 throwable = e,
-                attributes = mapOf(
-                    "userId" to email,
-                )
+                attributes = mapOf("userId" to email)
             )
         }
 
@@ -218,46 +238,53 @@ class AuthSessionModel @Inject constructor(
 
         viewModelScope.launch {
             try {
-                val options =
-                    if (migrationOptions != null) migrationOptions else AWSCognitoAuthSignInOptions.builder()
-                        .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
-                        .build()
-                val signInResult = Amplify.Auth.signIn(email, password, options)
-                if (signInResult.isSignedIn) {
-                    populateUserAttributes()
-                    identify()
-                    authStatus.value = AuthStatus.SIGNED_IN
+                val options = migrationOptions ?: AWSCognitoAuthSignInOptions.builder()
+                    .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
+                    .build()
+
+                withTimeout(20.seconds) {
+                    val signInResult = Amplify.Auth.signIn(email, password, options)
+                    if (signInResult.isSignedIn) {
+                        populateUserAttributes()
+                        identify()
+                        authStatus.value = AuthStatus.SIGNED_IN
+                    }
                 }
+            } catch (e: TimeoutCancellationException) {
+                recordTimeoutException(e)
+                error.value = AuthException(signInTimeoutError, signInTimeoutError, e)
             } catch (e: AuthException) {
                 when (e) {
                     // Sign user out if already signed in (ie token expired, other mysterious scenarios?)
                     is SignedInException -> {
-                        resetSession()
-                        signIn(email, password)
+                        if (retryCount < 2) { // Just one retry. Prevent infinite recursion
+                            resetSession()
+                            signIn(email, password, retryCount = retryCount + 1)
+                        } else {
+                            recordDefaultSignInError(e)
+                            error.value = AuthException(authGenericError, authGenericError, e)
+                        }
                     }
 
                     else -> {
                         if (e.recoverySuggestion.contains("PASSWORD_MIGRATION_REQUIRED")) {
                             val options = AWSCognitoAuthSignInOptions.builder()
                                 .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
-                                .metadata(
-                                    mapOf(
-                                        "password" to password,
-                                    )
-                                )
+                                .metadata(mapOf("password" to password))
                                 .build()
-                            signIn(email, password, options)
+                            signIn(email, password, options, retryCount)
                         } else if (e.recoverySuggestion.contains("401")) {
                             recordMigratedUserSignInError(e)
-                            error.value = e
+                            error.value = AuthException(authGenericError, authGenericError, e)
                         } else {
                             recordDefaultSignInError(e)
-                            error.value = e
+                            error.value = AuthException(authGenericError, authGenericError, e)
                         }
                     }
                 }
+            } finally {
+                isAuthenticating.value = false
             }
-            isAuthenticating.value = false
         }
     }
 
@@ -268,18 +295,24 @@ class AuthSessionModel @Inject constructor(
         var error: AuthException? = null
         authStatus.value = AuthStatus.INITIALIZING
         try {
-            val signInResult = Amplify.Auth.signInWithSocialWebUI(authProvider, callingActivity)
-            if (signInResult.isSignedIn) {
-                viewModelScope.launch {
-                    populateUserAttributes()
-                    identify()
-                    authStatus.value = AuthStatus.SIGNED_IN
-                }.join() // Wait for all to complete
+            withTimeout(20.seconds) {
+                val signInResult = Amplify.Auth.signInWithSocialWebUI(authProvider, callingActivity)
+                if (signInResult.isSignedIn) {
+                    viewModelScope.launch {
+                        populateUserAttributes()
+                        identify()
+                        authStatus.value = AuthStatus.SIGNED_IN
+                    }.join()
+                }
             }
-        } catch (e: AuthException) {
-            Log.e(tag, "Failed to sign in: $e") // NON-NLS
+        } catch (e: TimeoutCancellationException) {
+            val message = "Sign-in is taking too long. Please try again!"
             authStatus.value = AuthStatus.SIGNED_OUT
-            error = e
+            recordTimeoutException(e)
+            error = AuthException(message, message, e)
+        } catch (e: AuthException) {
+            authStatus.value = AuthStatus.SIGNED_OUT
+            error = AuthException(authGenericError, authGenericError, e)
         }
         return error
     }
@@ -296,16 +329,20 @@ class AuthSessionModel @Inject constructor(
                 )
                 .clientMetadata(mapOf("bypassCaptcha" to "true"))
                 .build()
-
             try {
-                signUpResult = Amplify.Auth.signUp(email, password, options)
+                withTimeout(20.seconds) {
+                    signUpResult = Amplify.Auth.signUp(email, password, options)
+                }
+                if (signUpResult?.isSignUpComplete == true) {
+                    signIn(email, password)
+                }
+            } catch (e: TimeoutCancellationException) {
+                recordTimeoutException(e)
+                error.value = AuthException(signUpTimeoutError, signUpTimeoutError, e)
             } catch (e: AuthException) {
-                Log.e(tag, "Failed to sign up: $e") // NON-NLS
+                error.value = AuthException(authGenericError, authGenericError, e)
+            } finally {
                 isAuthenticating.value = false
-                error.value = e
-            }
-            if (signUpResult?.isSignUpComplete == true) {
-                signIn(email, password)
             }
         }
     }

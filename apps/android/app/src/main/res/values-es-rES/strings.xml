@@ -633,4 +633,7 @@
   <string name="try_again">Tentar Novamente</string>
   <string name="privacy_protect_message">Tus entradas de diario y tus notas, listas de verificación y puntuaciones personales son privadas para ti, a menos que decidas compartirlas. Esta información está encriptada. También puedes solicitar que se eliminen o exporten algunos de tus datos según nuestras funciones actuales, solo háznoslo saber en</string>
   <string name="learn_more_about">Más información sobre nuestras</string>
+  <string name="auth_error_message">Ocurrió un error. ¡Por favor, inténtalo de nuevo!</string>
+  <string name="sign_in_error_message">El inicio de sesión está tardando demasiado. ¡Por favor, inténtalo de nuevo!</string>
+  <string name="sign_up_error_message">El registro está tardando demasiado. ¡Por favor, inténtalo de nuevo!</string>
 </resources>

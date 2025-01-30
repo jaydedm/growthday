@@ -633,4 +633,7 @@
   <string name="try_again">Try Again</string>
   <string name="privacy_protect_message">Your journal entries and your notes, checklists and personal scores are all private to you, unless you choose to share them. This information is encrypted. You can also request to have some of your data deleted or exported depending on our current features, just let us know any concerns at</string>
   <string name="learn_more_about">Learn more about our</string>
+  <string name="auth_error_message">An error occurred. Please try again!</string>
+  <string name="sign_in_error_message">Sign-in is taking too long. Please try again!</string>
+  <string name="sign_up_error_message">Sign-up is taking too long. Please try again!</string>
 </resources>
