@@ -43,15 +43,24 @@ struct PlayerTopControls: View {
                     Spacer()
 
                     HStack {
-                        if let shareUrl = player.currentItem?.shareUrl, let entityId = player.currentItem?.entityId {
-                            ShareLink(item: URL(string: shareUrl)!, preview: SharePreview(player.currentItem?.title ?? shareUrl, image: SwiftUI.Image("GrowthDayOrangLogo"))) {
+                        if isShowingShareButton() {
+                            let shareUrl = player.currentItem?.shareUrl
+                            let title = player.currentItem?.title ?? shareUrl
+                            let entityId = player.currentItem?.entityId
+                            
+                            ShareLink(
+                                item: URL(string: shareUrl!)!,
+                                preview: SharePreview(
+                                    title!,
+                                    image: SwiftUI.Image("GrowthDayOrangLogo")
+                                )) {
                                 ShareIcon()
                                     .stroke(.white)
                                     .frame(width: 24, height: 24)
                             }
                             .simultaneousGesture(TapGesture().onEnded {
                                 viewState.isPlayerDetailPresented = false
-                                handleShareIconTapped(entityId: entityId)
+                                handleShareIconTapped(entityId: entityId!)
                             })
                         }
                     }
@@ -64,6 +73,18 @@ struct PlayerTopControls: View {
             }
         }
 
+    }
+    
+    private func isShowingShareButton() -> Bool {
+        let shareUrl = player.currentItem?.shareUrl
+        let entityId = player.currentItem?.entityId
+        let isFeaturedVideo = player.currentItem?.entityType == .featuredVideo
+        
+        if shareUrl == nil { return false }
+        if entityId == nil { return false }
+        if isFeaturedVideo { return false }
+        
+        return true
     }
 
     func handleShareIconTapped(entityId: String) {

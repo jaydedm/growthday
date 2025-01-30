@@ -15,7 +15,7 @@ enum AppEnvironment: String, CaseIterable {
 
     static var defaultEnvironment: AppEnvironment {
         #if DEBUG
-        return .dev
+        return .prod
         #else
         return .prod
         #endif
