@@ -6,6 +6,7 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { updateUserProfile } from '../../common/mutations/update-user-profile';
 import { getUserProfile } from '../../common/queries/get-user-profile';
+import { getUserIdByUserUuid } from '../../common/queries/get-user-id';
 
 /**
  * CHPC entitlement for which we assign a badge.
@@ -60,16 +61,20 @@ async function updateBadge(event: RevenueCatEvent, badgeKey: string) {
     return;
   }
 
-  logger.info(
-    `Setting badge ${badgeKey}:${badgeValue} for user ID ${event.userId}`
-  );
+  const userId = await getUserIdByUserUuid(event.userId);
 
-  const userProfile = await getUserProfile(event.userId);
+  logger.info(`Setting badge ${badgeKey}:${badgeValue} for user ID ${userId}`);
+
+  const userProfile = await getUserProfile(userId);
+
+  if (!userProfile) {
+    throw new Error(`User profile not found for user ID ${userId}`);
+  }
 
   await updateUserProfile({
-    owner: event.userId,
+    owner: userId,
     badges: {
-      ...userProfile.badges,
+      ...(userProfile.badges ? userProfile.badges : {}),
       [badgeKey]: badgeValue
     }
   });

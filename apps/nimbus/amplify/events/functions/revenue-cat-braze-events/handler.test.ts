@@ -7,6 +7,10 @@ import {
   SQS_EVENT
 } from '../../common/test/test-payloads';
 import { updateUserProfile } from '../../common/mutations/update-user-profile';
+import {
+  getUserIdByUserUuid,
+  getUserIdByUserUuidQuery
+} from '../../common/queries/get-user-id';
 
 jest.mock('axios');
 
@@ -84,10 +88,16 @@ jest.mock('../../common/mutations/update-user-profile', () => {
   };
 });
 
+jest.mock('../../common/queries/get-user-id', () => {
+  return {
+    getUserIdByUserUuid: jest.fn().mockResolvedValue('user-id')
+  };
+});
+
 jest.mock('../../common/queries/get-user-profile', () => {
   return {
     getUserProfile: jest.fn().mockResolvedValue({
-      owner: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
+      owner: 'user-id',
       badges: {
         chpc: false,
         growthday: false,
@@ -331,7 +341,7 @@ describe('handler', () => {
       const response = await handler(sqsEvent);
 
       expect(updateUserProfile).toHaveBeenCalledWith({
-        owner: USER_ID,
+        owner: 'user-id',
         badges: { ...userBadges, ...badges }
       });
 

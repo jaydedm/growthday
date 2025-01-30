@@ -1,0 +1,55 @@
+import { appsyncClient } from '../../../functions/utils/appsync-client';
+import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { AppsyncQuery } from '../../../functions/types/graphql-types';
+import { Schema } from '../../../data/resource';
+
+const logger = new Logger({
+  serviceName: 'AppSyncClient',
+  logLevel: process.env.LOG_LEVEL as LogLevel
+});
+
+export type UserExternalIdentifier = Schema['UserExternalIdentifier']['type'];
+
+export const getUserIdByUserUuidQuery = /* GraphQL */ `
+  query getUserIdByUserUuid($userUuid: String!) {
+    listUserExternalIdentifierByExternalIdentifier(
+      externalIdentifier: $userUuid
+    ) {
+      items {
+        owner
+        type
+        externalIdentifier
+      }
+    }
+  }
+` as AppsyncQuery<
+  { userUuid: string },
+  {
+    listUserExternalIdentifierByExternalIdentifier: {
+      items: UserExternalIdentifier[];
+    };
+  }
+>;
+
+export async function getUserIdByUserUuid(userUuid: string): Promise<string> {
+  logger.debug(`AppSync fetching user ID by UUID: ${userUuid}`);
+
+  const response = await appsyncClient.graphql({
+    query: getUserIdByUserUuidQuery,
+    variables: { userUuid }
+  });
+
+  if (response.errors?.length) {
+    throw response.errors;
+  }
+
+  // If `UserExternalIdentifier` doesn't contain mapping, user ID and user UUID are the same
+  const userId =
+    response.data?.listUserExternalIdentifierByExternalIdentifier.items?.[0]
+      .owner ?? userUuid;
+
+  logger.info(`AppSync fetched user ID ${userId} for user UUID: ${userUuid}`);
+
+  return userId;
+}
