@@ -12,6 +12,7 @@ fun PaywallView(dismissRequest: () -> Unit) {
         options = PaywallOptions.Builder(
             dismissRequest = dismissRequest
         )
+            .setShouldDisplayDismissButton(true)
             .build()
     )
 }
