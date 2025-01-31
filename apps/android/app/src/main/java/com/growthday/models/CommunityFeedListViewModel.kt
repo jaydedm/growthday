@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
 import com.growthday.extensions.actDailyFire
@@ -17,6 +18,7 @@ import com.growthday.services.api.requests.listCommentLikeByCommentIdAndUserProf
 import com.growthday.services.api.requests.listCommunityFeedType
 import com.growthday.services.api.requests.removeCdnImage
 import com.growthday.services.api.requests.updateComment
+import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -28,7 +30,9 @@ import javax.inject.Inject
 import kotlin.math.max
 
 @HiltViewModel
-class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
+class CommunityFeedListViewModel @Inject constructor(
+    private val getUserProfileUseCase: GetUserProfileUseCase
+) : ViewModel() {
 
     private val _communityItems = MutableStateFlow<List<FeedItem>>(emptyList())
     val communityItems: StateFlow<List<FeedItem>> = _communityItems
@@ -60,9 +64,15 @@ class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
         nextToken = null
     }
 
-    fun initialize(selfPublicProfileId: String, userAvatar: String) {
-        this.selfPublicProfileId = selfPublicProfileId
-        this.userAvatar = userAvatar
+    fun initialize() {
+        viewModelScope.launch {
+            getUserProfileUseCase.invoke().collect { response ->
+                if (response is Response.Success) {
+                    selfPublicProfileId = response.data.publicProfileId
+                    userAvatar = response.data.profileImage.url
+                }
+            }
+        }
 
         resetState()
         loadCommunityItems()

@@ -1,9 +1,6 @@
 package com.growthday.models
 
-import com.amplifyframework.datastore.generated.model.UserProfile
-
 data class MeetupDetails(
     val meetup: Meetup,
     val hasRsvp: Boolean = false,
-    val userProfile: UserProfile? = null,
 )

@@ -52,13 +52,10 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun CommunityFeedList(
-    userProfileId: String,
-    avatar: String,
-    navigateToDetails: () -> Unit,
-) {
-    val viewModel =
-        hiltViewModel<CommunityFeedListViewModel>(LocalContext.current as ComponentActivity)
+fun CommunityFeedList(navigateToDetails: () -> Unit) {
+    val viewModel = hiltViewModel<CommunityFeedListViewModel>(
+        LocalContext.current as ComponentActivity
+    )
 
     val isLoading by viewModel.isLoading.collectAsState()
     val isLoadingMore by viewModel.isLoadingMore.collectAsState()
@@ -68,10 +65,7 @@ fun CommunityFeedList(
     var isLoadingOlderItems by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        viewModel.initialize(
-            selfPublicProfileId = userProfileId,
-            userAvatar = avatar
-        )
+        viewModel.initialize()
     }
 
     LaunchedEffect(listState) {
@@ -92,10 +86,7 @@ fun CommunityFeedList(
             refreshing = false,
             onRefresh = {
                 coroutineScope.launch {
-                    viewModel.initialize(
-                        selfPublicProfileId = userProfileId,
-                        userAvatar = avatar
-                    )
+                    viewModel.initialize()
                 }
             }
         )
@@ -140,7 +131,7 @@ fun CommunityFeedList(
 }
 
 @Composable
-fun LoadingState() {
+private fun LoadingState() {
     val shimmerColors = listOf(
         Color(0xFFE0E0E0),
         Color(0xFFCCCCCC),

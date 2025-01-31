@@ -36,80 +36,6 @@ suspend fun getEventRsvp(parentId: String): EventRsvp? {
     return GrowthDayAPI.query(request)?.getEventRsvp
 }
 
-suspend fun listEventRsvpByOwner(
-    sortDirection: String? = "DESC",
-    limit: Int? = 10,
-    nextToken: String?
-): List<EventRsvp>? {
-    val owner = AuthSessionModel.getUser().userId
-    val operationName = "listEventRsvpByOwnerAndEventStartTimeAndCreatedAt"
-    val document = """
-            query ListEventRsvpByOwnerAndEventStartTimeAndCreatedAt(${'$'}owner: String!, ${'$'}sortDirection: ModelSortDirection, ${'$'}limit: Int, ${'$'}nextToken, String) {
-                $operationName(owner: ${'$'}owner, sortDirection: ${'$'}sortDirection, limit: ${'$'}limit, nextToken: ${'$'}nextToken) {
-                    nextToken
-                    items {
-                        meetupId
-                        createdAt
-                        parentId
-                        owner
-                        userProfileId
-                        socialProofId
-                        eventStartTime
-                    }
-                    meetup {
-                        agenda
-                        createdAt
-                        duration
-                        liveState
-                        owner
-                        roomUrl
-                        id
-                        startTime
-                        title
-                        updatedAt
-                        visibility
-                    }
-                    author {
-                        publicProfileId
-                        owner
-                        displayName
-                        profileImage {
-                            height
-                            s3Key
-                            width
-                        }
-                    }
-                    rsvpCount
-                    thumbnail {
-                        height
-                        url
-                        width
-                    }
-                }
-            }
-        """.trimIndent()
-
-    val responseType = object : TypeToken<GetEventRsvpListResponse>() {}.type
-    val variables = mapOf(
-        "owner" to owner,
-        "sortDirection" to sortDirection,
-        "limit" to limit,
-        "nextToken" to nextToken,
-    )
-
-    val request = SimpleGraphQLRequest<GetEventRsvpListResponse>(
-        document,
-        variables,
-        responseType,
-        GsonVariablesSerializer()
-    )
-
-    return GrowthDayAPI.query(request)?.listEventRsvpByOwnerAndEventStartTimeAndCreatedAt
-}
-
-data class GetEventRsvpListResponse(val listEventRsvpByOwnerAndEventStartTimeAndCreatedAt: List<EventRsvp>)
-
-
 data class GetEventRsvpResponse(val getEventRsvp: EventRsvp)
 
 suspend fun createEventRsvp(
@@ -139,7 +65,6 @@ suspend fun createEventRsvp(
         "owner" to owner,
         "createdAt" to createdAt,
         "parentType" to parentType,
-        "socialProofId" to socialProofId,
         "userProfileId" to owner,
         "eventStartTime" to eventStartTime
     )

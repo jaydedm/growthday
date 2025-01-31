@@ -10,13 +10,21 @@ import com.google.gson.reflect.TypeToken
 import com.growthday.models.Meetup
 import com.growthday.services.api.GrowthDayAPI
 
-suspend fun searchMeetups(): List<Meetup> {
+suspend fun searchExploreMeetups(
+    from: Int = 0,
+    size: Int = 10,
+): List<Meetup> {
     val operationName = "searchMeetups"
     val document = """
-        query SearchMeetups {
+        query SearchMeetups(
+            ${'$'}from: Int,
+            ${'$'}size: Int,
+        ) {
             $operationName(
-                sortDirection: desc,
-                sortField: "createdAt"
+                sortDirection: asc,
+                sortField: "createdAt",
+                from: ${'$'}from,
+                size: ${'$'}size,
             ) {
                 agenda
                 createdAt
@@ -53,9 +61,81 @@ suspend fun searchMeetups(): List<Meetup> {
         }
     """.trimIndent()
 
+    val variables = mutableMapOf<String, Any?>(
+        "from" to from,
+        "size" to size,
+    )
+
     val request = SimpleGraphQLRequest<List<Meetup>>(
         document,
-        emptyMap(),
+        variables,
+        object : com.google.common.reflect.TypeToken<List<Meetup>>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.query(request) ?: emptyList()
+}
+
+suspend fun searchHostingMeetups(
+    from: Int = 0,
+    size: Int = 10,
+): List<Meetup> {
+    val operationName = "searchMeetups"
+    val document = """
+        query SearchMeetups(
+            ${'$'}from: Int,
+            ${'$'}size: Int,
+        ) {
+            $operationName(
+                sortDirection: asc,
+                sortField: "createdAt",
+                hosting: true,
+                from: ${'$'}from,
+                size: ${'$'}size,
+            ) {
+                agenda
+                createdAt
+                duration
+                liveState
+                slugId
+                title
+                visibility
+                hostReferralId
+                endTime
+                thumbnail {
+                    url
+                }
+                owner
+                roomUrl
+                startTime
+                author {
+                    publicProfileId
+                    owner
+                    displayName
+                    profileImage {
+                        cdnId
+                        url
+                    }
+                }
+                rsvpCount
+                rsvps {
+                    items {
+                        owner
+                    }
+                }
+                version
+            }
+        }
+    """.trimIndent()
+
+    val variables = mutableMapOf<String, Any?>(
+        "from" to from,
+        "size" to size,
+    )
+
+    val request = SimpleGraphQLRequest<List<Meetup>>(
+        document,
+        variables,
         object : com.google.common.reflect.TypeToken<List<Meetup>>() {}.type,
         GsonVariablesSerializer()
     )

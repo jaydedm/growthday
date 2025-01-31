@@ -46,10 +46,11 @@ import com.growthday.views.ProfileImageComponent
 @Composable
 fun MeetupItem(
     item: MeetupDetails,
+    isHostingTab: Boolean,
     navigateToMeetupDetails: (String) -> Unit,
     onCreateRSVP: (Meetup) -> Unit,
 ) {
-    if (!item.hasRsvp && item.meetup.author?.owner != item.userProfile?.owner) {
+    if (!item.hasRsvp && !isHostingTab) {
         val swipeableState = rememberSwipeableState(initialValue = 0f)
         Box(
             modifier = Modifier
