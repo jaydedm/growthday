@@ -60,6 +60,24 @@ data class GrowthLoopEvent(
     }
 }
 
+data class GrowthCoinEarnedEvent(
+    val source: String,
+    val sourceEvent: String,
+    val count: Int,
+    val balance: Int
+) : Trackable {
+    override var eventName: String = "coin_earned"
+    override var properties = buildRudderProperties()
+    override fun buildRudderProperties(): RudderProperty {
+        val propertyMap = mutableMapOf<String, Any>()
+        propertyMap["source"] = source
+        propertyMap["source_event"] = sourceEvent
+        propertyMap["count"] = count
+        propertyMap["balance"] = balance
+        return RudderProperty().putValue(propertyMap)
+    }
+}
+
 data class LifeScoresEvent(
     val type: LifeScoresEventType,
     val scoreType: LifescoreType,

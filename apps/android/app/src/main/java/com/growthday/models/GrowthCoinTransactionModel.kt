@@ -1,4 +1,5 @@
 package com.growthday.models
+
 import androidx.lifecycle.ViewModel
 import aws.smithy.kotlin.runtime.time.Instant
 import com.amplifyframework.api.graphql.model.ModelMutation
@@ -7,6 +8,8 @@ import com.amplifyframework.datastore.generated.model.GrowthCoinTransaction
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
 import com.growthday.growthday.services.api.queries.listGrowthCoinTransactionBySourceAndCreatedAt
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.GrowthCoinEarnedEvent
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.listGrowthCoinTransactionByOwnerAndCreatedAt
 import com.growthday.services.api.queries.listGrowthCoinTransactionByOwnerAndSourceEventAndCreatedAt
@@ -30,19 +33,24 @@ class GrowthCoinTransactionModel : ViewModel() {
     ): GrowthCoinTransaction? {
         return try {
             val userId = AuthSessionModel.getUser().userId
-            val createdAt = LocalDateTime.now().toLocalDate().atStartOfDay().atOffset(ZoneOffset.UTC).format(
-                DateTimeFormatter.ISO_INSTANT)
-            val mostRecentTransaction = listGrowthCoinTransactionByOwnerAndCreatedAt(userId, 1).firstOrNull()
+            val createdAt =
+                LocalDateTime.now().toLocalDate().atStartOfDay().atOffset(ZoneOffset.UTC).format(
+                    DateTimeFormatter.ISO_INSTANT
+                )
+            val mostRecentTransaction =
+                listGrowthCoinTransactionByOwnerAndCreatedAt(userId, 1).firstOrNull()
             val mostRecentTransactionBySource = listGrowthCoinTransactionBySourceAndCreatedAt(
                 source.name,
                 createdAt,
                 1
             ).firstOrNull()
-            val mostRecentTransactionBySourceEvent = listGrowthCoinTransactionByOwnerAndSourceEventAndCreatedAt(
-                userId,
-                sourceEvent.name,
-                createdAt,
-                1).firstOrNull()
+            val mostRecentTransactionBySourceEvent =
+                listGrowthCoinTransactionByOwnerAndSourceEventAndCreatedAt(
+                    userId,
+                    sourceEvent.name,
+                    createdAt,
+                    1
+                ).firstOrNull()
 
             val shouldNotAddCoins = shouldNotAddCoinsCallback?.invoke(
                 mostRecentTransaction,
@@ -68,7 +76,16 @@ class GrowthCoinTransactionModel : ViewModel() {
 
                 val createdTransaction = GrowthDayAPI.mutate(ModelMutation.create(transaction))
 
-               return  transaction
+                AnalyticsService.track(
+                    GrowthCoinEarnedEvent(
+                        source = source.name,
+                        sourceEvent = sourceEvent.name,
+                        count = coinsAdded,
+                        balance = endBalance
+                    )
+                )
+
+                return transaction
             }
         } catch (e: Exception) {
             null
