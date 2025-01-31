@@ -13,7 +13,7 @@ import javax.inject.Singleton
 @Singleton
 class CourseCertificateRepositoryImpl @Inject constructor() : CourseCertificateRepository {
 
-    override suspend fun getBy(courseId: String): CourseCertificate? {
+    override suspend fun getBy(courseTitle: String): CourseCertificate? {
         val owner = Amplify.Auth.getCurrentUser().userId
         val document = """
         query (${'$'}entityId: String!, ${'$'}owner: String!) {
@@ -33,7 +33,7 @@ class CourseCertificateRepositoryImpl @Inject constructor() : CourseCertificateR
         """.trimIndent()
 
         val variables = mapOf(
-            "entityId" to courseId,
+            "entityId" to courseTitle,
             "owner" to owner
         )
 

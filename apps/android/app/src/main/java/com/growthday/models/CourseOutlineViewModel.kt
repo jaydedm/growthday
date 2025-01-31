@@ -73,9 +73,9 @@ class CourseOutlineViewModel @Inject constructor(
 
         if (
             (cert == null && recentlyPlayed.value?.completeTime != null) ||
-            (cert != null && cert.entityId != course.id)
+            (cert != null && cert.entityId != course.title)
         ) {
-            cert = getCourseCertificate.invoke(course.id)
+            cert = getCourseCertificate.invoke(course.title)
         }
 
         val children = course.getChildList()

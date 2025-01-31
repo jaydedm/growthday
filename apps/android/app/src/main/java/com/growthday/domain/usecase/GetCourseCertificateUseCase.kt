@@ -7,7 +7,7 @@ import javax.inject.Inject
 class GetCourseCertificateUseCase @Inject constructor(
     private val courseCertificateRepository: CourseCertificateRepository
 ) {
-    suspend fun invoke(courseId: String): CourseCertificate? {
-        return courseCertificateRepository.getBy(courseId)
+    suspend fun invoke(courseTitle: String): CourseCertificate? {
+        return courseCertificateRepository.getBy(courseTitle)
     }
 }
