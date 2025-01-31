@@ -15,7 +15,7 @@ class Leaderboards {
     var referralsLeaderboard: [SyncLeaderboard] = []
     var referralsNextToken: String?
     var selectedMonth: Date = Date()
-
+    let leaderboardLimit = 100
     let currentMonth: String = Date().formatted(as: "yyyy-MM")
 
     @MainActor
@@ -69,6 +69,9 @@ class Leaderboards {
         if let response = await GrowthDayAPI.query(request: .listLeaderboardStreaks(for: currentMonth, nextToken: streaksNextToken)) {
             withAnimation {
                 streaksLeaderboard.append(contentsOf: response.items)
+                if streaksLeaderboard.count > leaderboardLimit {
+                    streaksLeaderboard = Array(streaksLeaderboard.prefix(100))
+                }
             }
         }
     }
@@ -78,6 +81,9 @@ class Leaderboards {
         if let response = await GrowthDayAPI.query(request: .listLeaderboardCoins(for: currentMonth, nextToken: coinsNextToken)) {
             withAnimation {
                 coinsLeaderboard.append(contentsOf: response.items)
+                if coinsLeaderboard.count > leaderboardLimit {
+                    coinsLeaderboard = Array(coinsLeaderboard.prefix(100))
+                }
             }
         }
     }

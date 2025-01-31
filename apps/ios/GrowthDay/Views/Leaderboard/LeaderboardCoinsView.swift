@@ -14,7 +14,8 @@ struct LeaderboardCoinsView: View {
                 leaderboard: $leaderboardBinding.coinsLeaderboard,
                 onScrollEnd: {
                     Task {
-                        if leaderboards.coinsNextToken != nil {
+                        if leaderboardBinding.coinsLeaderboard.count < leaderboardBinding.leaderboardLimit &&
+                            leaderboards.coinsNextToken != nil {
                             await leaderboards.loadMoreCoinsLeaderboards()
                         }
                     }

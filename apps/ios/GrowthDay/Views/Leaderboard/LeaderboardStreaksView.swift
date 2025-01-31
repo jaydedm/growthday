@@ -27,7 +27,8 @@ struct LeaderboardStreaksView: View {
                 leaderboard: $leaderboardsBinding.streaksLeaderboard,
                 onScrollEnd: {
                     Task {
-                        if leaderboards.streaksNextToken != nil {
+                        if leaderboardsBinding.streaksLeaderboard.count < leaderboardsBinding.leaderboardLimit &&
+                            leaderboards.streaksNextToken != nil {
                             await leaderboards.loadMoreStreaksLeaderboards()
                         }
                     }
