@@ -443,8 +443,15 @@ class AuthSessionModel @Inject constructor(
         try {
             Amplify.Auth.resetPassword(email)
         } catch (e: AuthException) {
-            Log.e(tag, "Password reset failed: $e") // NON-NLS
-            error = e
+            DataDogService.logException(
+                message = "AuthSessionModel - Failed to send password reset verification code.",
+                throwable = e
+            )
+            error = AuthException(
+                authGenericError,
+                authGenericError,
+                e
+            )
         }
         return error
     }

@@ -166,7 +166,7 @@ private fun NextButton(onResetPasswordError: (String?) -> Unit) {
         onClick = {
             scope.launch {
                 val error = authSession.sendVerificationCode(email.value)
-                val errorMessage = error?.cause?.localizedMessage
+                val errorMessage = error?.message
                 onResetPasswordError(errorMessage)
                 if (error == null) {
                     navController.navigate(Screen.ResetPassword.route)
