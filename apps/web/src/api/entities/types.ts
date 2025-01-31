@@ -23,6 +23,7 @@ export const parentEntitySelectionSet = [
   'assets.title',
   'assets.description',
   'assets.assetType',
+  'duration',
 
   // entity children relations fields
   'children.entities.id',

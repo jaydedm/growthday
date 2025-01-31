@@ -166,6 +166,7 @@ export class ChallengeHandler extends SyncHandler {
     const transformedEntry = {
       ...entry,
       assets,
+      duration: days.length,
       relations: {
         parentId: entityId,
         days
@@ -204,6 +205,7 @@ export class ChallengeHandler extends SyncHandler {
       startTime,
       validUntil,
       publishAt,
+      duration: entry.customChallenge.length,
       requiredEntitlements: toRequiredEntitlements(entry.entitlement),
       enforceEntitlementsAt: entry.entitlement?.enforceEntitlementsAt,
       shareContent: entry.shareContent

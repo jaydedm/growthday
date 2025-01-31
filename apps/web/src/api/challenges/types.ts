@@ -13,6 +13,7 @@ export const listChallengeSelectionSet = [
   'startTime',
   'images.*',
   'shareContent.*',
+  'duration',
 
   // challenge day fields
   'children.entities.id'

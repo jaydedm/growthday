@@ -128,7 +128,7 @@ export function calculateChallengeCounts(
   entity: ListChallengeItem | ParentEntityItem,
   challengeProgress?: ChallengeProgress
 ) {
-  const totalDaysCount = entity.children?.entities?.length || 0;
+  const totalDaysCount = entity.duration || entity.children?.entities?.length || 0;
   const progressDays = compact(challengeProgress?.children);
   const progressTasks = compact(progressDays.flatMap((day) => day?.children));
   const completedTasksCount = sumBy(progressTasks, (task) =>
