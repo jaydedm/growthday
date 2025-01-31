@@ -444,6 +444,9 @@ export function VidstackPlayer({
     entityLiveState === EntityLiveState.ON_DEMAND &&
     entityType === EntityType.EVENT;
 
+  // srt close captions require the Track.type property set below
+  const mediaTracks = tracks?.map((track) => <Track key={track.lang} {...track} type={(track as any).trackType} />);
+
   useEffect(() => {
     if (
       !isEntitled &&
@@ -570,7 +573,7 @@ export function VidstackPlayer({
           onHlsManifestLoaded={handleManifestLoaded}
         >
           <MediaProvider />
-          {tracks?.map((track) => <Track key={track.lang} {...track} />)}
+          {mediaTracks}
           <DefaultVideoLayout
             {...layoutProps}
             smallLayoutWhen={smallLayoutWhen || smallVideoLayoutQuery}
