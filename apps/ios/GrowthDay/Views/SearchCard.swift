@@ -44,7 +44,10 @@ struct SearchCard: View {
                     }
                     .buttonStyle(PlainButtonStyle())
                     .sheet(item: $currentOffering) { currentOffering in
-                        PaywallView(offering: currentOffering)
+                        PaywallView(
+                            offering: currentOffering,
+                            displayCloseButton: true
+                        )
                             .track("Paywall")
                     }
                     .sheet(isPresented: $isShowingUltraUpsell) {

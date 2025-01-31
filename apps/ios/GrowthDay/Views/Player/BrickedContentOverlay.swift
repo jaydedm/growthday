@@ -50,7 +50,10 @@ struct BrickedContentOverlay: View {
             .background(.thinMaterial)
             .zIndex(11)
             .sheet(item: $offering) { currentOffering in
-                PaywallView(offering: currentOffering)
+                PaywallView(
+                    offering: currentOffering,
+                    displayCloseButton: true
+                )
             }
         }
     }

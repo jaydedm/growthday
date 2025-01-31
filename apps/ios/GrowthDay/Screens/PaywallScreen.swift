@@ -11,7 +11,10 @@ struct PaywallScreen: View {
     var body: some View {
         ScrollView {
             if let offering {
-                PaywallView(offering: offering)
+                PaywallView(
+                    offering: offering,
+                    displayCloseButton: true
+                )
                     .padding(.bottom, 60)
             }
         }

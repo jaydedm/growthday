@@ -24,7 +24,10 @@ struct LearnCard: View {
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .sheet(item: $currentOffering) { currentOffering in
-                    PaywallView(offering: currentOffering)
+                    PaywallView(
+                        offering: currentOffering,
+                        displayCloseButton: true
+                    )
                         .track("Paywall")
                 }
             }

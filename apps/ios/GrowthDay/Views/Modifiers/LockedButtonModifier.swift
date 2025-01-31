@@ -37,7 +37,10 @@ struct LockedButtonModifier: ViewModifier {
         }
         .task { await authorize() }
         .sheet(item: $offering) { currentOffering in
-            PaywallView(offering: currentOffering)
+            PaywallView(
+                offering: currentOffering,
+                displayCloseButton: true
+            )
                 .onRequestedDismissal {
                     Task {
                         await authorize(.fetchCurrent)
