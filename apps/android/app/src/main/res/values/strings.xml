@@ -637,7 +637,6 @@
   <string name="incorrect_username_or_password">Incorrect username or password</string>
   <string name="get_access">Get Access</string>
   <string name="score_your_day_capture_gratitude">Capture gratitude and score your habits</string>
-  <string name="score_your_day">Score Your Day</string>
   <string name="repeat_daily">Repeat daily</string>
   <string name="stop_repeating">Stop repeating</string>
   <string name="dismiss">Dismiss</string>
@@ -656,4 +655,5 @@
   <string name="auth_error_message">An error occurred. Please try again!</string>
   <string name="sign_in_error_message">Sign-in is taking too long. Please try again!</string>
   <string name="sign_up_error_message">Sign-up is taking too long. Please try again!</string>
+  <string name="daily_reflection">Daily Reflection</string>
 </resources>

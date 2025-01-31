@@ -144,7 +144,7 @@ private fun Content(
     Spacer(modifier = Modifier.padding(horizontal = 4.dp))
     DashboardCardScaffold(
         imageResId = imageResId,
-        titleResId = R.string.score_your_day,
+        titleResId = R.string.daily_reflection,
         subtitleResId = R.string.score_your_day_capture_gratitude,
         modifyToDarkMode = systemInDarkTheme,
         onClick = {

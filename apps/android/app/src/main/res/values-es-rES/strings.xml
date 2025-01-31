@@ -99,6 +99,7 @@
   <string name="daily_fire_share_title">¡Escuche el audio de entrenamiento de la vida diaria de Brendon Burchard!</string>
   <string name="daily_permission_rationale_title">Se han denegado los permisos de cámara y/o audio. El Meetup no puede funcionar sin ellos.</string>
   <string name="daily_permission_title">Los permisos de cámara y audio son importantes. Por favor, conceda todos para que el Meetup funcione correctamente.</string>
+  <string name="daily_reflection">Reflexión diaria</string>
   <string name="dashboard_see_results">%1$s | See Results</string>
   <string name="delete">Borrar</string>
   <string name="delete_item">Eliminar artículo</string>
@@ -444,7 +445,6 @@
   <string name="role_student">Estudiante</string>
   <string name="rsvp_going">%1$d Yendo</string>
   <string name="save">Guardar</string>
-  <string name="score_your_day">Califica tu día</string>
   <string name="score_your_day_capture_gratitude">Captura gratitud y puntúa tus hábitos</string>
   <string name="search_label">Buscar</string>
   <string name="search_topics_or_teachers">Buscar temas o profesores</string>
