@@ -58,7 +58,6 @@ import com.growthday.R
 import com.growthday.enums.Entitlement
 import com.growthday.enums.LearnType
 import com.growthday.enums.PlayerMode
-import com.growthday.extensions.handleDeeplinkPath
 import com.growthday.extensions.handleNavigation
 import com.growthday.models.AuthenticatedViewModel
 import com.growthday.models.BottomSheetViewModel
@@ -353,7 +352,10 @@ fun AuthenticatedStack(
                                         slideOutHorizontally(targetOffsetX = { it })
                                     }
                                 ) {
-                                    composable(Screen.NotesScreen.route) {
+                                    composable(
+                                        route = Screen.NotesScreen.route,
+                                        deepLinks = Screen.NotesScreen.deepLinks
+                                    ) {
                                         NotesScreen(searchNoteModel)
                                     }
                                     composable(
@@ -494,7 +496,9 @@ fun AuthenticatedStack(
                 ) { backStackEntry ->
                     backStackEntry.arguments?.let {
                         it.getString("entityType")?.let { type ->
-                            ViewAllScreen(LearnType.valueOf(type.uppercase()))
+                            LearnType.fromNavArg(type)?.let {
+                                ViewAllScreen(it)
+                            }
                         }
                     }
                 }
@@ -618,11 +622,8 @@ fun AuthenticatedStack(
             FeedbackModal()
             DeepLinkHandler(
                 deepLinkFlow = authenticatedViewModel.branchDeeplinkUri,
-                excludedPaths = DeepLinks.Unauthenticated.entries.map { it.value }, // TEST WITH NAV ARGS
-                handle = { path ->
-                    navController.handleDeeplinkPath(path)
-                    authenticatedViewModel.clearBranchEvent()
-                }
+                navController = navController,
+                clearBranchEvent = authenticatedViewModel::clearBranchEvent
             )
             MediaPlayerView(paddingValues)
             DialogProvider()

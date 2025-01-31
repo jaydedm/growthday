@@ -70,7 +70,7 @@ fun DeepLinkTester() {
             }
             Button(
                 type = ButtonType.Primary,
-                onClick = { AuthenticatedViewModel.testDeepLink(path) },
+                onClick = { AuthenticatedViewModel.testDeepLink(ROOT_URI + path) },
                 modifier = Modifier.buttonDefault()
             ) {
                 Text(

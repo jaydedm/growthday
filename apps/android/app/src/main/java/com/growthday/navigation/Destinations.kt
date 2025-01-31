@@ -102,15 +102,15 @@ sealed class Screen(
     )
 
     data object Dashboard : Screen(
-        "{card}",
+        "dashboard/{card}",
         R.string.home_label,
         eventName = "Dashboard",
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URI{card}"
+                uriPattern = ROOT_URI + "dashboard/{card}"
             },
             navDeepLink {
-                uriPattern = "https://app.growthday.com"
+                uriPattern = "https://app.growthday.com/#{card}"
             }
         ),
         navArgs = listOf(
@@ -222,7 +222,7 @@ sealed class Screen(
     )
 
     data object Learn : Screen(
-        "learn/{entityId}/{childEntityId}",
+        "learn",
         R.string.learn_label,
         eventName = "Learn",
         deepLinks = listOf(
@@ -390,24 +390,24 @@ sealed class Screen(
     )
 
     data object ViewAll : Screen(
-        "learn/{entityType}",
+        "learn/all/{entityType}",
         R.string.view_all,
         eventName = "View All Entities",
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = ROOT_URI + "learn/{entityType}"
+                uriPattern = ROOT_URI + "learn/all/{entityType}"
             }
         ),
         navArgs = listOf(navArgument("entityType") { type = NavType.StringType })
     )
 
     data object ViewAllChallenges : Screen(
-        "learn/challenges",
+        "learn/all/challenges",
         R.string.view_all_challenges,
         eventName = "View All Challenges",
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = ROOT_URI + "learn/challenges"
+                uriPattern = ROOT_URI + "learn/all/challenges"
             },
         ),
     )
@@ -418,7 +418,7 @@ sealed class Screen(
         eventName = "View All Events",
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = ROOT_URI + "learn/events"
+                uriPattern = ROOT_URI + "learn/all/events"
             },
         ),
     )

@@ -28,7 +28,6 @@ import androidx.navigation.compose.rememberNavController
 import com.datadog.android.compose.ExperimentalTrackingApi
 import com.datadog.android.compose.NavigationViewTrackingEffect
 import com.growthday.R
-import com.growthday.extensions.handleDeeplinkPath
 import com.growthday.models.UnauthenticatedViewModel
 import com.growthday.screens.ForgotPasswordScreen
 import com.growthday.screens.PasswordChangeCompleteScreen
@@ -104,11 +103,8 @@ fun UnauthenticatedStack(
         }
         DeepLinkHandler(
             deepLinkFlow = viewModel.branchDeeplinkUri,
-            excludedPaths = DeepLinks.Authenticated.entries.map { it.value },
-            handle = {
-                navController.handleDeeplinkPath(it)
-                viewModel.clearBranchEvent()
-            }
+            navController = navController,
+            clearBranchEvent = viewModel::clearBranchEvent
         )
     }
 }

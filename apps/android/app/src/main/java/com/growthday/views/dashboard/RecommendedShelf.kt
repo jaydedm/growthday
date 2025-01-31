@@ -38,9 +38,11 @@ import com.braze.models.cards.Card
 import com.braze.models.cards.ImageOnlyCard
 import com.braze.models.cards.ShortNewsCard
 import com.braze.models.cards.TextAnnouncementCard
-import com.growthday.extensions.handleNavigation
 import com.growthday.models.RecommendedShelfViewModel
 import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.ROOT_URI
+import com.growthday.navigation.ROOT_WEB_URL
+import com.growthday.services.DataDogService
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
@@ -197,19 +199,24 @@ fun Card.View() {
 fun Card.handleClick(navController: NavHostController, context: Context) {
     this.logClick()
     this.logImpression()
-    if (url.isNullOrBlank()) return
+    val urlString = url
+    if (urlString.isNullOrBlank()) return
+    val uri = Uri.parse(urlString)
     try {
-        if (url!!.startsWith("http")) {
+        if (urlString.contains(ROOT_URI) || urlString.contains(ROOT_WEB_URL)) {
+            navController.navigate(uri)
+        } else if (urlString.startsWith("http")) {
             context.startActivity(
                 Intent(
                     Intent.ACTION_VIEW,
-                    Uri.parse(url)
+                    uri
                 )
             )
-        } else {
-            navController.handleNavigation(Uri.parse(url))
         }
     } catch (e: Exception) {
-        println(e.message)
+        DataDogService.logException(
+            message = "Error handling deeplink from RecommendedShelf",
+            throwable = e
+        )
     }
 }

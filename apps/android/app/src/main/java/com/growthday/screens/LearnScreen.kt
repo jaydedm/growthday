@@ -283,7 +283,7 @@ private fun LearnContent(
                     hasData = it.isNotEmpty(),
                     status = replayFetchStatus,
                     title = stringResource(R.string.latest_classes),
-                    type = LearnType.REPLAY.type
+                    typeNavArg = LearnType.REPLAY.navArg
                 )
                 when (replayFetchStatus) {
                     FetchStatus.LOADING_DATA -> LoadingIndicator()
@@ -297,7 +297,7 @@ private fun LearnContent(
                     hasData = it.isNotEmpty(),
                     status = courseFetchStatus,
                     title = stringResource(id = R.string.courses),
-                    type = LearnType.COURSE.type
+                    typeNavArg = LearnType.COURSE.navArg
                 )
                 when (courseFetchStatus) {
                     FetchStatus.LOADING_DATA -> LoadingIndicator()
@@ -351,7 +351,7 @@ private fun LearnContent(
                         hasData = masterclass.isNotEmpty(),
                         status = masterclassFetchStatus,
                         title = stringResource(R.string.masterclass_series),
-                        type = LearnType.MASTERCLASS.type
+                        typeNavArg = LearnType.MASTERCLASS.navArg
                     )
                     when (masterclassFetchStatus) {
                         FetchStatus.LOADING_DATA -> LoadingIndicator()
@@ -380,7 +380,7 @@ private fun LearnContent(
                         hasData = ultra.isNotEmpty(),
                         status = ultraFetchStatus,
                         title = stringResource(R.string.ultra_courses),
-                        type = LearnType.ULTRA.type
+                        typeNavArg = LearnType.ULTRA.navArg
                     )
                     when (ultraFetchStatus) {
                         FetchStatus.LOADING_DATA -> LoadingIndicator()
@@ -396,7 +396,7 @@ private fun LearnContent(
                         hasData = chcp.isNotEmpty(),
                         status = chcpFetchStatus,
                         title = stringResource(R.string.chpc_courses),
-                        type = LearnType.CHPC.type
+                        typeNavArg = LearnType.CHPC.navArg
                     )
                     when (chcpFetchStatus) {
                         FetchStatus.LOADING_DATA -> LoadingIndicator()
@@ -497,7 +497,7 @@ private fun EntityShelfHeader(
     hasData: Boolean,
     status: FetchStatus,
     title: String,
-    type: String
+    typeNavArg: String
 ) {
     val navController = LocalAuthNavController.current
     val scope = rememberCoroutineScope()
@@ -521,7 +521,7 @@ private fun EntityShelfHeader(
                     scope.launch {
                         navigateToViewAll(
                             navController = navController,
-                            entityType = type,
+                            entityType = typeNavArg,
                         )
                     }
                 }
