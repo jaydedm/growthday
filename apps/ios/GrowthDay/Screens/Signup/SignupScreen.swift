@@ -53,6 +53,7 @@ struct SignUpScreen: View {
                     .scaledToFill()
                     .ignoresSafeArea()
             }
+            .environmentWarning()
             .track("Welcome")
         }
     }
