@@ -14,7 +14,6 @@ import com.amplifyframework.datastore.generated.model.GrowthCoinTransaction
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
 import com.amplifyframework.datastore.generated.model.MonthlyLifescore
-import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.R
 import com.growthday.extensions.getScorePercentages
@@ -24,6 +23,7 @@ import com.growthday.services.analytics.LifeScoresEvent
 import com.growthday.services.analytics.LifeScoresEventType
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
+import com.growthday.services.api.queries.Recommendation
 import com.growthday.services.api.queries.getLastNDaysDailyLifescores
 import com.growthday.services.api.queries.getLastNMonthsWholeLifeLifescores
 import com.growthday.services.api.queries.getLifeScoreRecommendations
@@ -48,19 +48,24 @@ class LifescoresViewModel : ViewModel() {
         growthCoin.value = null
     }
 
-    val topPicks = MutableLiveData(emptyList<RecommendedItem>())
+    val topPicks = MutableLiveData(emptyList<Recommendation>())
     val topPicksFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
 
     fun fetchRecommendations() {
         viewModelScope.launch {
             getLifeScoreRecommendations()?.let {
                 when {
-                    it.isEmpty() -> {
+                    it.items.isEmpty() -> {
                         topPicksFetchStatus.postValue(FetchStatus.NO_RESULTS)
                     }
 
                     else -> {
-                        topPicks.postValue(it)
+                        topPicks.postValue(it.items.map { item ->
+                            Recommendation(
+                                item = item,
+                                recommendationId = it.recommendationId
+                            )
+                        })
                         topPicksFetchStatus.postValue(FetchStatus.SUCCESS)
                     }
                 }

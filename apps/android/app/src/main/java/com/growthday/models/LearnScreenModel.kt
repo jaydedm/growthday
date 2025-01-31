@@ -10,7 +10,6 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.EventRsvpParentType
 import com.amplifyframework.datastore.generated.model.GetRecommendationsRecommenderType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
-import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.enums.Entitlement
@@ -19,9 +18,10 @@ import com.growthday.models.state.EventRSVPState
 import com.growthday.services.RevenueCatService
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
+import com.growthday.services.api.queries.Recommendation
 import com.growthday.services.api.queries.SearchHit
-import com.growthday.services.api.queries.browseEntityWithTagsByStartTime
 import com.growthday.services.api.queries.browseEntities
+import com.growthday.services.api.queries.browseEntityWithTagsByStartTime
 import com.growthday.services.api.queries.getRecommendations
 import com.growthday.services.api.requests.createEventRsvp
 import com.growthday.services.api.requests.getEventRsvp
@@ -44,9 +44,9 @@ class LearnScreenModel @Inject constructor(
 
     val courses = MutableLiveData(emptyList<SearchHit>())
     val replays = MutableLiveData(emptyList<SearchHit>())
-    val topPicks = MutableLiveData(emptyList<RecommendedItem>())
-    val trending = MutableLiveData(emptyList<RecommendedItem>())
-    val popular = MutableLiveData(emptyList<RecommendedItem>())
+    val topPicks = MutableLiveData(emptyList<Recommendation>())
+    val trending = MutableLiveData(emptyList<Recommendation>())
+    val popular = MutableLiveData(emptyList<Recommendation>())
     val challenges = MutableLiveData(emptyList<ChallengeWithProof>())
     val events = MutableLiveData(emptyList<Event>())
     val masterclass = MutableLiveData(emptyList<SearchHit>())
@@ -180,12 +180,17 @@ class LearnScreenModel @Inject constructor(
         viewModelScope.launch {
             getRecommendations(type = GetRecommendationsRecommenderType.TOP_PICKS)?.let {
                 when {
-                    it.isEmpty() -> {
+                    it.items.isEmpty() -> {
                         topPicksFetchStatus.postValue(FetchStatus.NO_RESULTS)
                     }
 
                     else -> {
-                        topPicks.postValue(it)
+                        topPicks.postValue(it.items.map { item ->
+                            Recommendation(
+                                item = item,
+                                recommendationId = it.recommendationId
+                            )
+                        })
                         topPicksFetchStatus.postValue(FetchStatus.SUCCESS)
                     }
                 }
@@ -195,12 +200,17 @@ class LearnScreenModel @Inject constructor(
         viewModelScope.launch {
             getRecommendations(type = GetRecommendationsRecommenderType.TRENDING_NOW)?.let {
                 when {
-                    it.isEmpty() -> {
+                    it.items.isEmpty() -> {
                         trendingFetchStatus.postValue(FetchStatus.NO_RESULTS)
                     }
 
                     else -> {
-                        trending.postValue(it)
+                        trending.postValue(it.items.map { item ->
+                            Recommendation(
+                                item = item,
+                                recommendationId = it.recommendationId
+                            )
+                        })
                         trendingFetchStatus.postValue(FetchStatus.SUCCESS)
                     }
                 }
@@ -210,12 +220,17 @@ class LearnScreenModel @Inject constructor(
         viewModelScope.launch {
             getRecommendations(type = GetRecommendationsRecommenderType.MOST_POPULAR)?.let {
                 when {
-                    it.isEmpty() -> {
+                    it.items.isEmpty() -> {
                         popularFetchStatus.postValue(FetchStatus.NO_RESULTS)
                     }
 
                     else -> {
-                        popular.postValue(it)
+                        popular.postValue(it.items.map { item ->
+                            Recommendation(
+                                item = item,
+                                recommendationId = it.recommendationId
+                            )
+                        })
                         popularFetchStatus.postValue(FetchStatus.SUCCESS)
                     }
                 }

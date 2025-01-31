@@ -43,7 +43,7 @@ suspend fun RecentlyPlayed.act(context: ActionContext) {
                         .map { it.entityId }
 
                     val lessonMediaItems = childList.flatMap { childEntity ->
-                        childEntity.getMediaItems()
+                        childEntity.getMediaItems(recommendationId = null)
                     }
 
                     if (childList.size == completedLessonIds.size) {
@@ -67,7 +67,7 @@ suspend fun RecentlyPlayed.act(context: ActionContext) {
                         context.paywallProvider.showUltraPaywall()
                         return
                     }
-                    replay.getMediaItems()
+                    replay.getMediaItems(recommendationId = null)
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing Replay media items from RecentlyPlayed: ${e.message}")

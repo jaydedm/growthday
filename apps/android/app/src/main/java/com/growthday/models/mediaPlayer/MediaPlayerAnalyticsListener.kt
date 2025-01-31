@@ -348,6 +348,7 @@ class MediaPlayerAnalyticsListener(private val player: Player) : AnalyticsListen
             val videoPlayer = currentMediaItem?.getCustomMetadata()?.assetType?.name?.split("_")
                 ?.first()?.lowercase()
                 ?: "unknown"
+            val recommendationId = currentMediaItem?.getCustomMetadata()?.recommendationId
             val mediaSessionId = MediaPlayerService.mediaSession?.id
             val props = PlaybackProperties(
                 name = eventType.value,
@@ -364,7 +365,8 @@ class MediaPlayerAnalyticsListener(private val player: Player) : AnalyticsListen
                 quality = playbackQuality.resolution,
                 method = method,
                 liveStream = player.isCurrentMediaItemLive,
-                playbackDelay = elapsedBufferSec
+                playbackDelay = elapsedBufferSec,
+                recommendationId = recommendationId
             )
             return props
         }

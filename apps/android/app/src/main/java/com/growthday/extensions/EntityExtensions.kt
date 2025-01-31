@@ -42,12 +42,14 @@ private const val TEXT_LESSON_URL = "https://fast.wistia.com/embed/medias/ujef37
 suspend fun Entity.act(
     context: ActionContext,
     fetchAdditionalFields: Boolean = true,
+    recommendationId: String? = null,
 ) {
     fun proceed() {
         CoroutineScope(Dispatchers.Main).launch {
             prepareContent(
                 context = context,
-                fetchAdditionalFields = fetchAdditionalFields
+                fetchAdditionalFields = fetchAdditionalFields,
+                recommendationId = recommendationId
             )
         }
     }
@@ -79,7 +81,9 @@ suspend fun Entity.actDailyFire(context: ActionContext) {
     context.playerModel?.stop()
     MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
     MediaPlayerUIState.isVisible.postValue(true)
-    this.getMediaItems().let { items ->
+    this.getMediaItems(
+        recommendationId = null
+    ).let { items ->
         context.playerModel?.initialize()
         context.playerModel?.add(items)
     }
@@ -128,13 +132,13 @@ fun Entity.getShareUrl(): String {
  * the assets of each Lesson in the Chapter
  */
 @OptIn(UnstableApi::class)
-suspend fun Entity.getMediaItems(): List<MediaItem> {
+suspend fun Entity.getMediaItems(recommendationId: String?): List<MediaItem> {
     return when (entityType) {
         EntityType.COURSE_CHAPTER -> {
             (children as LoadedModelReference<EntityRelations>).let { lessonsRef ->
                 (lessonsRef.value?.entities as LoadedModelList<Entity>).items.sortedBy { it.order }
                     .flatMap { lesson ->
-                        lesson.getMediaItems()
+                        lesson.getMediaItems(recommendationId)
                     }
             }
         }
@@ -166,8 +170,9 @@ suspend fun Entity.getMediaItems(): List<MediaItem> {
             }
 
             return preferredAssets.takeIf { it.isNotEmpty() }
-                ?.mapNotNull { prepareMediaItem(it) }
-                ?: assets.mapNotNull { prepareMediaItem(it) }.toMutableList().plus(textLessons)
+                ?.mapNotNull { prepareMediaItem(it, recommendationId) }
+                ?: assets.mapNotNull { prepareMediaItem(it, recommendationId) }.toMutableList()
+                    .plus(textLessons)
                     .sortedBy { it.mediaMetadata.trackNumber }
         }
 
@@ -204,7 +209,7 @@ suspend fun Entity.fetchAssets(): List<Asset> {
  *
  * Builds and Attaches the [MediaMetadata] and [CustomMetadata] to a [MediaItem]
  */
-suspend fun Entity.prepareMediaItem(asset: Asset): MediaItem? {
+suspend fun Entity.prepareMediaItem(asset: Asset, recommendationId: String?): MediaItem? {
     val parentId = if (entityType == EntityType.COURSE_LESSON) rootEntityId else null
 
     val resourcesUrl = fetchAssets()
@@ -214,6 +219,7 @@ suspend fun Entity.prepareMediaItem(asset: Asset): MediaItem? {
 
     val customMetadata = Bundle().apply {
         putString("parentId", parentId)
+        putString("recommendationId", recommendationId)
         putString("entityType", entityType.name)
         putString("assetType", asset.assetType.name)
         putString("shareUrl", getShareUrl())
@@ -302,6 +308,7 @@ suspend fun Entity.getChildList(): List<Entity> {
 private suspend fun Entity.prepareContent(
     context: ActionContext,
     fetchAdditionalFields: Boolean = true,
+    recommendationId: String?,
 ) {
     context.playerModel?.stop()
     MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
@@ -311,7 +318,7 @@ private suspend fun Entity.prepareContent(
         EntityType.REPLAY -> {
             try {
                 context.playerModel?.recordRecentlyPlayed(this)
-                getMediaItems()
+                getMediaItems(recommendationId)
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing MediaItems for Replay: ${e.message}")
                 context.playerModel?.setError()
@@ -322,7 +329,7 @@ private suspend fun Entity.prepareContent(
         EntityType.FEATURED_VIDEO -> {
             try {
                 context.playerModel?.recordRecentlyPlayed(this)
-                getMediaItems()
+                getMediaItems(recommendationId)
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing MediaItems for Featured Video: ${e.message}")
                 context.playerModel?.setError()
@@ -352,7 +359,7 @@ private suspend fun Entity.prepareContent(
                             .orEmpty()
 
                         val mediaItems = childList.flatMap { childEntity ->
-                            childEntity.getMediaItems()
+                            childEntity.getMediaItems(recommendationId)
                         }
 
                         val startIndex =
@@ -399,7 +406,7 @@ private suspend fun Entity.prepareContent(
                             .orEmpty()
 
                         val lessonMediaItems = childList.flatMap { childEntity ->
-                            childEntity.getMediaItems()
+                            childEntity.getMediaItems(recommendationId)
                         }
 
                         if (childList.size == completedLessonIds.size) {
@@ -449,6 +456,7 @@ data class ActionContext(
  * */
 data class CustomMetadata(
     val parentId: String?,
+    val recommendationId: String?,
     val entityType: EntityType,
     val assetType: AssetType,
     val shareUrl: String?,

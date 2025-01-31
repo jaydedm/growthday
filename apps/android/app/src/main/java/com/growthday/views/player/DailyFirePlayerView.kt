@@ -232,7 +232,9 @@ private fun PlayPauseButton(
             MediaPlayerUIState.reset()
             dailyFire.apply {
                 playerModel.recordRecentlyPlayed(this)
-                getMediaItems().let {
+                getMediaItems(
+                    recommendationId = null
+                ).let {
                     playerModel.initialize()
                     playerModel.add(it)
                 }
@@ -320,7 +322,7 @@ private fun CommentButton(mediaItemType: EntityType?, commentCount: Int) {
         MediaPlayerUIState.isVisible.value = true
         if (mediaItemType != EntityType.DAILYFIRE) {
             dailyFire?.apply {
-                getMediaItems().let {
+                getMediaItems(recommendationId = null).let {
                     playerModel.initialize()
                     playerModel.add(it)
                 }

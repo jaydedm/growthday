@@ -109,6 +109,7 @@ fun MediaItem.getCustomMetadata(): CustomMetadata? {
                     ?.let { type -> AssetType.valueOf(type) } ?: AssetType.VIDEO_URL,
                 shareUrl = mediaMetadata.extras?.getString("shareUrl"),
                 liveState = mediaMetadata.extras?.getString("liveState"),
+                recommendationId = mediaMetadata.extras?.getString("recommendationId"),
                 resourceUrls = resourceUrls
             )
         }

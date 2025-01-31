@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -45,7 +46,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.navigation.NavHostController
 import androidx.navigation.NavOptions
-import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.growthday.R
 import com.growthday.enums.Entitlement
 import com.growthday.enums.OfferPlacement
@@ -58,7 +58,12 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.LocalLifescoreViewModelProvider
 import com.growthday.navigation.Screen
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.Click
+import com.growthday.services.analytics.ElementType
+import com.growthday.services.analytics.ElementVisible
 import com.growthday.services.api.FetchStatus
+import com.growthday.services.api.queries.Recommendation
 import com.growthday.views.GrowthCoinSnackbar
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.TopBar
@@ -176,7 +181,7 @@ fun LifeScoreScreen() {
                                 Spacer(modifier = Modifier.height(12.dp))
                                 when (topPicksFetchStatus) {
                                     FetchStatus.LOADING_DATA -> LoadingIndicator()
-                                    FetchStatus.SUCCESS -> TopPicksShelf(items = recommendations)
+                                    FetchStatus.SUCCESS -> TopPicksShelf(recommendations = recommendations)
                                     else -> NoContentView()
                                 }
                             }
@@ -249,34 +254,55 @@ private fun navigateBack(navController: NavHostController) {
 }
 
 @Composable
-fun TopPicksShelf(items: List<RecommendedItem>) {
+fun TopPicksShelf(recommendations: List<Recommendation>) {
     val context = LocalContext.current
     val playerModel = rememberPlayerViewModel()
     val paywallProvider = LocalPaywallProviderModel.current
 
     LazyRow {
-        items(count = items.size) {
-            val recommendedItem = items[it]
-            recommendedItem.getImageUrl()?.let { imageUrl ->
+        itemsIndexed(recommendations) { index, recommendation ->
+            recommendation.item.getImageUrl()?.let { imageUrl ->
                 Column(modifier = Modifier.padding(end = 14.dp)) {
                     Row(modifier = Modifier.height(180.dp)) {
+                        LaunchedEffect(Unit) {
+                            AnalyticsService.track(
+                                ElementVisible(
+                                    elementId = recommendation.item.id,
+                                    type = ElementType.CARD,
+                                    index = index,
+                                    parentId = "recommendations-entity-carousel",
+                                    name = recommendation.item.title,
+                                    interactionSessionId = recommendation.recommendationId
+                                )
+                            )
+                        }
                         EntityCard(
                             handleClick = {
-                                recommendedItem.act(
+                                AnalyticsService.track(
+                                    Click(
+                                        elementId = recommendation.item.id,
+                                        type = ElementType.CARD,
+                                        index = index,
+                                        parentId = "recommendations-entity-carousel",
+                                        name = recommendation.item.title,
+                                    )
+                                )
+                                recommendation.item.act(
                                     ActionContext(
                                         appContext = context,
                                         playerModel = playerModel,
                                         paywallProvider = paywallProvider
-                                    )
+                                    ),
+                                    recommendationId = recommendation.recommendationId
                                 )
                             },
                             imageUrl = imageUrl,
-                            contentDescription = recommendedItem.description
+                            contentDescription = recommendation.item.description
                         )
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = recommendedItem.title,
+                        text = recommendation.item.title,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )

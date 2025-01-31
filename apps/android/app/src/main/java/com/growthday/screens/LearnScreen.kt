@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -50,7 +51,6 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
-import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.growthday.R
 import com.growthday.enums.LearnType
 import com.growthday.extensions.ActionContext
@@ -65,7 +65,12 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.models.state.EventRSVPState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.Click
+import com.growthday.services.analytics.ElementType
+import com.growthday.services.analytics.ElementVisible
 import com.growthday.services.api.FetchStatus
+import com.growthday.services.api.queries.Recommendation
 import com.growthday.services.api.queries.SearchHit
 import com.growthday.services.api.queries.getEntity
 import com.growthday.styles.TextVariant
@@ -211,11 +216,11 @@ private fun LearnContent(
     courseFetchStatus: FetchStatus,
     challenges: List<ChallengeWithProof>?,
     challengesFetchStatus: FetchStatus?,
-    topPicks: List<RecommendedItem>?,
+    topPicks: List<Recommendation>?,
     topPicksFetchStatus: FetchStatus,
-    trending: List<RecommendedItem>?,
+    trending: List<Recommendation>?,
     trendingFetchStatus: FetchStatus,
-    popular: List<RecommendedItem>?,
+    popular: List<Recommendation>?,
     popularFetchStatus: FetchStatus,
     masterclass: List<SearchHit>?,
     masterclassFetchStatus: FetchStatus,
@@ -433,7 +438,7 @@ private fun ChallengeShelf(
 }
 
 @Composable
-private fun RecommendedShelf(items: List<RecommendedItem>) {
+private fun RecommendedShelf(items: List<Recommendation>) {
     val context = LocalContext.current
     val playerModel = rememberPlayerViewModel()
     val paywallProvider = LocalPaywallProviderModel.current
@@ -443,20 +448,43 @@ private fun RecommendedShelf(items: List<RecommendedItem>) {
             .fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(15.dp)
     ) {
-        items(count = items.size) {
-            items[it].getImageUrl()?.let { imageUrl ->
+        itemsIndexed(items) { index, recommendation ->
+            recommendation.item.getImageUrl()?.let { imageUrl ->
+                LaunchedEffect(Unit) {
+                    AnalyticsService.track(
+                        ElementVisible(
+                            elementId = recommendation.item.id,
+                            type = ElementType.CARD,
+                            index = index,
+                            parentId = "recommendations-entity-carousel",
+                            name = recommendation.item.title,
+                            interactionSessionId = recommendation.recommendationId
+                        )
+                    )
+                }
                 EntityCard(
                     handleClick = {
-                        items[it].act(
+                        AnalyticsService.track(
+                            Click(
+                                elementId = recommendation.item.id,
+                                type = ElementType.CARD,
+                                index = index,
+                                parentId = "recommendations-entity-carousel",
+                                name = recommendation.item.title,
+                                interactionSessionId = recommendation.recommendationId
+                            )
+                        )
+                        recommendation.item.act(
                             ActionContext(
                                 appContext = context,
                                 playerModel = playerModel,
                                 paywallProvider = paywallProvider
-                            )
+                            ),
+                            recommendation.recommendationId
                         )
                     },
                     imageUrl = imageUrl,
-                    contentDescription = items[it].description
+                    contentDescription = recommendation.item.description
                 )
             }
         }

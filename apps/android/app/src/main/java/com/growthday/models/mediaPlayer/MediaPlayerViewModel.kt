@@ -14,6 +14,7 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.domain.usecase.GetMediaControllerUseCase
+import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.getMediaItems
 import com.growthday.extensions.isLiveEvent
 import com.growthday.services.DataDogService
@@ -182,18 +183,20 @@ abstract class MediaPlayerViewModel(
                 if (existingItemIndex != -1) {
                     seekTo(existingItemIndex, 0)
                 } else {
-                    getEntity(newMediaId)?.getMediaItems()?.firstOrNull()?.let { newMediaItem ->
-                        val insertIndex = mediaItems.indexOfFirst {
-                            (it.mediaMetadata.trackNumber
-                                ?: Int.MIN_VALUE) > (newMediaItem.mediaMetadata.trackNumber
-                                ?: Int.MIN_VALUE)
-                        }.let { index ->
-                            if (index == -1) mediaItems.size else index // If no larger order found, insert at the end
+                    val recommendationId = currentMediaItem?.getCustomMetadata()?.recommendationId
+                    getEntity(newMediaId)?.getMediaItems(recommendationId = recommendationId)
+                        ?.firstOrNull()?.let { newMediaItem ->
+                            val insertIndex = mediaItems.indexOfFirst {
+                                (it.mediaMetadata.trackNumber
+                                    ?: Int.MIN_VALUE) > (newMediaItem.mediaMetadata.trackNumber
+                                    ?: Int.MIN_VALUE)
+                            }.let { index ->
+                                if (index == -1) mediaItems.size else index // If no larger order found, insert at the end
+                            }
+                            addMediaItem(insertIndex, newMediaItem)
+                            seekTo(insertIndex, 0)
+                            _playerState.value = PlayerState.READY
                         }
-                        addMediaItem(insertIndex, newMediaItem)
-                        seekTo(insertIndex, 0)
-                        _playerState.value = PlayerState.READY
-                    }
                 }
             }
         }

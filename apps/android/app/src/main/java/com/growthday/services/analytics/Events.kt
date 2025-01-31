@@ -25,7 +25,8 @@ data class Click(
     var parentName: String? = null,
     var name: String,
     var value: String? = null,
-    var context: Json? = null
+    var context: Json? = null,
+    val interactionSessionId: String? = null,
 ) : Trackable {
     override var eventName: String = "Click"
     override var properties = buildRudderProperties()
@@ -36,6 +37,7 @@ data class Click(
         index?.let { propertyMap["index"] = it }
         parentId?.let { propertyMap["parent_id"] = it }
         parentName?.let { propertyMap["parent_name"] = it }
+        interactionSessionId?.let { propertyMap["interactionSessionId"] = it }
         propertyMap["name"] = name
         value?.let { propertyMap["value"] = it }
         context?.let { propertyMap["context"] = it }
@@ -101,10 +103,11 @@ data class LifeScoresEvent(
 data class ElementVisible(
     val elementId: String,
     val type: ElementType,
+    var name: String,
     val index: Int? = 0,
     var parentId: String? = null,
     var parentName: String? = null,
-    var name: String,
+    val interactionSessionId: String? = null,
 ) : Trackable {
     override var eventName: String = "Element Visible"
     override var properties = buildRudderProperties()
@@ -115,6 +118,7 @@ data class ElementVisible(
         index?.let { propertyMap["index"] = it }
         parentId?.let { propertyMap["parent_id"] = it }
         parentName?.let { propertyMap["parent_name"] = it }
+        interactionSessionId?.let { propertyMap["interactionSessionId"] = it }
         propertyMap["name"] = name
         return RudderProperty().putValue(propertyMap)
     }
@@ -162,6 +166,7 @@ data class PlaybackEvent(
         return RudderProperty().putValue(
             mutableMapOf<String, Any?>().apply {
                 put("session_id", playbackProperties.sessionId)
+                put("interactionSessionId", playbackProperties.recommendationId)
                 put("content_asset_id", playbackProperties.contentAssetID)
                 put("position", playbackProperties.position)
                 put("total_length", playbackProperties.totalLength ?: "null")

@@ -4,7 +4,7 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.growthday.services.api.queries.getEntity
 
-suspend fun RecommendedItem.act(context: ActionContext) {
+suspend fun RecommendedItem.act(context: ActionContext, recommendationId: String) {
     var entityId = id
     var withChildren = false
 
@@ -19,7 +19,8 @@ suspend fun RecommendedItem.act(context: ActionContext) {
 
     getEntity(slugId = entityId, withChildren = withChildren)?.act(
         context = context,
-        fetchAdditionalFields = false
+        fetchAdditionalFields = false,
+        recommendationId = recommendationId
     )
 }
 

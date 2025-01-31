@@ -8,18 +8,19 @@ import com.amplifyframework.datastore.generated.model.EntityType.GROWTH_REC
 import com.amplifyframework.datastore.generated.model.GetRecommendationsRecommenderType
 import com.amplifyframework.datastore.generated.model.GetRecommendationsRecommenderType.TOP_PICKS
 import com.amplifyframework.datastore.generated.model.RecommendedItem
+import com.amplifyframework.datastore.generated.model.RecommendedResult
 import com.google.common.reflect.TypeToken
 import com.growthday.services.api.GrowthDayAPI
 
 suspend fun getRecommendations(
     type: GetRecommendationsRecommenderType,
-): List<RecommendedItem>? {
+): RecommendedResult? {
     val entityTypes = if (type == TOP_PICKS) GROWTH_REC.name else null
 
     val operationName = "getRecommendations"
     val document = """
         query GetRecommendations {
-            $operationName(recommenderType: ${type.name}, entityTypes: $entityTypes) {
+            result: $operationName(recommenderType: ${type.name}, entityTypes: $entityTypes) {
                  items {
                     visibility
                     validUntil
@@ -52,20 +53,20 @@ suspend fun getRecommendations(
         }
     """.trimIndent()
 
-    val request = SimpleGraphQLRequest<List<RecommendedItem>>(
+    val request = SimpleGraphQLRequest<RecommendedResponse>(
         document,
-        object : TypeToken<List<RecommendedItem>>() {}.type,
+        object : TypeToken<RecommendedResponse>() {}.type,
         GsonVariablesSerializer()
     )
 
-    return GrowthDayAPI.query(request)
+    return GrowthDayAPI.query(request)?.result
 }
 
-suspend fun getLifeScoreRecommendations(): List<RecommendedItem>? {
+suspend fun getLifeScoreRecommendations(): RecommendedResult? {
     val operationName = "getRecommendations"
     val document = """
         query GetRecommendations {
-        $operationName(recommenderType: ${TOP_PICKS.name}, entityTypes: "${GROWTH_REC.name}") {
+        result: $operationName(recommenderType: ${TOP_PICKS.name}, entityTypes: "${GROWTH_REC.name}") {
                  items {
                     visibility
                     validUntil
@@ -98,13 +99,13 @@ suspend fun getLifeScoreRecommendations(): List<RecommendedItem>? {
         }
     """.trimIndent()
 
-    val request = SimpleGraphQLRequest<List<RecommendedItem>>(
+    val request = SimpleGraphQLRequest<RecommendedResponse>(
         document,
-        object : TypeToken<List<RecommendedItem>>() {}.type,
+        object : TypeToken<RecommendedResponse>() {}.type,
         GsonVariablesSerializer()
     )
 
-    return GrowthDayAPI.query(request)
+    return GrowthDayAPI.query(request)?.result
 }
 
 suspend fun browseEntityWithTagsByStartTime(
@@ -195,6 +196,15 @@ data class BrowseEntitiesData(
     val took: Int?,
     val suggest: String?,
     val hits: List<SearchHit>,
+)
+
+data class RecommendedResponse(
+    val result: RecommendedResult?,
+)
+
+data class Recommendation(
+    val item: RecommendedItem,
+    val recommendationId: String
 )
 
 data class SearchHit(
