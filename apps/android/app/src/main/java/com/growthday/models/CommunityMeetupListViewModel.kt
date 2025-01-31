@@ -105,6 +105,7 @@ class CommunityMeetupListViewModel @Inject constructor() : ViewModel() {
                 _isExploreLoading.value = false
             } else {
                 hasMoreDataExplore = false
+                _isExploreLoading.value = false
             }
 
             isFetchingExplore = false
@@ -136,6 +137,7 @@ class CommunityMeetupListViewModel @Inject constructor() : ViewModel() {
                 _isHostingLoading.value = false
             } else {
                 hasMoreDataHosting = false
+                _isHostingLoading.value = false
             }
 
             isFetchingHosting = false
