@@ -22,7 +22,7 @@ suspend fun searchExploreMeetups(
         ) {
             $operationName(
                 sortDirection: asc,
-                sortField: "createdAt",
+                sortField: "startTime",
                 from: ${'$'}from,
                 size: ${'$'}size,
             ) {
@@ -88,7 +88,7 @@ suspend fun searchHostingMeetups(
         ) {
             $operationName(
                 sortDirection: asc,
-                sortField: "createdAt",
+                sortField: "startTime",
                 hosting: true,
                 from: ${'$'}from,
                 size: ${'$'}size,
