@@ -16,7 +16,7 @@ struct CommentItemView: View {
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
     var body: some View {
-        HStack(alignment: .top) {
+        HStack(alignment: .top, spacing: 4) {
             avatarSection
             commentContentSection
         }

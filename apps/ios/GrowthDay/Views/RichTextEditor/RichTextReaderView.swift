@@ -15,6 +15,7 @@ struct RichTextReaderView: View {
 
     var body: some View {
         Text(richText)
+            .lineSpacing(3)
             .task { updateRichText() }
             .onChange(of: htmlString) { updateRichText() }
     }
