@@ -18,41 +18,49 @@ export function OfferingOrderBump({
   onSelect
 }: OfferingOrderBumpProps) {
   useEffect(() => {
-    analytics.track('Element Visible', {
-      element_id: 'order-bump',
-      type: 'CARD',
-      parent_id: analyticsParentId,
-      offering_id: offering.id,
-      content_name: offering.readableTitle,
-      campaign_id: analyticsContext.campaign_id,
-      context: {
-        ...analyticsContext,
+    analytics.track(
+      'Element Visible',
+      {
+        element_id: 'order-bump',
+        type: 'CARD',
+        parent_id: analyticsParentId,
         offering_id: offering.id,
-        offering_name: offering.readableTitle,
-        offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID'
-      }
-    });
+        content_name: offering.readableTitle,
+        campaign_id: analyticsContext.campaign_id,
+        context: {
+          ...analyticsContext,
+          offering_id: offering.id,
+          offering_name: offering.readableTitle,
+          offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID'
+        }
+      },
+      analyticsContext.campaign_data
+    );
   }, [analyticsContext, analyticsParentId, offering]);
 
   const handleCheckboxChange = (
     _event: ChangeEvent<HTMLInputElement>,
     isChecked: boolean
   ) => {
-    analytics.track('Click', {
-      element_id: 'order-bump-checkbox',
-      type: 'CHECKBOX',
-      parent_id: analyticsParentId,
-      offering_id: offering.id,
-      content_name: offering.readableTitle,
-      campaign_id: analyticsContext.campaign_id,
-      context: {
-        ...analyticsContext,
+    analytics.track(
+      'Click',
+      {
+        element_id: 'order-bump-checkbox',
+        type: 'CHECKBOX',
+        parent_id: analyticsParentId,
         offering_id: offering.id,
-        offering_name: offering.readableTitle,
-        offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
-        selected: isChecked
-      }
-    });
+        content_name: offering.readableTitle,
+        campaign_id: analyticsContext.campaign_id,
+        context: {
+          ...analyticsContext,
+          offering_id: offering.id,
+          offering_name: offering.readableTitle,
+          offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
+          selected: isChecked
+        }
+      },
+      analyticsContext.campaign_data
+    );
 
     onSelect?.(isChecked);
   };

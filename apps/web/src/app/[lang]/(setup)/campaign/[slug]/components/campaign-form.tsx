@@ -111,18 +111,22 @@ export function CampaignForm({
       }
     }
 
-    analytics.track('Click', {
-      element_id: 'campaign-submit-button',
-      type: 'BUTTON',
-      parent_id: analyticsParentId,
-      campaign_id: analyticsContext.campaign_id,
-      context: {
-        ...analyticsContext,
-        email: data.email,
-        skip_payment_method: skipPaymentMethod,
-        is_user_logged_in: !!user
-      }
-    });
+    analytics.track(
+      'Click',
+      {
+        element_id: 'campaign-submit-button',
+        type: 'BUTTON',
+        parent_id: analyticsParentId,
+        campaign_id: analyticsContext.campaign_id,
+        context: {
+          ...analyticsContext,
+          email: data.email,
+          skip_payment_method: skipPaymentMethod,
+          is_user_logged_in: !!user
+        }
+      },
+      analyticsContext.campaign_data
+    );
 
     // Step 3: If user is not logged in, create a new account
     if (!user) {
@@ -194,16 +198,20 @@ export function CampaignForm({
   };
 
   const handleAfterSignIn = async () => {
-    analytics.track('Sign In Success', {
-      element_id: 'campaign-form',
-      type: 'FORM',
-      parent_id: analyticsParentId,
-      campaign_id: analyticsContext.campaign_id,
-      context: {
-        ...analyticsContext,
-        email: form.getValues().email
-      }
-    });
+    analytics.track(
+      'Sign In Success',
+      {
+        element_id: 'campaign-form',
+        type: 'FORM',
+        parent_id: analyticsParentId,
+        campaign_id: analyticsContext.campaign_id,
+        context: {
+          ...analyticsContext,
+          email: form.getValues().email
+        }
+      },
+      analyticsContext.campaign_data
+    );
     popupState.close();
     router.refresh();
   };

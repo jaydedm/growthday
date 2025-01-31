@@ -39,48 +39,56 @@ export function OfferingUpsell({
   );
 
   useEffect(() => {
-    analytics.track('Element Visible', {
-      element_id: 'upsell-offering',
-      type: 'CARD',
-      parent_id: analyticsParentId,
-      campaign_id: analyticsContext.campaign_id,
-      offering_id: offering.id,
-      context: {
-        ...analyticsContext,
+    analytics.track(
+      'Element Visible',
+      {
+        element_id: 'upsell-offering',
+        type: 'CARD',
+        parent_id: analyticsParentId,
+        campaign_id: analyticsContext.campaign_id,
         offering_id: offering.id,
-        offering_name: offering.readableTitle,
-        offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
-        products:
-          filteredProducts?.map((item) => ({
-            price_id: item.product.priceId,
-            name: item.product.name,
-            description: item.product.description,
-            product_namespace: item.product.productNamespace,
-            is_membership: isMembershipProduct(item.product)
-          })) ?? []
-      }
-    });
+        context: {
+          ...analyticsContext,
+          offering_id: offering.id,
+          offering_name: offering.readableTitle,
+          offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
+          products:
+            filteredProducts?.map((item) => ({
+              price_id: item.product.priceId,
+              name: item.product.name,
+              description: item.product.description,
+              product_namespace: item.product.productNamespace,
+              is_membership: isMembershipProduct(item.product)
+            })) ?? []
+        }
+      },
+      analyticsContext.campaign_data
+    );
   }, [analyticsContext, analyticsParentId, filteredProducts, offering]);
 
   const handleProductSelect = (product: Product) => {
-    analytics.track('Click', {
-      element_id: 'upsell-product-option',
-      type: 'RADIO_BUTTONS',
-      parent_id: analyticsParentId,
-      campaign_id: analyticsContext.campaign_id,
-      offering_id: offering.id,
-      context: {
-        ...analyticsContext,
+    analytics.track(
+      'Click',
+      {
+        element_id: 'upsell-product-option',
+        type: 'RADIO_BUTTONS',
+        parent_id: analyticsParentId,
+        campaign_id: analyticsContext.campaign_id,
         offering_id: offering.id,
-        offering_name: offering.readableTitle,
-        offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
-        selected_product_name: product.name,
-        selected_product_description: product.description,
-        selected_product_namespace: product.productNamespace,
-        selected_product_price_id: product.priceId,
-        selected_product_is_membership: isMembershipProduct(product)
-      }
-    });
+        context: {
+          ...analyticsContext,
+          offering_id: offering.id,
+          offering_name: offering.readableTitle,
+          offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
+          selected_product_name: product.name,
+          selected_product_description: product.description,
+          selected_product_namespace: product.productNamespace,
+          selected_product_price_id: product.priceId,
+          selected_product_is_membership: isMembershipProduct(product)
+        }
+      },
+      analyticsContext.campaign_data
+    );
     setSelectedProduct(product);
   };
 
@@ -106,13 +114,21 @@ export function OfferingUpsell({
       }
     };
 
-    analytics.track('Click', trackingData);
+    analytics.track('Click', trackingData, analyticsContext.campaign_data);
 
     if (accept) {
-      analytics.track('Upsell Accept', trackingData);
+      analytics.track(
+        'Upsell Accept',
+        trackingData,
+        analyticsContext.campaign_data
+      );
       onNext?.(selectedProduct);
     } else {
-      analytics.track('Upsell Decline', trackingData);
+      analytics.track(
+        'Upsell Decline',
+        trackingData,
+        analyticsContext.campaign_data
+      );
       onNext?.();
     }
   };

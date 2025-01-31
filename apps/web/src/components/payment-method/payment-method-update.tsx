@@ -109,16 +109,20 @@ function PaymentMethodForm({
       if (card && stripe && !isLoading && latestUser) {
         setIsLoading(true);
 
-        analytics.track('Click', {
-          element_id: 'payment-method-submit',
-          type: 'BUTTON',
-          parent_id: analyticsParentId,
-          campaign_id: analyticsContext.campaign_id,
-          context: {
-            ...analyticsContext,
-            is_update: !!existingPaymentMethod
-          }
-        });
+        analytics.track(
+          'Click',
+          {
+            element_id: 'payment-method-submit',
+            type: 'BUTTON',
+            parent_id: analyticsParentId,
+            campaign_id: analyticsContext.campaign_id,
+            context: {
+              ...analyticsContext,
+              is_update: !!existingPaymentMethod
+            }
+          },
+          analyticsContext.campaign_data
+        );
 
         const payload = await stripe.createPaymentMethod({
           type: 'card',
@@ -139,39 +143,49 @@ function PaymentMethodForm({
 
         const stripeCard = payload.paymentMethod;
 
-        if (stripeCard && !skipAddUpdateInBackend) {
+        if (stripeCard) {
           if (existingPaymentMethod) {
-            await updatePaymentMethod({
-              paymentMethodId: stripeCard.id,
-              email: latestUser.email
-            });
-            analytics.track('Payment Method Updated', {
-              element_id: 'payment-method-form',
-              type: 'FORM',
-              parent_id: analyticsParentId,
-              campaign_id: analyticsContext.campaign_id,
-              context: {
-                ...analyticsContext,
-                // last_4: stripeCard.card?.last4,
-                brand: stripeCard.card?.brand
-              }
-            });
+            if (!skipAddUpdateInBackend) {
+              await updatePaymentMethod({
+                paymentMethodId: stripeCard.id,
+                email: latestUser.email
+              });
+            }
+            analytics.track(
+              'Payment Method Updated',
+              {
+                element_id: 'payment-method-form',
+                type: 'FORM',
+                parent_id: analyticsParentId,
+                campaign_id: analyticsContext.campaign_id,
+                context: {
+                  ...analyticsContext,
+                  brand: stripeCard.card?.brand
+                }
+              },
+              analyticsContext.campaign_data
+            );
           } else {
-            await createPaymentMethod({
-              paymentMethodId: stripeCard.id,
-              email: latestUser.email
-            });
-            analytics.track('Payment Method Created', {
-              element_id: 'payment-method-form',
-              type: 'FORM',
-              parent_id: analyticsParentId,
-              campaign_id: analyticsContext.campaign_id,
-              context: {
-                ...analyticsContext,
-                // last_4: stripeCard.card?.last4,
-                brand: stripeCard.card?.brand
-              }
-            });
+            if (!skipAddUpdateInBackend) {
+              await createPaymentMethod({
+                paymentMethodId: stripeCard.id,
+                email: latestUser.email
+              });
+            }
+            analytics.track(
+              'Payment Method Created',
+              {
+                element_id: 'payment-method-form',
+                type: 'FORM',
+                parent_id: analyticsParentId,
+                campaign_id: analyticsContext.campaign_id,
+                context: {
+                  ...analyticsContext,
+                  brand: stripeCard.card?.brand
+                }
+              },
+              analyticsContext.campaign_data
+            );
           }
         }
 

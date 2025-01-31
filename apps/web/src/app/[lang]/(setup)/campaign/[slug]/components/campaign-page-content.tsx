@@ -77,7 +77,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
             is_membership: isMembershipProduct(item.product)
           })) ?? [],
       order_bump_id: orderBump?.id,
-      campaign_data: safeJsonParse(marketingData)
+      campaign_data: safeJsonParse(marketingData) || {}
     }),
     [
       userEmail,
@@ -104,15 +104,19 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   );
 
   useEffect(() => {
-    analytics.track('Campaign Flow Entry', {
-      element_id: 'campaign-flow',
-      type: 'FLOW',
-      parent_id: analyticsParentId,
-      offering_id: analyticsContext.offering_id,
-      content_name: analyticsContext.offering_name,
-      campaign_id: analyticsContext.campaign_id,
-      context: analyticsContext
-    });
+    analytics.track(
+      'Campaign Flow Entry',
+      {
+        element_id: 'campaign-flow',
+        type: 'FLOW',
+        parent_id: analyticsParentId,
+        offering_id: analyticsContext.offering_id,
+        content_name: analyticsContext.offering_name,
+        campaign_id: analyticsContext.campaign_id,
+        context: analyticsContext
+      },
+      analyticsContext.campaign_data
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -143,7 +147,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
           next_step: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME'
         }
       },
-      analyticsContext?.campaign_data
+      analyticsContext.campaign_data
     );
     if (campaign?.offeringStack.upsell) {
       router.replace(pathname + '/upsell');
@@ -166,16 +170,20 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         const revenue = orderBumpProduct?.priceId
           ? (stripePriceIdsMap[orderBumpProduct.priceId]?.amount ?? 0)
           : 0;
-        analytics.track('Order Bump Purchase', {
-          element_id: 'campaign-flow',
-          type: 'FLOW',
-          parent_id: analyticsParentId,
-          offering_id: orderBump.id,
-          content_name: orderBump.readableTitle,
-          campaign_id: analyticsContext.campaign_id,
-          revenue: !isNaN(revenue) ? revenue / 100 : 0,
-          context: analyticsContext
-        });
+        analytics.track(
+          'Order Bump Purchase',
+          {
+            element_id: 'campaign-flow',
+            type: 'FLOW',
+            parent_id: analyticsParentId,
+            offering_id: orderBump.id,
+            content_name: orderBump.readableTitle,
+            campaign_id: analyticsContext.campaign_id,
+            revenue: !isNaN(revenue) ? revenue / 100 : 0,
+            context: analyticsContext
+          },
+          analyticsContext.campaign_data
+        );
       }
     }
   );
@@ -232,15 +240,19 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   };
 
   const handleLinkClick = (linkType: 'terms' | 'privacy') => {
-    analytics.track('Click', {
-      element_id: `${linkType}-link`,
-      type: 'BUTTON',
-      parent_id: analyticsParentId,
-      offering_id: analyticsContext.offering_id,
-      content_name: analyticsContext.offering_name,
-      campaign_id: analyticsContext.campaign_id,
-      context: analyticsContext
-    });
+    analytics.track(
+      'Click',
+      {
+        element_id: `${linkType}-link`,
+        type: 'BUTTON',
+        parent_id: analyticsParentId,
+        offering_id: analyticsContext.offering_id,
+        content_name: analyticsContext.offering_name,
+        campaign_id: analyticsContext.campaign_id,
+        context: analyticsContext
+      },
+      analyticsContext.campaign_data
+    );
   };
 
   if (!mainOffering) {

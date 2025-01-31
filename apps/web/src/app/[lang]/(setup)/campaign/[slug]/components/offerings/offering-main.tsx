@@ -49,65 +49,77 @@ export function OfferingMain({
   );
 
   useEffect(() => {
-    analytics.track('Element Visible', {
-      element_id: 'main-offering',
-      type: 'CARD',
-      parent_id: analyticsParentId,
-      offering_id: analyticsContext.offering_id,
-      content_name: analyticsContext.offering_name,
-      campaign_id: analyticsContext.campaign_id,
-      context: {
-        ...analyticsContext,
-        products:
-          filteredProducts?.map((item) => ({
-            price_id: item.product.priceId,
-            name: item.product.name,
-            description: item.product.description,
-            product_namespace: item.product.productNamespace,
-            is_membership: isMembershipProduct(item.product)
-          })) ?? []
-      }
-    });
-  }, [offering, isFree, analyticsContext, filteredProducts, analyticsParentId]);
-
-  const handleProductSelect = (product: Product) => {
-    analytics.track('Click', {
-      element_id: 'main-product-option',
-      type: 'RADIO_BUTTONS',
-      parent_id: analyticsParentId,
-      offering_id: analyticsContext.offering_id,
-      content_name: analyticsContext.offering_name,
-      campaign_id: analyticsContext.campaign_id,
-      context: {
-        ...analyticsContext,
-        selected_product_name: product.name,
-        selected_product_description: product.description,
-        selected_product_namespace: product.productNamespace,
-        selected_product_price_id: product.priceId,
-        selected_product_is_membership: isMembershipProduct(product)
-      }
-    });
-    setSelectedProduct(product);
-  };
-
-  const handleClick = async () => {
-    if (isOptedIn) {
-      analytics.track('Click', {
-        element_id: 'main-offering-submit',
-        type: 'BUTTON',
+    analytics.track(
+      'Element Visible',
+      {
+        element_id: 'main-offering',
+        type: 'CARD',
         parent_id: analyticsParentId,
         offering_id: analyticsContext.offering_id,
         content_name: analyticsContext.offering_name,
         campaign_id: analyticsContext.campaign_id,
         context: {
           ...analyticsContext,
-          selected_product_name: selectedProduct?.name,
-          selected_product_description: selectedProduct?.description,
-          selected_product_namespace: selectedProduct?.productNamespace,
-          selected_product_price_id: selectedProduct?.priceId,
-          selected_product_is_membership: isMembershipProduct(selectedProduct)
+          products:
+            filteredProducts?.map((item) => ({
+              price_id: item.product.priceId,
+              name: item.product.name,
+              description: item.product.description,
+              product_namespace: item.product.productNamespace,
+              is_membership: isMembershipProduct(item.product)
+            })) ?? []
         }
-      });
+      },
+      analyticsContext.campaign_data
+    );
+  }, [offering, isFree, analyticsContext, filteredProducts, analyticsParentId]);
+
+  const handleProductSelect = (product: Product) => {
+    analytics.track(
+      'Click',
+      {
+        element_id: 'main-product-option',
+        type: 'RADIO_BUTTONS',
+        parent_id: analyticsParentId,
+        offering_id: analyticsContext.offering_id,
+        content_name: analyticsContext.offering_name,
+        campaign_id: analyticsContext.campaign_id,
+        context: {
+          ...analyticsContext,
+          selected_product_name: product.name,
+          selected_product_description: product.description,
+          selected_product_namespace: product.productNamespace,
+          selected_product_price_id: product.priceId,
+          selected_product_is_membership: isMembershipProduct(product)
+        }
+      },
+      analyticsContext.campaign_data
+    );
+    setSelectedProduct(product);
+  };
+
+  const handleClick = async () => {
+    if (isOptedIn) {
+      analytics.track(
+        'Click',
+        {
+          element_id: 'main-offering-submit',
+          type: 'BUTTON',
+          parent_id: analyticsParentId,
+          offering_id: analyticsContext.offering_id,
+          content_name: analyticsContext.offering_name,
+          campaign_id: analyticsContext.campaign_id,
+          context: {
+            ...analyticsContext,
+            selected_product_name: selectedProduct?.name,
+            selected_product_description: selectedProduct?.description,
+            selected_product_namespace: selectedProduct?.productNamespace,
+            selected_product_price_id: selectedProduct?.priceId,
+            selected_product_is_membership: isMembershipProduct(selectedProduct)
+          }
+        },
+        analyticsContext.campaign_data
+      );
     }
   };
 
@@ -127,7 +139,7 @@ export function OfferingMain({
             email: inputEmail
           }
         },
-        analyticsContext?.campaign_data
+        analyticsContext.campaign_data
       );
     }
   });
@@ -152,7 +164,7 @@ export function OfferingMain({
           email
         }
       },
-      analyticsContext?.campaign_data
+      analyticsContext.campaign_data
     );
   });
 
