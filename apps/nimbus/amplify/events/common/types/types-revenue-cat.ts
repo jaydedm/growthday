@@ -27,6 +27,9 @@ export enum RcWebhookEventType {
   PRODUCT_CHANGE = 'PRODUCT_CHANGE',
   TRANSFER = 'TRANSFER',
   TEMPORARY_ENTITLEMENT_GRANT = 'TEMPORARY_ENTITLEMENT_GRANT',
+
+  // Our custom events for fixing users
+  SYNC_BADGES = 'SYNC_BADGES',
   TEST = 'TEST'
 }
 

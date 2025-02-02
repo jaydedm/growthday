@@ -87,7 +87,7 @@ jest.mock('../../common/mutations/update-user-profile', () => {
 
 jest.mock('../../common/queries/get-user-id', () => {
   return {
-    getUserIdByUserUuid: jest.fn().mockResolvedValue('user-id')
+    getUserIdsByUserUuid: jest.fn().mockResolvedValue(['user-id'])
   };
 });
 

@@ -11,6 +11,15 @@ const logger = new Logger({
 });
 
 export async function postBrazeUserTrack(request: BrazeTrackRequest) {
+  if (
+    !request?.attributes?.length &&
+    !request?.events?.length &&
+    !request?.purchases?.length
+  ) {
+    logger.info('Empty Braze request, skipping');
+    return null;
+  }
+
   const brazeUrl = await getSSMParameter(`/shared/braze/url`);
   const brazeApiKey = await getSSMParameter(`/shared/braze/api-key`);
   const url = `${brazeUrl}/users/track`;

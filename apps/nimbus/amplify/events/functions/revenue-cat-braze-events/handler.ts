@@ -72,7 +72,7 @@ export const handler = async (sqsEvent: SQSEvent) => {
       statusCode: 200,
       body: JSON.stringify({
         message: 'Sent user track event to Braze',
-        brazeResponse: response.data
+        brazeResponse: response?.data
       })
     };
   } catch (error: any) {
@@ -91,13 +91,19 @@ async function mapAndProcessEvent(event: RevenueCatEventBridgeEvent) {
     rcEvent: JSON.stringify(toLogPayload(rcEvent), null, 2)
   });
 
-  if (rcEvent !== null) {
-    const brazeTrackEvents = await mapToBrazeTrackEvent(rcEvent);
-    await addUserBadges(rcEvent, brazeTrackEvents);
-    return brazeTrackEvents;
+  if (rcEvent === null) {
+    return Promise.resolve([]);
   }
 
-  return Promise.resolve([]);
+  const brazeTrackEvents = await mapToBrazeTrackEvent(rcEvent);
+  await addUserBadges(rcEvent, brazeTrackEvents);
+
+  // A manual event, not making a call to Braze
+  if (rcEvent.event === 'SYNC_BADGES') {
+    return Promise.resolve([]);
+  }
+
+  return brazeTrackEvents;
 }
 
 function toRevenueCatEvent(

@@ -32,7 +32,16 @@ export const getUserIdByUserUuidQuery = /* GraphQL */ `
   }
 >;
 
-export async function getUserIdByUserUuid(userUuid: string): Promise<string> {
+/**
+ * Fetch a list of user IDs mapped in `UserExternalIdentifier` table.
+ *
+ * Note: By default, there should be just 1:1 mapping between user UUID and user ID.
+ * However, the side effect of Braze email invites, handled by `brazeEmailEventHandler`
+ * lambda, are multiple users for the same UUID.
+ */
+export async function getUserIdsByUserUuid(
+  userUuid: string
+): Promise<string[]> {
   logger.debug(`AppSync fetching user ID by UUID: ${userUuid}`);
 
   const response = await appsyncClient.graphql({
@@ -45,11 +54,12 @@ export async function getUserIdByUserUuid(userUuid: string): Promise<string> {
   }
 
   // If `UserExternalIdentifier` doesn't contain mapping, user ID and user UUID are the same
-  const userId =
-    response.data?.listUserExternalIdentifierByExternalIdentifier.items?.[0]
-      .owner ?? userUuid;
+  const userIds =
+    response.data?.listUserExternalIdentifierByExternalIdentifier.items?.map(
+      (it) => it.owner
+    ) ?? [userUuid];
 
-  logger.info(`AppSync fetched user ID ${userId} for user UUID: ${userUuid}`);
+  logger.info(`AppSync fetched user IDs ${userIds} for user UUID: ${userUuid}`);
 
-  return userId;
+  return userIds;
 }

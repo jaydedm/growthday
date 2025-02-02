@@ -2,6 +2,7 @@ import { updateUserProfile } from '../../common/mutations/update-user-profile';
 import { addUserBadges } from './user-profile';
 import { RevenueCatEvent } from '../../common/types/types-revenue-cat';
 import { BrazeTrackEvent } from '../../common/types/types-braze';
+import { getUserIdsByUserUuid } from '../../common/queries/get-user-id';
 
 jest.mock('../../common/mutations/update-user-profile', () => {
   return {
@@ -11,7 +12,7 @@ jest.mock('../../common/mutations/update-user-profile', () => {
 
 jest.mock('../../common/queries/get-user-id', () => {
   return {
-    getUserIdByUserUuid: jest.fn().mockResolvedValue('user-id')
+    getUserIdsByUserUuid: jest.fn().mockResolvedValue(['user-id'])
   };
 });
 
@@ -79,6 +80,30 @@ describe('addUserBadges', () => {
       });
     }
   );
+
+  it('should update badges for all users linked to user UUID', async () => {
+    (
+      getUserIdsByUserUuid as jest.MockedFunction<typeof getUserIdsByUserUuid>
+    ).mockResolvedValue(['user-id-01', 'user-id-02']);
+
+    const event: RevenueCatEvent = mockRevenueCatEvent(
+      'NON_RENEWING_PURCHASE',
+      ['03_CHPC_ACTIVE']
+    );
+
+    const brazeTrackEvents = [mockBrazeTrackEvent(['03_CHPC_ACTIVE'])];
+
+    await addUserBadges(event, brazeTrackEvents);
+
+    expect(updateUserProfile).toHaveBeenCalledWith({
+      owner: 'user-id-01',
+      badges: { chpc: true, growthday: true, ultra: false }
+    });
+    expect(updateUserProfile).toHaveBeenCalledWith({
+      owner: 'user-id-02',
+      badges: { chpc: true, growthday: true, ultra: false }
+    });
+  });
 
   test.each([
     {

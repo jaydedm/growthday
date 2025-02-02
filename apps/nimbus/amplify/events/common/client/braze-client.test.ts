@@ -24,11 +24,27 @@ jest.mock('@aws-lambda-powertools/parameters/ssm', () => {
 
 describe('postBrazeUserTrack', () => {
   it('calls /users/track', async () => {
-    await postBrazeUserTrack({ events: [] });
+    await postBrazeUserTrack({
+      attributes: [
+        {
+          external_id: 'user-uuid',
+          active_entitlement_ids: ['01_MASTERY']
+        }
+      ],
+      events: []
+    });
 
     expect(axios.post).toHaveBeenCalledWith(
       'https://braze/users/track',
-      { events: [] },
+      {
+        attributes: [
+          {
+            external_id: 'user-uuid',
+            active_entitlement_ids: ['01_MASTERY']
+          }
+        ],
+        events: []
+      },
       {
         headers: {
           'Content-Type': 'application/json',

@@ -3,7 +3,7 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { updateUserProfile } from '../../common/mutations/update-user-profile';
 import { getUserProfile } from '../../common/queries/get-user-profile';
-import { getUserIdByUserUuid } from '../../common/queries/get-user-id';
+import { getUserIdsByUserUuid } from '../../common/queries/get-user-id';
 import { BrazeTrackEvent } from '../../common/types/types-braze';
 
 /**
@@ -44,9 +44,12 @@ export async function addUserBadges(
     return;
   }
 
-  await updateBadge(
-    event,
-    toActiveEntitlements(event.userId, brazeTrackEvents)
+  const userIds = await getUserIdsByUserUuid(event.userId);
+
+  await Promise.all(
+    userIds.map((it) =>
+      updateBadge(it, toActiveEntitlements(event.userId, brazeTrackEvents))
+    )
   );
 }
 
@@ -67,11 +70,7 @@ export function toActiveEntitlements(
   );
 }
 
-async function updateBadge(
-  event: RevenueCatEvent,
-  activeEntitlements: string[]
-) {
-  const userId = await getUserIdByUserUuid(event.userId);
+async function updateBadge(userId: string, activeEntitlements: string[]) {
   const userProfile = await getUserProfile(userId);
 
   if (!userProfile) {
