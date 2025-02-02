@@ -53,13 +53,21 @@ export async function getUserIdsByUserUuid(
     throw response.errors;
   }
 
-  // If `UserExternalIdentifier` doesn't contain mapping, user ID and user UUID are the same
-  const userIds =
-    response.data?.listUserExternalIdentifierByExternalIdentifier.items?.map(
-      (it) => it.owner
-    ) ?? [userUuid];
+  const items =
+    response.data?.listUserExternalIdentifierByExternalIdentifier.items;
 
-  logger.info(`AppSync fetched user IDs ${userIds} for user UUID: ${userUuid}`);
+  // If `UserExternalIdentifier` doesn't contain mapping, user ID and user UUID are the same
+  let userIds = [userUuid];
+  if (items?.length) {
+    userIds = items.map((it) => it.owner);
+    logger.info(
+      `AppSync fetched user IDs ${userIds} for user UUID: ${userUuid}`
+    );
+  } else {
+    logger.info(
+      `Using user UUID as ID: ${userUuid}. Mapping not found in UserExternalIdentifier table`
+    );
+  }
 
   return userIds;
 }
