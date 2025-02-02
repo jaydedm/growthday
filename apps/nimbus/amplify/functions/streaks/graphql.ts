@@ -5,10 +5,36 @@ import { Schema } from '../../data/resource';
 import { appsyncClient } from '../utils/appsync-client';
 import {
   DashboardStreakSelectedSet,
+  GrowthCoinTransactionSelectedSet,
   LeaderboardSelectedSet,
   UserProfileSelectedSet
 } from './types';
 import { createPaddedSortKey } from './utils/create-sort-key';
+
+export const listGrowthCoinTransactionsQuery = /* GraphQL */ `
+  query ListGrowthCoinTransactions(
+    $owner: String!
+    $createdAt: ModelStringKeyConditionInput
+    $sortDirection: ModelSortDirection
+    $limit: Int
+  ) {
+    listGrowthCoinTransactions: listGrowthCoinTransactionByOwnerAndCreatedAt(
+      owner: $owner
+      sortDirection: $sortDirection
+      limit: $limit
+      createdAt: $createdAt
+    ) {
+      items {
+        id
+        owner
+        createdAt
+        coinsAdded
+        endBalance
+        startBalance
+      }
+    }
+  }
+`;
 
 export const listDashboardStreakQuery = /* GraphQL */ `
   query ListDashboardStreak(
@@ -200,6 +226,46 @@ export const updateUserProfileMutation = /* GraphQL */ `
     }
   }
 `;
+
+/**
+ * Retrieves the first growth coin transaction of a given month
+ *
+ * @param owner - The ID of the user.
+ * @param startOfMonth - The date which is start of the month.
+ * @param logger - An instance of Logger used to log debug information.
+ * @returns The latest active dashboard streak, or undefined if none is found.
+ * @throws Error if the GraphQL query fails.
+ */
+export async function getGrowthCoinTransaction(
+  owner: string,
+  startOfMonth: string,
+  logger: Logger
+) {
+  const listResult = (await appsyncClient.graphql({
+    query: listGrowthCoinTransactionsQuery,
+    variables: {
+      owner,
+      limit: 1,
+      sortDirection: 'ASC',
+      createdAt: { ge: startOfMonth }
+    }
+  })) as GraphQLResult<{
+    listGrowthCoinTransactions?: { items?: GrowthCoinTransactionSelectedSet[] };
+  }>;
+
+  if (listResult?.errors?.length) {
+    throw new Error(
+      `Failed to fetch growth coins: ${JSON.stringify(listResult.errors)}`
+    );
+  }
+
+  logger.debug('Fetched growth coins transactions', {
+    growthCoinTransaction:
+      listResult.data?.listGrowthCoinTransactions?.items?.[0]
+  });
+
+  return listResult.data?.listGrowthCoinTransactions?.items?.[0];
+}
 
 /**
  * Retrieves the latest active dashboard streak for a user by the last active date.

@@ -60,12 +60,19 @@ export function createStreaksResources(backend: Backend) {
       sourceTable: tables['GrowthCoinTransaction'],
       graphqlUrl,
       graphqlApi,
-      allowedQueries: ['getLeaderboard', 'getUserProfile'],
+      allowedQueries: [
+        'getLeaderboard',
+        'listGrowthCoinTransactionByOwnerAndCreatedAt',
+        'getUserProfile'
+      ],
       allowedMutations: [
         'createLeaderboard',
         'updateLeaderboard',
         'updateUserProfile'
-      ]
+      ],
+      environmentVars: {
+        AUTH_USERPOOL_ID: userPool.userPoolId
+      }
     }
   );
 
@@ -92,6 +99,9 @@ export function createStreaksResources(backend: Backend) {
 
   // Grant Lambda function permissions to list user by email
   userPool.grant(leaderboardReferralsHandler.handler, 'cognito-idp:ListUsers');
+
+  // Grant Lambda function permissions to get user
+  userPool.grant(leaderboardCoinsHandler.handler, 'cognito-idp:AdminGetUser');
 
   return {
     dashboardStreakHandler,

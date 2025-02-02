@@ -2,27 +2,33 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import type { DynamoDBStreamHandler, DynamoDBBatchResponse } from 'aws-lambda';
 import dayjs from 'dayjs';
+import { getUserAttributes } from '../../utils/cognito';
 import {
   createLeaderboard,
   getCurrentMonthLeaderboard,
   updateLeaderboard,
   getUserProfile,
-  updateUserProfile
+  updateUserProfile,
+  getGrowthCoinTransaction
 } from '../graphql';
 
 import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
 
 dayjs.extend(utc);
+dayjs.extend(timezone);
 
 const logger = new Logger({
   serviceName: 'LeaderboardCoinsHandler',
   logLevel: process.env.LOG_LEVEL as LogLevel
 });
 
+const userPoolId = process.env.AUTH_USERPOOL_ID;
+
 async function updateMonthlyLeaderboardCoins(
   owner: string,
   month: string,
-  coinsAdded: number
+  coinsAddedThisMonth: number
 ) {
   const currentMonthLeaderboard = await getCurrentMonthLeaderboard(
     owner,
@@ -40,8 +46,7 @@ async function updateMonthlyLeaderboardCoins(
       {
         owner,
         month,
-        totalCoinsCount:
-          (currentMonthLeaderboard.totalCoinsCount ?? 0) + coinsAdded,
+        totalCoinsCount: coinsAddedThisMonth,
         highestStreakCount: currentMonthLeaderboard.highestStreakCount,
         totalReferralsCount: currentMonthLeaderboard.totalReferralsCount,
         totalLeadsCount: currentMonthLeaderboard.totalLeadsCount
@@ -63,7 +68,7 @@ async function updateMonthlyLeaderboardCoins(
         highestStreakCount: 0,
         totalReferralsCount: 0,
         totalLeadsCount: 0,
-        totalCoinsCount: coinsAdded
+        totalCoinsCount: coinsAddedThisMonth
       },
       logger
     );
@@ -96,6 +101,11 @@ async function updateUserProfileTotalCoins(owner: string, endBalance: number) {
 export const handler: DynamoDBStreamHandler = async (event) => {
   logger.debug(`Received DynamoDB stream event`, { event });
   const errors: DynamoDBBatchResponse = { batchItemFailures: [] };
+
+  if (!userPoolId) {
+    logger.error('User pool ID is missing from environment variables');
+    return errors;
+  }
 
   for (const record of event.Records) {
     logger.debug(`Processing DynamoDB record`, {
@@ -158,12 +168,41 @@ export const handler: DynamoDBStreamHandler = async (event) => {
       continue;
     }
 
-    const month = dayjs.utc(date).format('YYYY-MM');
-    logger.debug(`Calculated month for leaderboard`, { month, date });
+    const { zoneinfo: timezone } = await getUserAttributes({
+      userPoolId,
+      username: owner
+    });
+
+    const startOfMonth = dayjs
+      .utc(date)
+      .tz(timezone)
+      .startOf('month')
+      .toISOString();
+    const month = dayjs.utc(date).tz(timezone).format('YYYY-MM');
+
+    logger.debug(`Calculated month for leaderboard`, {
+      month,
+      date,
+      startOfMonth
+    });
+
+    const growthCoinTransaction = await getGrowthCoinTransaction(
+      owner,
+      startOfMonth,
+      logger
+    );
+
+    const coinsAddedThisMonth =
+      endBalance - (growthCoinTransaction?.startBalance ?? 0);
+
+    logger.debug(`Coins added this month`, {
+      growthCoinTransaction,
+      coinsAddedThisMonth
+    });
 
     try {
       await Promise.all([
-        updateMonthlyLeaderboardCoins(owner, month, coinsAdded),
+        updateMonthlyLeaderboardCoins(owner, month, coinsAddedThisMonth),
         updateUserProfileTotalCoins(owner, endBalance)
       ]);
     } catch (error: any) {

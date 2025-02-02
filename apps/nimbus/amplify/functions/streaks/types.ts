@@ -1,5 +1,11 @@
 import { SelectionSet } from '@aws-amplify/data-schema/runtime';
 import { Schema } from '../../data/resource';
+import { getGrowthCoinTransaction } from './graphql';
+
+export type GrowthCoinTransactionSelectedSet = SelectionSet<
+  Schema['GrowthCoinTransaction']['type'],
+  ['id', 'owner', 'createdAt', 'coinsAdded', 'endBalance', 'startBalance']
+>;
 
 // DashboardStreak object fetched from appsync
 export type DashboardStreakSelectedSet = SelectionSet<
