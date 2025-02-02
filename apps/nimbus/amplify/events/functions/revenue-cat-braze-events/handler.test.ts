@@ -7,10 +7,7 @@ import {
   SQS_EVENT
 } from '../../common/test/test-payloads';
 import { updateUserProfile } from '../../common/mutations/update-user-profile';
-import {
-  getUserIdByUserUuid,
-  getUserIdByUserUuidQuery
-} from '../../common/queries/get-user-id';
+import { getRcCustomer } from '../../common/client/revenuecat-client';
 
 jest.mock('axios');
 
@@ -311,26 +308,42 @@ describe('handler', () => {
     {
       rcEventType: 'NON_RENEWING_PURCHASE',
       entitlement: '03_CHPC_ACTIVE',
-      badges: { chpc: true }
-    },
-    {
-      rcEventType: 'NON_RENEWING_PURCHASE',
-      entitlement: '06_ULTRA',
-      badges: { ultra: true }
+      activeEntitlementIds: ['03_CHPC_ACTIVE'],
+      expectedBadges: { chpc: true, ultra: false }
     },
     {
       rcEventType: 'EXPIRATION',
       entitlement: '03_CHPC_ACTIVE',
-      badges: { chpc: false }
+      activeEntitlementIds: ['03_CHPC_ACTIVE'],
+      expectedBadges: { chpc: true, ultra: false }
     },
     {
-      rcEventType: 'EXPIRATION',
+      rcEventType: 'NON_RENEWING_PURCHASE',
       entitlement: '06_ULTRA',
-      badges: { ultra: false }
+      activeEntitlementIds: ['03_CHPC_ACTIVE', '06_ULTRA'],
+      expectedBadges: { chpc: true, ultra: true }
+    },
+    {
+      rcEventType: 'NON_RENEWING_PURCHASE',
+      entitlement: '06_ULTRA',
+      activeEntitlementIds: ['03_CHPC_ACTIVE', '06_ULTRA'],
+      expectedBadges: { chpc: true, ultra: true }
     }
   ])(
     'should set badge for $rcEventType and entitlement $entitlement',
-    async ({ rcEventType, entitlement, badges }) => {
+    async ({
+      rcEventType,
+      entitlement,
+      activeEntitlementIds,
+      expectedBadges
+    }) => {
+      (
+        getRcCustomer as jest.MockedFunction<typeof getRcCustomer>
+      ).mockResolvedValueOnce({
+        activeEntitlementIds,
+        subscriptions: []
+      });
+
       const sqsEvent = mockSqsRcEvent(
         rcEventType,
         'PROMOTIONAL',
@@ -342,7 +355,7 @@ describe('handler', () => {
 
       expect(updateUserProfile).toHaveBeenCalledWith({
         owner: 'user-id',
-        badges: { ...userBadges, ...badges }
+        badges: { ...userBadges, ...expectedBadges }
       });
 
       expect(response.statusCode).toBe(200);

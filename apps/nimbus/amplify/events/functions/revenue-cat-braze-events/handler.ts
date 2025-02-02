@@ -92,8 +92,9 @@ async function mapAndProcessEvent(event: RevenueCatEventBridgeEvent) {
   });
 
   if (rcEvent !== null) {
-    await addUserBadges(rcEvent);
-    return mapToBrazeTrackEvent(rcEvent);
+    const brazeTrackEvents = await mapToBrazeTrackEvent(rcEvent);
+    await addUserBadges(rcEvent, brazeTrackEvents);
+    return brazeTrackEvents;
   }
 
   return Promise.resolve([]);
