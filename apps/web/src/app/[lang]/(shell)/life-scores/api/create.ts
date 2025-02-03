@@ -75,7 +75,6 @@ export const useCreateDailyLifescoreMutation = (parentId?: string | null) => {
           sleepScore: scores[DailyScoreName.sleep],
           nutritionScore: scores[DailyScoreName.nutrition],
           averageScorePercentage,
-          createdAt: new Date().toISOString(),
           ...(parentId ? { parentId } : {})
         }
       );
@@ -153,7 +152,6 @@ export const useCreateMonthlyLifescoreMutation = (parentId?: string | null) => {
           financeScore: scores[MonthlyScoreName.finances],
           learningScore: scores[MonthlyScoreName.learning],
           averageScorePercentage,
-          createdAt: new Date().toISOString(),
           ...(parentId ? { parentId } : {})
         });
 

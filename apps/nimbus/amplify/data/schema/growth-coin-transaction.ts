@@ -44,7 +44,7 @@ export const growthCoinTransactionSchema = {
       coinsAdded: a.integer().required(),
       startBalance: a.integer().required(),
       endBalance: a.integer().required(),
-      createdAt: a.datetime().required(),
+      createdAt: a.datetime(),
       source: a.ref('GrowthCoinTransactionSource').required(),
       sourceEvent: a.ref('GrowthCoinTransactionSourceEvent').required(),
       owner: a

@@ -62,8 +62,8 @@ export const userSchema = {
       userProfile: a.belongsTo('UserProfile', 'userProfileId'),
       socialProof: a.belongsTo('SocialProof', 'entityId'),
       heartbeatCount: a.integer().required().default(0),
-      createdAt: a.datetime().required(),
-      updatedAt: a.datetime().required()
+      createdAt: a.datetime(),
+      updatedAt: a.datetime()
     })
     .secondaryIndexes((index) => [
       // Get active sessions sorted by last update.
@@ -146,7 +146,7 @@ export const userSchema = {
           allow.owner()
         ]),
       meetup: a.belongsTo('Meetup', 'meetupId'),
-      createdAt: a.datetime().required()
+      createdAt: a.datetime()
     })
     .disableOperations(['subscriptions', 'list'])
     .identifier(['owner', 'parentId'])

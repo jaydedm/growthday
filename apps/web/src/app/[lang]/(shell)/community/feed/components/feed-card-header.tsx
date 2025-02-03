@@ -14,7 +14,7 @@ interface CommunityFeedCardHeaderProps {
     height?: Nullable<number>;
   } | null;
   displayName?: Nullable<string>;
-  createdAt: string;
+  createdAt?: string | null;
   setMode: (value: string) => void;
   mode: string;
   isOwner: boolean;
@@ -22,9 +22,18 @@ interface CommunityFeedCardHeaderProps {
 
 export const CommunityFeedCardHeader: React.FC<
   CommunityFeedCardHeaderProps
-> = ({ profileImage, displayName, createdAt, setMode, mode, isOwner = false }) => {
+> = ({
+  profileImage,
+  displayName,
+  createdAt,
+  setMode,
+  mode,
+  isOwner = false
+}) => {
   const authStore = useAuthStore();
-  const isAdminOrModerator = isUserAdminOrContentModerator(authStore.useTracked.user());
+  const isAdminOrModerator = isUserAdminOrContentModerator(
+    authStore.useTracked.user()
+  );
   return (
     <Stack
       spacing={2}
@@ -45,30 +54,34 @@ export const CommunityFeedCardHeader: React.FC<
         <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: 600 }}>
           {displayName || 'User'}
         </Typography>
-        <Typography
-          variant="body1"
-          sx={{
-            display: {
-              xs: 'inline-block',
-              md: 'none'
-            }
-          }}
-        >
-          <TimeAgo time={createdAt} />
-        </Typography>
+        {createdAt && (
+          <Typography
+            variant="body1"
+            sx={{
+              display: {
+                xs: 'inline-block',
+                md: 'none'
+              }
+            }}
+          >
+            <TimeAgo time={createdAt} />
+          </Typography>
+        )}
       </Stack>
       <Stack alignItems="center">
-        <Typography
-          variant="body1"
-          sx={{
-            display: {
-              xs: 'none',
-              md: 'inline-block'
-            }
-          }}
-        >
-          <TimeAgo time={createdAt} />
-        </Typography>
+        {createdAt && (
+          <Typography
+            variant="body1"
+            sx={{
+              display: {
+                xs: 'none',
+                md: 'inline-block'
+              }
+            }}
+          >
+            <TimeAgo time={createdAt} />
+          </Typography>
+        )}
         {(isOwner || isAdminOrModerator) && (
           <FeedPostMenu setMode={setMode} mode={mode} isOwner={isOwner} />
         )}

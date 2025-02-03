@@ -78,8 +78,7 @@ export const handler: Handler<AddGiftRecipientInput> = async (
     stripePriceId,
     subscriptionId,
     owner,
-    buyerId,
-    createdAt: new Date().toISOString()
+    buyerId
   };
   logger.info('Adding entry', JSON.stringify(input));
 

@@ -170,8 +170,8 @@ export function useAddChatMessageMutation() {
   const pinnedChatQueryKey = useGetPinnedChatQueryKey();
   return useMutation({
     mutationFn: async (chatMessage: EventChatMessage) => {
-      const { placeholderId, ...messageToSend } = chatMessage;
-      const response = await graphQl.mutations.addMessage(messageToSend as any);
+      const { placeholderId, createdAt, ...messageToSend } = chatMessage;
+      const response = await graphQl.mutations.addMessage(messageToSend);
       return response;
     },
     onMutate: (newMessage: EventChatMessage) => {
@@ -271,9 +271,7 @@ export function useEditMessageMutation(
 
           let updatedItems = updateOptimisticItems.map(
             (message: EventChatMessage) =>
-              message.id === messageToUpdate.id 
-                ? messageToUpdate
-                : message
+              message.id === messageToUpdate.id ? messageToUpdate : message
           );
 
           if (

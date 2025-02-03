@@ -175,7 +175,6 @@ export function useCreateCommentMutation(
           owner: userId,
           visibility: 'VISIBLE',
           pinnedState: CommentPinnedState.UNPINNED,
-          createdAt: dayjs().toISOString(),
           ...variables
         },
         {

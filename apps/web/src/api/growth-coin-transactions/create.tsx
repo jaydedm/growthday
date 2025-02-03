@@ -65,8 +65,7 @@ export const useCreateGrowthCoinTransactionMutation = () => {
         endBalance,
         coinsAdded,
         source,
-        sourceEvent,
-        createdAt: new Date().toISOString()
+        sourceEvent
       });
 
       if (res.errors?.length) {

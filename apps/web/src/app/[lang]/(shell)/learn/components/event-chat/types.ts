@@ -1,8 +1,11 @@
-import { VirtuosoMessageListMethods, VirtuosoMessageListProps } from "@virtuoso.dev/message-list";
-import { RefObject } from "react";
+import {
+  VirtuosoMessageListMethods,
+  VirtuosoMessageListProps
+} from '@virtuoso.dev/message-list';
+import { RefObject } from 'react';
 
 export type EventChatMessage = {
-  id?: string; 
+  id?: string;
   placeholderId?: string;
   owner: string | undefined;
   content: string;
@@ -10,11 +13,11 @@ export type EventChatMessage = {
   pinnedState: PinnedState | null;
   updatedAt?: string;
   author: Author;
-  mediaPosition?: number;
+  mediaPosition: number;
   key?: string;
   isEdited: boolean;
-  roomId?: string;
-  type?: string;
+  roomId: string;
+  type: string;
 };
 
 export type Author = {
@@ -22,27 +25,26 @@ export type Author = {
   badges?: {
     chpc: boolean;
     growthday: boolean;
-    ultra: boolean
-  }
+    ultra: boolean;
+  };
   profileImage: {
     url?: string;
     height?: number;
     width?: number;
-    cdnId?: string
+    cdnId?: string;
   };
 };
 
 export interface VirtuosoMessageListContext {
   context: boolean;
   loadingNewer: boolean;
-  initiallyLoaded: boolean
-  unseenMessages: number
-  messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>>
-  setUnseenMessages: React.Dispatch<React.SetStateAction<number>>
+  initiallyLoaded: boolean;
+  unseenMessages: number;
+  messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>>;
+  setUnseenMessages: React.Dispatch<React.SetStateAction<number>>;
 }
 
 export const onCreateMessageSubSelectionSet = ['content'] as const;
-
 
 export interface OnCreateMessageSubscriptionResponse {
   onCreateMessage: EventChatMessage;
@@ -56,12 +58,12 @@ export interface OnDeleteMessageSubscriptionResponse {
   onDeleteMessage: EventChatMessage;
 }
 export interface OnUpdateChatRoomSubscriptionResponse {
-  onUpdateChatRoom: {id: string, bannedUsers: string[]};
+  onUpdateChatRoom: { id: string; bannedUsers: string[] };
 }
 
 export type VirtuosoProps = VirtuosoMessageListProps<EventChatMessage, any>;
 
 export enum PinnedState {
-  PINNED = "PINNED",
-  UNPINNED = "UNPINNED"
+  PINNED = 'PINNED',
+  UNPINNED = 'UNPINNED'
 }

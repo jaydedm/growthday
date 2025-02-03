@@ -9,7 +9,7 @@ export const giftSubscriptionSchema = {
       email: a.email(),
       stripePriceId: a.string(),
       subscriptionId: a.string(),
-      createdAt: a.datetime().required(),
+      createdAt: a.datetime(),
       owner: a.string().required(),
       buyerId: a.string().required()
     })

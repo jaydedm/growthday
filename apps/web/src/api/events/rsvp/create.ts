@@ -58,7 +58,6 @@ export function useCreateRsvp({ onSuccess, onError }: CreateRsvpOptions = {}) {
         owner,
         userProfileId: owner,
         eventStartTime,
-        createdAt: dayjs.tz().toISOString(),
         meetupId
       });
 

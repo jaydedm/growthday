@@ -39,7 +39,7 @@ export const commentSchema = {
       commentsCount: a.integer().default(0),
       replies: a.hasMany('Comment', 'parentId'),
       parent: a.belongsTo('Comment', 'parentId'),
-      createdAt: a.datetime().required(),
+      createdAt: a.datetime(),
       images: a.ref('CdnImage').array()
     })
     .secondaryIndexes((index) => [
@@ -84,7 +84,7 @@ export const commentSchema = {
     parentType: a.enum(['ENTITY', 'JOURNAL', 'CHECKLIST', 'COMMENT']),
     /** Indicates if the comment is pinned. */
     pinnedState: a.enum(['PINNED', 'UNPINNED']),
-    createdAt: a.datetime().required(),
+    createdAt: a.datetime(),
     likesCount: a.integer(),
     commentsCount: a.integer(),
     images: a.ref('CdnImage').array()

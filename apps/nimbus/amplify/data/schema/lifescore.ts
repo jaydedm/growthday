@@ -14,7 +14,7 @@ export const lifescoreSchema = {
       sleepScore: a.integer().required(),
       nutritionScore: a.integer().required(),
       averageScorePercentage: a.integer().required(),
-      createdAt: a.datetime().required(),
+      createdAt: a.datetime(),
       parentId: a.string(),
       owner: a
         .string()
@@ -42,7 +42,7 @@ export const lifescoreSchema = {
       financeScore: a.integer().required(),
       learningScore: a.integer().required(),
       averageScorePercentage: a.integer().required(),
-      createdAt: a.datetime().required(),
+      createdAt: a.datetime(),
       parentId: a.string(),
       owner: a
         .string()
