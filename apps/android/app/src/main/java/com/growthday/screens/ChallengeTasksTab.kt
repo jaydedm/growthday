@@ -18,7 +18,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -111,6 +113,13 @@ fun ChallengeTasksTab(
 
     val isEnabled = restrictionMessage == null
 
+    val lazyListStateMap = remember { mutableMapOf<Int, LazyListState>() }
+    val lazyListState = lazyListStateMap.getOrPut(selectedDayIndex) { rememberLazyListState() }
+
+    LaunchedEffect(selectedDayIndex) {
+        lazyListState.scrollToItem(0)
+    }
+
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -131,7 +140,8 @@ fun ChallengeTasksTab(
                 modifier = Modifier
                     .background(columnColor)
                     .fillMaxWidth()
-                    .then(if (!isEnabled) Modifier.blur(16.dp) else Modifier)
+                    .then(if (!isEnabled) Modifier.blur(16.dp) else Modifier),
+                state = lazyListState
             ) {
                 selectedDayStatus?.day?.tasks?.let { items ->
                     itemsIndexed(items) { index, task ->

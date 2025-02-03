@@ -24,11 +24,7 @@ class ViewAllChallengesViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(ViewAllChallengeUiState())
     val uiState: StateFlow<ViewAllChallengeUiState> = _uiState
 
-    init {
-        loadChallenges()
-    }
-
-    private fun loadChallenges() {
+    fun loadChallenges() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(status = FetchStatus.LOADING_DATA)
 

@@ -29,6 +29,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -60,6 +61,10 @@ import com.growthday.utils.Formatters.toDayMonthYear
 fun ViewAllChallenges(viewModel: ViewAllChallengesViewModel = viewModel()) {
     val uiState by viewModel.uiState.collectAsState()
     val authNavController = LocalAuthNavController.current
+
+    LaunchedEffect(Unit) {
+        viewModel.loadChallenges()
+    }
 
     Scaffold(
         topBar = {
@@ -253,6 +258,7 @@ private fun CompletedChallengesList(
                     contentDescription = challengeUiModel.challenge?.description.orEmpty(),
                     challengeUiModel = challengeUiModel
                 )
+                Spacer(modifier = Modifier.height(16.dp))
             }
         }
     }
