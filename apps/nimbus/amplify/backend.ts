@@ -9,6 +9,7 @@ import { createCdnApiDataSource } from './createCdnApiDataSource';
 import { createOpenSearchResources } from './createOpenSearchResources';
 import { addTablesToParameterStore, data } from './data/resource';
 import { enabledXrayInLambdas } from './enabledXrayInLambdas';
+import { enableProvisionedConcurrencyInLambdas } from './enableProvisionedConcurrencyInLambdas';
 import {
   bodiEventHandler,
   configureBodiEventHandler
@@ -375,6 +376,16 @@ enabledXrayInLambdas(
   backend.addPaymentMethodHandler,
   backend.processPurchaseHandler
 );
+
+enableProvisionedConcurrencyInLambdas([
+  {
+    lambdaInstance: backend.processPurchaseHandler,
+    datasource:
+      backend.data.resources.cfnResources.cfnDataSources
+        .FnProcessPurchaseLambdaDataSource,
+    concurrency: 2
+  }
+]);
 
 createGiftSubscriptionWorkflow(backend);
 createTeamInviteWorkflow(backend);
