@@ -34,7 +34,7 @@ type ScoreActivityCardProps = {
   lifescoreMetrics: Array<[string, React.ReactNode]>;
   isFirstCard: boolean;
   onToggle: () => void;
-  expanded: boolean
+  expanded: boolean;
 };
 
 export function ScoreActivityCard({
@@ -94,7 +94,7 @@ export function ScoreActivityCard({
         type: 'BUTTON'
       });
     }
-    onToggle()
+    onToggle();
   };
 
   const toggleJournalEditor = () =>
@@ -137,9 +137,11 @@ export function ScoreActivityCard({
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <LifescoreGauge value={lifescore.averageScorePercentage} />
             <Box>
-              <Typography variant="body1" sx={{ color: 'text.disabled' }}>
-                {formatDate(lifescore.createdAt)}
-              </Typography>
+              {lifescore.createdAt && (
+                <Typography variant="body1" sx={{ color: 'text.disabled' }}>
+                  {formatDate(lifescore.createdAt)}
+                </Typography>
+              )}
               <Typography
                 variant="h4"
                 sx={{ fontSize: '1rem', fontWeight: 600 }}
