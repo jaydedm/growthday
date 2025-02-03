@@ -58,18 +58,17 @@ function mapMetadata(
   userInfo: UserInfo,
   metadata: PurchaseMetadata = {}
 ): Stripe.MetadataParam {
+  const { campaign_data = {}, ...rest } = metadata || {};
   logger.debug('Mapping metadata for Stripe operation', {
     userInfo,
     metadata,
-    campaign_data: metadata.campaign_data
+    campaign_data
   });
 
   const mappedMetadata = omitEmptyFields({
-    user_uuid: userInfo.uuid,
-    ...metadata,
-    ...(metadata.campaign_data
-      ? { campaign_data: JSON.stringify(metadata.campaign_data) }
-      : {})
+    ...rest,
+    ...campaign_data,
+    user_uuid: userInfo.uuid
   });
 
   logger.debug('Mapped metadata result', { mappedMetadata });

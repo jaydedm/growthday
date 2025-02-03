@@ -380,6 +380,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
                 parent_id: analyticsParentId,
                 campaign_id: analyticsContext.campaign_id,
                 offering_id: offering.id,
+                slide_index: swiper.activeIndex,
                 context: {
                   ...analyticsContext,
                   slide_index: swiper.activeIndex,
@@ -404,6 +405,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
                 parent_id: analyticsParentId,
                 campaign_id: analyticsContext.campaign_id,
                 offering_id: offering.id,
+                slide_index: swiper.activeIndex,
                 context: {
                   ...analyticsContext,
                   slide_index: swiper.activeIndex,

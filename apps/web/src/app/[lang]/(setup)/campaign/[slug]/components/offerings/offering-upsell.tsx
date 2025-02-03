@@ -11,6 +11,7 @@ import { OfferingMedia } from '@/entitlements/components/offerings/offering-medi
 import { Trans } from '@lingui/macro';
 import { Button } from '@mui/material';
 import Box from '@mui/material/Box';
+import { useSwiper, useSwiperSlide } from 'swiper/react';
 import { OfferingGql } from '../../api/types';
 
 export type OfferingUpsellProps = AnalyticsProps & {
@@ -26,6 +27,7 @@ export function OfferingUpsell({
   analyticsContext = {},
   disabled
 }: OfferingUpsellProps) {
+  const swiper = useSwiper();
   const filteredProducts = useMemo(
     () =>
       offering?.products?.items?.filter(
@@ -100,6 +102,7 @@ export function OfferingUpsell({
       campaign_id: analyticsContext.campaign_id,
       offering_id: offering.id,
       content_name: offering.readableTitle,
+      slide_index: swiper.activeIndex,
       context: {
         ...analyticsContext,
         offering_id: offering.id,
