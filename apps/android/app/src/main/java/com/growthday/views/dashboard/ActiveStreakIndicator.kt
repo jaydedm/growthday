@@ -33,7 +33,10 @@ import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.getCurrentLocalDate
 import kotlinx.datetime.DayOfWeek
+import java.time.LocalDate
+import java.time.ZoneId
 
 @Composable
 fun ActiveStreakIndicator(
@@ -76,8 +79,8 @@ private fun Content(
                 .height(50.dp)
                 .padding(horizontal = 16.dp)
         ) {
-            ActiveStreakCounter(
-                state.activeCount,
+            StreakCounter(
+                state,
                 modifier = Modifier
                     .height(35.dp)
                     .width(24.dp)
@@ -159,26 +162,53 @@ private fun Days(state: StreakState.Data) {
 
 @Composable
     /**
-     * A composable that displays an active streak count with a flame icon.
+     * A composable that displays an active/highest streak count with a flame icon.
      *
-     * @param activeCount The active streak count
+     * @param streakData The user's current streak state
+     * @param canShowHighestStreakCount Whether or not the counter can show the highest monthly count
      * @param modifier Modifier to be applied to the flame icon
      * @param spacing The space between the count text and flame icon
      * @param countTextVariant The [TextVariant] to use for the count
      *
      */
-fun ActiveStreakCounter(
-    activeCount: Int,
+fun StreakCounter(
+    streakData: StreakState.Data,
+    canShowHighestStreakCount: Boolean = false,
     modifier: Modifier = Modifier,
     spacing: Dp = 8.dp,
     countTextVariant: TextVariant = TextVariant.Heading5
 ) {
+
+    fun calculateHighestStreakCount(): Int {
+        val today = LocalDate.now(ZoneId.systemDefault()).atStartOfDay()
+        val isFirstDayOfMonth = getCurrentLocalDate().dayOfMonth == 1
+        val isTodaysGrowthLoopComplete = streakData.streaks.any { streak ->
+            streak.startDate.toDate().toInstant()
+                .atZone(ZoneId.of("UTC"))
+                .toLocalDate()
+                .atStartOfDay() == today
+        }
+
+        return when {
+            isFirstDayOfMonth && isTodaysGrowthLoopComplete -> 1
+            isFirstDayOfMonth -> streakData.highestMonthlyCount
+            streakData.activeCount > streakData.highestMonthlyCount -> streakData.activeCount
+            else -> streakData.highestMonthlyCount
+        }
+    }
+
+    val streakCount = if (canShowHighestStreakCount.not()) {
+        streakData.activeCount
+    } else {
+        calculateHighestStreakCount()
+    }
+
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing),
     ) {
         Text(
-            "$activeCount",
+            "$streakCount",
             style = typography(countTextVariant)
         )
         Icon(

@@ -33,7 +33,7 @@ import com.growthday.models.state.StreakState
 import com.growthday.screens.LocalLeaderboardViewModelProvider
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.views.dashboard.ActiveStreakCounter
+import com.growthday.views.dashboard.StreakCounter
 
 @Composable
 fun LeaderboardStreaksView() {
@@ -54,7 +54,7 @@ fun LeaderboardStreaksView() {
             (streakState as? StreakState.Data)?.let {
                 item {
                     Spacer(modifier = Modifier.padding(vertical = 14.dp))
-                    StreakCard(it.activeCount, it.highestMonthlyCount)
+                    StreakCard(it)
                     Spacer(modifier = Modifier.padding(vertical = 14.dp))
                 }
             }
@@ -94,15 +94,8 @@ fun LeaderboardStreaksView() {
 
 @Composable
 private fun StreakCard(
-    activeCount: Int,
-    highestCount: Int
+    streakData: StreakState.Data
 ) {
-    val count = if (activeCount > highestCount) {
-        activeCount
-    } else {
-        highestCount
-    }
-
     Surface(
         color = MaterialTheme.colorScheme.background,
         shadowElevation = 8.dp,
@@ -122,8 +115,9 @@ private fun StreakCard(
                 text = stringResource(R.string.highest_streak_this_month),
                 style = typography(TextVariant.Heading4)
             )
-            ActiveStreakCounter(
-                activeCount = count,
+            StreakCounter(
+                streakData,
+                canShowHighestStreakCount = true,
                 countTextVariant = TextVariant.Heading3,
                 modifier = Modifier
                     .height(50.dp)

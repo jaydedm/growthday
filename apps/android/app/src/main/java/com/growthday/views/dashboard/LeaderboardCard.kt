@@ -45,8 +45,7 @@ fun LeaderboardCard(
             onClick = { onClick() }
         ) {
             Content(
-                highestStreakCount = streakState.highestMonthlyCount,
-                activeStreakCount = streakState.activeCount
+                streakData = streakState
             )
         }
     }
@@ -64,16 +63,8 @@ private fun CardHeaderIcon() {
 
 @Composable
 private fun Content(
-    highestStreakCount: Int,
-    activeStreakCount: Int
+    streakData: StreakState.Data
 ) {
-
-    val streakCount = if (activeStreakCount > highestStreakCount) {
-        activeStreakCount
-    } else {
-        highestStreakCount
-    }
-
     Spacer(modifier = Modifier.padding(top = 10.dp))
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -90,8 +81,9 @@ private fun Content(
                 .width(50.dp)
                 .padding(4.dp)
         ) {
-            ActiveStreakCounter(
-                streakCount,
+            StreakCounter(
+                streakData,
+                canShowHighestStreakCount = true,
                 countTextVariant = TextVariant.Heading3,
                 spacing = 4.dp,
                 modifier = Modifier
