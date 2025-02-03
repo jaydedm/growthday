@@ -636,4 +636,5 @@
   <string name="auth_error_message">Une erreur s\'est produite. Veuillez réessayer !</string>
   <string name="sign_in_error_message">La connexion prend trop de temps. Veuillez réessayer !</string>
   <string name="sign_up_error_message">L\'inscription prend trop de temps. Veuillez réessayer !</string>
+  <string name="invalid_full_name">Veuillez entrer un nom complet valide.</string>
 </resources>

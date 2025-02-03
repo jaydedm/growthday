@@ -63,7 +63,7 @@ fun ChangeNameScreen(
         val isValidFullName = isValidFullName(name)
 
         if (!isValidFullName) {
-            errorMessage = "Please enter a valid full name"
+            errorMessage = context.getString(R.string.invalid_full_name)
             return
         }
 

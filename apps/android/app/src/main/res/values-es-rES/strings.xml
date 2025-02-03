@@ -636,4 +636,5 @@
   <string name="auth_error_message">Ocurrió un error. ¡Por favor, inténtalo de nuevo!</string>
   <string name="sign_in_error_message">El inicio de sesión está tardando demasiado. ¡Por favor, inténtalo de nuevo!</string>
   <string name="sign_up_error_message">El registro está tardando demasiado. ¡Por favor, inténtalo de nuevo!</string>
+  <string name="invalid_full_name">Por favor, ingresa un nombre completo válido.</string>
 </resources>

@@ -50,6 +50,7 @@ import com.growthday.models.state.EditSocialMediaBottomSheetType.WEBSITE
 import com.growthday.styles.DeepBlue
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.isValidFullName
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -101,11 +102,12 @@ private fun EditProfileContent(
     }
     val isSaveEnabled = remember { mutableStateOf(false) }
     val invalidLink = stringResource(R.string.invalid_link)
+    val invalidUsername = stringResource(R.string.invalid_full_name)
     val errorMessage = remember { mutableStateOf<String?>(null) }
 
     // URL validation logic
     fun isValidUrl(url: String): Boolean {
-        return url != initialValue && ( url.isEmpty() || Patterns.WEB_URL.matcher(url).matches())
+        return url != initialValue && (url.isEmpty() || Patterns.WEB_URL.matcher(url).matches())
     }
 
     Column(
@@ -159,7 +161,7 @@ private fun EditProfileContent(
 
             TextButton(
                 onClick = {
-                        onSave(textState.value.text, type)
+                    onSave(textState.value.text, type)
                 },
                 enabled = isSaveEnabled.value,
                 modifier = Modifier.constrainAs(saveButton) {
@@ -204,18 +206,17 @@ private fun EditProfileContent(
             onValueChange = {
                 textState.value = it
                 errorMessage.value = null
-                if (type == WEBSITE) {
-                    if (isValidUrl(it.text)) {
-                        isSaveEnabled.value = true
-                        errorMessage.value = null
 
-                    } else {
-                        isSaveEnabled.value = false
-                        errorMessage.value = invalidLink
-                    }
-                } else {
-                    isSaveEnabled.value = it.text != text
+                if (it.text == text) return@OutlinedTextField
+
+                val (isValid, error) = when (type) {
+                    WEBSITE -> isValidUrl(it.text) to invalidLink
+                    NAME -> (isValidFullName(it.text)) to invalidUsername
+                    else -> true to null
                 }
+
+                isSaveEnabled.value = isValid
+                errorMessage.value = if (isValid) null else error
             },
             prefix = {
                 val prefix = when (type) {

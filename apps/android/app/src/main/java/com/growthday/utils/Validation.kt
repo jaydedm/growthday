@@ -24,7 +24,7 @@ fun isValidZipCode(zipCode: String): Boolean {
 
 @NonNls
 fun isValidFullName(fullName: String): Boolean {
-    val fullNameRegex = "^[A-Za-z]+(?:\\s[A-Za-z]+){1,3}$"
+    val fullNameRegex = "^(?!['_\\- ])(?=[A-Za-z0-9'_\\- ]{3,15}$)(?!.*['_\\-]{2})[A-Za-z0-9'_\\- ]+(?<!['_\\- ])$"
     return fullName.matches(fullNameRegex.toRegex())
 }
 
