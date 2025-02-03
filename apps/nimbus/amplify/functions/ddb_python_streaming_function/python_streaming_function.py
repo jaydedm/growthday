@@ -24,7 +24,7 @@ OPENSEARCH_MAX_RETRIES = 3
 logger = logging.getLogger()
 tracer = Tracer()
 logger.setLevel(logging.DEBUG if DEBUG else logging.INFO)
-logger.info("Streaming to OpenSearch")
+logger.debug("Streaming to OpenSearch")
 
 class DDBTypesEncoder(json.JSONEncoder):
     def default(self, obj: Any) -> Any:
@@ -87,7 +87,7 @@ def post_to_opensearch(payload: str) -> None:
                 opensearch_errors = [item for item in opensearch_ret['items'] if item.get('index', {}).get('error')]
                 logger.error('List of items with errors: %s', json.dumps(opensearch_errors))
             else:
-                logger.info('OpenSearch post successful, took=%sms', opensearch_ret.get('took'))
+                logger.debug('OpenSearch post successful, took=%sms', opensearch_ret.get('took'))
             break
         except SearchableException as e:
             logger.debug("Handling Exception: %s", e)
