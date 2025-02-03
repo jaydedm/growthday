@@ -36,9 +36,12 @@ struct Analytics {
 
     static let logger = Logger(subsystem: "Analytics", category: "Observability")
 
-    static func track(event: Trackable) {
+    static func track(event: Trackable, throttlePolicy: ThrottlePolicy = .none, throttleKey: String = "") {
+        guard !isEventThrottled(throttlePolicy, key: throttleKey) else { return }
+        
         logger.info("Track Event: \(event.eventName) - \(event.properties)")
         RSClient.sharedInstance()?.track(event.eventName, properties: event.properties)
+        throttleEvent(throttlePolicy, key: throttleKey)
     }
 
     static func screen(_ screenName: String) {
@@ -54,12 +57,39 @@ struct Analytics {
       // Clear the anonymousId in addition to other user properties stored locally
       RSClient.sharedInstance()?.reset(true)
     }
+    
+    private static func isEventThrottled(_ policy: ThrottlePolicy, key: String) -> Bool {
+        switch policy {
+        case .none:
+            return false
+        case .today:
+            let eventKey = "throttle_\(key)"
+            
+            if let lastTrackedDate = UserDefaults.standard.object(forKey: eventKey) as? Date {
+                return Calendar.current.isDateInToday(lastTrackedDate)
+            } else {
+                return false
+            }
+        }
+    }
+
+    private static func throttleEvent(_ policy: ThrottlePolicy, key: String) {
+        if policy == .none { return }
+        
+        let eventKey = "throttle_\(key)"
+        UserDefaults.standard.set(Date(), forKey: eventKey)
+    }
 }
 
 enum InteractionType: String {
     case longPress = "Long Press"
     case swipe = "Swipe"
     case autoScroll = "Auto Scroll"
+}
+
+enum ThrottlePolicy {
+    case none
+    case today
 }
 
 enum ElementType: String {

@@ -175,7 +175,9 @@ class GrowthLoop {
                     eventName: status.rawValue,
                     taskId: step.analyticsEventName,
                     tasksCompleted: _tasksCompleted
-                )
+                ),
+                throttlePolicy: .today,
+                throttleKey: "\(status.rawValue)_\(step.analyticsEventName)"
             )
         }
     }
