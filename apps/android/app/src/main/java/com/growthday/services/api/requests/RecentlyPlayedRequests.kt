@@ -15,21 +15,26 @@ import com.amplifyframework.datastore.generated.model.EntityType.GROWTH_REC
 import com.amplifyframework.datastore.generated.model.EntityType.REPLAY
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecentlyPlayedChild
+import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.services.api.CustomQueryOperation
 import com.growthday.services.api.GrowthDayAPI
 
 object RecentlyPlayedRequests {
-    suspend fun listBy(owner: String, limit: Int = 20): List<RecentlyPlayed> {
+    suspend fun listBy(): List<RecentlyPlayed> {
+        val owner = Amplify.Auth.getCurrentUser().userId
         val entityTypes: List<String> = listOf(REPLAY.name, COURSE.name, GROWTH_REC.name)
         val entityTypeMap = entityTypes.map { type ->
             mapOf("entityType" to mapOf("eq" to type))
         }
-        val filter = mapOf("or" to entityTypeMap)
+        val filter = mapOf(
+            "or" to entityTypeMap,
+            "completeTime" to mapOf("attributeExists" to false)
+        )
 
         val req = GrowthDayAPI.buildBaseCustomListRequest<RecentlyPlayed>().newBuilder()
             .operation(CustomQueryOperation.LIST_RECENTLY_PLAYED_BY_OWNER_AND_LAST_PLAYED_AT)
             .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-            .variable("limit", "Int", limit)
+            .variable("limit", "Int", 20)
             .variable("owner", "String!", owner)
             .variable("sortDirection", "ModelSortDirection", "DESC")
             .variable("filter", "ModelRecentlyPlayedFilterInput", filter)

@@ -11,7 +11,6 @@ import com.amplifyframework.datastore.generated.model.EventRsvpParentType
 import com.amplifyframework.datastore.generated.model.GetRecommendationsRecommenderType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.SocialProof
-import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.enums.Entitlement
 import com.growthday.extensions.formatOrder
 import com.growthday.models.state.EventRSVPState
@@ -23,6 +22,7 @@ import com.growthday.services.api.queries.SearchHit
 import com.growthday.services.api.queries.browseEntities
 import com.growthday.services.api.queries.browseEntityWithTagsByStartTime
 import com.growthday.services.api.queries.getRecommendations
+import com.growthday.services.api.requests.RecentlyPlayedRequests
 import com.growthday.services.api.requests.createEventRsvp
 import com.growthday.services.api.requests.getEventRsvp
 import com.growthday.services.api.requests.listChallenges
@@ -37,11 +37,8 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class LearnScreenModel @Inject constructor(
-    recentlyPlayedRepository: RecentlyPlayedRepository,
-) : ViewModel() {
-    val recentlyPlayed: StateFlow<List<RecentlyPlayed>?> = recentlyPlayedRepository.items
-
+class LearnScreenModel @Inject constructor() : ViewModel() {
+    val recentlyPlayed = MutableLiveData(emptyList<RecentlyPlayed>())
     val courses = MutableLiveData(emptyList<SearchHit>())
     val replays = MutableLiveData(emptyList<SearchHit>())
     val topPicks = MutableLiveData(emptyList<Recommendation>())
@@ -67,176 +64,41 @@ class LearnScreenModel @Inject constructor(
     private val _eventRSVPStates = MutableStateFlow<Map<String, EventRSVPState>>(emptyMap())
     val eventRSVPStates: StateFlow<Map<String, EventRSVPState>> = _eventRSVPStates
 
-    init {
+    fun initialize() {
+        fetchRecentlyPlayed()
+        fetchCourses()
+        fetchReplays()
+        fetchMasterclass()
+        fetchUltra()
+        fetchChpc()
+        fetchTopPicks()
+        fetchTrendingNow()
+        fetchMostPopular()
+        fetchChallenges()
+        fetchEvents()
+    }
+
+    private fun fetchEvents() {
         viewModelScope.launch {
-            browseEntities(
-                entityType = EntityType.COURSE,
-                sortField = "publishAt"
-            )?.let {
-                val searchHitList = it.hits
+            listEvents()?.let {
                 when {
-                    searchHitList.isEmpty() -> {
-                        courseFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    it.isEmpty() -> {
+                        eventsFetchStatus.postValue(FetchStatus.NO_RESULTS)
                     }
 
                     else -> {
-                        courses.postValue(searchHitList)
-                        courseFetchStatus.postValue(FetchStatus.SUCCESS)
+                        val eventList = it.formatOrder()
+                        events.postValue(eventList)
+                        eventsFetchStatus.postValue(FetchStatus.SUCCESS)
+
+                        loadRSVPStatuses(eventList)
                     }
                 }
-            } ?: courseFetchStatus.postValue(FetchStatus.ERROR)
+            } ?: eventsFetchStatus.postValue(FetchStatus.ERROR)
         }
+    }
 
-        viewModelScope.launch {
-            browseEntities(
-                entityType = EntityType.REPLAY,
-                sortField = "startTime"
-            )?.let {
-                val searchHitList = it.hits
-                when {
-                    searchHitList.isEmpty() -> {
-                        replayFetchStatus.postValue(FetchStatus.NO_RESULTS)
-                    }
-
-                    else -> {
-                        replays.postValue(
-                            searchHitList.filter { item ->
-                                item._source?.entityType != EntityType.EVENT
-                            }
-                        )
-                        replayFetchStatus.postValue(FetchStatus.SUCCESS)
-                    }
-                }
-            } ?: replayFetchStatus.postValue(FetchStatus.ERROR)
-        }
-
-        viewModelScope.launch {
-            browseEntityWithTagsByStartTime(
-                entityType = EntityType.COURSE,
-                tags = listOf("masterclass"),
-                userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
-            )?.let {
-                val searchHitList = it.hits
-                when {
-                    searchHitList.isEmpty() -> {
-                        masterclassFetchStatus.postValue(FetchStatus.NO_RESULTS)
-                    }
-
-                    else -> {
-                        masterclass.postValue(searchHitList)
-                        masterclassFetchStatus.postValue(FetchStatus.SUCCESS)
-                    }
-                }
-            } ?: masterclassFetchStatus.postValue(FetchStatus.ERROR)
-        }
-
-        viewModelScope.launch {
-            browseEntityWithTagsByStartTime(
-                entityType = EntityType.COURSE,
-                tags = listOf("ultra"),
-                userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
-            )?.let {
-                val searchHitList = it.hits
-                when {
-                    searchHitList.isEmpty() -> {
-                        ultraFetchStatus.postValue(FetchStatus.NO_RESULTS)
-                    }
-
-                    else -> {
-                        ultra.postValue(searchHitList)
-                        ultraFetchStatus.postValue(FetchStatus.SUCCESS)
-                    }
-                }
-            } ?: ultraFetchStatus.postValue(FetchStatus.ERROR)
-        }
-
-        viewModelScope.launch {
-            val isChpcUser = RevenueCatService.hasValidEntitlement(Entitlement.anyChpc)
-            if (isChpcUser) {
-                browseEntityWithTagsByStartTime(
-                    entityType = EntityType.COURSE,
-                    tags = listOf("chpc"),
-                    userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
-                )?.let {
-                    val searchHitList = it.hits
-                    when {
-                        searchHitList.isEmpty() -> {
-                            println(it)
-                            chpcFetchStatus.postValue(FetchStatus.NO_RESULTS)
-                        }
-
-                        else -> {
-                            println(it)
-                            chpc.postValue(searchHitList)
-                            chpcFetchStatus.postValue(FetchStatus.SUCCESS)
-                        }
-                    }
-                } ?: chpcFetchStatus.postValue(FetchStatus.ERROR)
-            } else {
-                chpcFetchStatus.postValue(FetchStatus.NO_RESULTS)
-            }
-        }
-
-        viewModelScope.launch {
-            getRecommendations(type = GetRecommendationsRecommenderType.TOP_PICKS)?.let {
-                when {
-                    it.items.isEmpty() -> {
-                        topPicksFetchStatus.postValue(FetchStatus.NO_RESULTS)
-                    }
-
-                    else -> {
-                        topPicks.postValue(it.items.map { item ->
-                            Recommendation(
-                                item = item,
-                                recommendationId = it.recommendationId
-                            )
-                        })
-                        topPicksFetchStatus.postValue(FetchStatus.SUCCESS)
-                    }
-                }
-            } ?: topPicksFetchStatus.postValue(FetchStatus.ERROR)
-        }
-
-        viewModelScope.launch {
-            getRecommendations(type = GetRecommendationsRecommenderType.TRENDING_NOW)?.let {
-                when {
-                    it.items.isEmpty() -> {
-                        trendingFetchStatus.postValue(FetchStatus.NO_RESULTS)
-                    }
-
-                    else -> {
-                        trending.postValue(it.items.map { item ->
-                            Recommendation(
-                                item = item,
-                                recommendationId = it.recommendationId
-                            )
-                        })
-                        trendingFetchStatus.postValue(FetchStatus.SUCCESS)
-                    }
-                }
-            } ?: trendingFetchStatus.postValue(FetchStatus.ERROR)
-        }
-
-        viewModelScope.launch {
-            getRecommendations(type = GetRecommendationsRecommenderType.MOST_POPULAR)?.let {
-                when {
-                    it.items.isEmpty() -> {
-                        popularFetchStatus.postValue(FetchStatus.NO_RESULTS)
-                    }
-
-                    else -> {
-                        popular.postValue(it.items.map { item ->
-                            Recommendation(
-                                item = item,
-                                recommendationId = it.recommendationId
-                            )
-                        })
-                        popularFetchStatus.postValue(FetchStatus.SUCCESS)
-                    }
-                }
-            } ?: popularFetchStatus.postValue(FetchStatus.ERROR)
-        }
-
+    private fun fetchChallenges() {
         viewModelScope.launch {
             val combinedChallenges = mutableListOf<ChallengeWithProof>()
 
@@ -265,23 +127,198 @@ class LearnScreenModel @Inject constructor(
                 }
             } ?: challengesFetchStatus.postValue(FetchStatus.ERROR)
         }
+    }
 
+    private fun fetchMostPopular() {
         viewModelScope.launch {
-            listEvents()?.let {
+            getRecommendations(type = GetRecommendationsRecommenderType.MOST_POPULAR)?.let {
                 when {
-                    it.isEmpty() -> {
-                        eventsFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    it.items.isEmpty() -> {
+                        popularFetchStatus.postValue(FetchStatus.NO_RESULTS)
                     }
 
                     else -> {
-                        val eventList = it.formatOrder()
-                        events.postValue(eventList)
-                        eventsFetchStatus.postValue(FetchStatus.SUCCESS)
-
-                        loadRSVPStatuses(eventList)
+                        popular.postValue(it.items.map { item ->
+                            Recommendation(
+                                item = item,
+                                recommendationId = it.recommendationId
+                            )
+                        })
+                        popularFetchStatus.postValue(FetchStatus.SUCCESS)
                     }
                 }
-            } ?: eventsFetchStatus.postValue(FetchStatus.ERROR)
+            } ?: popularFetchStatus.postValue(FetchStatus.ERROR)
+        }
+    }
+
+    private fun fetchTrendingNow() {
+        viewModelScope.launch {
+            getRecommendations(type = GetRecommendationsRecommenderType.TRENDING_NOW)?.let {
+                when {
+                    it.items.isEmpty() -> {
+                        trendingFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        trending.postValue(it.items.map { item ->
+                            Recommendation(
+                                item = item,
+                                recommendationId = it.recommendationId
+                            )
+                        })
+                        trendingFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: trendingFetchStatus.postValue(FetchStatus.ERROR)
+        }
+    }
+
+    private fun fetchTopPicks() {
+        viewModelScope.launch {
+            getRecommendations(type = GetRecommendationsRecommenderType.TOP_PICKS)?.let {
+                when {
+                    it.items.isEmpty() -> {
+                        topPicksFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        topPicks.postValue(it.items.map { item ->
+                            Recommendation(
+                                item = item,
+                                recommendationId = it.recommendationId
+                            )
+                        })
+                        topPicksFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: topPicksFetchStatus.postValue(FetchStatus.ERROR)
+        }
+    }
+
+    private fun fetchChpc() {
+        viewModelScope.launch {
+            val isChpcUser = RevenueCatService.hasValidEntitlement(Entitlement.anyChpc)
+            if (isChpcUser) {
+                browseEntityWithTagsByStartTime(
+                    entityType = EntityType.COURSE,
+                    tags = listOf("chpc"),
+                    userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
+                )?.let {
+                    val searchHitList = it.hits
+                    when {
+                        searchHitList.isEmpty() -> {
+                            println(it)
+                            chpcFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                        }
+
+                        else -> {
+                            println(it)
+                            chpc.postValue(searchHitList)
+                            chpcFetchStatus.postValue(FetchStatus.SUCCESS)
+                        }
+                    }
+                } ?: chpcFetchStatus.postValue(FetchStatus.ERROR)
+            } else {
+                chpcFetchStatus.postValue(FetchStatus.NO_RESULTS)
+            }
+        }
+    }
+
+    private fun fetchUltra() {
+        viewModelScope.launch {
+            browseEntityWithTagsByStartTime(
+                entityType = EntityType.COURSE,
+                tags = listOf("ultra"),
+                userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
+            )?.let {
+                val searchHitList = it.hits
+                when {
+                    searchHitList.isEmpty() -> {
+                        ultraFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        ultra.postValue(searchHitList)
+                        ultraFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: ultraFetchStatus.postValue(FetchStatus.ERROR)
+        }
+    }
+
+    private fun fetchMasterclass() {
+        viewModelScope.launch {
+            browseEntityWithTagsByStartTime(
+                entityType = EntityType.COURSE,
+                tags = listOf("masterclass"),
+                userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
+            )?.let {
+                val searchHitList = it.hits
+                when {
+                    searchHitList.isEmpty() -> {
+                        masterclassFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        masterclass.postValue(searchHitList)
+                        masterclassFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: masterclassFetchStatus.postValue(FetchStatus.ERROR)
+        }
+    }
+
+    private fun fetchReplays() {
+        viewModelScope.launch {
+            browseEntities(
+                entityType = EntityType.REPLAY,
+                sortField = "startTime"
+            )?.let {
+                val searchHitList = it.hits
+                when {
+                    searchHitList.isEmpty() -> {
+                        replayFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        replays.postValue(
+                            searchHitList.filter { item ->
+                                item._source?.entityType != EntityType.EVENT
+                            }
+                        )
+                        replayFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: replayFetchStatus.postValue(FetchStatus.ERROR)
+        }
+    }
+
+    private fun fetchCourses() {
+        viewModelScope.launch {
+            browseEntities(
+                entityType = EntityType.COURSE,
+                sortField = "publishAt"
+            )?.let {
+                val searchHitList = it.hits
+                when {
+                    searchHitList.isEmpty() -> {
+                        courseFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        courses.postValue(searchHitList)
+                        courseFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: courseFetchStatus.postValue(FetchStatus.ERROR)
+        }
+    }
+
+    private fun fetchRecentlyPlayed() {
+        viewModelScope.launch {
+            RecentlyPlayedRequests.listBy().let {
+                recentlyPlayed.value = it
+            }
         }
     }
 

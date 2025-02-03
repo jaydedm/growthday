@@ -26,11 +26,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
@@ -88,23 +86,19 @@ import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonType
 import kotlinx.coroutines.launch
 
-val LocalLearnModel =
-    compositionLocalOf<LearnScreenModel> { error("No LearnScreenModel provided to Learn Stack") }
-
 @Preview
 @Composable
 fun LearnScreen(
     entityId: String? = null,
     childEntityId: String? = null,
+    learnModel: LearnScreenModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val paywallProvider = LocalPaywallProviderModel.current
-    val learnModel: LearnScreenModel = hiltViewModel()
     val searchModel = remember { SearchModel() }
-
-    val recentlyPlayed by learnModel.recentlyPlayed.collectAsState()
     val playerModel = rememberPlayerViewModel()
 
+    val recentlyPlayed by learnModel.recentlyPlayed.observeAsState()
     val courses by learnModel.courses.observeAsState()
     val replays by learnModel.replays.observeAsState()
     val challenges by learnModel.challenges.observeAsState()
@@ -152,51 +146,52 @@ fun LearnScreen(
         }
     }
 
+    LaunchedEffect(Unit) {
+        learnModel.initialize()
+    }
+
     PlayerAwareScaffold(
         topBar = { LearnToolbar(authNavController) }
     ) { paddingValues ->
-        CompositionLocalProvider(LocalLearnModel provides learnModel) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = paddingValues.calculateTopPadding())
-                    .padding(start = 16.dp)
-                    .testTag(Identifiers.Screens.Learn.title)
-            ) {
-                LearnContent(
-                    isSearching = isSearching,
-                    searchStatus = searchStatus,
-                    searchResults = searchResults,
-                    searchModel = searchModel,
-                    debouncedQuery = debouncedQuery,
-                    events = events,
-                    eventsFetchStatus = eventsFetchStatus,
-                    authNavController = authNavController,
-                    recentlyPlayed = recentlyPlayed,
-                    replays = replays,
-                    replayFetchStatus = replayFetchStatus,
-                    courses = courses,
-                    courseFetchStatus = courseFetchStatus,
-                    challenges = challenges,
-                    challengesFetchStatus = challengesFetchStatus,
-                    topPicks = topPicks,
-                    topPicksFetchStatus = topPicksFetchStatus,
-                    trending = trending,
-                    trendingFetchStatus = trendingFetchStatus,
-                    popular = popular,
-                    popularFetchStatus = popularFetchStatus,
-                    masterclass = masterclass,
-                    masterclassFetchStatus = masterclassFetchStatus,
-                    ultra = ultra,
-                    ultraFetchStatus = ultraFetchStatus,
-                    chcp = chpc,
-                    chcpFetchStatus = chcpFetchStatus
-                )
-            }
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = paddingValues.calculateTopPadding())
+                .padding(start = 16.dp)
+                .testTag(Identifiers.Screens.Learn.title)
+        ) {
+            LearnContent(
+                isSearching = isSearching,
+                searchStatus = searchStatus,
+                searchResults = searchResults,
+                searchModel = searchModel,
+                debouncedQuery = debouncedQuery,
+                events = events,
+                eventsFetchStatus = eventsFetchStatus,
+                authNavController = authNavController,
+                recentlyPlayed = recentlyPlayed,
+                replays = replays,
+                replayFetchStatus = replayFetchStatus,
+                courses = courses,
+                courseFetchStatus = courseFetchStatus,
+                challenges = challenges,
+                challengesFetchStatus = challengesFetchStatus,
+                topPicks = topPicks,
+                topPicksFetchStatus = topPicksFetchStatus,
+                trending = trending,
+                trendingFetchStatus = trendingFetchStatus,
+                popular = popular,
+                popularFetchStatus = popularFetchStatus,
+                masterclass = masterclass,
+                masterclassFetchStatus = masterclassFetchStatus,
+                ultra = ultra,
+                ultraFetchStatus = ultraFetchStatus,
+                chcp = chpc,
+                chcpFetchStatus = chcpFetchStatus
+            )
         }
     }
-
 }
 
 @Composable
@@ -525,7 +520,7 @@ private fun EntityShelfHeader(
     hasData: Boolean,
     status: FetchStatus,
     title: String,
-    typeNavArg: String
+    typeNavArg: String,
 ) {
     val navController = LocalAuthNavController.current
     val scope = rememberCoroutineScope()

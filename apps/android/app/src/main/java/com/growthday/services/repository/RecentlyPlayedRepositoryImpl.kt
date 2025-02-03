@@ -41,10 +41,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
 
     override suspend fun prepare() {
         if (_items.value == null) {
-            val owner = Amplify.Auth.getCurrentUser().userId
-            RecentlyPlayedRequests.listBy(owner = owner, limit = 20).let {
-                _items.value = it
-            }
+            RecentlyPlayedRequests.listBy().let { _items.value = it }
         }
         startCreateSubscription()
         startUpdateSubscription()
