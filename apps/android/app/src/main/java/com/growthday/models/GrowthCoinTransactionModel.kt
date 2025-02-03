@@ -1,9 +1,7 @@
 package com.growthday.models
 
 import androidx.lifecycle.ViewModel
-import aws.smithy.kotlin.runtime.time.Instant
 import com.amplifyframework.api.graphql.model.ModelMutation
-import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransaction
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
@@ -67,7 +65,6 @@ class GrowthCoinTransactionModel : ViewModel() {
                     .coinsAdded(coinsAdded)
                     .startBalance(startBalance)
                     .endBalance(endBalance)
-                    .createdAt(Temporal.DateTime(Instant.now().toString()))
                     .source(source)
                     .sourceEvent(sourceEvent)
                     .owner(userId)
