@@ -25,7 +25,7 @@ class PrepareChecklistForDateUseCase @Inject constructor(
         val owner = Amplify.Auth.getCurrentUser().userId
         val checklist = checklistRepository.getChecklistBy(date)
         val itemCompletionMap = checklist?.items?.associateBy { it.itemId } ?: emptyMap()
-        val checklistItems = checklistRepository.getChecklistItemsBy(date)
+        val checklistItems = checklistRepository.getChecklistItemsBy(date).sortedBy { it.createdAt }
         val dailyItems = checklistRepository.getChecklistItemsBy(ItemFrequency.DAILY)
 
         val activeDailyItems = dailyItems.filter {
