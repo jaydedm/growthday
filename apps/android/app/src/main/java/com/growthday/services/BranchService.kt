@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Intent
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
+import com.growthday.navigation.ROOT_URI
 import com.growthday.services.replicator.BranchReplicator
 import io.branch.referral.Branch
 
@@ -23,11 +24,19 @@ object BranchService {
                 } else {
                     Log.i(TAG, "Branch SDK init complete!")
                     if (linkProperties != null) {
-                        val uriString =
+
+                        val uriPath =
                             linkProperties.controlParams.get("${'$'}android_deeplink_path")
-                        if (!uriString.isNullOrBlank()) {
-                            branchReplicator.sendEvent(uriString)
+
+                        val canonicalUrl =
+                            linkProperties.controlParams.get("${'$'}canonical_url")
+
+                        if (!uriPath.isNullOrBlank()) {
+                            branchReplicator.sendEvent(ROOT_URI + uriPath)
+                        } else if (!canonicalUrl.isNullOrBlank()) {
+                            branchReplicator.sendEvent(canonicalUrl)
                         }
+
                         Log.i(TAG, "Channel " + linkProperties.channel)
                         Log.i(TAG, "control params " + linkProperties.controlParams)
                     }
