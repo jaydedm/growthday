@@ -70,15 +70,18 @@ async function processBrazeEvent(
   logger: Logger
 ): Promise<void> {
   const { detail, time } = parsedBody;
-  const { properties } = detail;
-  const { payload, context } = properties;
+  const properties = detail?.properties || {};
+  const payload = properties?.payload || {};
+  const context = properties?.context || {};
 
-  let event = detail.event;
-  // If there is an event within the properties then use that one instead
-  if (properties?.event) {
-    event = properties.event;
+  let event = detail?.event || properties?.event || detail?.type;
+
+  // Check if the event exists in the event mapping
+  if (!eventNameMapping[event]) {
+    logger.warn('Unknown event received', { event });
+    return; // Exit early
   }
-  //
+
   logger.info('Body attributes', { properties, time, event });
   logger.debug('Event payload', { payload, context });
 
