@@ -35,7 +35,8 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.getCurrentLocalDate
 import kotlinx.datetime.DayOfWeek
-import java.time.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atStartOfDayIn
 import java.time.ZoneId
 
 @Composable
@@ -180,20 +181,26 @@ fun StreakCounter(
 ) {
 
     fun calculateHighestStreakCount(): Int {
-        val today = LocalDate.now(ZoneId.systemDefault()).atStartOfDay()
         val isFirstDayOfMonth = getCurrentLocalDate().dayOfMonth == 1
+
+        val activeStreakStartMonth =
+            streakData.streaks.firstOrNull()?.startDate?.toDate()?.toInstant()
+                ?.atZone(ZoneId.of("UTC"))?.toLocalDate()?.month
+
+        val didActiveStreakStartThisMonth = getCurrentLocalDate().month == activeStreakStartMonth
+
         val isTodaysGrowthLoopComplete = streakData.streaks.any { streak ->
             streak.startDate.toDate().toInstant()
                 .atZone(ZoneId.of("UTC"))
                 .toLocalDate()
-                .atStartOfDay() == today
+                .atStartOfDay() == getCurrentLocalDate().atStartOfDayIn(TimeZone.currentSystemDefault())
         }
 
         return when {
             isFirstDayOfMonth && isTodaysGrowthLoopComplete -> 1
-            isFirstDayOfMonth -> streakData.highestMonthlyCount
-            streakData.activeCount > streakData.highestMonthlyCount -> streakData.activeCount
-            else -> streakData.highestMonthlyCount
+            isFirstDayOfMonth -> streakData.highestMonthlyCount // First day of the month with no completed growth loop
+            streakData.activeCount > streakData.highestMonthlyCount && didActiveStreakStartThisMonth -> streakData.activeCount // If the current active streak began this month, and its higher than the user's current highest streak for the month
+            else -> streakData.highestMonthlyCount // If highest monthly streak count is higher than the current month's active streak count
         }
     }
 
