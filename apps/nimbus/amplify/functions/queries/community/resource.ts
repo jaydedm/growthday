@@ -7,7 +7,10 @@ export const getCommunityFeedHandler = defineFunction({
   memoryMB: 2048,
   environment: {
     LOG_LEVEL: 'INFO',
-    POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`
+    POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
+    POWERTOOLS_TRACER_CAPTURE_HTTPS_REQUESTS: 'true',
+    POWERTOOLS_TRACE_ENABLED: 'true',
+    POWERTOOLS_SERVICE_NAME: 'GetCommunityFeed'
   }
 });
 

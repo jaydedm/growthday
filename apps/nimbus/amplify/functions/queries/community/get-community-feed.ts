@@ -1,8 +1,12 @@
 import { env } from '$amplify/env/get-community-feed';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { Tracer } from '@aws-lambda-powertools/tracer';
+import { captureLambdaHandler } from '@aws-lambda-powertools/tracer/middleware';
+import middy from '@middy/core';
 import { GraphQLResult } from 'aws-amplify/api';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
+import type { Segment, Subsegment } from 'aws-xray-sdk-core';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 import { appsyncClient } from '../../utils/appsync-client';
 import { getUserAttributes } from '../../utils/cognito';
@@ -14,7 +18,8 @@ const logger = new Logger({
   logLevel: env.LOG_LEVEL as LogLevel
 });
 
-//const { AWS_ACCOUNT = '', AWS_REGION = 'us-east-1' } = process.env;
+const tracer = new Tracer();
+
 const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 const DEFAULT_NUM_RESULTS = 24;
 
@@ -25,16 +30,26 @@ const DEFAULT_NUM_RESULTS = 24;
  * @returns {Promise<CommunityFeedResponse>} - Returns a promise that resolves with the community feed response.
  * @throws Will throw an error if an issue occurs during execution.
  */
-export const handler = async (event: any): Promise<CommunityFeedResponse> => {
+export const lambdaHandler = async (
+  event: any
+): Promise<CommunityFeedResponse> => {
+  const parentSegment = tracer.getSegment();
+  // Annotate the subsegment with the cold start & serviceName
+  tracer.annotateColdStart();
+  tracer.addServiceNameAnnotation();
+  if (!parentSegment) {
+    throw new Error('No segment available');
+  }
+
   try {
     const { feedType = 'LATEST' } = event.arguments;
     logger.debug('Processing event with feedType:', feedType);
 
     if (feedType === 'FYP') {
-      return await getForYouPage(event);
+      return await getForYouPage(event, parentSegment);
     }
 
-    return await getLatestFeed(event);
+    return await getLatestFeed(event, parentSegment);
   } catch (error) {
     logger.error('Error in Lambda handler execution:', {
       error: (error as Error).message
@@ -42,6 +57,9 @@ export const handler = async (event: any): Promise<CommunityFeedResponse> => {
     throw error;
   }
 };
+
+// Wrap the handler with middy
+export const handler = middy(lambdaHandler).use(captureLambdaHandler(tracer));
 
 /**
  * Fetches the latest community feed based on the event's arguments.
@@ -51,20 +69,22 @@ export const handler = async (event: any): Promise<CommunityFeedResponse> => {
  * @throws Will throw an error if fetching the latest feed fails.
  */
 export async function getLatestFeed(
-  event: any
+  event: any,
+  parentSegment: Segment | Subsegment | undefined
 ): Promise<CommunityFeedResponse> {
   const { limit = DEFAULT_NUM_RESULTS, nextToken = null } = event.arguments;
 
   try {
     const response = await listCommentByType(
       limit,
-      nextToken === '' ? null : nextToken
+      nextToken === '' ? null : nextToken,
+      parentSegment
     );
 
     const items = await Promise.all(
       response?.data?.listCommentByType?.items.map(async (comment: any) => {
         try {
-          const entity = await fetchEntity(comment.parentId);
+          const entity = await fetchEntity(comment.parentId, parentSegment);
 
           logger.debug('entity', entity);
 
@@ -133,9 +153,16 @@ export async function getLatestFeed(
  */
 async function listCommentByType(
   limit: number,
-  nextToken: string | null = null
+  nextToken: string | null = null,
+  parentSegment: Segment | Subsegment | undefined
 ): Promise<any> {
   try {
+    const subsegment = parentSegment?.addNewSubsegment('### listCommentByType');
+    if (subsegment) {
+      tracer.setSegment(subsegment);
+      subsegment.addAnnotation('limit', limit);
+    }
+
     logger.debug(
       `Fetching comments with limit: ${limit}, nextToken: ${nextToken}`
     );
@@ -146,9 +173,16 @@ async function listCommentByType(
     })) as GraphQLResult<any>;
 
     logger.debug('Fetched listCommentByType', { result });
+    if (parentSegment && subsegment) {
+      // Close subsegment (the AWS Lambda one is closed automatically)
+      subsegment.close();
+      // Set the facade segment as active again
+      tracer.setSegment(parentSegment);
+    }
 
     return result;
   } catch (error) {
+    tracer.addErrorAsMetadata(error as Error);
     logger.error('Error fetching comments from AppSync:', error as Error);
     throw new Error('Failed to fetch comments');
   }
@@ -200,8 +234,16 @@ query ListCommentByType ($nextToken: String = null, $limit: Int = 10) {
  * @returns {Promise<any>} - A promise that resolves to the retrieved entity object.
  * @throws Will throw an error if the entity is not found or if the GraphQL query fails.
  */
-async function fetchEntity(slugId: string): Promise<any> {
+async function fetchEntity(
+  slugId: string,
+  parentSegment: Segment | Subsegment | undefined
+): Promise<any> {
   try {
+    const subsegment = parentSegment?.addNewSubsegment('### fetchEntity');
+    if (subsegment) {
+      tracer.setSegment(subsegment);
+      subsegment.addAnnotation('slugId', slugId);
+    }
     logger.debug(`Fetching entity with id: ${slugId}`);
 
     const result = (await appsyncClient.graphql({
@@ -213,8 +255,16 @@ async function fetchEntity(slugId: string): Promise<any> {
       throw new Error(`Entity with id: ${slugId} was not found`);
     }
 
+    if (parentSegment && subsegment) {
+      // Close subsegment (the AWS Lambda one is closed automatically)
+      subsegment.close();
+      // Set the facade segment as active again
+      tracer.setSegment(parentSegment);
+    }
+
     return result.data.getEntity;
   } catch (error) {
+    tracer.addErrorAsMetadata(error as Error);
     logger.error('Error fetching entity from AppSync:', {
       slugId,
       error: (error as Error).message
@@ -251,7 +301,8 @@ query GetEntity($id: ID!) {
  * @throws Will throw an error if UUID fetching or FYP logic encounters any issue.
  */
 export async function getForYouPage(
-  event: any
+  event: any,
+  parentSegment: Segment | Subsegment | undefined
 ): Promise<CommunityFeedResponse> {
   try {
     let uuid = event.identity.claims['custom:uuid'];
