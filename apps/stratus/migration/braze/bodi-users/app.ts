@@ -6,7 +6,7 @@ import {
 } from './utils/csv-utils';
 import { readUsersCsv } from './utils/csv-utils';
 import { BodiConfig, PartnerSyncEvent } from './types';
-import { writeLog, writeProcessed, writeProcessing } from './logger';
+import { writeLog, writeProcessed, writeProcessing } from '../../common/logger';
 import axios from 'axios';
 import { configProd } from './config';
 
@@ -98,7 +98,7 @@ const processTransactions = async (
 async function main() {
   try {
     const [userMap, processedMap] = await Promise.all([
-      readUsersCsv(INPUT_FILE),
+      readUsersCsv(INPUT_FILE, config.UPDATE_ATTRIBUTES_IN_RC),
       initializeProcessedUsers()
     ]);
 
