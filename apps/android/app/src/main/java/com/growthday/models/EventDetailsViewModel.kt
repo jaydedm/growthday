@@ -93,13 +93,14 @@ class EventDetailsViewModel @Inject constructor(
         onEventUpdateSubscriptionJob?.cancel()
         onEventUpdateSubscriptionJob = viewModelScope.launch {
             GrowthDayAPI.subscribe(eventSubscription(id))
-                ?.catch {
+                .catch {
                     DataDogService.logException(
                         message = "EventDetailsViewModel - Failed to process Update subscription event",
                         throwable = it
                     )
+                    onEventUpdateSubscriptionState = SubscriptionConnectionState.DISCONNECTED
                 }
-                ?.collect { event ->
+                .collect { event ->
                     liveState.update {
                         event.data.eventEntityLiveStateResponse.liveState
                     }

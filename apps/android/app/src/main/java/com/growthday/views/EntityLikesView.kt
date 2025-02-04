@@ -73,7 +73,6 @@ fun EntityLikesView(
         socialProof.value?.parentId?.let { parentId ->
             entityLikesViewModel.getUserLikes(parentId)
             entityLikesViewModel.getLikesCount(socialProof.value!!)
-            entityLikesViewModel.unsubscribe()
             entityLikesViewModel.subscribe(parentId)
         }
     }

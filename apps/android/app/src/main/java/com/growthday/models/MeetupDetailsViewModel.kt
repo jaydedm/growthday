@@ -106,13 +106,14 @@ class MeetupDetailsViewModel @Inject constructor(
         onMeetupUpdateSubscriptionJob?.cancel()
         onMeetupUpdateSubscriptionJob = viewModelScope.launch {
             GrowthDayAPI.subscribe(meetupSubscription(id))
-                ?.catch { e ->
+                .catch { e ->
                     DataDogService.logException(
                         message = "MeetupDetailsViewModel - Failed to process Update subscription event",
                         throwable = e
                     )
+                    onMeetupUpdateSubscriptionState = SubscriptionConnectionState.DISCONNECTED
                 }
-                ?.collect { meetup ->
+                .collect { meetup ->
                     val data = meetup.data
                     data.liveState?.let { state ->
                         liveState.update { state }

@@ -93,13 +93,14 @@ class DailyCallViewModel @Inject constructor(
         onMeetupUpdateSubscriptionJob?.cancel()
         onMeetupUpdateSubscriptionJob = viewModelScope.launch {
             GrowthDayAPI.subscribe(meetupSubscription(id))
-                ?.catch { e ->
+                .catch { e ->
                     DataDogService.logException(
                         message = "DailyCallViewModel - Failed to process Update subscription event",
                         throwable = e
                     )
+                    onMeetupUpdateSubscriptionState = SubscriptionConnectionState.DISCONNECTED
                 }
-                ?.collect { response ->
+                .collect { response ->
                     val data = response.data
                     if (data.liveState == MeetupLiveState.ENDED || data.liveState == MeetupLiveState.CANCELED) {
                         endCallState.value = EndCallState.Success

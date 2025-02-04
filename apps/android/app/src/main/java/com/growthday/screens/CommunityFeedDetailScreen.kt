@@ -75,13 +75,14 @@ fun CommunityFeedDetailScreen() {
             onCommentUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
 
             GrowthDayAPI.subscribe(request = onCommentUpdateSubscriptionById(communityItem.commentId.orEmpty()))
-                ?.catch { e ->
+                .catch { e ->
                     DataDogService.logException(
                         message = "CommunityFeedDetailScreen - Failed to process Update subscription event",
                         throwable = e
                     )
+                    onCommentUpdateSubscriptionState = SubscriptionConnectionState.DISCONNECTED
                 }
-                ?.collect { event ->
+                .collect { event ->
                     val updatedComment = event.data
                     content = updatedComment.content
                     likesCount = updatedComment.likesCount ?: likesCount

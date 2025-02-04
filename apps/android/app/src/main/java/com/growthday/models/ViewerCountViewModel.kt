@@ -40,13 +40,13 @@ class ViewerCountViewModel : ViewModel() {
         onUpdateSubscriptionJob?.cancel()
         onUpdateSubscriptionJob = viewModelScope.launch {
             GrowthDayAPI.subscribe(onUpdate(parentId))
-                ?.catch { e ->
+                .catch { e ->
                     DataDogService.logException(
                         message = "ViewerCountViewModel - Failed to process Update subscription event",
                         throwable = e
                     )
                 }
-                ?.collect { event ->
+                .collect { event ->
                     event.data?.let { result ->
                         result.viewerCount?.let {
                             updateViewerCount(it)

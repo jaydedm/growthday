@@ -1,5 +1,8 @@
 package com.growthday.models
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
@@ -8,6 +11,7 @@ import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.datastore.generated.model.EntityLike
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.amplifyframework.datastore.generated.model.UserProfile
+import com.growthday.models.DailyCallViewModel.SubscriptionConnectionState
 import com.growthday.services.DataDogService
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.SocialProofRequests
@@ -20,7 +24,9 @@ import kotlinx.coroutines.launch
 class EntityLikesViewModel : ViewModel() {
     val userLikesEntity = MutableStateFlow<Boolean>(false)
     val likesCount = MutableStateFlow<Int>(0)
+
     private var onUpdateSubscription: Job? = null
+    private var onUpdateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
 
     fun getLikesCount(socialProof: SocialProof) {
         likesCount.value = socialProof.likesCount
@@ -62,27 +68,22 @@ class EntityLikesViewModel : ViewModel() {
     }
 
     fun subscribe(parentId: String) {
+        if (onUpdateSubscriptionState != SubscriptionConnectionState.DISCONNECTED) return
+
         onUpdateSubscription = viewModelScope.launch {
             val request = SocialProofRequests.onUpdate(parentId)
             GrowthDayAPI.subscribe(request)
-                ?.catch { e ->
+                .catch { e ->
                     DataDogService.logException(
                         message = "EntityLikesViewModel - Failed to process Update subscription event",
                         throwable = e
                     )
+                    onUpdateSubscriptionState = SubscriptionConnectionState.DISCONNECTED
                 }
-                ?.collect { socialProof ->
+                .collect { socialProof ->
                     likesCount.value = socialProof.data.likesCount
                 }
+            onUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
-    }
-
-    fun unsubscribe() {
-        onUpdateSubscription?.cancel()
-    }
-
-    override fun onCleared() {
-        super.onCleared()
-        unsubscribe()
     }
 }

@@ -14,12 +14,17 @@ import com.growthday.services.DataDogService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.withContext
 
 object GrowthDayAPI {
     private val api = Amplify.API
     private const val TAG = "GrowthDayAPI"
+    private const val MAX_RETRIES = 3L
+    private const val BASE_RETRY_DELAY_MS = 1000L
 
     inline fun <reified M : Model> buildBaseCustomListRequest(): AppSyncGraphQLRequest<PaginatedResult<M>> {
         return (ModelQuery.list(M::class.java) as AppSyncGraphQLRequest<PaginatedResult<M>>)
@@ -63,23 +68,42 @@ object GrowthDayAPI {
     }
 
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-    suspend fun <M : Model> subscribe(request: GraphQLRequest<M>): Flow<GraphQLResponse<M>>? {
+    suspend fun <M : Model> subscribe(request: GraphQLRequest<M>): Flow<GraphQLResponse<M>> {
         return try {
-            Amplify.API.subscribe(request)
+            api.subscribe(request)
+                .retryWhen { cause, attempt ->
+                    logRetrySubscription(attempt, request, cause)
+                    delay(BASE_RETRY_DELAY_MS * (attempt + 1))
+                    attempt < MAX_RETRIES
+                }
         } catch (e: Exception) {
-            logFailedRequest(
-                request,
-                e,
-                RequestType.SUBSCRIPTION
+            logFailedRequest(request, e, RequestType.SUBSCRIPTION)
+            val error = GraphQLResponse.Error(
+                e.localizedMessage ?: e.message.orEmpty(), null, null, null
             )
-            null
+            flowOf(GraphQLResponse(null, listOf(error)))
         }
+    }
+
+    private fun <M : Model> logRetrySubscription(
+        attempt: Long,
+        request: GraphQLRequest<M>,
+        cause: Throwable,
+    ) {
+        DataDogService.logException(
+            message = "$TAG - Subscription retry attempt ${attempt + 1} for request: $request failed with ${cause.localizedMessage}",
+            throwable = cause,
+            attributes = mapOf(
+                "requestType" to RequestType.SUBSCRIPTION.toString(),
+                "attempt" to (attempt + 1).toString()
+            )
+        )
     }
 
     private fun logFailedRequest(
         request: GraphQLRequest<*>,
         e: Exception,
-        requestType: RequestType
+        requestType: RequestType,
     ) {
         DataDogService.logException(
             message = "$TAG - Request failed",
