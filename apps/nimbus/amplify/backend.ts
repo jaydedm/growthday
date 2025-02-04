@@ -3,6 +3,7 @@ import { Stack } from 'aws-cdk-lib';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { config as readEnv } from 'dotenv';
 import { addBaselineTagsToFunctions } from './addBaselineTagsToLambdas';
+import { addDeletionProtection } from './addDeletionProtection';
 import { overrideAuthResources } from './auth/overrides';
 import { auth } from './auth/resource';
 import { createCdnApiDataSource } from './createCdnApiDataSource';
@@ -19,6 +20,18 @@ import {
   configureBrazeEmailEventWebhookHandler
 } from './events/functions/braze-email-events/resource';
 import {
+  configureKajabiStripeWebhookHandler,
+  kajabiStripeWebhookHandler
+} from './events/functions/kajabi-stripe-webhook-events/resource';
+import {
+  configureKajabiWebhookHandler,
+  kajabiWebhookHandler
+} from './events/functions/kajabi-webhook-events/resource';
+import {
+  configureMeetupNotificationsHandler,
+  meetupNotificationsHandler
+} from './events/functions/meetup-notifications/resource';
+import {
   configureRevenueCatBrazeEvents,
   revenueCatToBrazeHandler
 } from './events/functions/revenue-cat-braze-events/resource';
@@ -28,6 +41,8 @@ import {
 } from './events/functions/stripe-webhook-events/resource';
 import { BrazeEmailEventIntegrationConstruct } from './events/resources/braze-email-event-integration-constructs';
 import { BrazeEventsConstruct } from './events/resources/braze-events-construct';
+import { KajabiStripeWebhookConstruct } from './events/resources/kajabi-stripe-webhook-construct';
+import { KajabiWebhookConstruct } from './events/resources/kajabi-webhook-construct';
 import { PartnerEventsConstruct } from './events/resources/partner-events-construct';
 import { createRudderstackRole } from './events/resources/rudderstack-role';
 import { StripeWebhookConstruct } from './events/resources/stripe-webhook-construct';
@@ -67,6 +82,7 @@ import { getStripeScheduledSubscriptionHandler } from './functions/payment/queri
 import { getStripeSubscriptionProratedAmountHandler } from './functions/payment/queries/get-stripe-subscription-prorated-amount/resource';
 import { getStripeSubscriptionsHandler } from './functions/payment/queries/get-stripe-subscriptions/resource';
 import { getStripeTransactionsHandler } from './functions/payment/queries/get-stripe-transactions/resource';
+import { getCommunityFeedHandler } from './functions/queries/community/resource';
 import {
   getDelphiJWTHandler,
   overrideGetDelphiJWTHander
@@ -102,21 +118,6 @@ import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { grantGenerateCertificateLambdaInvoke } from './utils/certificate-generation';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
-import { KajabiStripeWebhookConstruct } from './events/resources/kajabi-stripe-webhook-construct';
-import {
-  configureKajabiStripeWebhookHandler,
-  kajabiStripeWebhookHandler
-} from './events/functions/kajabi-stripe-webhook-events/resource';
-import { KajabiWebhookConstruct } from './events/resources/kajabi-webhook-construct';
-import {
-  configureKajabiWebhookHandler,
-  kajabiWebhookHandler
-} from './events/functions/kajabi-webhook-events/resource';
-import {
-  configureMeetupNotificationsHandler,
-  meetupNotificationsHandler
-} from './events/functions/meetup-notifications/resource';
-import { addDeletionProtection } from './addDeletionProtection';
 
 // Load .env file
 readEnv();
@@ -166,6 +167,7 @@ const backend = defineBackend({
 
   // recommendation handler
   getRecommendationsHandler,
+  getCommunityFeedHandler,
 
   // Meetups handlers
   startMeetupHandler,
@@ -374,7 +376,8 @@ enabledXrayInLambdas(
   backend.getPaymentMethodHandler,
   backend.updatePaymentMethodHandler,
   backend.addPaymentMethodHandler,
-  backend.processPurchaseHandler
+  backend.processPurchaseHandler,
+  backend.getCommunityFeedHandler
 );
 
 enableProvisionedConcurrencyInLambdas([
