@@ -7,6 +7,7 @@ enum class ParameterStoreKey(val value: String) {
     DATADOG_APPLICATION_ID("datadogApplicationId"),
     DATADOG_CLIENT_TOKEN("datadogClientToken"),
     DATADOG_LOG_SAMPLE_RATE("datadogLogSampleRate"),
+    RUM_SESSION_SAMPLE_RATE("rumSessionSampleRate"),
     RUDDERSTACK_URL("rudderstackUrl"),
     RUDDERSTACK_KEY("rudderstackKey"),
     REVENUECAT_API_KEY("revenueCatApiKey"),

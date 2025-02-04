@@ -105,6 +105,7 @@ dependencies {
   val androidxHiltVersion = "1.2.0"
   val roomVersion = "2.6.1"
   val lottieVersion = "6.6.2"
+  val dataDogVersion = "2.17.0"
 
   implementation("com.airbnb.android:lottie-compose:$lottieVersion")
   implementation(platform("com.google.firebase:firebase-bom:33.8.0"))
@@ -175,10 +176,13 @@ dependencies {
   implementation("com.revenuecat.purchases:purchases-ui:$rcVersion")
   implementation("androidx.compose.material3:material3-window-size-class:1.3.1")
   implementation("com.github.statsig-io:android-sdk:4.37.0")
-  implementation("com.datadoghq:dd-sdk-android-rum:2.17.0")
-  implementation("com.datadoghq:dd-sdk-android-ndk:2.17.0")
-  implementation("com.datadoghq:dd-sdk-android-logs:2.17.0")
-  implementation("com.datadoghq:dd-sdk-android-compose:2.17.0")
+  implementation("com.datadoghq:dd-sdk-android-rum:$dataDogVersion")
+  implementation("com.datadoghq:dd-sdk-android-ndk:$dataDogVersion")
+  implementation("com.datadoghq:dd-sdk-android-logs:$dataDogVersion")
+  implementation("com.datadoghq:dd-sdk-android-compose:$dataDogVersion")
+  implementation("com.datadoghq:dd-sdk-android-session-replay:$dataDogVersion")
+  implementation("com.datadoghq:dd-sdk-android-session-replay-material:$dataDogVersion")
+  implementation("com.datadoghq:dd-sdk-android-session-replay-compose:$dataDogVersion")
   implementation("androidx.compose.material:material-icons-extended:1.7.6")
   implementation("androidx.compose.material:material:1.7.6")
   implementation("androidx.work:work-runtime-ktx:2.10.0")
