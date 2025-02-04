@@ -74,7 +74,7 @@ async function processBrazeEvent(
   const payload = properties?.payload || {};
   const context = properties?.context || {};
 
-  let event = detail?.event || properties?.event || detail?.type;
+  let event = properties?.event || detail?.event || detail?.type;
 
   // Check if the event exists in the event mapping
   if (!eventNameMapping[event]) {
