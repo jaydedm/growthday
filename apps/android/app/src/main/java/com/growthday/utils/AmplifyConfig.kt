@@ -13,6 +13,7 @@ import com.growthday.enums.AppEnvironment
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.InputStream
+import java.util.concurrent.TimeUnit
 
 object AmplifyConfig {
     fun initialize(application: Application) {
@@ -68,8 +69,16 @@ object AmplifyConfig {
                 Log.i("AmplifyConfig", "'data' key not found in Amplify configuration")
             }
 
+            val awsApiPlugin = AWSApiPlugin.builder()
+                .configureClient("defaultGraphQLApi") { builder ->
+                    builder.connectTimeout(30, TimeUnit.SECONDS)
+                    builder.readTimeout(30, TimeUnit.SECONDS)
+                    builder.writeTimeout(30, TimeUnit.SECONDS)
+                }
+                .build()
+
+            Amplify.addPlugin(awsApiPlugin)
             Amplify.addPlugin(AWSCognitoAuthPlugin())
-            Amplify.addPlugin(AWSApiPlugin())
             Amplify.addPlugin(AWSS3StoragePlugin())
 
             Amplify.configure(AmplifyOutputs(amplifyConfig.toString()), application)
@@ -88,4 +97,3 @@ object AmplifyConfig {
         }
     }
 }
-
