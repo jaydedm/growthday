@@ -1,28 +1,28 @@
 'use client';
 
 import { JournalImageInput } from '@/__generated__/API';
-import { JournalEditor } from './journal-editor';
+import { ImageUploadList } from '@/components/image-upload-list';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { EditorRef } from '@/libs/editor/types';
 import { journalStore } from '@/stores/journal-store';
 import { remove } from '@aws-amplify/storage';
-import differenceBy from 'lodash-es/differenceBy';
-import compact from 'lodash-es/compact';
-import { useDebounceCallback } from 'usehooks-ts';
-import { useUpdateJournal } from '../api/update';
-import { JournalItem } from '../types';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import compact from 'lodash-es/compact';
+import differenceBy from 'lodash-es/differenceBy';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { useUpdateJournal } from '../api/update';
 import {
   journalPromptQuestions,
   journalPrompts
 } from '../constants/journal-prompts';
-import { ImageUploadList } from '@/components/image-upload-list';
+import { JournalItem } from '../types';
+import { JournalEditor } from './journal-editor';
 
 type UpdateJournalProps = {
   journal: JournalItem;
@@ -46,7 +46,10 @@ export function UpdateJournal({
   const editorRefMap = useRef<Record<number, EditorRef | null>>({});
   const { i18n } = useLingui();
 
-  const existingResponses = (journal.responses?.slice() ?? []) as string[];
+  const existingResponses = useMemo(
+    () => (journal.responses?.slice() ?? []) as string[],
+    [journal.responses]
+  );
   const draftJournal = journalStore.useTracked.update()[id];
   const responses = draftJournal?.responses || existingResponses;
 
@@ -83,9 +86,17 @@ export function UpdateJournal({
 
   const handleUpdate = useCallback(async () => {
     if (isEmptyResponse || !isValid) return;
+
+    // Ensure responses array merges with existing ones
+    const updatedResponses = existingResponses.map((_, index) =>
+      responses[index] !== undefined
+        ? responses[index]
+        : (existingResponses[index] ?? '')
+    );
+
     await mutateAsync({
       id,
-      responses,
+      responses: updatedResponses,
       images
     });
     const deletedImages = differenceBy(
@@ -103,16 +114,17 @@ export function UpdateJournal({
     // clear localstorage on successful save
     resetUpdateResponses(id);
   }, [
-    isValid,
     isEmptyResponse,
+    isValid,
+    existingResponses,
+    mutateAsync,
     id,
     images,
     journal.images,
-    mutateAsync,
-    onCancelOrFinish,
     onFinish,
-    responses,
-    resetUpdateResponses
+    onCancelOrFinish,
+    resetUpdateResponses,
+    responses
   ]);
 
   const handleCancel = async () => {
