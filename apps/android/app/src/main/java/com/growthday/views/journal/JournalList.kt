@@ -16,11 +16,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +39,7 @@ import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.growthday.R
 import com.growthday.models.CreateJournalViewModel
 import com.growthday.models.SearchJournalModel
+import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.SkeletonView
@@ -51,6 +49,7 @@ fun JournalList(viewModel: SearchJournalModel, createVm: CreateJournalViewModel)
     // State variables to hold journals, loading status, selected journal type, and refreshing status
     val journals by viewModel.journals.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
+    val isLoadingMore by viewModel.isLoadingMore.collectAsState()
     val selectedJournalType by viewModel.selectedJournalType.collectAsState()
     val isRefreshing by viewModel.isLoading.collectAsState()
 
@@ -82,7 +81,7 @@ fun JournalList(viewModel: SearchJournalModel, createVm: CreateJournalViewModel)
                         }
                     }
                     item {
-                        if (isLoading) {
+                        if (isLoadingMore) {
                             JournalLoadingIndicator()
                         }
                     }
@@ -169,14 +168,26 @@ fun JournalSkeleton() {
 }
 
 @Composable
-fun JournalLoadingIndicator() {
-    CircularProgressIndicator(modifier = Modifier.padding(16.dp))
+private fun JournalLoadingIndicator() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        horizontalArrangement = Arrangement.Center
+    ) {
+        CircularProgressIndicator(
+            modifier = Modifier.size(16.dp),
+            strokeWidth = 2.dp,
+            color = DayBreak
+        )
+    }
 }
 
 @Composable
 fun JournalEmptyState() {
     Column(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
             .padding(horizontal = 16.dp)
             .background(
                 color = MaterialTheme.colorScheme.background,

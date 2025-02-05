@@ -42,6 +42,7 @@ class SearchJournalModel @Inject constructor(
     val shouldOpenUpdate = MutableStateFlow<String?>(null)
     val selectedJournalType = MutableStateFlow<JournalType?>(null)
     val isLoading = MutableStateFlow(false)
+    val isLoadingMore = MutableStateFlow(false)
     private val hasMoreData = MutableStateFlow(true)
     val query = MutableStateFlow("")
     val growthCoin = MutableStateFlow<GrowthCoinTransaction?>(null)
@@ -88,6 +89,7 @@ class SearchJournalModel @Inject constructor(
         if (isFetching || !hasMoreData.value) return
 
         isFetching = true
+        isLoadingMore.value = true
 
         viewModelScope.launch {
             try {
@@ -125,7 +127,7 @@ class SearchJournalModel @Inject constructor(
                     }
                 } else {
                     val owner = AuthSessionModel.getUser().userId
-                    val response = listJournalByOwner(owner, pageSize, "DESC", null)
+                    val response = listJournalByOwner(owner, pageSize, "DESC", nextRequest)
                     response.let { result ->
                         journals.value += result.items
                         if (result.hasNextResult()) {
@@ -142,6 +144,7 @@ class SearchJournalModel @Inject constructor(
                 hasMoreData.value = false
             } finally {
                 isLoading.value = false
+                isLoadingMore.value = false
                 isFetching = false
             }
         }
