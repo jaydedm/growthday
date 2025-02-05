@@ -3,7 +3,7 @@ import PopupView
 
 struct ReportIssueTabView: View {
     @State private var viewModel = FeedbackViewModel()
-    @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
+    @Environment(AlertPopupModel.self) private var alertPopup
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
@@ -24,9 +24,7 @@ struct ReportIssueTabView: View {
                     viewModel.submitFeedback {
                         dismissKeyboard()
                         Task {
-                            await viewModel.rewardCoin(sourceEvent: .issueReported)
-                            growthCoinSnackBar.title = "Feedback Submitted"
-                            growthCoinSnackBar.transaction = viewModel.growthCoin
+                            alertPopup.message = "Feedback Submitted"
                         }
                     }
                 }

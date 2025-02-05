@@ -11,7 +11,6 @@ class FeedbackViewModel {
     var isSubmitting: Bool = false
     var selectedImageItems: [PhotosPickerItem] = []
     var isLoading: Bool = false
-    var growthCoin: GrowthCoinTransaction?
     var name: String?
     var email: String?
     var type: String = ""
@@ -50,17 +49,6 @@ class FeedbackViewModel {
                     }
                 }
             }
-        }
-    }
-
-    func rewardCoin(sourceEvent: GrowthCoinTransactionSourceEvent) async {
-        if let coinTransaction = await GrowthCoinModel.createTransaction(
-            coinsAdded: 1,
-            source: .feedback,
-            sourceEvent: sourceEvent,
-            validator: .oncePerDay
-        ) {
-            self.growthCoin = coinTransaction
         }
     }
 

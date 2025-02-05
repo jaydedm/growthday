@@ -4973,6 +4973,9 @@
         }
       }
     },
+    "Daily Reflection" : {
+
+    },
     "Daily Scores" : {
       "localizations" : {
         "en-GB" : {
@@ -11485,6 +11488,7 @@
       }
     },
     "Please try your search again" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12755,6 +12759,7 @@
       }
     },
     "Score Your Day" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -15617,6 +15622,7 @@
       }
     },
     "We couldn't find results for %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

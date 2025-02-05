@@ -3,7 +3,7 @@ import PopupView
 
 struct SupportTabView: View {
     @State private var viewModel = FeedbackViewModel()
-    @State private var isSuccessToastPresented = false
+    @Environment(AlertPopupModel.self) private var alertPopup
     @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(UserProfileViewModel.self) var userProfileViewModel
@@ -26,7 +26,7 @@ struct SupportTabView: View {
                 FeedbackSubmitButton(isSubmitting: viewModel.isSubmitting, isDisabled: viewModel.title.isEmpty || viewModel.description.isEmpty) {
                     viewModel.submitFeedback {
                         dismissKeyboard()
-                        isSuccessToastPresented = true
+                        alertPopup.message = "Feedback Submitted"
                     }
                 }
             }
@@ -34,10 +34,6 @@ struct SupportTabView: View {
             .onTapGesture {
                 dismissKeyboard()
             }
-        }
-        .onChange(of: viewModel.growthCoin?.coinsAdded) {
-            growthCoinSnackBar.title = "Feedback Submitted"
-            growthCoinSnackBar.transaction = viewModel.growthCoin
         }
         .onAppear {
             viewModel.email = authSession.user?.email

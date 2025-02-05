@@ -7,16 +7,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.amplifyframework.datastore.generated.model.GrowthCoinTransaction
-import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
-import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.services.UserBackService
 import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @HiltViewModel
@@ -31,8 +26,6 @@ class FeedbackViewModel @Inject constructor(
     var imageUri: Uri? by mutableStateOf(null)
     var isSubmitting: Boolean by mutableStateOf(false)
     var selectedImageItems: List<Any> by mutableStateOf(listOf())
-    var growthCoin: GrowthCoinTransaction? by mutableStateOf(null)
-    private var _growthCoinTransactionModel = GrowthCoinTransactionModel()
 
     val feedbackFeatureCategories = listOf(
         "Home", "Journal", "Life Scores", "Checklists", "Challenges", "Learn",
@@ -65,24 +58,6 @@ class FeedbackViewModel @Inject constructor(
                 )
             }
         }
-    }
-
-    fun rewardCoin(sourceEvent: GrowthCoinTransactionSourceEvent) {
-        viewModelScope.launch {
-            val coinTransaction = withContext(Dispatchers.IO) {
-                _growthCoinTransactionModel.createGrowthCoinTransaction(
-                    coinsAdded = 1,
-                    source = GrowthCoinTransactionSource.FEEDBACK,
-                    sourceEvent = sourceEvent,
-                    shouldNotAddCoinsCallback = coinTransactionValidator
-                )
-            }
-            growthCoin = coinTransaction
-        }
-    }
-
-    private val coinTransactionValidator: (Any?, Any?, Any?) -> Boolean = { _, _, _ ->
-        false
     }
 
     fun reset() {

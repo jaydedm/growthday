@@ -13,7 +13,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -22,19 +25,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.AuthSessionModel
 import com.growthday.models.FeedbackViewModel
 import com.growthday.views.GrowthCoinSnackbar
-import kotlinx.coroutines.launch
 
 @Composable
 fun FeedbackTab(
     viewModel: FeedbackViewModel = hiltViewModel()
 ) {
-    val scope = rememberCoroutineScope()
+    var isSuccessToastPresented by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
@@ -109,18 +110,16 @@ fun FeedbackTab(
                     type = "Suggestion"
                 ) {
                     focusManager.clearFocus()
-                    scope.launch {
-                        viewModel.rewardCoin(sourceEvent = GrowthCoinTransactionSourceEvent.FEEDBACK_REPORTED)
-                    }
+                    isSuccessToastPresented = true
                 }
             }
         }
 
     GrowthCoinSnackbar(
-        title = stringResource(R.string.feedback_submitted) ,
-        coinCount = viewModel.growthCoin?.coinsAdded ?: 1,
-        visible = viewModel.growthCoin != null,
-        onDismiss = { viewModel.growthCoin = null }
+        title = stringResource(R.string.feedback_submitted),
+        coinCount = 0,
+        visible = isSuccessToastPresented,
+        onDismiss = { isSuccessToastPresented = false }
     )
 }
 
