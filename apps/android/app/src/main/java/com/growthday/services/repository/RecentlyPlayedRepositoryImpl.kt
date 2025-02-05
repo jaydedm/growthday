@@ -12,13 +12,12 @@ import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.extensions.getChildList
 import com.growthday.models.AuthSessionModel
 import com.growthday.services.DataDogService
+import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.CreateRecentlyPlayedInput
 import com.growthday.services.api.requests.RecentlyPlayedRequests
 import com.growthday.utils.isoTemporalDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -201,7 +200,6 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
         return _items.value?.firstOrNull { it.entityId == entityId }
     }
 
-    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     private fun startCreateSubscription() {
         onCreate?.cancel()
         onCreate = coroutineScope.launch {
@@ -210,7 +208,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                     (ModelSubscription.onCreate(RecentlyPlayed::class.java) as AppSyncGraphQLRequest).newBuilder()
                         .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
                         .build<RecentlyPlayed>()
-                Amplify.API.subscribe(req)
+                GrowthDayAPI.subscribe(req)
                     .catch {
                         DataDogService.logException(
                             message = "RecentlyPlayedRepository - Failed to process Update subscription event",
@@ -229,7 +227,6 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
         }
     }
 
-    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     private fun startUpdateSubscription() {
         onUpdate?.cancel()
         onUpdate = coroutineScope.launch {
@@ -238,7 +235,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                     (ModelSubscription.onUpdate(RecentlyPlayed::class.java) as AppSyncGraphQLRequest).newBuilder()
                         .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
                         .build<RecentlyPlayed>()
-                Amplify.API.subscribe(req)
+                GrowthDayAPI.subscribe(req)
                     .catch {
                         DataDogService.logException(
                             message = "RecentlyPlayedRepository - Failed to process Update subscription event",
