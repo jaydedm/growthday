@@ -194,8 +194,8 @@ export function ChecklistList({
       const isFrequency = checklistItem.frequency === ItemFrequency.DAILY;
       const validEndRange = checklistItem.endDate
         ? dayjs
-            .tz(selectedDate)
-            .isBefore(dayjs.tz(checklistItem.endDate), 'day')
+          .tz(selectedDate)
+          .isBefore(dayjs.tz(checklistItem.endDate), 'day')
         : true;
       return isFrequency && validEndRange;
     }) || [];
@@ -238,8 +238,8 @@ export function ChecklistList({
             .isSameOrAfter(dayjs.tz(checklistItem.date), 'day');
           const validEndRange = checklistItem.endDate
             ? dayjs
-                .tz(selectedDate)
-                .isBefore(dayjs.tz(checklistItem.endDate), 'day')
+              .tz(selectedDate)
+              .isBefore(dayjs.tz(checklistItem.endDate), 'day')
             : true;
           const isOnCreatedDate = checklistItem.date === selectedDate;
           return (
@@ -474,20 +474,23 @@ export function ChecklistList({
     setNewChecklistItemCount
   ]);
 
-  const recurringChecklistItems = recurringChecklistItemData.map(
-    (checklistItem) => {
-      return (
-        <ChecklistListItem
-          key={`checklist-item-${checklistItem.id}`}
-          item={checklistItem}
-          onChange={handleChange}
-        />
-      );
-    }
-  );
+  // recurring checklist items already in the checklist
+  const mappedRecurringChecklistItemsData = recurringChecklistItemData.map(item => ({ ...item, new: false }));
+  // recurring checklist items not in the checklist
+  const mappedNewRecurringChecklistItemsData = newRecurringChecklistItemData.map(item => ({ ...item, new: true }));
+  // both need to be sorted together by createdAt
+  const combinedRecurringChecklistItemData = [...mappedRecurringChecklistItemsData, ...mappedNewRecurringChecklistItemsData]
+    .sort((a, b) => {
+      if (dayjs(a.createdAt).isBefore(b.createdAt)) {
+        return -1;
+      } else {
+        return 1;
+      }
+    });
 
-  const newRecurringChecklistItems = isClient
-    ? newRecurringChecklistItemData.map((checklistItem, i) => {
+  const recurringChecklistItems = combinedRecurringChecklistItemData.map(
+    (checklistItem) => {
+      if (checklistItem.new) {
         return (
           <ChecklistNewRecurringItem
             key={`checklist-item-${checklistItem.id}`}
@@ -498,8 +501,17 @@ export function ChecklistList({
             onDelete={handleDeleteRecurringItem}
           />
         );
-      })
-    : [];
+      } else {
+        return (
+          <ChecklistListItem
+            key={`checklist-item-${checklistItem.id}`}
+            item={checklistItem}
+            onChange={handleChange}
+          />
+        );
+      }
+    }
+  );
 
   const nonRecurringChecklistItems = nonRecurringChecklistItemData.map(
     (checklistItem, i) => {
@@ -580,7 +592,6 @@ export function ChecklistList({
       {isClient && (
         <>
           {recurringChecklistItems}
-          {newRecurringChecklistItems}
           {nonRecurringChecklistItems}
         </>
       )}
