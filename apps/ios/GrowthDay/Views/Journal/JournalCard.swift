@@ -123,7 +123,7 @@ struct JournalResponseListView: View {
             if !(hideEmpty && (responses[safe: index] ?? "").isEmpty) {
                 VStack(alignment: .leading, spacing: 5) {
                     if showQuestion && !questions[index].isEmpty {
-                        Text(questions[index])
+                        RichTextReaderView(Binding(get: { questions[index] }, set: { _ in }))
                             .typography(.subHeading2)
                             .padding(.bottom, 2)
                             .frame(maxWidth: .infinity, alignment: .leading)

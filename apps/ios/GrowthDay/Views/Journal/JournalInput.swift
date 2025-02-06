@@ -34,8 +34,9 @@ struct JournalInput: View {
                                         .truncationMode(.tail)
                                 }
                             } else {
-                                Text(question)
-                                    .typography(.subHeading2)
+                                RichTextReaderView(Binding(get: { question }, set: { _ in }))
+                                    .lineLimit(10)
+                                    .truncationMode(.tail)
                             }
 
                             ZStack(alignment: .topLeading) {
