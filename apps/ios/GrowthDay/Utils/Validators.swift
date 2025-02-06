@@ -34,8 +34,13 @@ struct Validators {
     }
 
     static func validateDisplayName(_ name: String) -> Bool {
-        let regex = "^[a-zA-Z0-9 ]+$"
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedName.isEmpty else {
+            return false
+        }
+        let regex = "^(?=.{3,50}$)[a-zA-Z1-9]+(?:[ -_'][a-zA-Z1-9]+)*$"
+        
         let nameTest = NSPredicate(format: "SELF MATCHES %@", regex)
-        return !name.isEmpty && nameTest.evaluate(with: name)
+        return nameTest.evaluate(with: trimmedName)
     }
 }

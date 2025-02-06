@@ -238,11 +238,25 @@ struct ProfileCompletionScreen: View {
             }
             return
         }
+        guard Validators.validateDisplayName(firstName) else {
+            withAnimation {
+                hasError = true
+                errorMessage = "First name should not be empty or contain special characters."
+            }
+            return
+        }
 
         if lastName.trimmingCharacters(in: .whitespaces).isEmpty {
             withAnimation {
                 hasError = true
                 errorMessage = "Last name is required."
+            }
+            return
+        }
+        guard Validators.validateDisplayName(lastName) else {
+            withAnimation {
+                hasError = true
+                errorMessage = "Last name should not be empty or contain special characters."
             }
             return
         }
