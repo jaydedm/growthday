@@ -6,6 +6,10 @@ struct AppNavigator: View {
     @Environment(\.modelContext) private var modelContext
     @State private var alertPopup = AlertPopupModel()
     @State private var userProfileViewModel = UserProfileViewModel()
+    @State private var isAppUpdateScreenPresented: Bool = false
+
+    let appVersionString = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+    let minimumAppVersion = StatsigService.store(for: .minimumAppVersionIOS, defaultValue: 3.0)
 
     private func handleUserChange() {
         Task {
@@ -33,21 +37,28 @@ struct AppNavigator: View {
 
     var body: some View {
         VStack {
-            switch authSession.authStatus {
-            case .initializing:
-                ProgressScreen()
-            case .signedOut:
-                UnauthenticatedStack()
-                    .animation(Animation.easeOut.delay(0.1), value: authSession.authStatus == .signedOut)
-            case .signedIn:
-                if authSession.user?.profileCompleted == true {
-                    AuthenticatedStack()
-                        .animation(Animation.easeOut.delay(0.1), value: authSession.authStatus == .signedIn)
-                } else {
-                    OnboardingStack()
-                        .animation(Animation.easeOut.delay(0.1), value: authSession.authStatus == .signedIn)
+            if isAppUpdateScreenPresented {
+                AppUpdateScreen()
+            } else {
+                switch authSession.authStatus {
+                case .initializing:
+                    ProgressScreen()
+                case .signedOut:
+                    UnauthenticatedStack()
+                        .animation(Animation.easeOut.delay(0.1), value: authSession.authStatus == .signedOut)
+                case .signedIn:
+                    if authSession.user?.profileCompleted == true {
+                        AuthenticatedStack()
+                            .animation(Animation.easeOut.delay(0.1), value: authSession.authStatus == .signedIn)
+                    } else {
+                        OnboardingStack()
+                            .animation(Animation.easeOut.delay(0.1), value: authSession.authStatus == .signedIn)
+                    }
                 }
             }
+        }
+        .onAppear {
+            checkAppVersion()
         }
         .task { await authSession.onAppear() }
         .onAppear(perform: handleUserChange)
@@ -84,5 +95,18 @@ struct AppNavigator: View {
                 .appearFrom(.topSlide)
                 .disappearTo(.topSlide)
         }
+    }
+
+    private func checkAppVersion() {
+        #if DEBUG
+            return
+        #endif
+        guard let appVersionString = appVersionString,
+              let appVersion = Double(appVersionString.split(separator: ".").prefix(2).joined(separator: ".")) else {
+            isAppUpdateScreenPresented = false
+            return
+        }
+
+        isAppUpdateScreenPresented = appVersion < minimumAppVersion
     }
 }

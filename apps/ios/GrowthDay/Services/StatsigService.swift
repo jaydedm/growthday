@@ -45,4 +45,5 @@ enum ParameterStoreKey: String {
     case rudderstackKey
     case revenueCatApiKey
     case enforceMediaEntitlementsAt
+    case minimumAppVersionIOS
 }

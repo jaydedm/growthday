@@ -652,6 +652,7 @@
 		7C7653C92CCF8D8600106DA3 /* EventScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653C82CCF8D8600106DA3 /* EventScreen.swift */; };
 		7C7653CB2CCF8D9700106DA3 /* EventToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653CA2CCF8D9700106DA3 /* EventToolBar.swift */; };
 		7C7653CD2CCF8DAB00106DA3 /* EventViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653CC2CCF8DAB00106DA3 /* EventViewModel.swift */; };
+		7C7BBAE72D51F22D0049D176 /* AppUpdateScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7BBAE62D51F22D0049D176 /* AppUpdateScreen.swift */; };
 		7C8B13962D28FE9800A57F38 /* FileUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8B13952D28FE9800A57F38 /* FileUtils.swift */; };
 		7C96E37F2C6A2FBF002241F1 /* FeedbackScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E37E2C6A2FBF002241F1 /* FeedbackScreen.swift */; };
 		7C96E3822C6A311A002241F1 /* FeedbackTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E3812C6A311A002241F1 /* FeedbackTabView.swift */; };
@@ -1484,6 +1485,7 @@
 		7C7653C82CCF8D8600106DA3 /* EventScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventScreen.swift; sourceTree = "<group>"; };
 		7C7653CA2CCF8D9700106DA3 /* EventToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventToolBar.swift; sourceTree = "<group>"; };
 		7C7653CC2CCF8DAB00106DA3 /* EventViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventViewModel.swift; sourceTree = "<group>"; };
+		7C7BBAE62D51F22D0049D176 /* AppUpdateScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateScreen.swift; sourceTree = "<group>"; };
 		7C8B13952D28FE9800A57F38 /* FileUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileUtils.swift; sourceTree = "<group>"; };
 		7C96E37E2C6A2FBF002241F1 /* FeedbackScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackScreen.swift; sourceTree = "<group>"; };
 		7C96E3812C6A311A002241F1 /* FeedbackTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackTabView.swift; sourceTree = "<group>"; };
@@ -2561,6 +2563,7 @@
 				C02DC9D62CD72DB1002E255E /* Signup */,
 				C02DCA1E2CD8A34D002E255E /* Onboarding */,
 				C06428832D0C0F6200FF0F9C /* ProgressScreen.swift */,
+				7C7BBAE62D51F22D0049D176 /* AppUpdateScreen.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -3592,6 +3595,7 @@
 				525CCA212D106FD20084E556 /* MessagePinnedState.swift in Sources */,
 				525CCA222D106FD20084E556 /* Note.swift in Sources */,
 				525CCA232D106FD20084E556 /* MeetupThumbnail+Schema.swift in Sources */,
+				7C7BBAE72D51F22D0049D176 /* AppUpdateScreen.swift in Sources */,
 				525CCA242D106FD20084E556 /* StripePrice+Schema.swift in Sources */,
 				525CCA252D106FD20084E556 /* Comment+Schema.swift in Sources */,
 				525CCA262D106FD20084E556 /* Track.swift in Sources */,
