@@ -71,7 +71,7 @@ async function processBrazeEvent(
 ): Promise<void> {
   const { detail, time } = parsedBody;
   const properties = detail?.properties || {};
-  const payload = properties?.payload || {};
+  const payload = properties?.payload || undefined;
   const context = properties?.context || {};
 
   let event = properties?.event || detail?.event || detail?.type;
