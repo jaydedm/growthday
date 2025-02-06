@@ -7,45 +7,27 @@ struct JournalList: View {
     @State private var isPrivacyModalPresented: Bool = false
 
     var body: some View {
-        @Bindable var viewModel = viewModel
-        List {
+        ScrollView {
             journalCreationSection
             
             activitySection
             
-            if viewModel.isLoading {
+            switch viewModel.loadingState {
+            case .initializing:
                 loadingSection
-            } else if viewModel.journals.isEmpty {
+            case .loaded:
+                journalListSection
+            case .loading:
+                journalListSection
+                loadingSection
+            case .empty:
                 JournalEmptyState()
                     .padding(.top, 50)
                     .applyListRowStyling()
-            } else {
-                Section {
-                    ForEach($viewModel.journals) { $journal in
-                        ZStack {
-                            NavigationLink(destination: JournalDetail(journal: $journal, viewModel: viewModel)) {
-                                EmptyView()
-                            }
-                            .opacity(0)
-                            
-                            JournalCard(journal: $journal)
-                                .padding(.bottom, 12)
-                                .task {
-                                    if !viewModel.journals.isEmpty, journal == viewModel.journals.last {
-                                        await viewModel.loadMore()
-                                    }
-                                }
-                        }
-                    }
-                    .contentMargins(12, for: .scrollContent)
-                }
-                .applyListRowStyling()
-                .padding(.horizontal, 16)
-                
-                if viewModel.isLoadingMore {
-                    loadingSection
-                }
-
+            default:
+                JournalEmptyState()
+                    .padding(.top, 50)
+                    .applyListRowStyling()
             }
         }
         .refreshable {
@@ -94,6 +76,32 @@ struct JournalList: View {
     private var loadingSection: some View {
         skeletonCard
         skeletonCard
+    }
+    
+    @ViewBuilder
+    private var journalListSection: some View {
+        @Bindable var viewModel = viewModel
+        
+        LazyVStack {
+            Section {
+                ForEach($viewModel.journals) { $journal in
+                    NavigationLink(destination: JournalDetail(journal: $journal, viewModel: viewModel)) {
+                        JournalCard(journal: $journal)
+                            .padding(.bottom, 12)
+                            .onFirstAppear {
+                                if !viewModel.journals.isEmpty, journal == viewModel.journals.last {
+                                    Task {
+                                        await viewModel.loadMore()
+                                    }
+                                }
+                            }
+                    }
+                    .buttonStyle(.plain)
+                }
+                .contentMargins(12, for: .scrollContent)
+            }
+            .padding(.horizontal, 16)
+        }
     }
 
     @ViewBuilder

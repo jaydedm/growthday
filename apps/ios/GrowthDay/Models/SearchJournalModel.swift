@@ -2,10 +2,9 @@ import SwiftUI
 import Amplify
 
 @Observable
-class ListJournalModel {
+class ListJournalModel: Loadable {
     var journals: [Journal] = []
     var isLoading: Bool = false
-
     var query: String = ""
     var selectedJournalType: JournalType?
     var isLoadingMore: Bool = false
@@ -51,6 +50,10 @@ class ListJournalModel {
         guard !isFetching && hasMoreData else { return }
         isFetching = true
         isLoadingMore = true
+        
+        if !journals.isEmpty {
+            loadingState = .loading
+        }
 
         if let parentId {
             let response = await GrowthDayAPI.query(request: .listJournalByOwnerAndParentId(parentId: parentId, sortDirection: "DESC", limit: pageSize, nextToken: self.nextToken))
@@ -96,6 +99,12 @@ class ListJournalModel {
             }
         }
 
+        if journals.isEmpty {
+            loadingState = .empty
+        } else {
+            loadingState = .loaded
+        }
+        
         self.isLoading = false
         self.isLoadingMore = false
         self.isFetching = false
