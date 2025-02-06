@@ -17,7 +17,7 @@ class GrowthRecommendation: Searchable, Playable {
     var recommendationId: String?
     var requiredEntitlements: [String?]?
 
-    init(from entity: EntityWithoutChildren) {
+    init(from entity: EntityWithoutChildren, recommendationId: String? = nil) {
         self.id = entity.id
         self.title = entity.title
         self.description = entity.description
@@ -28,6 +28,7 @@ class GrowthRecommendation: Searchable, Playable {
         self.assets = entity.assets
         self.visibility = entity.visibility
         self.requiredEntitlements = entity.requiredEntitlements
+        self.recommendationId = recommendationId
     }
 
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
@@ -83,7 +84,7 @@ class GrowthRecommendation: Searchable, Playable {
     func action(context: SearchContext) async {
         guard self.assets != nil else {
             if let response = await GrowthDayAPI.query(request: .getEntity(id: self.id)) {
-                let recommendation = GrowthRecommendation(from: response)
+                let recommendation = GrowthRecommendation(from: response, recommendationId: recommendationId)
                 await recommendation.action(context: context)
             }
 

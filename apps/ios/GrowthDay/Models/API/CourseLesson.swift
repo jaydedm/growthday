@@ -60,7 +60,7 @@ class CourseLesson: Searchable, Playable {
         self.requiredEntitlements = searchEntity.requiredEntitlements
     }
 
-    init(from entity: CourseEntity, playbackPercentage: Double? = 0) {
+    init(from entity: CourseEntity, playbackPercentage: Double? = 0, recommendationId: String? = nil) {
         self.id = entity.id
         self.title = entity.title
         self.description = entity.description
@@ -72,6 +72,7 @@ class CourseLesson: Searchable, Playable {
         self.visibility = entity.visibility
         self.playbackPercentage = playbackPercentage
         self.requiredEntitlements = entity.requiredEntitlements
+        self.recommendationId = recommendationId
     }
 
     func getMetadata(mediaType: AVMediaType) -> [AVMetadataItem] {
@@ -141,7 +142,7 @@ class CourseLesson: Searchable, Playable {
 
             /// Get the full course from API, then sort by order.
             guard let entity = await GrowthDayAPI.query(request: .getCourse(id: id)) else { return }
-            let instance = Course(from: entity)
+            let instance = Course(from: entity, recommendationId: recommendationId)
             let lessons = instance.lessons
 
             if images == nil {

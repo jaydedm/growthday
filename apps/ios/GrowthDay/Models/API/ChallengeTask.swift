@@ -14,7 +14,8 @@ struct ChallengeTask: Codable, Identifiable, Playable {
     var playbackPercentage: Double?
     var imageUrl: URL?
     var shareUrl: String?
-
+    var recommendationId: String?
+    
     var mediaAsset: Asset? {
         guard let assets = self.assets?.items else { return nil }
 

@@ -11,12 +11,7 @@ struct PlayerSlider: View {
                 in: 0...(duration),
                 onEditingChanged: { editing in
                     if !editing {
-                        player.AVPlayerInstance.seek(
-                            to: CMTime(
-                                seconds: player.localSliderPosition,
-                                preferredTimescale: 600
-                            )
-                        )
+                        player.seek()
 
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: {
                             player.isEditing = editing

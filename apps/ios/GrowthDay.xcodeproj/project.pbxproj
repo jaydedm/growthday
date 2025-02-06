@@ -537,6 +537,8 @@
 		7C1C21042C8A009500F55C44 /* ChallengeIntroductionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C21032C8A009500F55C44 /* ChallengeIntroductionView.swift */; };
 		7C1ED32F2C5A825A00F210F1 /* TapGestureModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1ED32E2C5A825A00F210F1 /* TapGestureModifier.swift */; };
 		7C218B732C25700D00869501 /* DebounceText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C218B722C25700D00869501 /* DebounceText.swift */; };
+		7C281DDD2D52192000B7E045 /* MediaPlayerAnalyticsListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C281DDC2D52192000B7E045 /* MediaPlayerAnalyticsListener.swift */; };
+		7C281DDF2D521D6400B7E045 /* PlaybackEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C281DDE2D521D6400B7E045 /* PlaybackEvent.swift */; };
 		7C2A767E2C72EF5100A9786C /* ReferralRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2A767D2C72EF5100A9786C /* ReferralRequests.swift */; };
 		7C2A76812C72F31800A9786C /* ReferralHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2A76802C72F31800A9786C /* ReferralHeader.swift */; };
 		7C2A76832C7305DC00A9786C /* ReferralStep1.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2A76822C7305DC00A9786C /* ReferralStep1.swift */; };
@@ -1368,6 +1370,8 @@
 		7C1C21032C8A009500F55C44 /* ChallengeIntroductionView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeIntroductionView.swift; sourceTree = "<group>"; };
 		7C1ED32E2C5A825A00F210F1 /* TapGestureModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapGestureModifier.swift; sourceTree = "<group>"; };
 		7C218B722C25700D00869501 /* DebounceText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebounceText.swift; sourceTree = "<group>"; };
+		7C281DDC2D52192000B7E045 /* MediaPlayerAnalyticsListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlayerAnalyticsListener.swift; sourceTree = "<group>"; };
+		7C281DDE2D521D6400B7E045 /* PlaybackEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackEvent.swift; sourceTree = "<group>"; };
 		7C2A767D2C72EF5100A9786C /* ReferralRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferralRequests.swift; sourceTree = "<group>"; };
 		7C2A76802C72F31800A9786C /* ReferralHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferralHeader.swift; sourceTree = "<group>"; };
 		7C2A76822C7305DC00A9786C /* ReferralStep1.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferralStep1.swift; sourceTree = "<group>"; };
@@ -2245,6 +2249,7 @@
 			children = (
 				5271E3602D287F8900B6BF03 /* ElementVisible.swift */,
 				5271E35A2D287EE600B6BF03 /* Click.swift */,
+				7C281DDE2D521D6400B7E045 /* PlaybackEvent.swift */,
 				5271E35C2D287F1900B6BF03 /* Scroll.swift */,
 				5271E35E2D287F2C00B6BF03 /* Search.swift */,
 				5271E3622D287F9F00B6BF03 /* GrowthLoopEvent.swift */,
@@ -2499,6 +2504,7 @@
 				52E1F5702BD9A0A00054493C /* DashboardScreenModel.swift */,
 				7CE054712C22CD1D007B7A1F /* NoteModel.swift */,
 				52A94F6E2C20E63700ADDB13 /* Progress.swift */,
+				7C281DDC2D52192000B7E045 /* MediaPlayerAnalyticsListener.swift */,
 				7CEAC62A2C2D8BC8002BACCC /* SocialProofModel.swift */,
 				7CA846A42C3569FA0071FA9E /* SearchNoteModel.swift */,
 				526137572C3C2AE200319D27 /* EntityLikesViewModel.swift */,
@@ -3426,6 +3432,7 @@
 				7CFCDD3D2C33CA82005AD7DB /* Avatar.swift in Sources */,
 				7C1732F22C7732640045AA09 /* Settings.swift in Sources */,
 				7C7653CB2CCF8D9700106DA3 /* EventToolBar.swift in Sources */,
+				7C281DDF2D521D6400B7E045 /* PlaybackEvent.swift in Sources */,
 				C017DEC32CE4FE2600661952 /* PreparingExperienceScreen.swift in Sources */,
 				4C67D2BB2C7F76BC00AFC520 /* PlaceholderChecklistItem.swift in Sources */,
 				7C0CE1C42C81C876001682DD /* Challenge.swift in Sources */,
@@ -3942,6 +3949,7 @@
 				52F899A62BD6F94500A96BD3 /* Course.swift in Sources */,
 				525C679B2C45A40100C06569 /* ToolBars.swift in Sources */,
 				7C1C21022C89FF3D00F55C44 /* MediaCommentView.swift in Sources */,
+				7C281DDD2D52192000B7E045 /* MediaPlayerAnalyticsListener.swift in Sources */,
 				5211502B2C3D5C1800B91CC3 /* EntityLikeRequests.swift in Sources */,
 				7CF0F9502C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,

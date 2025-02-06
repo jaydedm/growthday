@@ -18,7 +18,7 @@ struct Replay: Searchable, Playable {
     }
     var requiredEntitlements: [String?]?
 
-    init(from entity: EntityWithoutChildren, playbackPercentage: Double? = 0) {
+    init(from entity: EntityWithoutChildren, playbackPercentage: Double? = 0, recommendationId: String? = nil) {
         self.visibility = entity.visibility
         self.id = entity.id
         self.title = entity.title
@@ -29,6 +29,7 @@ struct Replay: Searchable, Playable {
         self.assets = entity.assets
         self.playbackPercentage = playbackPercentage
         self.requiredEntitlements = entity.requiredEntitlements
+        self.recommendationId = recommendationId
     }
 
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
@@ -68,7 +69,7 @@ struct Replay: Searchable, Playable {
         else {
             if let entity = await GrowthDayAPI.query(request: .getEntity(id: id)) {
                 if let _ = entity.assets?.items.first(where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }) {
-                    await Replay(from: entity).action(context: context)
+                    await Replay(from: entity, recommendationId: recommendationId).action(context: context)
                 } else {
                     player.errorMessage = "Unable to load media"
                 }

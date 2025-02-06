@@ -10,6 +10,7 @@ protocol Playable {
     var assets: Items<Asset>? { get }
     var playbackPercentage: Double? { get }
     var shareUrl: String? { get }
+    var recommendationId: String? { get }
 
     func asAVPlayerItem() -> AVPlayerItem?
 }
@@ -92,6 +93,12 @@ extension Playable {
         resourceUrlsMetadataItem.value = (validUrls ?? "") as NSString
         resourceUrlsMetadataItem.locale = Locale.current
 
-        return [titleMetadataItem, entityTypeMetadataItem, descriptionMetadataItem, shareUrlMetadataItem, idMetadataItem, playbackPercentageMetadataItem, artworkMetadataItem, resourceUrlsMetadataItem]
+        /// Recommendation Id Metadata
+        let recommendationIdMetadataItem = AVMutableMetadataItem()
+        recommendationIdMetadataItem.key = "recommendationId" as (NSCopying & NSObjectProtocol)?
+        recommendationIdMetadataItem.keySpace = .common
+        recommendationIdMetadataItem.value = recommendationId as (NSCopying & NSObjectProtocol)?
+
+        return [titleMetadataItem, entityTypeMetadataItem, descriptionMetadataItem, shareUrlMetadataItem, idMetadataItem, playbackPercentageMetadataItem, artworkMetadataItem, resourceUrlsMetadataItem, recommendationIdMetadataItem]
     }
 }

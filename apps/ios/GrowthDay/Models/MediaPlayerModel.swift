@@ -15,6 +15,7 @@ class MediaPlayerModel {
     var currentItemStatusObservation: NSKeyValueObservation?
     var intervalObservation: Any?
     var progress = Progress()
+    var analyticsTracker: MediaPlayerAnalyticsTracker?
     var viewHeartbeat = ViewerHeartbeat()
     var playNBrick = PlayNBrickModel()
     var speed: Float = 1.0
@@ -31,12 +32,15 @@ class MediaPlayerModel {
         addErrorObserver()
         addEndTimeObserver()
         playNBrick.configure(self, context: context)
+        analyticsTracker = MediaPlayerAnalyticsTracker(mediaPlayerModel: self)
     }
 
     deinit {
         currentItemObservation?.invalidate()
         currentItemStatusObservation?.invalidate()
         NotificationCenter.default.removeObserver(self)
+        analyticsTracker?.reset()
+
     }
     func addErrorObserver() {
         NotificationCenter.default.addObserver(self,
@@ -47,6 +51,9 @@ class MediaPlayerModel {
 
     @MainActor
     @objc private func handlePlaybackError(notification: Notification) {
+        if let errorObj = notification.userInfo?[AVPlayerItemFailedToPlayToEndTimeErrorKey] as? NSError {
+            analyticsTracker?.trackPlaybackInterrupted(error: errorObj.localizedDescription)
+        }
         guard retryCount < maxRetries else {
                errorMessage = "Playback failed."
                return
@@ -132,6 +139,8 @@ class MediaPlayerModel {
         AVPlayerInstance.play()
         self.AVPlayerInstance.rate = speed
         isPlaying = true
+        analyticsTracker?.trackPlaybackResumed()
+
         addPlaybackIntervalObserver()
     }
 
@@ -139,26 +148,63 @@ class MediaPlayerModel {
     func pause() {
         AVPlayerInstance.pause()
         isPlaying = false
+        analyticsTracker?.trackPlaybackPaused()
         if let token = intervalObservation {
             AVPlayerInstance.removeTimeObserver(token)
             intervalObservation = nil
         }
     }
 
+    func seek() {
+        let oldPosition = currentTimeInSeconds()
+        analyticsTracker?.trackPlaybackSeekStarted(from: oldPosition, to: localSliderPosition)
+        AVPlayerInstance.seek(
+            to: CMTime(
+                seconds: localSliderPosition,
+                preferredTimescale: 600
+            )
+        ) {[weak self] _ in
+            guard let self = self else { return }
+
+            analyticsTracker?
+                .trackPlaybackSeekCompleted(
+                    from: oldPosition,
+                    to: localSliderPosition
+                )
+        }
+
+    }
+
     func seekForward(seconds: Double = 15) {
+        let oldPosition = currentTimeInSeconds()
         let currentTime = AVPlayerInstance.currentTime()
         let seekTime = CMTimeMakeWithSeconds(seconds, preferredTimescale: currentTime.timescale)
         let newPosition = CMTimeAdd(currentTime, seekTime)
-        AVPlayerInstance.seek(to: newPosition) {_ in
+        let newPosSeconds = CMTimeGetSeconds(newPosition)
+        analyticsTracker?.trackPlaybackSeekStarted(from: oldPosition, to: newPosSeconds)
+
+        AVPlayerInstance.seek(to: newPosition) { [weak self] _ in
+            guard let self = self else { return }
+            analyticsTracker?
+                .trackPlaybackSeekCompleted(
+                    from: oldPosition,
+                    to: newPosSeconds
+                )
             self.updateNowPlayingInfo()
         }
     }
 
     func seekBackward(seconds: Double = 15) {
+        let oldPosition = currentTimeInSeconds()
         let currentTime = AVPlayerInstance.currentTime()
         let seekTime = CMTimeMakeWithSeconds(seconds, preferredTimescale: currentTime.timescale)
         let newPosition = CMTimeSubtract(currentTime, seekTime)
-        AVPlayerInstance.seek(to: newPosition) {_ in
+        let newPosSeconds = CMTimeGetSeconds(newPosition)
+        analyticsTracker?.trackPlaybackSeekStarted(from: oldPosition, to: newPosSeconds)
+
+        AVPlayerInstance.seek(to: newPosition) { [weak self] _ in
+            guard let self = self else { return }
+            analyticsTracker?.trackPlaybackSeekCompleted(from: oldPosition, to: newPosSeconds)
             self.updateNowPlayingInfo()
         }
     }
@@ -186,7 +232,7 @@ class MediaPlayerModel {
             playerItems.forEach { AVPlayerInstance.insert($0!, after: nil )}
             self.mode = playerMode
             speed = 1.0
-
+            self.analyticsTracker?.reset()
           if autoPlay {
               self.play()
           } else {
@@ -241,6 +287,9 @@ class MediaPlayerModel {
                 guard let newItem = change.newValue as? AVPlayerItem else { return }
                 Task {
                     let currentItem = await CurrentItem.create(playerItem: newItem)
+                    if self.currentItem?.entityId != currentItem.entityId {
+                        self.analyticsTracker?.trackPlaybackStarted()
+                    }
                     self.currentItem = currentItem
                     if self.currentItem?.liveState == EntityLiveState.live.rawValue {
                         await self.viewHeartbeat.startHeartbeat(for: newItem)
@@ -321,6 +370,7 @@ class CurrentItem {
     var liveState: String?
     var image: String?
     var resourceUrls: [String] = []
+    var recommendationId: String?
 
     /// Empty initializer
     @MainActor
@@ -346,6 +396,7 @@ class CurrentItem {
             let mediaTypeItems = metadata.filter { $0.key as? String == "mediaType" }
             let liveStateItems = metadata.filter { $0.key as? String == "liveState" }
             let resourceUrlsItems = metadata.filter { $0.key as? String == "resourceUrls" }
+            let recommendationIdItems = metadata.filter { $0.key as? String == "recommendationId" }
 
             if let title = try await titleItems.first?.load(.value) as? String { currentItem.title = title }
             if let description = try await descriptionItems.first?.load(.value) as? String { currentItem.description = description }
@@ -357,6 +408,11 @@ class CurrentItem {
             if let entityType = try await entityTypeItems.first?.load(.value) { currentItem.entityType =  EntityType(rawValue: entityType as! String) }
             if let liveState = try await liveStateItems.first?.load(.stringValue) { currentItem.liveState = liveState }
 
+            if let recommendationId = try await recommendationIdItems.first?.load(
+                .stringValue
+            ) {
+                currentItem.recommendationId = recommendationId
+            }
             currentItem.mediaType = playerItem.tracks.first?.assetTrack?.mediaType ?? .video
 
             if let mediaType = try await mediaTypeItems.first?.load(.value) { currentItem.mediaType =  AVMediaType(rawValue: mediaType as! String) }

@@ -20,7 +20,7 @@ struct Course: Searchable, Playable {
     var requiredEntitlements: [String?]?
 
     /// Initializer for a full Course with Chapters and Lessons.
-    init(from entity: CourseEntity, recentlyPlayedLessons: [RecentlyPlayedChild?]? = []) {
+    init(from entity: CourseEntity, recentlyPlayedLessons: [RecentlyPlayedChild?]? = [], recommendationId: String? = nil) {
         self.visibility = entity.visibility
         self.id = entity.id
         self.title = entity.title
@@ -32,6 +32,7 @@ struct Course: Searchable, Playable {
         self.order = entity.order
         self.children = entity.children
         self.recentlyPlayedLessons = recentlyPlayedLessons
+        self.recommendationId = recommendationId
     }
 
     /// Initializer for showing shallow representations of a course in Search and Learn UI.
@@ -87,7 +88,10 @@ struct Course: Searchable, Playable {
                 if let matchedChild = recentlyPlayedLessons?.first(where: { $0?.entityId == child.id }) {
                     playbackPercentage = matchedChild?.playbackPercentage ?? 0
                 }
-                let _lesson = CourseLesson(from: child, playbackPercentage: playbackPercentage)
+                let _lesson = CourseLesson(
+                    from: child,
+                    playbackPercentage: playbackPercentage,
+                    recommendationId: recommendationId)
                 lessons.append(_lesson)
             case .courseChapter:
                 CourseChapter(child).lessons.forEach { lesson in
@@ -146,10 +150,10 @@ struct Course: Searchable, Playable {
             }
 
             if let progress = await GrowthDayAPI.query(request: .getRecentlyPlayed(entityId: id)) {
-                let instance = Course(from: entity, recentlyPlayedLessons: progress.items.first?.children)
+                let instance = Course(from: entity, recentlyPlayedLessons: progress.items.first?.children, recommendationId: recommendationId)
                 player.add(instance.AVPlayerItems)
             } else {
-                let instance = Course(from: entity)
+                let instance = Course(from: entity, recommendationId: recommendationId)
                 player.add(instance.AVPlayerItems)
             }
         }
