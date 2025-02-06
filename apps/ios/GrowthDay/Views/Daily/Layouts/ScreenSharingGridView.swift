@@ -107,7 +107,7 @@ struct ScreenSharingGridView: View {
             ZStack(alignment: .bottomTrailing) {
                 if let screenSharingParticipant = model.screenSharingParticipant {
                     ParticipantView(participant: screenSharingParticipant, isScreen: true)
-                        .aspectRatio(contentMode: .fill)
+                        .aspectRatio(16/9, contentMode: .fit)
                         .frame(maxWidth: geometry.size.width, maxHeight: geometry.size.height)
                         .clipped()
                     Button(action: {
