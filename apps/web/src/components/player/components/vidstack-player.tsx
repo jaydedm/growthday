@@ -336,9 +336,6 @@ export function VidstackPlayer({
    * as when a user navigates away from the page.
    */
   const handleAbort = (event: MediaAbortEvent) => {
-    if (entityId) {
-      sendPlaybackMetrics('Video Playback Interrupted', analyticsPayload);
-    }
     if (props.onAbort) {
       props.onAbort(event);
     }
