@@ -5,6 +5,7 @@ import Amplify
 class Streaks {
     var streaks: [DashboardStreak] = []
     var activeCount: Int = 0
+    var isStreakOptimisticallyUpdated: Bool = false
     var weeklyStreakStatus: [DailyStreakStatus] = []
     let dateFormatter = DateFormatter()
 
@@ -38,6 +39,7 @@ class Streaks {
 
                 if isRecentlyActive && activeStreak.count > activeCount {
                     activeCount = activeStreak.count
+                    isStreakOptimisticallyUpdated = false
                 }
             }
         }
@@ -74,6 +76,7 @@ class Streaks {
     @MainActor
     func addOptimisticStreak() {
         activeCount += 1
+        isStreakOptimisticallyUpdated = true
         let calendar = Calendar.current
         let today = Date()
         var startDateString = calendar.startOfDay(for: today).formatted(as: "yyyy-MM-dd")
@@ -81,6 +84,7 @@ class Streaks {
         guard let start = try? Temporal.Date(iso8601String: startDateString) else {
             return
         }
+        
         streaks.append(
             DashboardStreak(
                 startDate: start,

@@ -3,16 +3,17 @@ import SwiftUI
 struct LeaderboardCard: View {
     @State private var leaderboards = Leaderboards()
     @Environment(Streaks.self) private var streaks
+    @State private var monthlyStreakCount: Int = 0
+    
+    private func updateMonthlyStreakCount() {
+        if streaks.isStreakOptimisticallyUpdated {
+            monthlyStreakCount = (leaderboards.ownerLeaderboard?.highestStreakCount ?? 0) + 1
+        } else {
+            monthlyStreakCount = leaderboards.ownerLeaderboard?.highestStreakCount ?? 0
+        }
+    }
 
     var body: some View {
-        var streakCount: Int {
-            if streaks.activeCount > leaderboards.ownerLeaderboard?.highestStreakCount ?? 0 {
-                streaks.activeCount
-            } else {
-                leaderboards.ownerLeaderboard?.highestStreakCount ?? 0
-            }
-        }
-
         NavigationLink(destination: { LeaderboardScreen() }) {
             VStack {
                 HStack {
@@ -31,10 +32,19 @@ struct LeaderboardCard: View {
 
                 HStack {
                     HStack {
-                        Text("\(streakCount)")
+                        Text("\(monthlyStreakCount)")
                             .typography(.heading3)
                             .fontWeight(.bold)
                             .foregroundStyle(.textPrimary)
+                            .onAppear {
+                                updateMonthlyStreakCount()
+                            }
+                            .onChange(of: leaderboards.ownerLeaderboard?.highestStreakCount) {
+                                updateMonthlyStreakCount()
+                            }
+                            .onChange(of: streaks.isStreakOptimisticallyUpdated) {
+                                updateMonthlyStreakCount()
+                            }
 
                         Image(systemName: "flame.fill")
                             .resizable()

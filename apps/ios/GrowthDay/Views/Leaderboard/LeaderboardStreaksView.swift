@@ -6,6 +6,7 @@ struct LeaderboardStreaksView: View {
     @Environment(Streaks.self) private var streaks
     @Environment(Leaderboards.self) private var leaderboards
     @State var incentiveBrazeCard: Braze.ContentCard?
+    @State private var monthlyStreakCount: Int = 0
 
     var body: some View {
         @Bindable var leaderboardsBinding = leaderboards
@@ -45,16 +46,6 @@ struct LeaderboardStreaksView: View {
 
     @ViewBuilder
     private var streakCard: some View {
-        var streakCount: Int {
-            withAnimation {
-                if streaks.activeCount > leaderboards.ownerLeaderboard?.highestStreakCount ?? 0 {
-                    streaks.activeCount
-                } else {
-                    leaderboards.ownerLeaderboard?.highestStreakCount ?? 0
-                }
-            }
-        }
-
         VStack {
             HStack {
                 Text("Highest Streak this Month")
@@ -65,10 +56,19 @@ struct LeaderboardStreaksView: View {
                 Spacer()
 
                 HStack {
-                    Text("\(streakCount)")
+                    Text("\(monthlyStreakCount)")
                         .typography(.heading3)
                         .fontWeight(.bold)
                         .foregroundStyle(.textPrimary)
+                        .onAppear {
+                            updateMonthlyStreakCount()
+                        }
+                        .onChange(of: leaderboards.ownerLeaderboard?.highestStreakCount) {
+                            updateMonthlyStreakCount()
+                        }
+                        .onChange(of: streaks.isStreakOptimisticallyUpdated) {
+                            updateMonthlyStreakCount()
+                        }
 
                     Image(systemName: "flame.fill")
                         .resizable()
@@ -137,6 +137,14 @@ struct LeaderboardStreaksView: View {
     private func loadBrazeCards() {
         if let streakCards = BrazeService.cards(for: .streaks) {
             incentiveBrazeCard = streakCards.first
+        }
+    }
+    
+    private func updateMonthlyStreakCount() {
+        if streaks.isStreakOptimisticallyUpdated {
+            monthlyStreakCount = (leaderboards.ownerLeaderboard?.highestStreakCount ?? 0) + 1
+        } else {
+            monthlyStreakCount = leaderboards.ownerLeaderboard?.highestStreakCount ?? 0
         }
     }
 }

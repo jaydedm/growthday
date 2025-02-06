@@ -13,6 +13,7 @@ struct DashboardStreakCard: View {
                         Text("\(streaks.activeCount)")
                             .typography(.heading5)
                             .foregroundColor(.textPrimary)
+                        
                         Image(systemName: "flame.fill")
                             .resizable()
                             .frame(width: 16, height: 20)
