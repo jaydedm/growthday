@@ -108,8 +108,12 @@ class Streaks {
                 let lastActiveDateString = streak.lastActiveDate.iso8601FormattedString(format: .short)
                 if let lastActiveDate = dateFormatter.date(from: lastActiveDateString) {
                     let timeBetweenDays = calendar.dateComponents([.day], from: startDate, to: lastActiveDate).day ?? 0
-                    for index in 0...timeBetweenDays {
-                        activeDays.insert(calendar.date(byAdding: .day, value: index, to: startDate)!)
+                    if timeBetweenDays >= 0 {
+                        for index in 0...timeBetweenDays {
+                            if let activeDay = calendar.date(byAdding: .day, value: index, to: startDate) {
+                                activeDays.insert(activeDay)
+                            }
+                        }
                     }
                 }
             }
