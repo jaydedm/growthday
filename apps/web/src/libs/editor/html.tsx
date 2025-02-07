@@ -11,6 +11,7 @@ import parse, {
 import Button from '@mui/material/Button';
 import Link from '@mui/material/Link';
 import type { Element } from 'domhandler';
+import { datadogRum } from '@datadog/browser-rum';
 
 /**
  * Import the `getEditorStyles` function from the 'mui-tiptap/styles' package.
@@ -18,6 +19,12 @@ import type { Element } from 'domhandler';
  * defined in the `tsconfig.json` paths configuration.
  */
 import { getEditorStyles } from 'mui-tiptap-styles';
+
+const allowedHtmlTags = ['h1', 'h2', 'h3', 'p', 'strong', 'em', 'u', 'ol', 'li', 'ul', 'a', 'hr', 'br', 'button'];
+
+function isValidTag(tagName: string) {
+  return allowedHtmlTags.includes(tagName)
+}
 
 const options: HTMLReactParserOptions = {
   replace: (domNode) => {
@@ -42,7 +49,11 @@ const options: HTMLReactParserOptions = {
           </Typography>
         );
       default:
-        return;
+        if (!isValidTag(name)) {
+          const error = new Error('Rejected invalid html tag');
+          datadogRum.addError(error)
+          return <></>;
+        }
     }
   }
 };
