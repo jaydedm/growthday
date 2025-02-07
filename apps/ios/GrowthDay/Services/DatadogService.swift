@@ -3,6 +3,7 @@ import DatadogRUM
 import DatadogCrashReporting
 import Statsig
 import OSLog
+import AWSAPIPlugin
 
 struct DatadogService {
     static let logger = Logger(subsystem: "DataDog", category: "Observability")
@@ -11,6 +12,7 @@ struct DatadogService {
         logger.info("DataDogService configuration started")
         let appId = StatsigService.store(for: .datadogApplicationId, defaultValue: "")
         let clientToken = StatsigService.store(for: .datadogClientToken, defaultValue: "")
+        let sessionSampleRate = StatsigService.store(for: .rumSessionSampleRate, defaultValue: "")
         let appEnvironment = AppEnvironment.load()
 
         Datadog.initialize(
@@ -26,8 +28,16 @@ struct DatadogService {
         RUM.enable(
             with: RUM.Configuration(
                 applicationID: appId,
+                sessionSampleRate: Float(sessionSampleRate) ?? 100,
+                uiKitViewsPredicate: DefaultUIKitRUMViewsPredicate(),
                 uiKitActionsPredicate: DefaultUIKitRUMActionsPredicate(),
                 urlSessionTracking: RUM.Configuration.URLSessionTracking()
+            )
+        )
+        
+        URLSessionInstrumentation.enable(
+            with: .init(
+                delegateClass: AWSAPIPlugin.self
             )
         )
 

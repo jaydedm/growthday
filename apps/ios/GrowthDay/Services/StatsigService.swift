@@ -46,4 +46,5 @@ enum ParameterStoreKey: String {
     case revenueCatApiKey
     case enforceMediaEntitlementsAt
     case minimumAppVersionIOS
+    case rumSessionSampleRate
 }
