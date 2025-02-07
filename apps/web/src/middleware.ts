@@ -12,7 +12,9 @@ import {
   MEETUPS_SIGNUP_ROUTE,
   PROFILE_COMPLETE_ROUTE,
   PUBLIC_ROUTES,
-  SIGNED_IN_ROUTES
+  SIGNED_IN_ROUTES,
+  DAILYFIRE_ROUTE,
+  DAILYFIRE_SIGNUP_ROUTE
 } from '@/routes';
 import { User } from '@/types';
 import { NextURL } from 'next/dist/server/web/next-url';
@@ -73,6 +75,16 @@ function handleUnauthenticatedUser(request: NextRequest) {
     // /learn/events/[slug] => /signup/events/[slug]
     const url = new NextURL(request.nextUrl.origin);
     url.pathname = pathname.replace('/learn/', '/signup/');
+    const referralId = request.nextUrl.searchParams.get('via');
+    if (referralId) {
+      url.searchParams.set('via', referralId);
+    }
+    return NextResponse.redirect(url);
+  }
+
+  if (isRouteMatch(pathname, [DAILYFIRE_ROUTE])) {
+    // /dailyfire => /campaign/daily-fire
+    const url = new NextURL(DAILYFIRE_SIGNUP_ROUTE, request.nextUrl.origin);
     const referralId = request.nextUrl.searchParams.get('via');
     if (referralId) {
       url.searchParams.set('via', referralId);
@@ -145,6 +157,13 @@ function handleAuthenticatedUser(request: NextRequest, user: User) {
     if (shouldRedirectFromProfileComplete) {
       return handleRedirectToCallbackUrl(request);
     }
+  }
+
+  if (isRouteMatch(pathname, [DAILYFIRE_ROUTE])) {
+    // /dailyfire => /?autoplay=dailyfire
+    const url = new NextURL(request.nextUrl.origin);
+    url.searchParams.set('autoplay', 'dailyfire');
+    return NextResponse.redirect(url);
   }
 
   return handleI18nResponse(request);

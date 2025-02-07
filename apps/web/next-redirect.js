@@ -207,13 +207,8 @@ const profileRedirects = [
 // Reference: https://docs.google.com/document/d/1dxg5_hU4obLR9cGULxcgjNDy418IPCjguz9zcVX24IY/edit?tab=t.0
 const shareRedirects = [
   {
-    source: '/dailyfire',
-    destination: `/campaign/daily-fire`,
-    permanent: false
-  },
-  {
     source: '/featured',
-    destination: '/',
+    destination: '/?autoplay=featured-video',
     permanent: false
   }
 ];

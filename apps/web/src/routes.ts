@@ -14,8 +14,10 @@ export const AUTH_ROUTES = [
 // Path with dedicated sign up pages
 export const MEETUPS_ROUTE = '/meetups/[slug]';
 export const EVENTS_ROUTE = '/learn/events/[slug]';
+export const DAILYFIRE_ROUTE = '/dailyfire';
 export const MEETUPS_SIGNUP_ROUTE = '/signup/meetups/[slug]';
 export const EVENTS_SIGNUP_ROUTE = '/signup/events/[slug]';
+export const DAILYFIRE_SIGNUP_ROUTE = '/campaign/daily-fire';
 
 export const REFERRAL_ROUTE = '/referral/[slug]';
 

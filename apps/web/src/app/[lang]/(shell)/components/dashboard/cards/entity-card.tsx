@@ -14,7 +14,8 @@ import Typography from '@mui/material/Typography';
 import { useThrottleCallback } from '@react-hook/throttle';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { MediaEvent, MediaTimeUpdateEventDetail } from '@vidstack/react';
-import { useCallback } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { useCallback, useMemo } from 'react';
 import { useIntersectionObserver } from 'usehooks-ts';
 import { DashboardEntityWrapper } from './entity-wrapper';
 import { DashboardCardProps } from './types';
@@ -32,6 +33,7 @@ export function EntityCard({
   isComplete,
   onComplete
 }: DashboardCardProps) {
+  const searchParams = useSearchParams();
   const graphqlClient = useGraphqlClient();
   const entityId = card.entityId ?? '';
   const throttledCompleteCallback = useThrottleCallback(
@@ -115,6 +117,19 @@ export function EntityCard({
     }
   }, [entity?.entityType]);
 
+  const autoPlayParam = searchParams.get('autoplay');
+
+  const autoPlay = useMemo(() => {
+    switch (entity?.entityType) {
+      case EntityType.DAILYFIRE:
+        return autoPlayParam === 'dailyfire';
+      case EntityType.FEATURED_VIDEO:
+        return autoPlayParam === 'featured-video';
+      default:
+        return undefined;
+    }
+  }, [entity?.entityType, autoPlayParam]);
+
   return (
     <div id={deepLinkId()} ref={ref}>
       {!isIntersecting || isLoading ? (
@@ -123,6 +138,7 @@ export function EntityCard({
         entity && (
           <DashboardEntityWrapper entity={entity}>
             <EntityPlayback
+              autoPlay={autoPlay}
               entity={entity}
               onTimeUpdate={onTimeUpdate as any}
             />
