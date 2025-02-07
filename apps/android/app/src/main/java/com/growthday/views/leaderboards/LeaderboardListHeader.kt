@@ -23,6 +23,7 @@ import com.growthday.styles.typography
 @Composable
 fun LeaderboardListHeader(
     leaderboardType: LeaderboardType,
+    showMonthHeader: Boolean = true
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
@@ -54,10 +55,12 @@ fun LeaderboardListHeader(
                 )
             }
 
-            if (leaderboardType.isMonthSelectable) {
-                LeaderboardMonthPicker()
-            } else {
-                Text(stringResource(R.string.this_month))
+            if (showMonthHeader) {
+                if (leaderboardType.isMonthSelectable) {
+                    LeaderboardMonthPicker()
+                } else {
+                    Text(stringResource(R.string.this_month))
+                }
             }
         }
         HorizontalDivider()

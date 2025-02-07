@@ -20,7 +20,7 @@ import com.growthday.styles.typography
 fun LeaderboardListItem(
     rank: Int,
     name: String,
-    score: Int,
+    score: Int? = null,
     backgroundColor: Color
 ) {
     Column(
@@ -52,10 +52,12 @@ fun LeaderboardListItem(
                     style = typography(TextVariant.Body),
                 )
             }
-            Text(
-                text = score.toString(),
-                style = typography(TextVariant.Body),
-            )
+            score?.let {
+                Text(
+                    text = score.toString(),
+                    style = typography(TextVariant.Body),
+                )
+            }
         }
     }
 }

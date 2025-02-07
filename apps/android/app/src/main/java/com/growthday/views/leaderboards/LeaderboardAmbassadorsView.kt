@@ -150,7 +150,8 @@ fun LeaderboardAmbassadorsView(
             item {
                 Spacer(modifier = Modifier.padding(vertical = 12.dp))
                 LeaderboardListHeader(
-                    leaderboardType = LeaderboardType.AMBASSADORS
+                    leaderboardType = LeaderboardType.AMBASSADORS,
+                    showMonthHeader = false
                 )
             }
 
@@ -161,12 +162,11 @@ fun LeaderboardAmbassadorsView(
                     fetchMoreItems = {
                         viewModel.loadMoreCoinsLeaderboards()
                     }
-                ) { rank, leaderboard, score, backgroundColor ->
+                ) { rank, leaderboard, _, backgroundColor ->
                     LeaderboardListItem(
                         rank = rank,
                         name = leaderboard.profile!!.displayName,
-                        score = score,
-                        backgroundColor = backgroundColor
+                        backgroundColor = backgroundColor,
                     )
                 }
             }
