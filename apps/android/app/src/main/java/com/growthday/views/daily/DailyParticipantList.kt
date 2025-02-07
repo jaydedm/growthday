@@ -1,6 +1,7 @@
 package com.growthday.views.daily
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,8 +18,11 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Fullscreen
+import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,13 +36,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import co.daily.model.MediaStreamTrack
 import co.daily.view.VideoView
 import com.growthday.R
@@ -75,26 +80,104 @@ fun ScreenSharingLayout(
 ) {
     val sharingHeightLimit = if (otherParticipants.size > 2) 2.50 else 2.0
     val participantHeightLimit = if (otherParticipants.size > 2) 4.0 else 3.0
+    val isExpanded = remember { mutableStateOf(false) }
 
-    Column(
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxSize()
+    if (isExpanded.value) {
+        FullScreenVideoOverlay(
+            sharingParticipant = sharingParticipant,
+            onMinimize = { isExpanded.value = false }
+        )
+    } else {
+        Column(
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxSize()
+        ) {
+            Box(
+                modifier = Modifier
+                    .padding(horizontal = 8.dp)
+                    .fillMaxWidth()
+                    .height(getParticipantItemHeight(sharingHeightLimit))
+                    .clip(RoundedCornerShape(16.dp))
+            ) {
+                ParticipantScreenItem(
+                    participant = sharingParticipant,
+                    modifier = Modifier.fillMaxSize()
+                )
+                Box(
+                    modifier = Modifier
+                        .padding(8.dp)
+                        .size(30.dp)
+                        .background(Color.Black.copy(alpha = 0.1f), shape = CircleShape)
+                        .align(Alignment.TopEnd)
+                        .clickable {
+                            isExpanded.value = true
+                        },
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Fullscreen,
+                        contentDescription = "expand button",
+                        tint = Color.White,
+                        modifier = Modifier
+                            .size(24.dp)
+                            .align(Alignment.Center)
+                    )
+                }
+            }
+            GridParticipantsView(
+                participants = otherParticipants,
+                rowsLimit = participantHeightLimit
+            )
+        }
+    }
+}
 
+@Composable
+fun FullScreenVideoOverlay(
+    sharingParticipant: ParticipantDetails,
+    onMinimize: () -> Unit,
+) {
+    val configuration = LocalConfiguration.current
+    val screenWidth = configuration.screenWidthDp.dp
+    val screenHeight = configuration.screenHeightDp.dp
+
+    Dialog(
+        onDismissRequest = onMinimize,
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false
+        )
     ) {
-        ParticipantScreenItem(
-            participant = sharingParticipant,
+        Box(
             modifier = Modifier
-                .padding(horizontal = 8.dp)
-                .fillMaxWidth()
-                .height(getParticipantItemHeight(sharingHeightLimit))
-                .clip(RoundedCornerShape(16.dp))
-        )
+                .fillMaxSize()
+                .background(Color.Black, RoundedCornerShape(16.dp))
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(width = screenHeight, height = screenWidth)
+                    .align(Alignment.Center)
+                    .clip(RoundedCornerShape(16.dp))
+            ) {
+                ParticipantScreenItem(
+                    participant = sharingParticipant,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
 
-        GridParticipantsView(
-            participants = otherParticipants,
-            rowsLimit = participantHeightLimit
-        )
+            IconButton(
+                onClick = onMinimize,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.FullscreenExit,
+                    contentDescription = "minimize button",
+                    tint = Color.White
+                )
+            }
+        }
     }
 }
 
