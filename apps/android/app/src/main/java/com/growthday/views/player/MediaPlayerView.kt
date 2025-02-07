@@ -74,6 +74,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -647,16 +649,34 @@ private fun VideoPlayer() {
     val isTextLesson = currentMediaItem?.isTextLesson()
     val isAudioOnly = currentMediaItem?.isAudioOnly()
     if (isTextLesson == true || isCasting || isAudioOnly == true) {
-        SubcomposeAsyncImage(
-            model = currentMediaItem?.mediaMetadata?.artworkUri,
-            error = { /* TODO */ },
-            success = {
-                SubcomposeAsyncImageContent(
-                    modifier = Modifier.fillMaxWidth()
+        if (currentMediaItem?.mediaMetadata?.artworkUri.toString().isNotEmpty()) {
+            SubcomposeAsyncImage(
+                model = currentMediaItem?.mediaMetadata?.artworkUri,
+                error = { /* TODO */ },
+                success = {
+                    SubcomposeAsyncImageContent(
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                },
+                contentDescription = currentMediaItem?.mediaMetadata?.title.toString()
+            )
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(180.dp)
+                    .background(Color.Black),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = currentMediaItem?.mediaMetadata?.title.toString(),
+                    color = Color.White,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
                 )
-            },
-            contentDescription = currentMediaItem?.mediaMetadata?.title.toString()
-        )
+            }
+        }
     } else {
         Box(
             modifier = if (currentOrientation == Configuration.ORIENTATION_LANDSCAPE) {

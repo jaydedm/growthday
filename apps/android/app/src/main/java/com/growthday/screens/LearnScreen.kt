@@ -444,10 +444,22 @@ private fun RecommendedShelf(items: List<Recommendation>) {
         horizontalArrangement = Arrangement.spacedBy(15.dp)
     ) {
         itemsIndexed(items) { index, recommendation ->
-            recommendation.item.getImageUrl()?.let { imageUrl ->
-                LaunchedEffect(Unit) {
+            LaunchedEffect(Unit) {
+                AnalyticsService.track(
+                    ElementVisible(
+                        elementId = recommendation.item.id,
+                        type = ElementType.CARD,
+                        index = index,
+                        parentId = "recommendations-entity-carousel",
+                        name = recommendation.item.title,
+                        interactionSessionId = recommendation.recommendationId
+                    )
+                )
+            }
+            EntityCard(
+                handleClick = {
                     AnalyticsService.track(
-                        ElementVisible(
+                        Click(
                             elementId = recommendation.item.id,
                             type = ElementType.CARD,
                             index = index,
@@ -456,32 +468,19 @@ private fun RecommendedShelf(items: List<Recommendation>) {
                             interactionSessionId = recommendation.recommendationId
                         )
                     )
-                }
-                EntityCard(
-                    handleClick = {
-                        AnalyticsService.track(
-                            Click(
-                                elementId = recommendation.item.id,
-                                type = ElementType.CARD,
-                                index = index,
-                                parentId = "recommendations-entity-carousel",
-                                name = recommendation.item.title,
-                                interactionSessionId = recommendation.recommendationId
-                            )
-                        )
-                        recommendation.item.act(
-                            ActionContext(
-                                appContext = context,
-                                playerModel = playerModel,
-                                paywallProvider = paywallProvider
-                            ),
-                            recommendation.recommendationId
-                        )
-                    },
-                    imageUrl = imageUrl,
-                    contentDescription = recommendation.item.description
-                )
-            }
+                    recommendation.item.act(
+                        ActionContext(
+                            appContext = context,
+                            playerModel = playerModel,
+                            paywallProvider = paywallProvider
+                        ),
+                        recommendation.recommendationId
+                    )
+                },
+                imageUrl = recommendation.item.getImageUrl(),
+                contentDescription = recommendation.item.description,
+                title = recommendation.item.title
+            )
         }
     }
 }
@@ -568,21 +567,20 @@ private fun EntityShelf(hits: List<SearchHit>) {
     ) {
         items(count = hits.size) {
             val entity = hits[it]._source
-            entity?.getImageUrl()?.let { imageUrl ->
-                EntityCard(
-                    handleClick = {
-                        entity.act(
-                            ActionContext(
-                                appContext = context,
-                                playerModel = playerModel,
-                                paywallProvider = paywallProvider
-                            )
+            EntityCard(
+                handleClick = {
+                    entity?.act(
+                        ActionContext(
+                            appContext = context,
+                            playerModel = playerModel,
+                            paywallProvider = paywallProvider
                         )
-                    },
-                    imageUrl = imageUrl,
-                    contentDescription = entity.description
-                )
-            }
+                    )
+                },
+                imageUrl = entity?.getImageUrl(),
+                contentDescription = entity?.description.orEmpty(),
+                title = entity?.title
+            )
         }
     }
 }

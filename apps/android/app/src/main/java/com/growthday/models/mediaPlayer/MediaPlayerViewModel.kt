@@ -155,6 +155,10 @@ abstract class MediaPlayerViewModel(
                         recentlyPlayedRepository.createDailyFireRecentlyPlayed(entity)
                     }
 
+                    EntityType.GROWTH_REC -> {
+                        recentlyPlayedRepository.createGrowthRecVideoRecentlyPlayed(entity)
+                    }
+
                     else -> null
                 }
             }

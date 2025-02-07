@@ -43,6 +43,7 @@ suspend fun Entity.act(
     context: ActionContext,
     fetchAdditionalFields: Boolean = true,
     recommendationId: String? = null,
+    checkEntitlement: Boolean = true,
 ) {
     fun proceed() {
         CoroutineScope(Dispatchers.Main).launch {
@@ -60,20 +61,24 @@ suspend fun Entity.act(
         )
     )
 
-    requiredEntitlements?.let {
-        // Handle ultra paywall
-        if (
-            requiredEntitlements.contains("06_ULTRA") &&
-            !RevenueCatService.hasValidEntitlement(
-                listOf(
-                    Entitlement.ULTRA
+    if (checkEntitlement) {
+        requiredEntitlements?.let {
+            // Handle ultra paywall
+            if (
+                requiredEntitlements.contains("06_ULTRA") &&
+                !RevenueCatService.hasValidEntitlement(
+                    listOf(
+                        Entitlement.ULTRA
+                    )
                 )
-            )
-        ) {
-            context.paywallProvider.showUltraPaywall()
-        } else {
-            proceed()
+            ) {
+                context.paywallProvider.showUltraPaywall()
+            } else {
+                proceed()
+            }
         }
+    } else {
+        proceed()
     }
 }
 
@@ -143,7 +148,7 @@ suspend fun Entity.getMediaItems(recommendationId: String?): List<MediaItem> {
             }
         }
 
-        EntityType.COURSE_LESSON, EntityType.REPLAY, EntityType.DAILYFIRE, EntityType.FEATURED_VIDEO -> {
+        EntityType.COURSE_LESSON, EntityType.REPLAY, EntityType.DAILYFIRE, EntityType.FEATURED_VIDEO, EntityType.GROWTH_REC -> {
             val assets = fetchAssets()
 
             val textLessons = if (assets.isEmpty() && entityType == EntityType.COURSE_LESSON) {
@@ -163,11 +168,7 @@ suspend fun Entity.getMediaItems(recommendationId: String?): List<MediaItem> {
 
             val audioAssets = assets.filter { it.assetType == AssetType.AUDIO_URL }
 
-            val preferredAssets = if (videoAssets.isNotEmpty()) {
-                videoAssets
-            } else {
-                audioAssets
-            }
+            val preferredAssets = videoAssets.ifEmpty { audioAssets }
 
             return preferredAssets.takeIf { it.isNotEmpty() }
                 ?.mapNotNull { prepareMediaItem(it, recommendationId) }
@@ -232,7 +233,7 @@ suspend fun Entity.prepareMediaItem(asset: Asset, recommendationId: String?): Me
         .setArtist(" ") // TODO: Implement custom lockscreen media player notification, for now just hiding this so it doesn't show 'Unknown'
         .setTrackNumber(order ?: 0)
         .setExtras(customMetadata)
-        .setArtworkUri(Uri.parse(images?.firstOrNull()?.url ?: ""))
+        .setArtworkUri(Uri.parse(images?.firstOrNull()?.url.orEmpty()))
         .setDescription(description)
         .build()
 
@@ -321,6 +322,17 @@ private suspend fun Entity.prepareContent(
                 getMediaItems(recommendationId)
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing MediaItems for Replay: ${e.message}")
+                context.playerModel?.setError()
+                emptyList()
+            }
+        }
+
+        EntityType.GROWTH_REC -> {
+            try {
+                context.playerModel?.recordRecentlyPlayed(this)
+                getMediaItems(recommendationId)
+            } catch (e: Exception) {
+                Log.e(TAG, "Error preparing MediaItems for Growth Rec: ${e.message}")
                 context.playerModel?.setError()
                 emptyList()
             }
@@ -461,5 +473,5 @@ data class CustomMetadata(
     val assetType: AssetType,
     val shareUrl: String?,
     val liveState: String?,
-    val resourceUrls: List<String>?
+    val resourceUrls: List<String>?,
 )

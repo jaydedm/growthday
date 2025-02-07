@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
@@ -261,52 +262,53 @@ fun TopPicksShelf(recommendations: List<Recommendation>) {
 
     LazyRow {
         itemsIndexed(recommendations) { index, recommendation ->
-            recommendation.item.getImageUrl()?.let { imageUrl ->
-                Column(modifier = Modifier.padding(end = 14.dp)) {
-                    Row(modifier = Modifier.height(180.dp)) {
-                        LaunchedEffect(Unit) {
+            Column(modifier = Modifier.padding(end = 14.dp)) {
+                Row(modifier = Modifier.height(180.dp)) {
+                    LaunchedEffect(Unit) {
+                        AnalyticsService.track(
+                            ElementVisible(
+                                elementId = recommendation.item.id,
+                                type = ElementType.CARD,
+                                index = index,
+                                parentId = "recommendations-entity-carousel",
+                                name = recommendation.item.title,
+                                interactionSessionId = recommendation.recommendationId
+                            )
+                        )
+                    }
+                    EntityCard(
+                        handleClick = {
                             AnalyticsService.track(
-                                ElementVisible(
+                                Click(
                                     elementId = recommendation.item.id,
                                     type = ElementType.CARD,
                                     index = index,
                                     parentId = "recommendations-entity-carousel",
                                     name = recommendation.item.title,
-                                    interactionSessionId = recommendation.recommendationId
                                 )
                             )
-                        }
-                        EntityCard(
-                            handleClick = {
-                                AnalyticsService.track(
-                                    Click(
-                                        elementId = recommendation.item.id,
-                                        type = ElementType.CARD,
-                                        index = index,
-                                        parentId = "recommendations-entity-carousel",
-                                        name = recommendation.item.title,
-                                    )
-                                )
-                                recommendation.item.act(
-                                    ActionContext(
-                                        appContext = context,
-                                        playerModel = playerModel,
-                                        paywallProvider = paywallProvider
-                                    ),
-                                    recommendationId = recommendation.recommendationId
-                                )
-                            },
-                            imageUrl = imageUrl,
-                            contentDescription = recommendation.item.description
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = recommendation.item.title,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
+                            recommendation.item.act(
+                                ActionContext(
+                                    appContext = context,
+                                    playerModel = playerModel,
+                                    paywallProvider = paywallProvider
+                                ),
+                                recommendationId = recommendation.recommendationId,
+                                checkEntitlement = false
+                            )
+                        },
+                        imageUrl = recommendation.item.getImageUrl(),
+                        contentDescription = recommendation.item.description,
+                        title = recommendation.item.title
                     )
                 }
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = recommendation.item.title,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.width(320.dp)
+                )
             }
         }
     }

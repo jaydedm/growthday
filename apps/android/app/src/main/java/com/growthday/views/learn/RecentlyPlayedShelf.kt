@@ -38,7 +38,7 @@ fun RecentlyPlayedShelf(recentlyPlayed: List<RecentlyPlayed>, modifier: Modifier
                         )
                     },
                     imageUrl = imageUrl,
-                    contentDescription = "" // TODO
+                    contentDescription = "",
                 )
             }
         }
