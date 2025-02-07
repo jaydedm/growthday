@@ -4,13 +4,18 @@ import { DashboardStreakModal } from './dashboard-streak-modal';
 
 export type DashboardStreakProps = {
   date: string;
+  month: string;
   weekDates: string[];
 };
 
-export function DashboardStreak({ date, weekDates }: DashboardStreakProps) {
+export function DashboardStreak({
+  date,
+  month,
+  weekDates
+}: DashboardStreakProps) {
   return (
     <>
-      <DashboardStreakModal date={date} weekDates={weekDates} />
+      <DashboardStreakModal month={month} date={date} weekDates={weekDates} />
       <Paper sx={{ borderRadius: 10, alignSelf: 'flex-end' }}>
         <DashboardStreakDates date={date} weekDates={weekDates} />
       </Paper>

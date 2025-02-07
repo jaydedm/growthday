@@ -100,7 +100,7 @@ export default async function Dashboard({
               </Trans>
             </Typography>
             {isDevToolsEnabled && <DashboardDatepicker date={date} />}
-            <DashboardStreak weekDates={weekDates} date={date} />
+            <DashboardStreak weekDates={weekDates} date={date} month={month} />
           </Stack>
           <Suspense fallback={<DashboardCardsSkeleton />}>
             <DashboardCards date={date} />

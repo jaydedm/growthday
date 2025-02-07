@@ -25,10 +25,12 @@ import { Plural, Trans } from '@lingui/macro';
 import Button from '@mui/material/Button';
 import ChevronRightOutlined from '@mui/icons-material/ChevronRightOutlined';
 import Chip from '@mui/material/Chip';
+
 export function DashboardStreakModal({
   date,
+  month,
   weekDates
-}: DashboardStreakDatesProps) {
+}: DashboardStreakDatesProps & { month: string }) {
   const authStore = useAuthStore();
   const dialogState = usePopupState({ variant: 'dialog' });
   const userId = authStore.useTracked.userId() ?? '';
@@ -37,7 +39,7 @@ export function DashboardStreakModal({
     .subtract(1, 'day')
     .format('YYYY-MM-DD');
 
-  useOnUpdateDashboardStreak(userId, lastStreakDate, (streak) => {
+  useOnUpdateDashboardStreak(userId, lastStreakDate, month, (streak) => {
     if (streak.lastActiveDate === date) {
       dialogState.open();
     }
