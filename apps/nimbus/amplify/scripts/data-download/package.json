@@ -1,0 +1,12 @@
+{
+	"name": "plans-download",
+	"version": "1.0.0",
+	"description": "Script to download and process plans from MongoDB",
+	"main": "index.js",
+	"dependencies": {
+		"mongodb": "^5.0.0",
+		"date-fns": "^2.30.0",
+		"date-fns-tz": "^2.0.0",
+		"json2csv": "6.0.0-alpha.2"
+	}
+}
