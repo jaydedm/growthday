@@ -2,6 +2,12 @@ import { BrazeEventName, BrazeStore } from '../types/types-braze';
 import { fetchProduct, NimbusProduct } from '../client/nimbus-client';
 import { Stripe } from 'stripe';
 
+export const ONE_DAY_IN_SECONDS = 86400;
+
+export function getSubscriptionExpiry(expiry: number | undefined): number {
+  return ((expiry ?? 0) + ONE_DAY_IN_SECONDS) * 1000;
+}
+
 /**
  * Maps `customer` field from various Stripe events to customer ID.
  */

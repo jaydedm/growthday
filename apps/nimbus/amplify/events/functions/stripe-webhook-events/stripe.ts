@@ -30,7 +30,8 @@ import {
   mapInvoiceToProduct,
   mapSubscriptionToProduct,
   toBrazeEventTypeForUpdate,
-  toCustomerId
+  toCustomerId,
+  getSubscriptionExpiry
 } from '../../common/utils/stripe';
 import { stripeClient } from '../../common/client/stripe-client';
 
@@ -167,7 +168,7 @@ async function handleInvoicePaid(
     isManualInvoice
       ? 'lifetime'
       : {
-          endTime: invoice.lines.data[0].period.end * 1000
+          endTime: getSubscriptionExpiry(subscription?.current_period_end)
         }
   );
 

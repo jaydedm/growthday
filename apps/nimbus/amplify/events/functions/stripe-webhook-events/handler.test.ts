@@ -11,6 +11,7 @@ import {
   STRIPE_MASTERY
 } from '../../common/test/test-products';
 import { plusOneDay } from '../../common/test/test-time-utils';
+import { ONE_DAY_IN_SECONDS } from '../../common/utils/stripe';
 
 jest.mock('axios');
 
@@ -151,7 +152,7 @@ describe('handler', () => {
 
     // Check the user was granted entitlement in RC
     expect(grantEntitlement).toHaveBeenCalledWith(USER_UUID, '01_MASTERY', {
-      endTime: 1740346739000
+      endTime: 1740433139000
     });
 
     // Check the customer attributes are updated in RC

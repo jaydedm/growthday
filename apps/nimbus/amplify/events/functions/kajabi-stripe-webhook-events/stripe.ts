@@ -24,7 +24,8 @@ import { UserProfile } from '../../common/types/types-cognito';
 import {
   toBrazeEventTypeForPurchase,
   mapInvoiceToProduct,
-  mapSubscriptionToProduct
+  mapSubscriptionToProduct,
+  getSubscriptionExpiry
 } from '../../common/utils/stripe';
 import { createCognitoUser } from '../../common/utils/cognito';
 import { createUserExternalIdentifier } from '../../common/mutations/create-user-external-identifier';
@@ -174,8 +175,8 @@ async function handlePaidInvoice(
   await grantRevenueCatEntitlement(
     entitlement,
     isManualInvoice,
-    invoice,
-    userProfile
+    userProfile,
+    subscription
   );
 
   return generateEvents(
@@ -237,8 +238,8 @@ async function createTransactionRecord(
 async function grantRevenueCatEntitlement(
   entitlement: string,
   isManualInvoice: boolean,
-  invoice: Stripe.Invoice,
-  userProfile: UserProfile
+  userProfile: UserProfile,
+  subscription: Stripe.Subscription | null
 ) {
   await grantEntitlement(
     userProfile.uuid,
@@ -246,7 +247,7 @@ async function grantRevenueCatEntitlement(
     isManualInvoice
       ? 'lifetime'
       : {
-          endTime: invoice.lines.data[0].period.end * 1000
+          endTime: getSubscriptionExpiry(subscription?.current_period_end)
         }
   );
   await updateCustomerAttributes(userProfile);
