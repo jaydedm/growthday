@@ -156,7 +156,8 @@ export function VidstackPlayer({
     entityRequiresUltra,
     entityRequiresCHPC,
     missingEntitlements,
-    userEntitlements
+    userEntitlements,
+    isLoading
   } = useUpsellOffering({
     requiredEntitlements,
     entityId: parentEntityId || entityId
@@ -446,6 +447,7 @@ export function VidstackPlayer({
 
   useEffect(() => {
     if (
+      !isLoading &&
       !isEntitled &&
       (requiredEntitlements?.includes(Entitlement.ULTRA) ||
         requiredEntitlements?.some((entitlement) =>
@@ -454,7 +456,7 @@ export function VidstackPlayer({
     ) {
       setIsBricked(true);
     }
-  }, [isEntitled, requiredEntitlements]);
+  }, [isEntitled, requiredEntitlements, isLoading]);
 
   useEffect(handleUnmount, [stopHeartbeat]);
 
