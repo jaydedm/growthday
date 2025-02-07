@@ -312,7 +312,6 @@
     "dashboard-streak-title": "Sua sequência diária de crescimento",
     "journalTitle": "Preencha o aviso de mentalidade de hoje",
     "lifescoreSubheader": "Capture a gratidão e avalie seus hábitos",
-    "lifescoreTitle": "Marque seu dia",
     "likeCount": "{LIKES_COUNT, plural, one {# Gostar} other {# Curtidas}}",
     "recommendedTab": "Recomendado para você",
     "show-more-comments": "Mostrar mais comentários",
@@ -779,9 +778,9 @@
       "message": "<0>Para receber moedas no GrowthDay, basta preencher entradas de diário, desafios e cursos. Você também recebe uma moeda por participar de nossos workshops oficiais.</0> Essas moedas são importantes porque podem desempatar recompensas e presentes do Streak.",
       "since": "Desde <0/>",
       "table": {
+        "currentMonth": "Mês atual",
         "emptyStateSubtitleCurrent": "Comece o mês com força! Conclua as atividades no GrowthDay para começar a ganhar moedas e conseguir seu lugar na tabela de classificação.",
-        "name": "Nome",
-        "thisMonth": "Este mês"
+        "name": "Nome"
       },
       "thisMonth": "Este mês",
       "totalCoins": "Total de moedas"
@@ -791,6 +790,7 @@
       "incentiveDescription": "Ganhe sequências concluindo todas as tarefas em seu painel. A tabela de classificação reinicia todos os meses. Os 10 melhores receberão presentes do GrowthDay. Se houver empates, levaremos em consideração a contagem de moedas para determinar os 10 principais vencedores do incentivo.",
       "incentiveTitle": "O incentivo deste mês.",
       "table": {
+        "currentMonth": "Mês atual",
         "emptyStateAction": "Conclua as tarefas de hoje",
         "emptyStateSubtitleCurrent": "O novo mês acabou de começar! Seja o primeiro a completar suas sequências diárias de crescimento e liderar o caminho!",
         "name": "Nome"

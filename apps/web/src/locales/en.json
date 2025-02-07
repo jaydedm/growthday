@@ -312,7 +312,6 @@
     "dashboard-streak-title": "Your Daily Growth Streak",
     "journalTitle": "Fill out today's mindset prompt",
     "lifescoreSubheader": "Capture gratitude and score your habits",
-    "lifescoreTitle": "Score your day",
     "likeCount": "{LIKES_COUNT, plural, one {# Like} other {# Likes}}",
     "recommendedTab": "Recommended for You",
     "show-more-comments": "Show more comments",
@@ -779,9 +778,9 @@
       "message": "<0>To receive Coins in GrowthDay, just complete journal entries, challenges, and courses. You also receive a coin for attending our official workshops.</0> These coins are important because they can become tie-breakers for Streak rewards and gifts.",
       "since": "Since <0/>",
       "table": {
+        "currentMonth": "Current Month",
         "emptyStateSubtitleCurrent": "Kick off the month strong! Complete activities in GrowthDay to start earning coins and get your spot on the leaderboard.",
-        "name": "Name",
-        "thisMonth": "This Month"
+        "name": "Name"
       },
       "thisMonth": "This Month",
       "totalCoins": "Total Coins"
@@ -791,6 +790,7 @@
       "incentiveDescription": "Earn streaks by completing all the tasks on your dashboard. Leaderboard restarts every month. The top 10 will receive GrowthDay gifts. If there are ties, we will factor in Coin counts to determine the top 10 incentive winners.",
       "incentiveTitle": "This month's incentive.",
       "table": {
+        "currentMonth": "Current Month",
         "emptyStateAction": "Complete Today's Tasks",
         "emptyStateSubtitleCurrent": "The new month has just begun! Be the first to complete your daily growth streaks and lead the way!",
         "name": "Name"

@@ -113,19 +113,19 @@ export function LeaderboardStreakTable({
               <Trans id="leaderboard.streaks.table.name">Name</Trans>
             </TableCell>
             <TableCell width={120} align="right" sx={{ p: 1 }}>
-              {/*<Select*/}
-              {/*  size="small"*/}
-              {/*  margin="none"*/}
-              {/*  value={selectedMonth}*/}
-              {/*  onChange={(event) => setSelectedMonth(event.target.value)}*/}
-              {/*>*/}
-              {/*  <MenuItem value={month}>*/}
-              {/*    <Trans id="leaderboard.streaks.table.currentMonth">*/}
-              {/*      Current Month*/}
-              {/*    </Trans>*/}
-              {/*  </MenuItem>*/}
-              {/*  <MenuItem value={lastMonthValue}>{lastMonthLabel}</MenuItem>*/}
-              {/*</Select>*/}
+              <Select
+                size="small"
+                margin="none"
+                value={selectedMonth}
+                onChange={(event) => setSelectedMonth(event.target.value)}
+              >
+                <MenuItem value={month}>
+                  <Trans id="leaderboard.streaks.table.currentMonth">
+                    Current Month
+                  </Trans>
+                </MenuItem>
+                <MenuItem value={lastMonthValue}>{lastMonthLabel}</MenuItem>
+              </Select>
             </TableCell>
           </TableRow>
         </TableHead>

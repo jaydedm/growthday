@@ -312,7 +312,6 @@
     "dashboard-streak-title": "Votre rythme de croissance quotidien",
     "journalTitle": "Répondez à l'invite sur l'état d'esprit d'aujourd'hui",
     "lifescoreSubheader": "Capturez la gratitude et notez vos habitudes",
-    "lifescoreTitle": "Marquez votre journée",
     "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
     "recommendedTab": "Recommandé pour vous",
     "show-more-comments": "Afficher plus de commentaires",
@@ -779,9 +778,9 @@
       "message": "<0>Pour recevoir des pièces dans GrowthDay, il vous suffit de remplir des entrées de journal, de relever des défis et de suivre des cours. Vous recevez également une pièce si vous participez à nos ateliers officiels.</0> Ces pièces sont importantes car elles peuvent vous permettre de remporter des récompenses et des cadeaux Streak.",
       "since": "Depuis <0/>",
       "table": {
+        "currentMonth": "Mois en cours",
         "emptyStateSubtitleCurrent": "Démarrez le mois en force! Complétez les activités de GrowthDay pour commencer à gagner des pièces et obtenir votre place dans le classement.",
-        "name": "Nom",
-        "thisMonth": "Ce mois-ci"
+        "name": "Nom"
       },
       "thisMonth": "Ce mois-ci",
       "totalCoins": "Total des pièces"
@@ -791,6 +790,7 @@
       "incentiveDescription": "Gagnez des séries en accomplissant toutes les tâches de votre tableau de bord. Le classement redémarre tous les mois. Les 10 meilleurs recevront des cadeaux GrowthDay. En cas d'égalité, nous tiendrons compte du nombre de pièces pour déterminer les 10 meilleurs gagnants du concours.",
       "incentiveTitle": "L'incentive de ce mois-ci.",
       "table": {
+        "currentMonth": "Mois en cours",
         "emptyStateAction": "Accomplissez les tâches du jour",
         "emptyStateSubtitleCurrent": "Le nouveau mois vient de commencer! Soyez le premier à terminer vos séries de croissance quotidiennes et à montrer la voie !",
         "name": "Nom"
