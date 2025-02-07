@@ -450,7 +450,7 @@ fun CheckListItem(
                             selectedDate = selectedDate,
                             currentDate = currentDate,
                             showActionSheet = { content ->
-                                bottomSheet.show(content)
+                                bottomSheet.show { content() }
                             },
                             hideActionSheet = {
                                 bottomSheet.hide()

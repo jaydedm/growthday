@@ -170,6 +170,9 @@
   <string name="first_name_placeholder">John</string>
   <string name="first_name_required">Primeiro nome*</string>
   <string name="first_name_required_error">O primeiro nome é obrigatório.</string>
+  <string name="force_app_update_details">Novos recursos, melhorias e correções!</string>
+  <string name="force_app_update_heading">🚀 A atualização do GrowthDay está aqui!</string>
+  <string name="force_app_update_subheading">Uma nova versão está disponível com melhorias interessantes. Para continuar usando o GrowthDay e aproveitar a melhor experiência, atualize agora.</string>
   <string name="forgot_password">Esqueceu sua senha?</string>
   <string name="forgot_password_subtitle">Não se preocupe, acontece. Diga-nos seu e-mail e enviaremos um código de verificação</string>
   <string name="full_name_label">Nome Completo</string>
@@ -543,6 +546,7 @@
   <string name="unsaved_change">Alterações não salvas</string>
   <string name="upcoming_workshops">Próximos Workshops</string>
   <string name="update">Atualizar</string>
+  <string name="update_now">Atualize agora</string>
   <string name="upgrade_to_mastery">Atualize para Mastery</string>
   <string name="upgrade_to_ultra">Atualize para o Ultra</string>
   <string name="upload_cover_image">Carregar imagem de capa</string>

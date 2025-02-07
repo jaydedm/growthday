@@ -657,4 +657,8 @@
   <string name="sign_up_error_message">Sign-up is taking too long. Please try again!</string>
   <string name="daily_reflection">Daily Reflection</string>
   <string name="invalid_full_name">Please enter a valid full name</string>
+  <string name="force_app_update_heading">🚀 GrowthDay Update is Here!</string>
+  <string name="force_app_update_subheading">A new version is available with exciting improvements. To continue using GrowthDay and enjoy the best experience, please update now.</string>
+  <string name="force_app_update_details">New features, improvements, and fixes!</string>
+  <string name="update_now">Update Now</string>
 </resources>

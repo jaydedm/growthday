@@ -9,8 +9,14 @@ class BottomSheetViewModel : ViewModel() {
     private val _bottomSheetState = MutableStateFlow<BottomSheetState>(BottomSheetState.Dismissed)
     val bottomSheetState: MutableStateFlow<BottomSheetState> = _bottomSheetState
 
-    fun show(content: @Composable () -> Unit) {
-        _bottomSheetState.value = BottomSheetState.Content(content)
+    fun show(
+        dismissible: Boolean = true,
+        content: @Composable () -> Unit,
+    ) {
+        _bottomSheetState.value = BottomSheetState.Content(
+            content = content,
+            dismissible = dismissible
+        )
     }
 
     fun hide() {

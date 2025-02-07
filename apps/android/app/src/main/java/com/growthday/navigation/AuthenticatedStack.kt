@@ -105,9 +105,7 @@ import com.growthday.services.analytics.TrackScreenEvents
 import com.growthday.ui.NoteDetailScreen
 import com.growthday.utils.DeepLinkHandler
 import com.growthday.utils.Identifiers
-import com.growthday.views.BottomSheetProvider
 import com.growthday.views.DialogProvider
-import com.growthday.views.LocalBottomSheetModelProvider
 import com.growthday.views.LocalDialogModelProvider
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.PaywallView
@@ -245,7 +243,6 @@ fun AuthenticatedStack(
         LocalCheckListViewModelProvider provides checklistViewModel,
         LocalLifescoreViewModelProvider provides lifescoresViewModel,
         LocalDialogModelProvider provides dialogViewModel,
-        LocalBottomSheetModelProvider provides bottomSheetViewModel
     ) {
         val youStackScreens = YouStackScreens.All.getItems()
         Scaffold(
@@ -633,7 +630,6 @@ fun AuthenticatedStack(
             )
             MediaPlayerView(paddingValues)
             DialogProvider()
-            BottomSheetProvider(paddingValues)
         }
     }
 }

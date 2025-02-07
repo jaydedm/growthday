@@ -171,6 +171,9 @@
   <string name="first_name_placeholder">John</string>
   <string name="first_name_required">First Name*</string>
   <string name="first_name_required_error">First name is required.</string>
+  <string name="force_app_update_details">New features, improvements, and fixes!</string>
+  <string name="force_app_update_heading">🚀 GrowthDay Update is Here!</string>
+  <string name="force_app_update_subheading">A new version is available with exciting improvements. To continue using GrowthDay and enjoy the best experience, please update now.</string>
   <string name="forgot_password">Forgot your password?</string>
   <string name="forgot_password_subtitle">Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it.</string>
   <string name="full_name_label">Full Name</string>
@@ -543,6 +546,7 @@
   <string name="unsaved_change">Unsaved Changes</string>
   <string name="upcoming_workshops">Upcoming Workshops</string>
   <string name="update">Update</string>
+  <string name="update_now">Update Now</string>
   <string name="upgrade_to_mastery">Upgrade to Mastery</string>
   <string name="upgrade_to_ultra">Upgrade to Ultra</string>
   <string name="upload_cover_image">Upload cover image</string>

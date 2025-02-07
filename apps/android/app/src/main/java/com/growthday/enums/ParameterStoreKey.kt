@@ -13,4 +13,5 @@ enum class ParameterStoreKey(val value: String) {
     REVENUECAT_API_KEY("revenueCatApiKey"),
     FIREBASE_MESSAGING_SENDER_ID("firebaseMessagingSenderId"),
     ENFORCE_ENTITLEMENTS_AT("enforceMediaEntitlementsAt"),
+    MINIMUM_APP_VERSION("minimumAppVersionAndroid")
 }

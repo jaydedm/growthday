@@ -1,6 +1,5 @@
 package com.growthday.views
 
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -16,14 +15,17 @@ import com.growthday.models.state.BottomSheetState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BottomSheetProvider(paddingValues: PaddingValues) {
-    val sheetState = rememberModalBottomSheetState(
-        skipPartiallyExpanded = true
-    )
+fun BottomSheetProvider() {
     val viewModel = LocalBottomSheetModelProvider.current
     val bottomSheetState by viewModel.bottomSheetState.collectAsState()
     when (val state = bottomSheetState) {
         is BottomSheetState.Content -> {
+            val sheetState = rememberModalBottomSheetState(
+                skipPartiallyExpanded = true,
+                confirmValueChange = {
+                    state.dismissible
+                }
+            )
             ModalBottomSheet(
                 onDismissRequest = {
                     viewModel.hide()
