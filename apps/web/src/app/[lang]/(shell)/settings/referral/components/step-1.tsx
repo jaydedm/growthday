@@ -4,6 +4,7 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import { EMAIL_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
+import { useEffect } from 'react';
 import { useForm, FormContainer, TextFieldElement } from 'react-hook-form-mui';
 import * as yup from 'yup';
 import { useJoinReferralProgram } from '../api/join';
@@ -76,6 +77,12 @@ export function ReferralStep1() {
       }
     }
   };
+
+  useEffect(() => {
+    if (referralProfile) {
+      formContext.setValue('paypalEmail', referralProfile.paypalEmail ?? '');
+    }
+  }, [formContext, referralProfile]);
 
   return (
     <Stack spacing={2} direction="column">
