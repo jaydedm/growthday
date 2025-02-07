@@ -380,15 +380,15 @@ enabledXrayInLambdas(
   backend.getCommunityFeedHandler
 );
 
-enableProvisionedConcurrencyInLambdas([
-  {
-    lambdaInstance: backend.processPurchaseHandler,
-    datasource:
-      backend.data.resources.cfnResources.cfnDataSources
-        .FnProcessPurchaseLambdaDataSource,
-    concurrency: 2
-  }
-]);
+// enableProvisionedConcurrencyInLambdas([
+//   {
+//     lambdaInstance: backend.processPurchaseHandler,
+//     datasource:
+//       backend.data.resources.cfnResources.cfnDataSources
+//         .FnProcessPurchaseLambdaDataSource,
+//     concurrency: 2
+//   }
+// ]);
 
 createGiftSubscriptionWorkflow(backend);
 createTeamInviteWorkflow(backend);
