@@ -18,7 +18,7 @@ fun addToCalendar(
 
         val endDate = Calendar.getInstance().apply {
             time = startDate
-            add(Calendar.MINUTE, (duration * 60).toInt())
+            add(Calendar.MINUTE, duration.toInt())
         }.time
 
         val intent = Intent(Intent.ACTION_INSERT).apply {

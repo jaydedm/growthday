@@ -1,5 +1,6 @@
 package com.growthday.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -29,12 +31,14 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.CustomHtmlTextComponent
 import com.growthday.utils.Formatters.formatEventTime
+import com.growthday.utils.addToCalendar
 import com.growthday.utils.isToday
 import com.growthday.views.ProfileImageComponent
 import com.growthday.views.meetup.MeetupLiveComponent
 
 @Composable
 fun MeetupDetailsContent(data: MeetupDetailsState.Data) {
+    val context = LocalContext.current
     Column(
         modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)
     ) {
@@ -43,7 +47,16 @@ fun MeetupDetailsContent(data: MeetupDetailsState.Data) {
         MeetupTimeSection(
             meetupTime = formatEventTime(data.meetupStartTime, data.meetupDuration),
             meetupLiveState = data.meetupLiveState,
-            meetupStartTime = data.meetupStartTime
+            meetupStartTime = data.meetupStartTime,
+            addToCalendar = {
+                addToCalendar(
+                    context = context,
+                    title = data.meetupTitle.orEmpty(),
+                    startTime = data.meetupStartTime,
+                    duration = data.meetupDuration,
+                    agenda = data.meetupAgenda
+                )
+            }
         )
 
         HorizontalDivider(
@@ -146,6 +159,7 @@ private fun MeetupTimeSection(
     meetupTime: String,
     meetupLiveState: MeetupLiveState?,
     meetupStartTime: Temporal.DateTime?,
+    addToCalendar: () -> Unit
 ) {
     val dateColor = when {
         meetupLiveState == MeetupLiveState.LIVE -> Error400
@@ -171,7 +185,11 @@ private fun MeetupTimeSection(
         Icon(
             painter = painterResource(id = R.drawable.ic_calendar),
             contentDescription = "calendar icon",
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier
+                .size(24.dp)
+                .clickable {
+                    addToCalendar()
+                }
         )
     }
 }
