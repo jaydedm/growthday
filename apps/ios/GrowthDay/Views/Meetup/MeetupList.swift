@@ -8,46 +8,50 @@ struct MeetupList: View {
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
     var body: some View {
-        List {
+        ScrollView {
             FilterBar(selectedItem: $viewModel.selectedTab, filterItems: $meetupTabs)
                 .padding(.bottom, 8)
-
-            if viewModel.isLoading {
+            
+            switch viewModel.loadingState {
+            case .initializing:
                 loadingState
-            } else if viewModel.meetupItems.isEmpty {
-                emptyState
-            } else {
-                ForEach(viewModel.meetupItems) { meetup in
-                    MeetupCard(item: meetup, going: viewModel.goingMeetupIds.contains(meetup.id))
-                        .padding(.bottom, 8)
-                        .onAppear {
-                            if let lastMeetupId = viewModel.meetupItems.last?.id {
-                                if lastMeetupId == meetup.id {
-                                    Task {
-                                        await viewModel.loadMeetups()
-                                    }
-                                }
-
-                            }
-                        }
-                        .swipeActions {
-                            if  meetup.liveState == .upcoming  && !viewModel.goingMeetupIds.contains(meetup.id) {
-                                Button("RSVP") {
-                                    Task {
-                                        if let owner = userProfileViewModel.userProfile?.owner, let publicProfileId = userProfileViewModel.userProfile?.publicProfileId {
-                                            await viewModel.createMeetupRSVP(meetup: meetup, owner: owner, publicProfileId: publicProfileId)
+            case .loading:
+                loadingState
+            case .loaded:
+                LazyVStack {
+                    ForEach(viewModel.meetupItems) { meetup in
+                        MeetupCard(item: meetup, going: viewModel.goingMeetupIds.contains(meetup.id))
+                            .padding(.bottom, 8)
+                            .onFirstAppear {
+                                if let lastMeetupId = viewModel.meetupItems.last?.id {
+                                    if lastMeetupId == meetup.id {
+                                        Task {
+                                            await viewModel.loadMeetups()
                                         }
-
                                     }
+                                    
                                 }
-                                .tint(.blue)
                             }
-                        }
-
+                            .swipeActions {
+                                if  meetup.liveState == .upcoming  && !viewModel.goingMeetupIds.contains(meetup.id) {
+                                    Button("RSVP") {
+                                        Task {
+                                            if let owner = userProfileViewModel.userProfile?.owner, let publicProfileId = userProfileViewModel.userProfile?.publicProfileId {
+                                                await viewModel.createMeetupRSVP(meetup: meetup, owner: owner, publicProfileId: publicProfileId)
+                                            }
+                                            
+                                        }
+                                    }
+                                    .tint(.blue)
+                                }
+                            }
+                            .padding(.horizontal, 20)
+                    }
                 }
-                if viewModel.isLoadingMore {
-                    loadingState
-                }
+            case .empty:
+                emptyState
+            case .error:
+                emptyState
             }
         }
         .sheet(isPresented: Binding(get: { viewModel.rsvpMeetup != nil }, set: {_ in
