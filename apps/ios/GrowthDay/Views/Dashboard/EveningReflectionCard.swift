@@ -8,6 +8,7 @@ struct EveningReflectionCard: View {
     @State private var parentId: String?
     @State private var dailyLifeScore: DailyLifescore?
     var status: StreakIndicatorStatus
+    @Environment(GrowthLoop.self) private var growthLoop
 
     init(status: StreakIndicatorStatus?) {
         let order = GrowthLoopStep.evening.order
@@ -44,6 +45,12 @@ struct EveningReflectionCard: View {
         }
         .onChange(of: cards) {
             Task { await getJournal() }
+        }
+        .onChange(of: listJournalModel?.journals) {
+            if (listJournalModel?.journals.count ?? 0) > 0,
+               growthLoop.completionStatus[.evening] != .complete {
+                growthLoop.complete(.evening)
+            }
         }
         .task {
             await listJournalModel?.refetchIfNeeded()

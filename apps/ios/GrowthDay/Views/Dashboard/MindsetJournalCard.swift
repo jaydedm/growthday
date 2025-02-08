@@ -82,6 +82,9 @@ struct MindsetJournalCard: View {
                 if let responses = listJournalModel?.journals.first?.responses {
                     self.response = responses[0]
                     self.journal = listJournalModel?.journals[0]
+                    if response != nil && growthLoop.completionStatus[.morningMindset] != .complete {
+                        growthLoop.complete(.morningMindset)
+                    }
                 }
             }
             .onChange(of: cards) {
@@ -96,6 +99,9 @@ struct MindsetJournalCard: View {
                 if let responses = listJournalModel?.journals.first?.responses {
                     self.response = responses[0]
                     self.journal = listJournalModel?.journals[0]
+                    if response != nil && growthLoop.completionStatus[.morningMindset] != .complete {
+                        growthLoop.complete(.morningMindset)
+                    }
                 }
             }
         }
