@@ -9,6 +9,8 @@ struct ElementVisible: Trackable {
     var parentName: String?
     var name: String
     var interactionSessionId: String?
+    var context: [String: Any]?
+    
     var properties: [String: Any] {
         return buildRudderProperties()
     }
@@ -22,6 +24,9 @@ struct ElementVisible: Trackable {
         interactionSessionId.map { eventProperties["interactionSessionId"] = $0 }
         parentId.map { eventProperties["parent_id"] = $0 }
         parentName.map { eventProperties["parent_name"] = $0 }
+        if let context = context {
+            eventProperties["context"] = context
+        }
         return eventProperties
     }
 }

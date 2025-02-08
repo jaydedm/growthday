@@ -37,6 +37,13 @@ struct BrickedContentOverlay: View {
                     .foregroundStyle(.textPrimary)
                     .padding(.bottom, 12)
                 Button("Upgrade Your Plan") {
+                    Analytics.track(
+                        event: Click(
+                            id: "show-upsell-button",
+                            type: .button,
+                            parentId: "Play & Brick",
+                            name: "Upgrade Your Plan"
+                        ))
                     getOfferings()
                 }
                 .buttonStyle(.primarySmall)
@@ -55,6 +62,9 @@ struct BrickedContentOverlay: View {
                     displayCloseButton: true
                 )
             }
+            .task {
+                await trackElementVisible()
+            }
         }
     }
 
@@ -62,5 +72,26 @@ struct BrickedContentOverlay: View {
         Task {
             offering = await RevenueCatService.currentOffering(for: .mediaPlayer)
         }
+    }
+    private func trackElementVisible() async {
+        let userEntitlements = await RevenueCatService.customerInfo()?.entitlements.all.map { $0.key } ?? []
+        
+        let context: [String: Any] = [
+            "entityId": player.currentItem?.entityId ?? "",
+            "entityType": player.currentItem?.entityType?.rawValue ?? "",
+            "liveState": player.currentItem?.liveState ?? "",
+            "userEntitlements": userEntitlements,
+            "missingEntitlements": player.playNBrick.requiredEntitlements.map { $0.rawValue }
+        ]
+        
+        let event = ElementVisible(
+            id: "bricked-overlay",
+            type: .brickedOverlay,
+            parentId: "Play & Brick",
+            name: "Play & Brick",
+            context: context
+        )
+        
+        Analytics.track(event: event)
     }
 }

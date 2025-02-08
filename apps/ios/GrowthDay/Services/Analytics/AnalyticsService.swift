@@ -105,4 +105,5 @@ enum ElementType: String {
     case chips = "CHIPS"
     case tabs = "TABS"
     case toggle = "SWITCH" // 'switch' is used in Android, but is protected here - using toggle instead
+    case brickedOverlay = "BRICKED_OVERLAY"
 }

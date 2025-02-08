@@ -1415,6 +1415,12 @@
         }
       }
     },
+    "🔷 New features, improvements, and fixes!" : {
+
+    },
+    "🚀 GrowthDay Update is Here!" : {
+
+    },
     "0" : {
       "localizations" : {
         "de" : {
@@ -1859,6 +1865,9 @@
           }
         }
       }
+    },
+    "A new version is available with exciting improvements. To continue using GrowthDay and enjoy the best experience, please update now." : {
+
     },
     "About" : {
       "localizations" : {
@@ -15255,6 +15264,9 @@
           }
         }
       }
+    },
+    "Update Now" : {
+
     },
     "Upgrade to Mastery" : {
       "extractionState" : "stale",
