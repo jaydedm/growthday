@@ -12,6 +12,7 @@ plugins {
   id("com.google.dagger.hilt.android") version "2.55"
   id("com.google.devtools.ksp") version "2.1.10-1.0.29"
   id("com.google.firebase.crashlytics")
+  id("com.google.firebase.firebase-perf")
 }
 
 val statsigPropertiesFile = rootProject.file("statsig.properties")
@@ -108,10 +109,11 @@ dependencies {
   val dataDogVersion = "2.17.0"
 
   implementation("com.airbnb.android:lottie-compose:$lottieVersion")
-  implementation(platform("com.google.firebase:firebase-bom:33.8.0"))
+  implementation(platform("com.google.firebase:firebase-bom:33.9.0"))
   implementation("com.google.firebase:firebase-analytics")
   implementation("com.google.firebase:firebase-messaging")
   implementation("com.google.firebase:firebase-crashlytics")
+  implementation("com.google.firebase:firebase-perf-ktx")
 
   // Room
   implementation("androidx.room:room-runtime:$roomVersion")

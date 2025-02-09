@@ -1,7 +1,6 @@
 package com.growthday
 
 import android.app.Application
-import android.util.Log
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.crashlytics.crashlytics
@@ -30,8 +29,8 @@ class MainApplication : Application() {
         super.onCreate()
         instance = this
 
-        Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
-            Log.e("GlobalExceptionHandler", "Uncaught exception: ", throwable)
+        Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
+            Firebase.crashlytics.recordException(throwable)
         }
 
         AmplifyConfig.initialize(this)
