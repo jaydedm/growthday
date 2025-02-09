@@ -9,37 +9,33 @@ struct MeetupCard: View {
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
     var body: some View {
-        ZStack(alignment: .bottomTrailing) {
-            HStack {
-                meetupInfo
-                if let url = item.thumbnail?.url {
-                    KFImage(URL(string: url))
-                        .resizable()
-                        .aspectRatio( contentMode: .fill)
-                        .frame(width: 100, height: 100)
-                        .cornerRadius(8)
-                        .clipped()
+        NavigationLink(
+            destination: MeetupScreen(meetupId: item.id)
+                .toolbar(.hidden, for: .tabBar)
+        ) {
+                HStack {
+                    meetupInfo
+                    if let url = item.thumbnail?.url {
+                        KFImage(URL(string: url))
+                            .resizable()
+                            .aspectRatio( contentMode: .fill)
+                            .frame(width: 100, height: 100)
+                            .cornerRadius(8)
+                            .clipped()
+                    }
                 }
-            }
-            .onFirstAppear {
-                getHost()
-            }
-            .padding(.vertical, 8)
-            .allowsHitTesting(false)
+                .onFirstAppear {
+                    getHost()
+                }
+                .padding(.vertical, 8)
+                .allowsHitTesting(false)
 
-            if isHost {
-                meetupHostBadgeView
-            } else if going {
-                meetupRSVPBadgeView
-            }
-
-            NavigationLink(destination: MeetupScreen(meetupId: item.id)
-                .toolbar(.hidden, for: .tabBar)) {
-                EmptyView()
-            }
-            .opacity(0)
+                if isHost {
+                    meetupHostBadgeView
+                } else if going {
+                    meetupRSVPBadgeView
+                }
         }
-
     }
 
     private func getHost() {
@@ -91,6 +87,7 @@ struct MeetupCard: View {
             Text(item.title)
                 .typography(.heading4)
                 .foregroundColor(.textPrimary)
+                .multilineTextAlignment(.leading)
 
             MeetupAuthorAndJoinCount(item: item, foregroundColor: Color.textSecondary)
                 .padding(.bottom, 4)
