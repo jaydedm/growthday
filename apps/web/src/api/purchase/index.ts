@@ -144,6 +144,7 @@ export function usePurchaseProducts({
               offering_id: offering.id,
               content_name: offering.readableTitle,
               campaign_id: analyticsContext.campaign_id,
+              email: analyticsContext.email,
               context: {
                 ...analyticsContext,
                 product_id: product.id ?? '',
@@ -176,6 +177,7 @@ export function usePurchaseProducts({
           content_name: analyticsContext.offering_name,
           campaign_id: analyticsContext.campaign_id,
           revenue: !isNaN(revenue) ? revenue / 100 : 0,
+          email: analyticsContext.email,
           context: {
             ...analyticsContext,
             products: offeringWithProducts.map((item) => ({
@@ -226,6 +228,7 @@ export function usePurchaseProducts({
               parent_id: analyticsParentId,
               content_name: analyticsContext.offering_name,
               campaign_id: analyticsContext.campaign_id,
+              email: analyticsContext.email,
               context: {
                 ...analyticsContext,
                 products: offeringWithProducts.map((item) => ({
@@ -293,6 +296,7 @@ export function usePurchaseProducts({
             type: 'FORM',
             parent_id: analyticsParentId,
             campaign_id: analyticsContext.campaign_id,
+            email: analyticsContext.email,
             context: {
               ...analyticsContext,
               error: error instanceof Error ? error.message : 'Unknown error',

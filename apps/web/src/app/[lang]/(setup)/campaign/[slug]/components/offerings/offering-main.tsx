@@ -58,6 +58,7 @@ export function OfferingMain({
         offering_id: analyticsContext.offering_id,
         content_name: analyticsContext.offering_name,
         campaign_id: analyticsContext.campaign_id,
+        email: analyticsContext.email,
         context: {
           ...analyticsContext,
           products:
@@ -84,6 +85,7 @@ export function OfferingMain({
         offering_id: analyticsContext.offering_id,
         content_name: analyticsContext.offering_name,
         campaign_id: analyticsContext.campaign_id,
+        email: analyticsContext.email,
         context: {
           ...analyticsContext,
           selected_product_name: product.name,
@@ -109,6 +111,7 @@ export function OfferingMain({
           offering_id: analyticsContext.offering_id,
           content_name: analyticsContext.offering_name,
           campaign_id: analyticsContext.campaign_id,
+          email: analyticsContext.email,
           context: {
             ...analyticsContext,
             selected_product_name: selectedProduct?.name,
@@ -134,6 +137,7 @@ export function OfferingMain({
           offering_id: analyticsContext.offering_id,
           content_name: analyticsContext.offering_name,
           campaign_id: analyticsContext.campaign_id,
+          email: analyticsContext.email,
           context: {
             ...analyticsContext,
             email: inputEmail
@@ -159,6 +163,7 @@ export function OfferingMain({
         offering_id: analyticsContext.offering_id,
         content_name: analyticsContext.offering_name,
         campaign_id: analyticsContext.campaign_id,
+        email: analyticsContext.email,
         context: {
           ...analyticsContext,
           email

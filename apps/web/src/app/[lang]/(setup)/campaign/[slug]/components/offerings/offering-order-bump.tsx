@@ -27,6 +27,7 @@ export function OfferingOrderBump({
         offering_id: offering.id,
         content_name: offering.readableTitle,
         campaign_id: analyticsContext.campaign_id,
+        email: analyticsContext.email,
         context: {
           ...analyticsContext,
           offering_id: offering.id,
@@ -51,6 +52,7 @@ export function OfferingOrderBump({
         offering_id: offering.id,
         content_name: offering.readableTitle,
         campaign_id: analyticsContext.campaign_id,
+        email: analyticsContext.email,
         context: {
           ...analyticsContext,
           offering_id: offering.id,

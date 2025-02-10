@@ -131,6 +131,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           type: 'CAROUSEL',
           parent_id: analyticsParentId,
           campaign_id: analyticsContext.campaign_id,
+          email: analyticsContext.email,
           context: analyticsContext
         },
         analyticsContext.campaign_data
@@ -168,6 +169,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
               offering_id: offering.id,
               content_name: offering.readableTitle,
               revenue: !isNaN(revenue) ? revenue / 100 : 0,
+              email: analyticsContext.email,
               context: {
                 ...analyticsContext,
                 selected_product_name: product.name,
@@ -196,6 +198,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
               type: 'BUTTON',
               parent_id: analyticsParentId,
               campaign_id: analyticsContext.campaign_id,
+              email: analyticsContext.email,
               context: analyticsContext
             },
             analyticsContext.campaign_data
@@ -212,6 +215,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
               type: 'BUTTON',
               parent_id: analyticsParentId,
               campaign_id: analyticsContext.campaign_id,
+              email: analyticsContext.email,
               context: {
                 ...analyticsContext,
                 selected_products:
@@ -254,6 +258,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           parent_id: analyticsParentId,
           content_name: analyticsContext?.offering_name,
           campaign_id: analyticsContext.campaign_id,
+          email: analyticsContext.email,
           context: {
             ...analyticsContext,
             selected_products:
@@ -381,6 +386,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
                 campaign_id: analyticsContext.campaign_id,
                 offering_id: offering.id,
                 slide_index: swiper.activeIndex,
+                email: analyticsContext.email,
                 context: {
                   ...analyticsContext,
                   slide_index: swiper.activeIndex,
@@ -406,6 +412,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
                 campaign_id: analyticsContext.campaign_id,
                 offering_id: offering.id,
                 slide_index: swiper.activeIndex,
+                email: analyticsContext.email,
                 context: {
                   ...analyticsContext,
                   slide_index: swiper.activeIndex,

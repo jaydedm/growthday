@@ -172,6 +172,16 @@ function handleAuthenticatedUser(request: NextRequest, user: User) {
 export default auth(async (request) => {
   const user = request.auth?.user;
 
+  if (
+    user &&
+    isRouteMatch(request.nextUrl.pathname, [DAILYFIRE_SIGNUP_ROUTE])
+  ) {
+    // /campaign/daily-fire => /?autoplay=dailyfire
+    const url = new NextURL(request.nextUrl.origin);
+    url.searchParams.set('autoplay', 'dailyfire');
+    return NextResponse.redirect(url);
+  }
+
   if (isRouteMatch(request.nextUrl.pathname, PUBLIC_ROUTES)) {
     return handleI18nResponse(request);
   }

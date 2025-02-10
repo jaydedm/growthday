@@ -113,6 +113,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         offering_id: analyticsContext.offering_id,
         content_name: analyticsContext.offering_name,
         campaign_id: analyticsContext.campaign_id,
+        email: analyticsContext.email,
         context: analyticsContext
       },
       analyticsContext.campaign_data
@@ -139,6 +140,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         offering_id: analyticsContext.offering_id,
         content_name: analyticsContext.offering_name,
         campaign_id: analyticsContext.campaign_id,
+        email: analyticsContext.email,
         context: {
           ...analyticsContext,
           has_upsell: !!campaign?.offeringStack.upsell,
@@ -180,6 +182,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
             content_name: orderBump.readableTitle,
             campaign_id: analyticsContext.campaign_id,
             revenue: !isNaN(revenue) ? revenue / 100 : 0,
+            email: analyticsContext.email,
             context: analyticsContext
           },
           analyticsContext.campaign_data
@@ -249,6 +252,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         offering_id: analyticsContext.offering_id,
         content_name: analyticsContext.offering_name,
         campaign_id: analyticsContext.campaign_id,
+        email: analyticsContext.email,
         context: analyticsContext
       },
       analyticsContext.campaign_data

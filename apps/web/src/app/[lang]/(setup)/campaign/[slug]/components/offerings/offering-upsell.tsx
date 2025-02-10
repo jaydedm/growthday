@@ -49,6 +49,7 @@ export function OfferingUpsell({
         parent_id: analyticsParentId,
         campaign_id: analyticsContext.campaign_id,
         offering_id: offering.id,
+        email: analyticsContext.email,
         context: {
           ...analyticsContext,
           offering_id: offering.id,
@@ -77,6 +78,7 @@ export function OfferingUpsell({
         parent_id: analyticsParentId,
         campaign_id: analyticsContext.campaign_id,
         offering_id: offering.id,
+        email: analyticsContext.email,
         context: {
           ...analyticsContext,
           offering_id: offering.id,
@@ -103,6 +105,7 @@ export function OfferingUpsell({
       offering_id: offering.id,
       content_name: offering.readableTitle,
       slide_index: swiper.activeIndex,
+      email: analyticsContext.email,
       context: {
         ...analyticsContext,
         offering_id: offering.id,

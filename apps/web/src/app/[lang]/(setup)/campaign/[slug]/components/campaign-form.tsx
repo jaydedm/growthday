@@ -118,6 +118,7 @@ export function CampaignForm({
         type: 'BUTTON',
         parent_id: analyticsParentId,
         campaign_id: analyticsContext.campaign_id,
+        email: analyticsContext.email,
         context: {
           ...analyticsContext,
           email: data.email,
@@ -205,6 +206,7 @@ export function CampaignForm({
         type: 'FORM',
         parent_id: analyticsParentId,
         campaign_id: analyticsContext.campaign_id,
+        email: analyticsContext.email,
         context: {
           ...analyticsContext,
           email: form.getValues().email
