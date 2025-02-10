@@ -11,6 +11,8 @@ import parse, {
 import Button from '@mui/material/Button';
 import Link from '@mui/material/Link';
 import type { Element } from 'domhandler';
+import sanitize from 'sanitize-html';
+import { useMemo } from 'react';
 
 /**
  * Import the `getEditorStyles` function from the 'mui-tiptap/styles' package.
@@ -18,6 +20,8 @@ import type { Element } from 'domhandler';
  * defined in the `tsconfig.json` paths configuration.
  */
 import { getEditorStyles } from 'mui-tiptap-styles';
+
+const allowedHtmlTags = sanitize.defaults.allowedTags.concat(['button', 'img', 'svg']);
 
 const options: HTMLReactParserOptions = {
   replace: (domNode) => {
@@ -56,6 +60,14 @@ export function RenderHTML({
   children?: string | null;
   enablePrivacy?: boolean;
 }) {
+
+  const sanitizedContent = useMemo(() => {
+    return parse(sanitize(children || '', {
+      allowedTags: allowedHtmlTags,
+      allowedAttributes: false
+    }), options);
+  }, [children]);
+  
   return (
     <Box
       {...props}
@@ -86,7 +98,7 @@ export function RenderHTML({
         ...(Array.isArray(sx) ? sx : [sx])
       ]}
     >
-      {parse(children || '', options)}
+      {sanitizedContent}
     </Box>
   );
 }
