@@ -14,15 +14,15 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@aws-amplify/backend": "^1.13.0",
-    "@aws-amplify/backend-cli": "^1.4.6",
-    "@aws-amplify/ui-react": "^6.8.0",
+    "@aws-amplify/backend": "^1.14.3",
+    "@aws-amplify/backend-cli": "^1.5.0",
+    "@aws-amplify/ui-react": "^6.10.0",
     "@aws-appsync/utils": "^1.12.0",
-    "aws-amplify": "^6.12.0",
-    "axios": "^1.7.7",
+    "aws-amplify": "^6.14.1",
+    "axios": "^1.8.4",
     "json-schema-to-ts": "^3.1.1",
     "ts-algebra": "^2.0.0",
-    "tsx": "^4.19.2"
+    "tsx": "^4.19.3"
   },
   "devDependencies": {
     "@aws-sdk/client-translate": "^3.721.0",
