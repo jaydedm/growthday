@@ -18,7 +18,7 @@ jobs:
     steps:
       # the workflow dispatch event doesn't have
       # a field this needs, so always fetch everything
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - uses: dorny/paths-filter@v3
@@ -45,7 +45,7 @@ jobs:
         working-directory: apps/web
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Setup Node
         uses: actions/setup-node@v4
         with:

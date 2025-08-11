@@ -14,7 +14,7 @@ jobs:
     steps:
       # the workflow dispatch event doesn't have
       # a field this job needs, so always fetch everything
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - uses: dorny/paths-filter@v3
@@ -45,7 +45,7 @@ jobs:
         working-directory: apps/android
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
