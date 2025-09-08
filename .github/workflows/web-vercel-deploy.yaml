@@ -27,16 +27,16 @@ jobs:
       DATADOG_API_KEY: ${{secrets.DATADOG_API_KEY}}
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '20'
           cache-dependency-path: apps/web/package-lock.json
       - name: Install Vercel CLI
         run: npm install -g vercel@latest
       - name: Assume Lookup Exports Role
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
           aws-region: us-east-1
@@ -48,7 +48,7 @@ jobs:
           echo "$DEPLOY_ROLE"
       - name: Assume Pipeline Role
         id: assume-pipeline-role
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{steps.get-deploy-role.outputs.deploy-role}}
           aws-region: us-east-1

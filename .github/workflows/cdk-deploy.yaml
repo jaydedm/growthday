@@ -42,11 +42,11 @@ jobs:
         working-directory: ${{inputs.working-directory}}
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{inputs.branch}}
       - name: Install NodeJS
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 20.x
           cache-dependency-path: ${{inputs.working-directory}}/package-lock.json
@@ -66,7 +66,7 @@ jobs:
           fi
       - name: Assume Pipeline Execution Role
         id: login-to-aws
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: arn:aws:iam::${{steps.get-account-id.outputs.aws-account-id}}:role/deployment-roles/cloudformation-pipeline-execution-role
           aws-region: ${{inputs.aws-region}}
