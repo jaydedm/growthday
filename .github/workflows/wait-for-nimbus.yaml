@@ -16,7 +16,7 @@ jobs:
       id-token: write
     steps:
       - name: Authenticate to AWS
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/cloudformation-pipeline-execution-role
           aws-region: us-east-1

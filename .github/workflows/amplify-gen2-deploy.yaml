@@ -34,16 +34,16 @@ jobs:
     environment: ${{inputs.environment}}
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '20'
           cache-dependency-path: ${{inputs.project-path}}/package-lock.json
 
       - name: Assume Lookup Exports Role
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
           aws-region: us-east-1
@@ -57,7 +57,7 @@ jobs:
 
       - name: Assume Amplify Pipeline Role
         id: assume-pipeline-role
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
           aws-region: us-east-1

@@ -37,14 +37,14 @@ jobs:
         working-directory: apps/ios
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.2'
           bundler-cache: true
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '20'
       - name: List Xcode installations
@@ -52,7 +52,7 @@ jobs:
       - name: Install Amplify CLI
         run: npm install -g @aws-amplify/backend-cli@1.4.6
       - name: Assume DEV Bootstrap Role
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: arn:aws:iam::${{vars.DEV_AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
           aws-region: us-east-1
@@ -63,7 +63,7 @@ jobs:
           echo "match-pipeline-role=${MATCH_ROLE}" >> $GITHUB_OUTPUT
       - name: Assume DEV Amplify Pipeline Role
         id: assume-dev-pipeline-role
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{steps.get-dev-amplify-pipeline-role.outputs.match-pipeline-role}}
           aws-region: us-east-1
@@ -74,7 +74,7 @@ jobs:
           npx ampx generate outputs --app-id ${{vars.DEV_AMPLIFY_APP_ID}} --branch main --out-dir $OUT_DIR
           echo "DEV_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
       - name: Assume PROD Bootstrap Role
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
           aws-region: us-east-1
@@ -90,7 +90,7 @@ jobs:
           echo "match-bucket=${MATCH_BUCKET}" >> $GITHUB_OUTPUT
       - name: Assume PROD Amplify Pipeline Role
         id: assume-pipeline-role
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{steps.get-prod-amplify-pipeline-role.outputs.match-pipeline-role}}
           aws-region: us-east-1

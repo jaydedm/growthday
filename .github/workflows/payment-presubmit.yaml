@@ -17,7 +17,7 @@ jobs:
     outputs:
       payment: ${{ steps.filter.outputs.payment }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dorny/paths-filter@v3
         id: filter
         with:
@@ -41,7 +41,7 @@ jobs:
     if: ${{ (needs.changes.outputs.payment == 'true') }}
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - uses: aws-actions/setup-sam@v2
         with:
           use-installer: true
